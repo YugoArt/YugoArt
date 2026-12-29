@@ -1,0 +1,41 @@
+# YugoArt
+
+YugoArt ist ein kostenloses Zeichenprogramm für Vektoren, Bilder und 3D. Es läuft im Browser, braucht keine Anmeldung und keine Installation. Die Oberfläche ist deutsch.
+
+*YugoArt is a free drawing program for vectors, images and 3D that runs in the browser. The user interface is in German.*
+
+## Starten
+
+- **Ohne Internet:** [YugoArt.html](YugoArt.html) herunterladen (Knopf „Download raw file“) und doppelklicken. Alles steckt in dieser einen Datei.
+- **Aus dem Quelltext:** den Ordner mit einem kleinen Webserver öffnen, zum Beispiel `python3 -m http.server`, dann `http://localhost:8000` aufrufen.
+
+## Was es kann
+
+- Zeichnen mit Zeichenstift, Formen, Pinseln und Text, mit Ebenen, Seiten, Symbolen, Überblendungen, Verläufen und Live-Effekten
+- Fotos bearbeiten, retuschieren und freistellen, malen, 3D-Körper formen
+- Öffnen: FreeHand (3 bis MX), Illustrator, Photoshop, CorelDRAW, DXF, PDF
+- Exportieren: SVG, PDF, EPS, PNG, JPEG, WebP, GIF, TIFF, DXF, STL und weitere, für den Druck auch in CMYK
+
+Einige KI-Funktionen nutzen fremde Dienste und laufen nur, wenn du sie selbst startest. Einzelne dieser Dienste können Geld kosten, YugoArt selbst nie.
+
+„Bereichsreparatur“, „Objekt entfernen“ und „Auswahl aus der Umgebung füllen“ sind in dieser Fassung nicht enthalten, weil in den USA ein Patent auf das Verfahren besteht.
+
+## Aufbau
+
+- `index.html`, `style.css`, `js/`: das Programm
+- `lib/`, `fonts/`: eingebaute Teile anderer Urheber
+- `build.py`: baut `YugoArt.html` und `LIZENZEN.txt` (`python3 build.py`, braucht nur Python)
+- `quelle-libfreehand/`, `quelle-libcdr/`: geänderter Quelltext von libfreehand 0.1.2 und libcdr 0.1.7 (MPL 2.0) mit Liste der Änderungen und Bauanleitung. Das unveränderte librevenge 0.0.5 gibt es beim [Projekt libwpd](https://sourceforge.net/projects/libwpd/files/librevenge/).
+- `quelle-pdfjs/`, `quellen/`: Skripte, mit denen weitere Teile in `lib/` gebaut wurden
+
+## Lizenz
+
+Copyright 2026 Hrgovic Modell
+
+Der eigene Code steht unter der [Apache License 2.0](LICENSE). Eingebaute Teile anderer Urheber behalten ihre eigenen Lizenzen, siehe [LIZENZEN.txt](LIZENZEN.txt). Die zwei Farbprofile dürfen nicht verändert oder verkauft werden. Das Programm wird ohne Gewähr bereitgestellt.
+
+FreeHand, Illustrator, Photoshop, Fireworks und CorelDRAW sind Marken ihrer Inhaber. YugoArt gehört nicht zu diesen Firmen und wird nicht von ihnen unterstützt. YugoArt hat nichts mit der Theaterfirma Yugoart d.o.o. in Serbien zu tun.
+
+## Kontakt
+
+YugoArt ist ein privates, nicht kommerzielles Projekt. Hrgovic Modell, Schweiz, YugoArt1943@protonmail.com

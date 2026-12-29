@@ -1,0 +1,17 @@
+import * as T from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { TransformControls } from 'three/examples/jsm/controls/TransformControls.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
+import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
+import { MTLLoader } from 'three/examples/jsm/loaders/MTLLoader.js';
+import { ThreeMFLoader } from 'three/examples/jsm/loaders/3MFLoader.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
+import { unzipSync, zipSync } from 'three/examples/jsm/libs/fflate.module.js';
+import Module from 'manifold-3d';
+import wasm from 'manifold-3d/manifold.wasm';
+const { Scene, WebGLRenderer, PerspectiveCamera, OrthographicCamera, Mesh, BufferGeometry, BufferAttribute, MeshPhysicalMaterial, MeshBasicMaterial, ShadowMaterial, PlaneGeometry, DirectionalLight, AmbientLight, Color, Vector2, Vector3, Vector4, Matrix4, Quaternion, Euler, Box3, Raycaster, Matrix3, Texture, LoadingManager, RepeatWrapping, MeshStandardMaterial, Sphere, Group, GridHelper, PMREMGenerator, EdgesGeometry, LineSegments, LineBasicMaterial, Points, PointsMaterial, PCFSoftShadowMap, PCFShadowMap, ACESFilmicToneMapping, NeutralToneMapping, SRGBColorSpace, DoubleSide, FrontSide, BackSide } = T;
+window.LIB3D = { T: { Scene, WebGLRenderer, PerspectiveCamera, OrthographicCamera, Mesh, BufferGeometry, BufferAttribute, MeshPhysicalMaterial, MeshBasicMaterial, ShadowMaterial, PlaneGeometry, DirectionalLight, AmbientLight, Color, Vector2, Vector3, Vector4, Matrix4, Quaternion, Euler, Box3, Raycaster, Matrix3, Texture, LoadingManager, RepeatWrapping, MeshStandardMaterial, Sphere, Group, GridHelper, PMREMGenerator, EdgesGeometry, LineSegments, LineBasicMaterial, Points, PointsMaterial, PCFSoftShadowMap, PCFShadowMap, ACESFilmicToneMapping, NeutralToneMapping, SRGBColorSpace, DoubleSide, FrontSide, BackSide }, OrbitControls, TransformControls, RoomEnvironment, STLLoader, OBJLoader, MTLLoader, ThreeMFLoader, GLTFLoader, FBXLoader, MeshoptDecoder, GLTFExporter, unzipSync, zipSync, solid: () => Module({ wasmBinary: wasm, locateFile: f => f }) };

@@ -1,0 +1,997 @@
+diff -ruN -x '*.o' fh/src/lib/FHCollector.cpp fhp/src/lib/FHCollector.cpp
+--- fh/src/lib/FHCollector.cpp	2017-09-16 10:28:50.000000000 +0000
++++ fhp/src/lib/FHCollector.cpp	2026-12-28 19:46:30.195328337 +0000
+@@ -14,6 +14,7 @@
+ #include "FHCollector.h"
+ #include "FHConstants.h"
+ #include "libfreehand_utils.h"
++#include "FHJsonGenerator.h"
+ 
+ #ifndef M_PI
+ #define M_PI 3.14159265358979323846
+@@ -106,7 +107,11 @@
+ librevenge::RVNGString _getColorString(const libfreehand::FHRGBColor &color)
+ {
+   librevenge::RVNGString colorString;
+-  colorString.sprintf("#%.2x%.2x%.2x", color.m_red >> 8, color.m_green >> 8, color.m_blue >> 8);
++  if (color.m_hasCmyk)
++    colorString.sprintf("#%.2x%.2x%.2x/%.1f,%.1f,%.1f,%.1f", color.m_red >> 8, color.m_green >> 8, color.m_blue >> 8,
++                        color.m_cmyk[0] / 655.35, color.m_cmyk[1] / 655.35, color.m_cmyk[2] / 655.35, color.m_cmyk[3] / 655.35);
++  else
++    colorString.sprintf("#%.2x%.2x%.2x", color.m_red >> 8, color.m_green >> 8, color.m_blue >> 8);
+   return colorString;
+ }
+ 
+@@ -956,10 +961,7 @@
+ 
+   librevenge::RVNGPropertyListVector propVec;
+   fhPath.writeOut(propVec);
+-  if (propList["draw:fill"] && propList["draw:fill"]->getStr() != "none")
+-    _composePath(propVec, true);
+-  else
+-    _composePath(propVec, fhPath.isClosed());
++  _composePath(propVec, false);
+   librevenge::RVNGPropertyList pList;
+   pList.insert("svg:d", propVec);
+   if (contentId)
+@@ -973,17 +975,16 @@
+     FHTransform trafo(1.0, 0.0, 0.0, 1.0, - bBox.m_xmin, - bBox.m_ymin);
+     m_fakeTransforms.push_back(trafo);
+     librevenge::RVNGStringVector svgOutput;
+-    librevenge::RVNGSVGDrawingGenerator generator(svgOutput, "");
++    FHJsonGenerator generator(svgOutput, "");
+     propList.clear();
+     propList.insert("svg:width", bBox.m_xmax - bBox.m_xmin);
+     propList.insert("svg:height", bBox.m_ymax - bBox.m_ymin);
+     generator.startPage(propList);
+     _outputSomething(contentId, &generator);
+     generator.endPage();
+-    if (!svgOutput.empty() && svgOutput[0].size() > 140) // basically empty svg if it is not fullfilled
++    if (!svgOutput.empty() && svgOutput[0].size() > 90) // basically empty svg if it is not fullfilled
+     {
+-      const char *header =
+-        "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\" \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\">\n";
++      const char *header = "";
+       librevenge::RVNGBinaryData output((const unsigned char *)header, strlen(header));
+       output.append((unsigned char *)svgOutput[0].cstr(), strlen(svgOutput[0].cstr()));
+ #if DUMP_CONTENTS
+@@ -1003,9 +1004,11 @@
+       propList.clear();
+       propList.insert("draw:stroke", "none");
+       propList.insert("draw:fill", "bitmap");
+-      propList.insert("librevenge:mime-type", "image/svg+xml");
++      propList.insert("librevenge:mime-type", "application/x-freihand");
+       propList.insert("style:repeat", "stretch");
+       propList.insert("draw:fill-image", output);
++      propList.insert("fh:x", bBox.m_xmin);
++      propList.insert("fh:y", bBox.m_ymin);
+       painter->setStyle(propList);
+       painter->drawPath(pList);
+     }
+@@ -1072,6 +1075,7 @@
+   if (!elements)
+   {
+     FH_DEBUG_MSG(("ERROR: The pointed element list does not exist\n"));
++    m_currentTransforms.pop();
+     return;
+   }
+ 
+@@ -1160,17 +1164,16 @@
+       FHTransform trafo(1.0, 0.0, 0.0, 1.0, - bBox.m_xmin, - bBox.m_ymin);
+       m_fakeTransforms.push_back(trafo);
+       librevenge::RVNGStringVector svgOutput;
+-      librevenge::RVNGSVGDrawingGenerator generator(svgOutput, "");
++      FHJsonGenerator generator(svgOutput, "");
+       propList.clear();
+       propList.insert("svg:width", bBox.m_xmax - bBox.m_xmin);
+       propList.insert("svg:height", bBox.m_ymax - bBox.m_ymin);
+       generator.startPage(propList);
+       _outputGroup(group, &generator);
+       generator.endPage();
+-      if (!svgOutput.empty() && svgOutput[0].size() > 140) // basically empty svg if it is not fullfilled
++      if (!svgOutput.empty() && svgOutput[0].size() > 90) // basically empty svg if it is not fullfilled
+       {
+-        const char *header =
+-          "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\" \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\">\n";
++        const char *header = "";
+         librevenge::RVNGBinaryData output((const unsigned char *)header, strlen(header));
+         output.append((unsigned char *)svgOutput[0].cstr(), strlen(svgOutput[0].cstr()));
+ #if DUMP_CLIP_GROUPS
+@@ -1189,9 +1192,11 @@
+ #endif
+         propList.insert("draw:stroke", "none");
+         propList.insert("draw:fill", "bitmap");
+-        propList.insert("librevenge:mime-type", "image/svg+xml");
++        propList.insert("librevenge:mime-type", "application/x-freihand");
+         propList.insert("style:repeat", "stretch");
+         propList.insert("draw:fill-image", output);
++        propList.insert("fh:x", bBox.m_xmin);
++        propList.insert("fh:y", bBox.m_ymin);
+         painter->setStyle(propList);
+         painter->drawPath(pList);
+       }
+@@ -1206,9 +1211,36 @@
+   if (!painter || !pathText)
+     return;
+ 
++  _outputTextPath(pathText->m_shapeId, painter);
+   _outputDisplayText(_findDisplayText(pathText->m_displayTextId), painter);
+ }
+ 
++// Freihand: tell the painter along which path the following text runs
++void libfreehand::FHCollector::_outputTextPath(unsigned pathId, librevenge::RVNGDrawingInterface *painter)
++{
++  const FHPath *path = _findPath(pathId);
++  if (!painter || !path || path->empty())
++    return;
++  FHPath fhPath(*path);
++  if (const FHTransform *trafo = _findTransform(fhPath.getXFormId()))
++    fhPath.transform(*trafo);
++  std::stack<FHTransform> groupTransforms(m_currentTransforms);
++  while (!groupTransforms.empty())
++  {
++    fhPath.transform(groupTransforms.top());
++    groupTransforms.pop();
++  }
++  _normalizePath(fhPath);
++  for (const auto &trafo : m_fakeTransforms)
++    fhPath.transform(trafo);
++  librevenge::RVNGPropertyListVector propVec;
++  fhPath.writeOut(propVec);
++  _composePath(propVec, false);
++  librevenge::RVNGPropertyList pList;
++  pList.insert("svg:d", propVec);
++  painter->defineParagraphStyle(pList);
++}
++
+ void libfreehand::FHCollector::_outputNewBlend(const libfreehand::FHNewBlend *newBlend, librevenge::RVNGDrawingInterface *painter)
+ {
+   if (!painter || !newBlend)
+@@ -1216,8 +1248,15 @@
+ 
+   m_currentTransforms.push(libfreehand::FHTransform());
+ 
+-  painter->openGroup(librevenge::RVNGPropertyList());
+   const std::vector<unsigned> *elements1 = _findListElements(newBlend->m_list1Id);
++  // Freihand: the first list holds the originals, the others the same shapes with matching points
++  librevenge::RVNGPropertyList blendProps;
++  if (newBlend->m_steps > 0 && newBlend->m_steps <= 1000 && elements1)
++  {
++    blendProps.insert("fh:blend-steps", int(newBlend->m_steps));
++    blendProps.insert("fh:blend-originals", int(elements1->size()));
++  }
++  painter->openGroup(blendProps);
+   if (elements1 && !elements1->empty())
+   {
+     for (unsigned int iterVec : *elements1)
+@@ -1299,6 +1338,15 @@
+   librevenge::RVNGPropertyList propList;
+   propList.insert("svg:height", m_pageInfo.m_maxY - m_pageInfo.m_minY);
+   propList.insert("svg:width", m_pageInfo.m_maxX - m_pageInfo.m_minX);
++  librevenge::RVNGString pages;
++  for (const auto &page : m_pageInfo.m_pages)
++  {
++    librevenge::RVNGString item;
++    item.sprintf("%g,%g,%g,%g;", 72. * (page[0] - m_pageInfo.m_minX), 72. * (m_pageInfo.m_maxY - page[1] - page[3]), 72. * page[2], 72. * page[3]);
++    pages.append(item);
++  }
++  if (!pages.empty())
++    propList.insert("fh:pages", pages);
+   painter->startPage(propList);
+ 
+   unsigned layerListId = m_block.second.m_layerListId;
+@@ -1327,8 +1375,6 @@
+     return;
+   }
+ 
+-  if (layerIter->second.m_visibility != 3)
+-    return;
+ 
+   unsigned layerElementsListId = layerIter->second.m_elementsId;
+   if (!layerElementsListId)
+@@ -1344,8 +1390,15 @@
+     return;
+   }
+ 
++  librevenge::RVNGPropertyList layerProps;
++  layerProps.insert("fh:visibility", int(layerIter->second.m_visibility));
++  std::map<unsigned, librevenge::RVNGString>::const_iterator nameIter = m_strings.find(layerIter->second.m_nameId);
++  if (nameIter != m_strings.end())
++    layerProps.insert("fh:name", nameIter->second);
++  painter->startLayer(layerProps);
+   for (unsigned int element : *elements)
+     _outputSomething(element, painter);
++  painter->endLayer();
+ }
+ 
+ void libfreehand::FHCollector::_outputCompositePath(const libfreehand::FHCompositePath *compositePath, librevenge::RVNGDrawingInterface *painter)
+@@ -1390,6 +1443,8 @@
+   unsigned num[]= {textObject->m_colNum,textObject->m_rowNum};
+   double decalX[]= {width+textObject->m_colSep,0};
+   double decalY[]= {0, height+textObject->m_rowSep};
++  if (textObject->m_pathId)
++    _outputTextPath(textObject->m_pathId, painter);
+   if (textObject->m_rowBreakFirst)
+   {
+     std::swap(num[0],num[1]);
+@@ -1412,6 +1467,7 @@
+       unsigned id = dim0*num[1]+dim1;
+       double rotation = 0, finalHeight = 0, finalWidth = 0, xmid=0, ymid=0;
+       bool useShapeBox=false;
++      double box[6] = { 0, 0, 1, 0, 0, 1 };
+       if ((width<=0 || height<=0) && textObject->m_pathId)
+       {
+         /* the position are not set for TFOnPath, so we must look for the shape box
+@@ -1478,6 +1534,11 @@
+           iter->applyToPoint(xc, yc);
+         }
+ 
++        if (width > 0 && height > 0)
++        {
++          const double tmp[6] = { xa, ya, (xb - xc) / width, (yb - yc) / width, (xa - xc) / height, (ya - yc) / height };
++          std::copy(tmp, tmp + 6, box);
++        }
+         rotation = atan2(yb-yc, xb-xc);
+         finalHeight = sqrt((xc-xa)*(xc-xa) + (yc-ya)*(yc-ya));
+         finalWidth = sqrt((xc-xb)*(xc-xb) + (yc-yb)*(yc-yb));
+@@ -1486,6 +1547,17 @@
+       }
+ 
+       librevenge::RVNGPropertyList textObjectProps;
++      if (!useShapeBox && width > 0 && height > 0)
++      {
++        textObjectProps.insert("fh:ox", box[0]);
++        textObjectProps.insert("fh:oy", box[1]);
++        textObjectProps.insert("fh:a", box[2], librevenge::RVNG_GENERIC);
++        textObjectProps.insert("fh:b", box[3], librevenge::RVNG_GENERIC);
++        textObjectProps.insert("fh:c", box[4], librevenge::RVNG_GENERIC);
++        textObjectProps.insert("fh:d", box[5], librevenge::RVNG_GENERIC);
++        textObjectProps.insert("fh:width", width);
++        textObjectProps.insert("fh:height", height);
++      }
+       textObjectProps.insert("svg:x", xmid - width / 2.0);
+       textObjectProps.insert("svg:y", ymid + height / 2.0);
+       textObjectProps.insert("svg:height", finalHeight);
+@@ -1496,6 +1568,17 @@
+         textObjectProps.insert("librevenge:rotate-cx",xmid);
+         textObjectProps.insert("librevenge:rotate-cy",ymid);
+       }
++      // Freihand: frames that share a text string form a chain; rows and columns are handed over as they are
++      textObjectProps.insert("fh:string-id", int(textObject->m_tStringId));
++      textObjectProps.insert("fh:begin", int(textObject->m_beginPos));
++      if (!useShapeBox && num[0]*num[1]>1)
++      {
++        textObjectProps.insert("fh:cols", int(textObject->m_rowBreakFirst ? num[1] : num[0]));
++        textObjectProps.insert("fh:rows", int(textObject->m_rowBreakFirst ? num[0] : num[1]));
++        textObjectProps.insert("fh:col-sep", textObject->m_colSep);
++        textObjectProps.insert("fh:row-sep", textObject->m_rowSep);
++        textObjectProps.insert("fh:rows-first", textObject->m_rowBreakFirst ? 1 : 0);
++      }
+ #ifdef HAVE_CHAINED_TEXTBOX
+       if (id)
+       {
+@@ -1518,8 +1601,9 @@
+         unsigned actPos=0;
+         if (elements && !elements->empty())
+         {
++          int paraIndex=0;
+           for (unsigned int element : *elements)
+-            _outputParagraph(_findParagraph(element), painter, actPos, textObject->m_beginPos, textObject->m_endPos);
++            _outputParagraph(_findParagraph(element), painter, actPos, textObject->m_beginPos, textObject->m_endPos, paraIndex++);
+         }
+       }
+       painter->endTextObject();
+@@ -1534,7 +1618,7 @@
+   }
+ }
+ 
+-void libfreehand::FHCollector::_outputParagraph(const libfreehand::FHParagraph *paragraph, librevenge::RVNGDrawingInterface *painter, unsigned &actPos, unsigned minPos, unsigned maxPos)
++void libfreehand::FHCollector::_outputParagraph(const libfreehand::FHParagraph *paragraph, librevenge::RVNGDrawingInterface *painter, unsigned &actPos, unsigned minPos, unsigned maxPos, int paraIndex)
+ {
+   if (!painter || !paragraph)
+     return;
+@@ -1549,7 +1633,7 @@
+       unsigned lastChar=i+1 < paragraph->m_charStyleIds.size() ? paragraph->m_charStyleIds[i+1].first : iter->second.size();
+       unsigned numChar=lastChar-paragraph->m_charStyleIds[i].first;
+       unsigned nextPos=actPos+numChar;
+-      if (nextPos<minPos)
++      if (nextPos<minPos || (nextPos==minPos && numChar))
+       {
+         actPos=nextPos;
+         continue;
+@@ -1558,12 +1642,16 @@
+       {
+         librevenge::RVNGPropertyList propList;
+         _appendParagraphProperties(propList, paragraph->m_paraStyleId);
++        propList.insert("fh:para", paraIndex);
+         painter->openParagraph(propList);
+         paragraphOpened=true;
+       }
+       unsigned fChar=paragraph->m_charStyleIds[i].first + (actPos<minPos ? minPos-actPos : 0);
+       numChar=lastChar-fChar;
+-      if (actPos+numChar>maxPos) numChar=maxPos-actPos;
++      {
++        const unsigned startPos=actPos<minPos ? minPos : actPos;
++        if (startPos+numChar>maxPos) numChar=maxPos-startPos;
++      }
+       _outputTextRun(&(iter->second), fChar, numChar, paragraph->m_charStyleIds[i].second, painter);
+       actPos=nextPos;
+     }
+@@ -1901,6 +1989,17 @@
+   double ymid = (ya + yb) / 2.0;
+ 
+   librevenge::RVNGPropertyList textObjectProps;
++  if (displayText->m_width > 0 && displayText->m_height > 0)
++  {
++    textObjectProps.insert("fh:ox", xa);
++    textObjectProps.insert("fh:oy", ya);
++    textObjectProps.insert("fh:a", (xb - xc) / displayText->m_width, librevenge::RVNG_GENERIC);
++    textObjectProps.insert("fh:b", (yb - yc) / displayText->m_width, librevenge::RVNG_GENERIC);
++    textObjectProps.insert("fh:c", (xa - xc) / displayText->m_height, librevenge::RVNG_GENERIC);
++    textObjectProps.insert("fh:d", (ya - yc) / displayText->m_height, librevenge::RVNG_GENERIC);
++    textObjectProps.insert("fh:width", displayText->m_width);
++    textObjectProps.insert("fh:height", displayText->m_height);
++  }
+   textObjectProps.insert("svg:x", xmid - displayText->m_width / 2.0);
+   textObjectProps.insert("svg:y", ymid + displayText->m_height / 2.0);
+   textObjectProps.insert("svg:height", height);
+@@ -2088,6 +2187,17 @@
+   double ymid = (ya + yb) / 2.0;
+ 
+   librevenge::RVNGPropertyList imageProps;
++  if (image->m_width > 0 && image->m_height > 0)
++  {
++    imageProps.insert("fh:ox", xc);
++    imageProps.insert("fh:oy", yc);
++    imageProps.insert("fh:a", (xb - xc) / image->m_width, librevenge::RVNG_GENERIC);
++    imageProps.insert("fh:b", (yb - yc) / image->m_width, librevenge::RVNG_GENERIC);
++    imageProps.insert("fh:c", (xa - xc) / image->m_height, librevenge::RVNG_GENERIC);
++    imageProps.insert("fh:d", (ya - yc) / image->m_height, librevenge::RVNG_GENERIC);
++    imageProps.insert("fh:width", image->m_width);
++    imageProps.insert("fh:height", image->m_height);
++  }
+   imageProps.insert("svg:x", xmid - width / 2.0);
+   imageProps.insert("svg:y", ymid - height / 2.0);
+   imageProps.insert("svg:height", height);
+@@ -2154,6 +2264,7 @@
+         case 0xb: // end of column
+           break;
+         case 0x1f: // optional hyphen
++          tmpChars.push_back(0xad);
+           break;
+         default:
+           FH_DEBUG_MSG(("libfreehand::FHCollector::_outputTextRun: find character %x\n", c));
+@@ -2371,10 +2482,19 @@
+   while (angle > 360.0)
+     angle -= 360.0;
+   propList.insert("draw:angle", angle, librevenge::RVNG_GENERIC);
++  propList.insert("fh:angle", linearFill->m_angle, librevenge::RVNG_GENERIC);
+ 
+   const std::vector<FHColorStop> *multiColorList = _findMultiColorList(linearFill->m_multiColorListId);
+   if (multiColorList && multiColorList->size() > 1)
+   {
++    librevenge::RVNGString stops;
++    for (const auto &stop : *multiColorList)
++    {
++      librevenge::RVNGString item;
++      item.sprintf("%s@%g;", getColorString(stop.m_colorId).cstr(), stop.m_position);
++      stops.append(item);
++    }
++    propList.insert("fh:stops", stops);
+     librevenge::RVNGString color = getColorString((*multiColorList)[0].m_colorId);
+     if (!color.empty())
+       propList.insert("draw:start-color", color);
+@@ -2449,6 +2569,8 @@
+   else
+     propList.insert("draw:fill", "none");
+ 
++  propList.insert("fh:lens", int(lensFill->m_mode));
++  propList.insert("fh:lens-value", lensFill->m_value, librevenge::RVNG_GENERIC);
+   switch (lensFill->m_mode)
+   {
+   case FH_LENSFILL_MODE_TRANSPARENCY:
+@@ -2492,6 +2614,14 @@
+   const std::vector<FHColorStop> *multiColorList = _findMultiColorList(radialFill->m_multiColorListId);
+   if (multiColorList && multiColorList->size() > 1)
+   {
++    librevenge::RVNGString stops;
++    for (const auto &stop : *multiColorList)
++    {
++      librevenge::RVNGString item;
++      item.sprintf("%s@%g;", getColorString(stop.m_colorId).cstr(), stop.m_position);
++      stops.append(item);
++    }
++    propList.insert("fh:stops", stops);
+     librevenge::RVNGString color = getColorString((*multiColorList)[0].m_colorId);
+     if (!color.empty())
+       propList.insert("draw:start-color", color);
+@@ -2529,7 +2659,7 @@
+     m_fakeTransforms.push_back(fakeTrafo);
+ 
+     librevenge::RVNGStringVector svgOutput;
+-    librevenge::RVNGSVGDrawingGenerator generator(svgOutput, "");
++    FHJsonGenerator generator(svgOutput, "");
+     librevenge::RVNGPropertyList pList;
+     pList.insert("svg:width", tileFill->m_scaleX * (bBox.m_xmax - bBox.m_xmin));
+     pList.insert("svg:height", tileFill->m_scaleY * (bBox.m_ymax - bBox.m_ymin));
+@@ -2537,10 +2667,9 @@
+ 
+     _outputSomething(tileFill->m_groupId, &generator);
+     generator.endPage();
+-    if (!svgOutput.empty() && svgOutput[0].size() > 140) // basically empty svg if it is not fullfilled
++    if (!svgOutput.empty() && svgOutput[0].size() > 90) // basically empty svg if it is not fullfilled
+     {
+-      const char *header =
+-        "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\" \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\">\n";
++      const char *header = "";
+       librevenge::RVNGBinaryData output((const unsigned char *)header, strlen(header));
+       output.append((unsigned char *)svgOutput[0].cstr(), strlen(svgOutput[0].cstr()));
+ #if DUMP_TILE_FILLS
+@@ -2561,7 +2690,7 @@
+       propList.insert("draw:fill-image", output);
+       propList.insert("draw:fill-image-width", tileFill->m_scaleX * (bBox.m_xmax - bBox.m_xmin));
+       propList.insert("draw:fill-image-height", tileFill->m_scaleY * (bBox.m_ymax - bBox.m_ymin));
+-      propList.insert("librevenge:mime-type", "image/svg+xml");
++      propList.insert("librevenge:mime-type", "application/x-freihand");
+       propList.insert("style:repeat", "repeat");
+     }
+ 
+@@ -2578,6 +2707,17 @@
+     return;
+   librevenge::RVNGBinaryData output;
+   _generateBitmapFromPattern(output, patternFill->m_colorId, patternFill->m_pattern);
++  librevenge::RVNGString bits;
++  for (unsigned char row : patternFill->m_pattern)
++  {
++    librevenge::RVNGString item;
++    item.sprintf("%.2x", unsigned(row));
++    bits.append(item);
++  }
++  propList.insert("fh:pattern", bits);
++  librevenge::RVNGString patternColor = getColorString(patternFill->m_colorId);
++  if (!patternColor.empty())
++    propList.insert("draw:fill-color", patternColor);
+   propList.insert("draw:fill", "bitmap");
+   propList.insert("draw:fill-image", output);
+   propList.insert("librevenge:mime-type", "image/bmp");
+@@ -2618,6 +2758,14 @@
+     totalGap += linePattern->m_dashes[c++];
+   }
+   propList.insert("draw:stroke", "dash");
++  librevenge::RVNGString dashes;
++  for (double dash : linePattern->m_dashes)
++  {
++    librevenge::RVNGString item;
++    item.sprintf("%g ", dash);
++    dashes.append(item);
++  }
++  propList.insert("fh:dash", dashes);
+   propList.insert("draw:dots1", nDots1);
+   propList.insert("draw:dots1-length", double(size1), librevenge::RVNG_POINT);
+   if (nDots2)
+@@ -3163,13 +3311,35 @@
+       return librevenge::RVNGString();
+     col=getRGBFromTint(*tint);
+   }
++  if (!col.m_hasCmyk && col.m_tintBaseId)
++  {
++    const FHRGBColor *base = _findRGBColor(col.m_tintBaseId);
++    if (base && base->m_hasCmyk)
++    {
++      col.m_hasCmyk = true;
++      for (int i = 0; i < 4; ++i)
++        col.m_cmyk[i] = (unsigned short)((unsigned long long)base->m_cmyk[i] * col.m_tint / 65535);
++    }
++  }
+   if (tintVal<=0 || tintVal>=1)
+-    return _getColorString(col);
++  {
++    librevenge::RVNGString result = _getColorString(col);
++    std::map<unsigned, librevenge::RVNGString>::const_iterator iter = m_strings.find(col.m_nameId);
++    if (iter != m_strings.end() && !iter->second.empty() && !strpbrk(iter->second.cstr(), ";@|"))
++    {
++      result.append("|");
++      result.append(iter->second);
++    }
++    return result;
++  }
+ 
+   FHRGBColor finalColor;
+   finalColor.m_red = col.m_red * tintVal + (1 - tintVal) * 65536;
+   finalColor.m_green = col.m_green * tintVal + (1 - tintVal) * 65536;
+   finalColor.m_blue = col.m_blue * tintVal + (1 - tintVal) * 65536;
++  finalColor.m_hasCmyk = col.m_hasCmyk;
++  for (int i = 0; i < 4; ++i)
++    finalColor.m_cmyk[i] = (unsigned short)(col.m_cmyk[i] * tintVal);
+   return _getColorString(finalColor);
+ }
+ 
+@@ -3187,6 +3357,9 @@
+   color.m_red = (red >> 16);
+   color.m_green = (green >> 16);
+   color.m_blue = (blue >> 16);
++  color.m_hasCmyk = rgbColor->m_hasCmyk;
++  for (int i = 0; i < 4; ++i)
++    color.m_cmyk[i] = (unsigned short)((unsigned long long)rgbColor->m_cmyk[i] * tint.m_tint / 65536);
+   return color;
+ }
+ 
+diff -ruN -x '*.o' fh/src/lib/FHCollector.h fhp/src/lib/FHCollector.h
+--- fh/src/lib/FHCollector.h	2017-07-29 06:18:51.000000000 +0000
++++ fhp/src/lib/FHCollector.h	2026-12-28 19:46:24.331906236 +0000
+@@ -98,9 +98,10 @@
+   void _outputGroup(const FHGroup *group, librevenge::RVNGDrawingInterface *painter);
+   void _outputClipGroup(const FHGroup *group, librevenge::RVNGDrawingInterface *painter);
+   void _outputCompositePath(const FHCompositePath *compositePath, librevenge::RVNGDrawingInterface *painter);
++  void _outputTextPath(unsigned pathId, librevenge::RVNGDrawingInterface *painter);
+   void _outputPathText(const FHPathText *pathText, librevenge::RVNGDrawingInterface *painter);
+   void _outputTextObject(const FHTextObject *textObject, librevenge::RVNGDrawingInterface *painter);
+-  void _outputParagraph(const FHParagraph *paragraph, librevenge::RVNGDrawingInterface *painter, unsigned &actPos, unsigned minPos, unsigned maxPos);
++  void _outputParagraph(const FHParagraph *paragraph, librevenge::RVNGDrawingInterface *painter, unsigned &actPos, unsigned minPos, unsigned maxPos, int paraIndex);
+   void _outputTextRun(const std::vector<unsigned short> *characters, unsigned offset, unsigned length,
+                       unsigned charStyleId, librevenge::RVNGDrawingInterface *painter);
+   void _outputDisplayText(const FHDisplayText *displayText, librevenge::RVNGDrawingInterface *painter);
+diff -ruN -x '*.o' fh/src/lib/FHJsonGenerator.h fhp/src/lib/FHJsonGenerator.h
+--- fh/src/lib/FHJsonGenerator.h	1970-01-01 00:00:00.000000000 +0000
++++ fhp/src/lib/FHJsonGenerator.h	2026-12-28 17:04:45.046265860 +0000
+@@ -0,0 +1,152 @@
++/* Freihand: a drawing interface that writes every call as JSON.
++ * Part of the modified libfreehand build used by the Freihand drawing app.
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
++#ifndef FHJSONGENERATOR_H
++#define FHJSONGENERATOR_H
++#include <cmath>
++#include <cstdio>
++#include <string>
++#include <librevenge/librevenge.h>
++
++class FHJsonGenerator : public librevenge::RVNGDrawingInterface
++{
++public:
++  FHJsonGenerator() : m_list(nullptr), m_out("[") {}
++  FHJsonGenerator(librevenge::RVNGStringVector &list, const char *) : m_list(&list), m_out("[") {}
++  std::string str() const { return m_out + "]"; }
++
++  void startDocument(const librevenge::RVNGPropertyList &propList) override { call("startDocument", &propList); }
++  void endDocument() override { call("endDocument"); }
++  void setDocumentMetaData(const librevenge::RVNGPropertyList &propList) override { call("setDocumentMetaData", &propList); }
++  void defineEmbeddedFont(const librevenge::RVNGPropertyList &propList) override { call("defineEmbeddedFont", &propList); }
++  void startPage(const librevenge::RVNGPropertyList &propList) override { call("startPage", &propList); }
++  void endPage() override { call("endPage"); if (m_list) m_list->append(str().c_str()); }
++  void startMasterPage(const librevenge::RVNGPropertyList &propList) override { call("startMasterPage", &propList); }
++  void endMasterPage() override { call("endMasterPage"); }
++  void setStyle(const librevenge::RVNGPropertyList &propList) override { call("setStyle", &propList); }
++  void startLayer(const librevenge::RVNGPropertyList &propList) override { call("startLayer", &propList); }
++  void endLayer() override { call("endLayer"); }
++  void startEmbeddedGraphics(const librevenge::RVNGPropertyList &propList) override { call("startEmbeddedGraphics", &propList); }
++  void endEmbeddedGraphics() override { call("endEmbeddedGraphics"); }
++  void openGroup(const librevenge::RVNGPropertyList &propList) override { call("openGroup", &propList); }
++  void closeGroup() override { call("closeGroup"); }
++  void drawRectangle(const librevenge::RVNGPropertyList &propList) override { call("drawRectangle", &propList); }
++  void drawEllipse(const librevenge::RVNGPropertyList &propList) override { call("drawEllipse", &propList); }
++  void drawPolygon(const librevenge::RVNGPropertyList &propList) override { call("drawPolygon", &propList); }
++  void drawPolyline(const librevenge::RVNGPropertyList &propList) override { call("drawPolyline", &propList); }
++  void drawPath(const librevenge::RVNGPropertyList &propList) override { call("drawPath", &propList); }
++  void drawGraphicObject(const librevenge::RVNGPropertyList &propList) override { call("drawGraphicObject", &propList); }
++  void drawConnector(const librevenge::RVNGPropertyList &propList) override { call("drawConnector", &propList); }
++  void startTextObject(const librevenge::RVNGPropertyList &propList) override { call("startTextObject", &propList); }
++  void endTextObject() override { call("endTextObject"); }
++  void startTableObject(const librevenge::RVNGPropertyList &propList) override { call("startTableObject", &propList); }
++  void openTableRow(const librevenge::RVNGPropertyList &propList) override { call("openTableRow", &propList); }
++  void closeTableRow() override { call("closeTableRow"); }
++  void openTableCell(const librevenge::RVNGPropertyList &propList) override { call("openTableCell", &propList); }
++  void closeTableCell() override { call("closeTableCell"); }
++  void insertCoveredTableCell(const librevenge::RVNGPropertyList &propList) override { call("insertCoveredTableCell", &propList); }
++  void endTableObject() override { call("endTableObject"); }
++  void insertTab() override { call("insertTab"); }
++  void insertSpace() override { call("insertSpace"); }
++  void insertText(const librevenge::RVNGString &text) override { call("insertText", text); }
++  void insertLineBreak() override { call("insertLineBreak"); }
++  void insertField(const librevenge::RVNGPropertyList &propList) override { call("insertField", &propList); }
++  void openOrderedListLevel(const librevenge::RVNGPropertyList &propList) override { call("openOrderedListLevel", &propList); }
++  void openUnorderedListLevel(const librevenge::RVNGPropertyList &propList) override { call("openUnorderedListLevel", &propList); }
++  void closeOrderedListLevel() override { call("closeOrderedListLevel"); }
++  void closeUnorderedListLevel() override { call("closeUnorderedListLevel"); }
++  void openListElement(const librevenge::RVNGPropertyList &propList) override { call("openListElement", &propList); }
++  void closeListElement() override { call("closeListElement"); }
++  void defineParagraphStyle(const librevenge::RVNGPropertyList &propList) override { call("defineParagraphStyle", &propList); }
++  void openParagraph(const librevenge::RVNGPropertyList &propList) override { call("openParagraph", &propList); }
++  void closeParagraph() override { call("closeParagraph"); }
++  void defineCharacterStyle(const librevenge::RVNGPropertyList &propList) override { call("defineCharacterStyle", &propList); }
++  void openSpan(const librevenge::RVNGPropertyList &propList) override { call("openSpan", &propList); }
++  void closeSpan() override { call("closeSpan"); }
++  void openLink(const librevenge::RVNGPropertyList &propList) override { call("openLink", &propList); }
++  void closeLink() override { call("closeLink"); }
++
++private:
++  librevenge::RVNGStringVector *m_list;
++  std::string m_out;
++
++  void begin(const char *name)
++  {
++    if (m_out.size() > 1) m_out += ",\n";
++    m_out += "[\"";
++    m_out += name;
++    m_out += '"';
++  }
++  void call(const char *name, const librevenge::RVNGPropertyList *props = nullptr)
++  {
++    begin(name);
++    if (props) { m_out += ','; list(*props); }
++    m_out += ']';
++  }
++  void call(const char *name, const librevenge::RVNGString &text)
++  {
++    begin(name);
++    m_out += ',';
++    quote(text.cstr());
++    m_out += ']';
++  }
++  void quote(const char *s)
++  {
++    static const char hex[] = "0123456789abcdef";
++    m_out += '"';
++    for (; s && *s; ++s)
++    {
++      const unsigned char c = (unsigned char)*s;
++      if (c == '"' || c == '\\') { m_out += '\\'; m_out += char(c); }
++      else if (c < 0x20) { m_out += "\\u00"; m_out += hex[c >> 4]; m_out += hex[c & 15]; }
++      else m_out += char(c);
++    }
++    m_out += '"';
++  }
++  // lengths become numbers in points, percentages become fractions
++  void value(const librevenge::RVNGProperty &p)
++  {
++    double v = p.getDouble();
++    switch (p.getUnit())
++    {
++    case librevenge::RVNG_INCH: v *= 72.; break;
++    case librevenge::RVNG_TWIP: v /= 20.; break;
++    case librevenge::RVNG_POINT:
++    case librevenge::RVNG_PERCENT:
++    case librevenge::RVNG_GENERIC: break;
++    default: quote(p.getStr().cstr()); return;
++    }
++    char buf[40];
++    snprintf(buf, sizeof buf, "%.9g", std::isfinite(v) ? v : 0.);
++    m_out += buf;
++  }
++  void list(const librevenge::RVNGPropertyList &props)
++  {
++    m_out += '{';
++    bool first = true;
++    librevenge::RVNGPropertyList::Iter i(props);
++    for (i.rewind(); i.next();)
++    {
++      if (!first) m_out += ',';
++      first = false;
++      quote(i.key());
++      m_out += ':';
++      if (i.child())
++      {
++        m_out += '[';
++        for (unsigned long k = 0; k < i.child()->count(); ++k)
++        {
++          if (k) m_out += ',';
++          list((*i.child())[k]);
++        }
++        m_out += ']';
++      }
++      else if (i()) value(*i());
++      else m_out += "null";
++    }
++    m_out += '}';
++  }
++};
++#endif
+diff -ruN -x '*.o' fh/src/lib/FHParser.cpp fhp/src/lib/FHParser.cpp
+--- fh/src/lib/FHParser.cpp	2017-09-16 10:47:50.000000000 +0000
++++ fhp/src/lib/FHParser.cpp	2026-12-28 19:09:25.732374129 +0000
+@@ -546,6 +546,15 @@
+ void libfreehand::FHParser::parseDocument(librevenge::RVNGInputStream *input, libfreehand::FHCollector *collector)
+ {
+   parseRecords(input, collector);
++  // Freihand: the bounding box of all pages, whatever their order
++  for (size_t i = 0; i < m_pageInfo.m_pages.size(); ++i)
++  {
++    const std::vector<double> &page = m_pageInfo.m_pages[i];
++    m_pageInfo.m_minX = i ? std::min(m_pageInfo.m_minX, page[0]) : page[0];
++    m_pageInfo.m_minY = i ? std::min(m_pageInfo.m_minY, page[1]) : page[1];
++    m_pageInfo.m_maxX = i ? std::max(m_pageInfo.m_maxX, page[0] + page[2]) : page[0] + page[2];
++    m_pageInfo.m_maxY = i ? std::max(m_pageInfo.m_maxY, page[1] + page[3]) : page[1] + page[3];
++  }
+   collector->collectPageInfo(m_pageInfo);
+ }
+ 
+@@ -794,9 +803,11 @@
+ void libfreehand::FHParser::readColor6(librevenge::RVNGInputStream *input, libfreehand::FHCollector *collector)
+ {
+   unsigned var = readU16(input);
+-  _readRecordId(input);
++  const unsigned nameId = _readRecordId(input);
+   FHRGBColor color = _readRGBColor(input);
+-  input->seek(4, librevenge::RVNG_SEEK_CUR);
++  color.m_nameId = nameId;
++  const unsigned colorSpace = readU16(input); // 1: RGB, 2: CMYK
++  input->seek(2, librevenge::RVNG_SEEK_CUR);
+   _readRecordId(input);
+   unsigned length = 12;
+   if (var == 4)
+@@ -807,7 +818,18 @@
+     length = 36;
+   if (m_version < 10)
+     length -= 2;
+-  input->seek(length, librevenge::RVNG_SEEK_CUR);
++  if (colorSpace == 2 && var == 4 && m_version >= 10)
++  {
++    // the components as 16.16 fixed point fractions
++    color.m_hasCmyk = true;
++    for (int i = 0; i < 4; ++i)
++    {
++      const unsigned value = readU32(input);
++      color.m_cmyk[i] = (unsigned short)(value > 0xffff ? 0xffff : value);
++    }
++  }
++  else
++    input->seek(length, librevenge::RVNG_SEEK_CUR);
+   if (collector)
+     collector->collectColor(m_currentRecord+1, color);
+ }
+@@ -1270,7 +1292,7 @@
+     input->seek(4, librevenge::RVNG_SEEK_CUR);
+   input->seek(6, librevenge::RVNG_SEEK_CUR);
+   layer.m_elementsId = _readRecordId(input);
+-  _readRecordId(input);
++  layer.m_nameId = _readRecordId(input);
+   layer.m_visibility = readU16(input);
+   input->seek(2, librevenge::RVNG_SEEK_CUR);
+   if (collector)
+@@ -1486,7 +1508,8 @@
+   newBlend.m_list1Id = _readRecordId(input);
+   newBlend.m_list2Id = _readRecordId(input);
+   newBlend.m_list3Id = _readRecordId(input);
+-  input->seek(26, librevenge::RVNG_SEEK_CUR);
++  newBlend.m_steps = readU32(input);
++  input->seek(22, librevenge::RVNG_SEEK_CUR);
+   if (collector)
+     collector->collectNewBlend(m_currentRecord+1, newBlend);
+ }
+@@ -1613,9 +1636,10 @@
+ 
+ void libfreehand::FHParser::readPantoneColor(librevenge::RVNGInputStream *input, libfreehand::FHCollector *collector)
+ {
+-  _readRecordId(input);
++  const unsigned nameId = _readRecordId(input);
+   input->seek(2, librevenge::RVNG_SEEK_CUR);
+   FHRGBColor color = _readRGBColor(input);
++  color.m_nameId = nameId;
+   input->seek(28, librevenge::RVNG_SEEK_CUR);
+   if (collector)
+     collector->collectColor(m_currentRecord+1, color);
+@@ -1838,14 +1862,23 @@
+ 
+ void libfreehand::FHParser::readProcessColor(librevenge::RVNGInputStream *input, libfreehand::FHCollector *collector)
+ {
+-  _readRecordId(input);
++  const unsigned nameId = _readRecordId(input);
+   input->seek(2, librevenge::RVNG_SEEK_CUR);
+   FHRGBColor color = _readRGBColor(input);
++  color.m_nameId = nameId;
+   input->seek(4, librevenge::RVNG_SEEK_CUR);
++  const FHRGBColor cmyk = _readCMYKColor(input);
+   if (color.black())
+-    color = _readCMYKColor(input);
+-  else
+-    input->seek(8, librevenge::RVNG_SEEK_CUR);
++  {
++    color = cmyk;
++    color.m_nameId = nameId;
++  }
++  else if (cmyk.m_cmyk[0] || cmyk.m_cmyk[1] || cmyk.m_cmyk[2] || cmyk.m_cmyk[3])
++  {
++    color.m_hasCmyk = true;
++    for (int i = 0; i < 4; ++i)
++      color.m_cmyk[i] = cmyk.m_cmyk[i];
++  }
+   if (collector)
+     collector->collectColor(m_currentRecord+1, color);
+ }
+@@ -2018,9 +2051,10 @@
+ 
+ void libfreehand::FHParser::readSpotColor(librevenge::RVNGInputStream *input, libfreehand::FHCollector *collector)
+ {
+-  _readRecordId(input);
++  const unsigned nameId = _readRecordId(input);
+   input->seek(2, librevenge::RVNG_SEEK_CUR);
+   FHRGBColor color = _readRGBColor(input);
++  color.m_nameId = nameId;
+   input->seek(16, librevenge::RVNG_SEEK_CUR);
+   if (collector)
+     collector->collectColor(m_currentRecord+1, color);
+@@ -2029,8 +2063,9 @@
+ void libfreehand::FHParser::readSpotColor6(librevenge::RVNGInputStream *input, libfreehand::FHCollector *collector)
+ {
+   unsigned short size = readU16(input);
+-  _readRecordId(input);
++  const unsigned nameId = _readRecordId(input);
+   FHRGBColor color = _readRGBColor(input);
++  color.m_nameId = nameId;
+   if (m_version < 10)
+     input->seek(16, librevenge::RVNG_SEEK_CUR);
+   else
+@@ -2362,12 +2397,19 @@
+ void libfreehand::FHParser::readTintColor6(librevenge::RVNGInputStream *input, libfreehand::FHCollector *collector)
+ {
+   input->seek(2, librevenge::RVNG_SEEK_CUR);
+-  _readRecordId(input);
++  const unsigned nameId = _readRecordId(input);
+   FHRGBColor color = _readRGBColor(input);
++  color.m_nameId = nameId;
+   if (m_version < 10)
+     input->seek(26, librevenge::RVNG_SEEK_CUR);
+   else
+-    input->seek(28, librevenge::RVNG_SEEK_CUR);
++  {
++    const long endPosition = input->tell() + 28;
++    input->seek(6, librevenge::RVNG_SEEK_CUR);
++    color.m_tintBaseId = _readRecordId(input);
++    color.m_tint = readU16(input);
++    input->seek(endPosition, librevenge::RVNG_SEEK_SET);
++  }
+   if (collector)
+     collector->collectColor(m_currentRecord+1, color);
+ }
+@@ -2446,6 +2488,7 @@
+   double minY = 0.0;
+   double maxX = 0.0;
+   double maxY = 0.0;
++  double pageSize[2] = { 0.0, 0.0 };
+   FHParagraphProperties paraProps;
+   std::unique_ptr<libfreehand::FHCharProperties> charProps;
+   for (unsigned short i = 0; i < num; ++i)
+@@ -2477,12 +2520,14 @@
+     case FH_PAGE_WIDTH:
+     {
+       maxX = minX + _readCoordinate(input) / 72.0;
++      pageSize[0] = maxX - minX;
+       m_pageInfo.m_maxX = std::max(maxX,m_pageInfo.m_maxX);
+       break;
+     }
+     case FH_PAGE_HEIGHT:
+     {
+       maxY = minY + _readCoordinate(input) / 72.0;
++      pageSize[1] = maxY - minY;
+       m_pageInfo.m_maxY = std::max(maxY,m_pageInfo.m_maxY);
+       break;
+     }
+@@ -2552,6 +2597,8 @@
+         input->seek(4, librevenge::RVNG_SEEK_CUR);
+     }
+   }
++  if (pageSize[0] > 0.1 && pageSize[1] > 0.1)
++    m_pageInfo.m_pages.push_back({minX, minY, pageSize[0], pageSize[1]});
+   if (collector)
+   {
+     if (charProps)
+@@ -2666,6 +2713,9 @@
+   tmpColor.m_red = rgb[0];
+   tmpColor.m_green = rgb[1];
+   tmpColor.m_blue = rgb[2];
++  tmpColor.m_hasCmyk = true;
++  for (int i = 0; i < 4; ++i)
++    tmpColor.m_cmyk[i] = cmyk[i];
+   return tmpColor;
+ }
+ 
+diff -ruN -x '*.o' fh/src/lib/FHPath.cpp fhp/src/lib/FHPath.cpp
+--- fh/src/lib/FHPath.cpp	2017-09-16 10:28:50.000000000 +0000
++++ fhp/src/lib/FHPath.cpp	2026-12-28 17:01:24.876800452 +0000
+@@ -662,6 +662,7 @@
+   m_isClosed = path.m_isClosed;
+   m_xFormId = path.m_xFormId;
+   m_graphicStyleId = path.m_graphicStyleId;
++  m_evenOdd = path.m_evenOdd;
+   return *this;
+ }
+ 
+diff -ruN -x '*.o' fh/src/lib/FHTypes.h fhp/src/lib/FHTypes.h
+--- fh/src/lib/FHTypes.h	2017-09-16 10:28:50.000000000 +0000
++++ fhp/src/lib/FHTypes.h	2026-12-28 19:09:25.731799208 +0000
+@@ -21,11 +21,13 @@
+ 
+ struct FHPageInfo
+ {
++  // Freihand: every page as x, y, width, height (inch, y upwards)
++  std::vector<std::vector<double> > m_pages;
+   double m_minX;
+   double m_minY;
+   double m_maxX;
+   double m_maxY;
+-  FHPageInfo() : m_minX(0.0), m_minY(0.0), m_maxX(0.0), m_maxY(0.0) {}
++  FHPageInfo() : m_pages(), m_minX(0.0), m_minY(0.0), m_maxX(0.0), m_maxY(0.0) {}
+ };
+ 
+ struct FHBlock
+@@ -63,7 +65,8 @@
+   unsigned m_graphicStyleId;
+   unsigned m_elementsId;
+   unsigned m_visibility;
+-  FHLayer() : m_graphicStyleId(0), m_elementsId(0), m_visibility(0) {}
++  unsigned m_nameId;
++  FHLayer() : m_graphicStyleId(0), m_elementsId(0), m_visibility(0), m_nameId(0) {}
+ };
+ 
+ struct FHGroup
+@@ -162,8 +165,15 @@
+   unsigned short m_red;
+   unsigned short m_green;
+   unsigned short m_blue;
++  // Freihand: keep the original process colour (C, M, Y, K; 0..65535)
++  bool m_hasCmyk;
++  unsigned short m_cmyk[4];
++  unsigned m_nameId;
++  // tint of another colour, 0..65535
++  unsigned m_tintBaseId;
++  unsigned short m_tint;
+   FHRGBColor()
+-    : m_red(0), m_green(0), m_blue(0) {}
++    : m_red(0), m_green(0), m_blue(0), m_hasCmyk(false), m_cmyk{0, 0, 0, 0}, m_nameId(0), m_tintBaseId(0), m_tint(0) {}
+   bool black() const
+   {
+     return !m_red && !m_green && !m_blue;
+@@ -380,7 +390,8 @@
+   unsigned m_list1Id;
+   unsigned m_list2Id;
+   unsigned m_list3Id;
+-  FHNewBlend() : m_graphicStyleId(0), m_parentId(0), m_list1Id(0), m_list2Id(0), m_list3Id(0) {}
++  unsigned m_steps; // Freihand: number of intermediate steps
++  FHNewBlend() : m_graphicStyleId(0), m_parentId(0), m_list1Id(0), m_list2Id(0), m_list3Id(0), m_steps(0) {}
+ };
+ 
+ struct FWShadowFilter
+diff -ruN -x '*.o' fh/src/lib/freihand_api.cpp fhp/src/lib/freihand_api.cpp
+--- fh/src/lib/freihand_api.cpp	1970-01-01 00:00:00.000000000 +0000
++++ fhp/src/lib/freihand_api.cpp	2026-12-28 17:01:24.899346846 +0000
+@@ -0,0 +1,27 @@
++/* Freihand: entry points for JavaScript.
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
++#include <string>
++#include <librevenge-stream/librevenge-stream.h>
++#include <libfreehand/libfreehand.h>
++#include "FHJsonGenerator.h"
++
++static std::string g_result;
++
++extern "C" {
++/* 0 = ok, 1 = not a readable FreeHand file, 2 = parsing failed */
++int fh_parse(const unsigned char *data, int size)
++{
++  g_result.clear();
++  librevenge::RVNGStringStream input(data, unsigned(size));
++  if (!libfreehand::FreeHandDocument::isSupported(&input)) return 1;
++  FHJsonGenerator painter;
++  if (!libfreehand::FreeHandDocument::parse(&input, &painter)) return 2;
++  g_result = painter.str();
++  return 0;
++}
++const char *fh_result() { return g_result.c_str(); }
++int fh_result_size() { return int(g_result.size()); }
++void fh_free() { std::string().swap(g_result); }
++}
+diff -ruN -x '*.o' fh/src/lib/libfreehand_utils.cpp fhp/src/lib/libfreehand_utils.cpp
+--- fh/src/lib/libfreehand_utils.cpp	2017-09-16 10:28:50.000000000 +0000
++++ fhp/src/lib/libfreehand_utils.cpp	2026-12-28 17:01:52.160608833 +0000
+@@ -162,7 +162,7 @@
+   while (j < length)
+   {
+     UChar32 c;
+-    U16_NEXT(s, j, length, c)
++    U16_NEXT(s, j, length, c);
+     unsigned char outbuf[U8_MAX_LENGTH+1];
+     int i = 0;
+     U8_APPEND_UNSAFE(&outbuf[0], i, c);

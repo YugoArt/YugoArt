@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YugoArt Zeichenprogramm</title>
+<meta name="claude:search" content="Ein Vektor-Zeichenprogramm im Browser. Man zeichnet mit Zeichenstift, Bézigon, Formen, Text und Freihandstift, arbeitet mit Ebenen, Seiten, Symbolen, Überblendungen, Verläufen und Live-Effekten, retuschiert Fotos, stellt Motive automatisch frei und exportiert als SVG, PDF, PNG, JPEG, WebP, GIF, TIFF oder EPS, für den Druck auch in CMYK. Mehrere Dokumente in Reitern, Kopieren und Einfügen dazwischen. Öffnet und importiert Dateien aus FreeHand (.fh11), Adobe Illustrator (.ai), Photoshop (.psd), CorelDRAW (.cdr), DXF und PDF. Graue Paletten links und rechts, Zeichenfläche in der Mitte. Illustrator, Inkscape, vector drawing editor.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" class="dk">
+<claude-header id="top"><strong>YugoArt</strong><nav id="menus" aria-label="Menü"></nav><button id="dname" title="Dokument einrichten"></button><span class="sp"></span><button id="undo" title="Rückgängig (Strg Z)" aria-label="Rückgängig"><svg viewBox="0 0 20 20"><path d="M7 4L3 8L7 12M3 8H12C18 8 18 16 12 16H9"/></svg></button><button id="redo" title="Wiederholen (Strg Umschalt Z)" aria-label="Wiederholen"><svg viewBox="0 0 20 20"><path d="M13 4L17 8L13 12M17 8H8C2 8 2 16 8 16H11"/></svg></button><button id="exbtn" class="pri">Exportieren</button><button id="dtog" title="Paletten ein- oder ausblenden">Paletten</button></claude-header>
+<div id="opts"></div>
+<div id="tools" role="toolbar" aria-label="Werkzeuge"></div>
+<div id="dtabs" role="tablist" aria-label="Offene Dokumente"></div>
+<main><canvas id="rh"></canvas><canvas id="rv"></canvas><div id="stage"><svg id="art" xmlns="http://www.w3.org/2000/svg"><g id="vp"><g id="gPages"></g><g id="gMast"></g><g id="gLay"></g></g></svg><svg id="ov" xmlns="http://www.w3.org/2000/svg"></svg><div id="ted" hidden><textarea id="ta" rows="4" placeholder="Text eingeben" aria-label="Text eingeben" spellcheck="true" lang="de"></textarea><button id="tedok" class="pri">Fertig</button></div></div></main>
+<aside id="dock"><div id="pa" class="pal"></div><div id="pb" class="pal"></div></aside>
+<footer><label>Seite <select id="pg" aria-label="Seite"></select></label><button id="mode" title="Vorschau oder Umriss (Strg Y)"></button><span id="pos"></span><span id="saved"></span><span class="sp"></span><button id="zout" aria-label="Verkleinern">−</button><input id="zoomv" aria-label="Zoom"><button id="zin" aria-label="Vergrößern">+</button><button id="zfit">Einpassen</button></footer>
+</div>
+<div id="mpop" role="menu" hidden></div><dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
+<input type="file" id="file" multiple hidden accept=".stl,.3mf,.obj,.mtl,.glb,.gltf,.bin,.fbx,.zip,.psd,.psb,.PSD,.dxf,.DXF,.ai,.ait,.pdf,.eps,.cdr,.cmx,.AI,.CDR,.fh,.fh3,.fh4,.fh5,.fh7,.fh8,.fh9,.fh10,.fh11,.FH11,.tif,.tiff,.svg,.json,.png,.jpg,.jpeg,.gif,.webp,.ttf,.otf,.woff,image/*"><input type="file" id="ifile" multiple hidden><input type="file" id="ffile" multiple hidden accept=".ttf,.otf,.woff">
+<script src="js/angaben.js"></script>
+<script src="lib/paper-core.min.js"></script>
+<script src="lib/clipper.js"></script>
+<script src="lib/opentype.min.js"></script>
+<script src="lib/gifenc.js"></script>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="lib/svg2pdf.umd.min.js"></script>
+<script src="lib/pako.min.js"></script>
+<script src="lib/UTIF.js"></script>
+<script src="lib/silben.js"></script>
+<script src="js/core.js"></script>
+<script src="js/farbe.js"></script>
+<script src="js/satz.js"></script>
+<script src="js/render.js"></script>
+<script src="js/export.js"></script>
+<script src="js/print.js"></script>
+<script src="js/druck.js"></script>
+<script src="js/app.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/textrahmen.js"></script>
+<script src="js/formate.js"></script>
+<script src="js/nachzeichnen.js"></script>
+<script src="js/dokumente.js"></script>
+<script src="js/freehand.js"></script>
+<script src="lib/dxfvorlage.js"></script>
+<script src="js/schreiben.js"></script>
+<script src="js/illustrator.js"></script>
+<script src="js/dxf.js"></script>
+<script src="js/photoshop.js"></script>
+<script src="lib/qrcode.js"></script>
+<script src="js/zusatz.js"></script>
+<script src="js/effekte.js"></script>
+<script src="js/pinsel.js"></script>
+<script src="js/formen.js"></script>
+<script src="js/bitmap.js"></script>
+<script src="js/umgebung.js"></script><script src="js/retusche.js"></script>
+<script src="js/nachzeichner.js"></script>
+<script src="js/fotopinsel.js"></script>
+<script src="js/aquarell.js"></script>
+<script src="js/malen.js"></script>
+<script src="js/masken.js"></script>
+<script src="js/motiv.js"></script>
+<script src="js/korrektur.js"></script>
+<script src="js/filter.js"></script>
+<script src="js/smart.js"></script>
+<script src="js/kreativ.js"></script>
+<script src="js/neon.js"></script>
+<script src="js/material.js"></script>
+<script src="js/matvektor.js"></script>
+<script src="js/ki.js"></script>
+<script src="js/kibild.js"></script><script src="js/kiquelle.js"></script><script src="js/kirecraft.js"></script>
+<script src="js/mockup.js"></script>
+<script src="js/farbeimer.js"></script>
+<script src="js/lasercheck.js"></script>
+<script src="js/koerper.js"></script>
+<script src="js/werkstatt3d.js"></script>
+<script src="js/netz.js"></script>
+<script src="js/punkte3d.js"></script>
+<script src="js/symmetrie3d.js"></script>
+<script src="js/kneten3d.js"></script>
+<script src="js/linie3d.js"></script>
+<script src="js/teilen3d.js"></script>
+<script src="js/raum3d.js"></script>
+<script src="js/formate3d.js"></script>
+<script src="lib/modelle.js"></script>
+<script src="js/modelle3d.js"></script>
+<script src="js/zerlegen3d.js"></script>
+<script src="js/ki3d.js"></script>
+<script src="js/ueber.js"></script>
+<script src="js/ebenen.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

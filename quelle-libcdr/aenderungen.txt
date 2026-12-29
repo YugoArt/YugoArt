@@ -1,0 +1,814 @@
+diff -ruN cdr/src/lib/CDRCollector.cpp cdrp/src/lib/CDRCollector.cpp
+--- cdr/src/lib/CDRCollector.cpp	2021-03-25 08:47:16.000000000 +0000
++++ cdrp/src/lib/CDRCollector.cpp	2026-12-28 17:59:18.217362002 +0000
+@@ -569,9 +569,9 @@
+   // Registration colour
+   case 0x14:
+   {
+-    red = (unsigned char)cdr_round(255.0 * col0 / 100.0);
+-    green = (unsigned char)cdr_round(255.0 * col0 / 100.0);
+-    blue = (unsigned char)cdr_round(255.0 * col0 / 100.0);
++    red = (unsigned char)cdr_round(255.0 - 255.0 * (col0 > 100 ? 100 : col0) / 100.0);
++    green = (unsigned char)cdr_round(255.0 - 255.0 * (col0 > 100 ? 100 : col0) / 100.0);
++    blue = (unsigned char)cdr_round(255.0 - 255.0 * (col0 > 100 ? 100 : col0) / 100.0);
+     break;
+   }
+ 
+@@ -585,6 +585,29 @@
+ {
+   librevenge::RVNGString tempString;
+   tempString.sprintf("#%.6x", _getRGBColor(color));
++  // Freihand: original CMYK values in percent
++  unsigned short model = color.m_colorModel;
++  unsigned value = color.m_colorValue;
++  if (model == 0x19)
++  {
++    const auto iter = m_documentPalette.find(value & 0xffff);
++    if (iter != m_documentPalette.end())
++    {
++      model = iter->second.m_colorModel;
++      value = iter->second.m_colorValue;
++    }
++  }
++  double k = 0.0;
++  if (model == 0x01 || model == 0x02 || model == 0x15) k = 1.0;
++  else if (model == 0x03 || model == 0x11) k = 100.0 / 255.0;
++  if (k > 0.0)
++  {
++    librevenge::RVNGString cmyk;
++    cmyk.sprintf("/%.1f,%.1f,%.1f,%.1f", (value & 0xff)*k, ((value >> 8) & 0xff)*k, ((value >> 16) & 0xff)*k, ((value >> 24) & 0xff)*k);
++    tempString.append(cmyk);
++  }
++  else if (model == 0x14)
++    tempString.append("|Registration");
+   return tempString;
+ }
+ 
+diff -ruN cdr/src/lib/CDRContentCollector.cpp cdrp/src/lib/CDRContentCollector.cpp
+--- cdr/src/lib/CDRContentCollector.cpp	2018-09-17 08:17:17.000000000 +0000
++++ cdrp/src/lib/CDRContentCollector.cpp	2026-12-28 17:59:18.218036722 +0000
+@@ -15,6 +15,7 @@
+ #include <libcdr/libcdr.h>
+ #include "CDROutputElementList.h"
+ #include "libcdr_utils.h"
++#include "FHJsonGenerator.h"
+ 
+ #ifndef DUMP_PATTERN
+ #define DUMP_PATTERN 0
+@@ -388,6 +389,17 @@
+ 
+     librevenge::RVNGPropertyList propList;
+ 
++    if (width > 0.0 && height > 0.0)
++    {
++      propList.insert("fh:a", (corner3x-corner2x)/width, librevenge::RVNG_GENERIC);
++      propList.insert("fh:b", (corner3y-corner2y)/width, librevenge::RVNG_GENERIC);
++      propList.insert("fh:c", (corner1x-corner2x)/height, librevenge::RVNG_GENERIC);
++      propList.insert("fh:d", (corner1y-corner2y)/height, librevenge::RVNG_GENERIC);
++      propList.insert("fh:ox", corner2x);
++      propList.insert("fh:oy", corner2y);
++      propList.insert("fh:width", width);
++      propList.insert("fh:height", height);
++    }
+     propList.insert("svg:x", cx - width / 2.0);
+     propList.insert("svg:width", width);
+     propList.insert("svg:y", cy - height / 2.0);
+@@ -465,6 +477,28 @@
+       std::swap(y1, y2);
+ 
+     librevenge::RVNGPropertyList textFrameProps;
++    {
++      double px[3] = { m_currentTextBox.m_x, m_currentTextBox.m_x + 1.0, m_currentTextBox.m_x };
++      double py[3] = { m_currentTextBox.m_y, m_currentTextBox.m_y, m_currentTextBox.m_y - 1.0 };
++      for (int n = 0; n < 3; ++n)
++      {
++        m_currentTransforms.applyToPoint(px[n], py[n]);
++        if (!m_groupTransforms.empty())
++          m_groupTransforms.top().applyToPoint(px[n], py[n]);
++        px[n] -= m_page.offsetX;
++        py[n] = m_page.height - (py[n] - m_page.offsetY);
++      }
++      textFrameProps.insert("fh:a", px[1]-px[0], librevenge::RVNG_GENERIC);
++      textFrameProps.insert("fh:b", py[1]-py[0], librevenge::RVNG_GENERIC);
++      textFrameProps.insert("fh:c", px[2]-px[0], librevenge::RVNG_GENERIC);
++      textFrameProps.insert("fh:d", py[2]-py[0], librevenge::RVNG_GENERIC);
++      textFrameProps.insert("fh:ox", px[0]);
++      textFrameProps.insert("fh:oy", py[0]);
++      textFrameProps.insert("fh:width", m_currentTextBox.m_w);
++      textFrameProps.insert("fh:height", m_currentTextBox.m_h);
++      if (CDR_ALMOST_ZERO(m_currentTextBox.m_w) || CDR_ALMOST_ZERO(m_currentTextBox.m_h))
++        textFrameProps.insert("fh:baseline", 1);
++    }
+     textFrameProps.insert("svg:width", fabs(x2-x1));
+     textFrameProps.insert("svg:height", fabs(y2-y1));
+     textFrameProps.insert("svg:x", x1);
+@@ -517,7 +551,7 @@
+           double fontSize = (double)cdr_round(144.0*j.m_style.m_fontSize) / 2.0;
+           spanProps.insert("fo:font-size", fontSize, librevenge::RVNG_POINT);
+           if (j.m_style.m_fontName.len())
+-            spanProps.insert("style:font-name", j.m_style.m_fontName);
++            spanProps.insert("fo:font-name", j.m_style.m_fontName);
+           if (j.m_style.m_fillStyle.fillType != (unsigned short)-1)
+             spanProps.insert("fo:color", m_ps.getRGBColorString(j.m_style.m_fillStyle.color1));
+           outputElement.addOpenSpan(spanProps);
+@@ -584,7 +618,7 @@
+   if (m_currentVectLevel && m_spnd && m_groupLevels.empty() && (!m_fillOutputElementsStack.empty() || !m_fillOutputElementsQueue.empty()))
+   {
+     librevenge::RVNGStringVector svgOutput;
+-    librevenge::RVNGSVGDrawingGenerator generator(svgOutput, "");
++    FHJsonGenerator generator(svgOutput, "");
+     librevenge::RVNGPropertyList propList;
+     propList.insert("svg:width", m_page.width);
+     propList.insert("svg:height", m_page.height);
+@@ -603,9 +637,7 @@
+     generator.endPage();
+     if (!svgOutput.empty())
+     {
+-      const char *header =
+-        "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\" \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\">\n";
+-      librevenge::RVNGBinaryData output((const unsigned char *)header, strlen(header));
++      librevenge::RVNGBinaryData output;
+       output.append((unsigned char *)svgOutput[0].cstr(), strlen(svgOutput[0].cstr()));
+       m_ps.m_vects[m_spnd] = output;
+     }
+@@ -715,72 +747,27 @@
+           propList.insert("draw:fill-color", m_ps.getRGBColorString(m_currentFillStyle.gradient.m_stops[0].m_color));
+           propList.insert("svg:fill-rule", "evenodd");
+         }
+-        else if (m_currentFillStyle.gradient.m_stops.size() == 2)
+-        {
+-          double angle = m_currentFillStyle.gradient.m_angle * 180 / M_PI;
+-          normalizeAngle(angle);
+-          propList.insert("draw:fill", "gradient");
+-          propList.insert("draw:start-color", m_ps.getRGBColorString(m_currentFillStyle.gradient.m_stops[0].m_color));
+-          propList.insert("draw:end-color", m_ps.getRGBColorString(m_currentFillStyle.gradient.m_stops[1].m_color));
+-          propList.insert("draw:angle", (int)angle);
+-          switch (m_currentFillStyle.gradient.m_type)
+-          {
+-          case 1: // linear
+-          case 3: // conical
+-            propList.insert("draw:style", "linear");
+-            angle += 90.0;
+-            normalizeAngle(angle);
+-            propList.insert("draw:angle", (int)angle);
+-            propList.insert("draw:border", (double)(m_currentFillStyle.gradient.m_edgeOffset)/100.0, librevenge::RVNG_PERCENT);
+-            break;
+-          case 2: // radial
+-            propList.insert("draw:border", (2.0 * (double)(m_currentFillStyle.gradient.m_edgeOffset)/100.0), librevenge::RVNG_PERCENT);
+-            propList.insert("draw:style", "radial");
+-            propList.insert("svg:cx", (double)(0.5 + m_currentFillStyle.gradient.m_centerXOffset/200.0), librevenge::RVNG_PERCENT);
+-            propList.insert("svg:cy", (double)(0.5 + m_currentFillStyle.gradient.m_centerXOffset/200.0), librevenge::RVNG_PERCENT);
+-            break;
+-          case 4: // square
+-            propList.insert("draw:border", (2.0 * (double)(m_currentFillStyle.gradient.m_edgeOffset)/100.0), librevenge::RVNG_PERCENT);
+-            propList.insert("draw:style", "square");
+-            propList.insert("svg:cx", (double)(0.5 + m_currentFillStyle.gradient.m_centerXOffset/200.0), librevenge::RVNG_PERCENT);
+-            propList.insert("svg:cy", (double)(0.5 + m_currentFillStyle.gradient.m_centerXOffset/200.0), librevenge::RVNG_PERCENT);
+-            break;
+-          default:
+-            propList.insert("draw:style", "linear");
+-            angle += 90.0;
+-            normalizeAngle(angle);
+-            propList.insert("draw:angle", (int)angle);
+-            librevenge::RVNGPropertyListVector vec;
+-            for (auto &gradStop : m_currentFillStyle.gradient.m_stops)
+-            {
+-              librevenge::RVNGPropertyList stopElement;
+-              stopElement.insert("svg:offset", gradStop.m_offset, librevenge::RVNG_PERCENT);
+-              stopElement.insert("svg:stop-color", m_ps.getRGBColorString(gradStop.m_color));
+-              stopElement.insert("svg:stop-opacity", m_fillOpacity, librevenge::RVNG_PERCENT);
+-              vec.append(stopElement);
+-            }
+-            propList.insert("svg:linearGradient", vec);
+-            break;
+-          }
+-        }
+-        else // output svg gradient as a hail mary pass towards ODG that does not really support it
++        else
+         {
++          // Freihand: all stops with their colours, direction with y pointing down
++          const CDRGradient &g = m_currentFillStyle.gradient;
+           propList.insert("draw:fill", "gradient");
+-          propList.insert("draw:style", "linear");
+-          double angle = m_currentFillStyle.gradient.m_angle * 180 / M_PI;
+-          angle += 90.0;
+-          normalizeAngle(angle);
+-          propList.insert("draw:angle", (int)angle);
+-          librevenge::RVNGPropertyListVector vec;
+-          for (auto &gradStop : m_currentFillStyle.gradient.m_stops)
++          propList.insert("draw:style", g.m_type == 2 ? "radial" : "linear");
++          propList.insert("fh:gradient", int(g.m_type));
++          propList.insert("fh:angle", -g.m_angle * 180 / M_PI, librevenge::RVNG_GENERIC);
++          propList.insert("fh:edge", g.m_edgeOffset/100.0, librevenge::RVNG_GENERIC);
++          propList.insert("svg:cx", 0.5 + g.m_centerXOffset/200.0, librevenge::RVNG_PERCENT);
++          propList.insert("svg:cy", 0.5 - g.m_centerYOffset/200.0, librevenge::RVNG_PERCENT);
++          propList.insert("svg:fill-rule", "evenodd");
++          librevenge::RVNGString stops;
++          for (const auto &gradStop : g.m_stops)
+           {
+-            librevenge::RVNGPropertyList stopElement;
+-            stopElement.insert("svg:offset", gradStop.m_offset, librevenge::RVNG_PERCENT);
+-            stopElement.insert("svg:stop-color", m_ps.getRGBColorString(gradStop.m_color));
+-            stopElement.insert("svg:stop-opacity", m_fillOpacity, librevenge::RVNG_PERCENT);
+-            vec.append(stopElement);
++            librevenge::RVNGString pos;
++            pos.sprintf("@%.5f;", gradStop.m_offset);
++            stops.append(m_ps.getRGBColorString(gradStop.m_color));
++            stops.append(pos);
+           }
+-          propList.insert("svg:linearGradient", vec);
++          propList.insert("fh:stops", stops);
+         }
+         break;
+       case 7: // Pattern
+@@ -924,7 +911,7 @@
+         if (iterVect != m_ps.m_vects.end())
+         {
+           propList.insert("draw:fill", "bitmap");
+-          propList.insert("librevenge:mime-type", "image/svg+xml");
++          propList.insert("librevenge:mime-type", "application/x-freihand");
+           propList.insert("draw:fill-image", iterVect->second);
+           propList.insert("style:repeat", "repeat");
+           if (m_currentFillStyle.imageFill.isRelative)
+@@ -1089,6 +1076,15 @@
+           dots2 = dots1;
+           dots2len = dots1len;
+         }
++        librevenge::RVNGString dashes;
++        for (unsigned dash : m_currentLineStyle.dashArray)
++        {
++          librevenge::RVNGString tmp;
++          tmp.sprintf("%.3f ", 72.0*m_currentLineStyle.lineWidth*scale*dash);
++          dashes.append(tmp);
++        }
++        if (m_currentLineStyle.lineType & 0x4)
++          propList.insert("fh:dash", dashes);
+         propList.insert("draw:dots1", dots1);
+         propList.insert("draw:dots1-length", 72.0*(m_currentLineStyle.lineWidth * scale)*dots1len, librevenge::RVNG_POINT);
+         propList.insert("draw:dots2", dots2);
+@@ -1260,14 +1256,12 @@
+     return;
+   input->seek(0, librevenge::RVNG_SEEK_SET);
+   librevenge::RVNGStringVector svgOutput;
+-  librevenge::RVNGSVGDrawingGenerator generator(svgOutput, "");
++  FHJsonGenerator generator(svgOutput, "");
+   if (!libcdr::CMXDocument::parse(input, &generator))
+     return;
+   if (!svgOutput.empty())
+   {
+-    const char *header =
+-      "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\" \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\">\n";
+-    librevenge::RVNGBinaryData output((const unsigned char *)header, strlen(header));
++    librevenge::RVNGBinaryData output;
+     output.append((unsigned char *)svgOutput[0].cstr(), strlen(svgOutput[0].cstr()));
+     m_ps.m_vects[id] = output;
+   }
+diff -ruN cdr/src/lib/CDRParser.cpp cdrp/src/lib/CDRParser.cpp
+--- cdr/src/lib/CDRParser.cpp	2021-03-26 12:47:19.000000000 +0000
++++ cdrp/src/lib/CDRParser.cpp	2026-12-28 18:02:02.660016843 +0000
+@@ -661,7 +661,17 @@
+       }
+     }
+     else
+-      readRecord(fourCC, length, input);
++    {
++      // Freihand: one unreadable record must not discard the whole drawing
++      try
++      {
++        readRecord(fourCC, length, input);
++      }
++      catch (...)
++      {
++        CDR_DEBUG_MSG(("Record %s skipped\n", toFourCC(fourCC)));
++      }
++    }
+ 
+     input->seek(position + length, librevenge::RVNG_SEEK_SET);
+     return true;
+@@ -1406,6 +1416,13 @@
+   input->seek(startPosition+chunkLength, librevenge::RVNG_SEEK_SET);
+ }
+ 
++static bool _hasProfile(librevenge::RVNGInputStream *input)
++{
++  const unsigned char mark = libcdr::readU8(input);
++  input->seek(-1, librevenge::RVNG_SEEK_CUR);
++  return mark == 0x07;
++}
++
+ void libcdr::CDRParser::readFild(librevenge::RVNGInputStream *input, unsigned length)
+ {
+   if (!_redirectX6Chunk(&input, length))
+@@ -1466,10 +1483,8 @@
+     {
+       libcdr::CDRGradientStop stop;
+       stop.m_color = readColor(input);
+-      if (m_version >= 1400)
+-        input->seek(26, librevenge::RVNG_SEEK_CUR);
+-      else if (m_version >= 1300)
+-        input->seek(5, librevenge::RVNG_SEEK_CUR);
++      if (m_version >= 1300) // Freihand: the colour profile (21 bytes) is optional
++        input->seek(_hasProfile(input) ? 26 : 5, librevenge::RVNG_SEEK_CUR);
+       stop.m_offset = (double)(readUnsigned(input) & 0xffff) / 100.0;
+       if (m_version >= 1300)
+         input->seek(3, librevenge::RVNG_SEEK_CUR);
+@@ -1511,10 +1526,8 @@
+     else
+       input->seek(1, librevenge::RVNG_SEEK_CUR);
+     color1 = readColor(input);
+-    if (m_version >= 1600)
+-      input->seek(31, librevenge::RVNG_SEEK_CUR);
+-    else if (m_version >= 1300)
+-      input->seek(10, librevenge::RVNG_SEEK_CUR);
++    if (m_version >= 1300)
++      input->seek(_hasProfile(input) ? 31 : 10, librevenge::RVNG_SEEK_CUR);
+     color2 = readColor(input);
+     imageFill = libcdr::CDRImageFill(patternId, patternWidth, patternHeight, isRelative, tileOffsetX, tileOffsetY, rcpOffset, flags);
+   }
+diff -ruN cdr/src/lib/FHJsonGenerator.h cdrp/src/lib/FHJsonGenerator.h
+--- cdr/src/lib/FHJsonGenerator.h	1970-01-01 00:00:00.000000000 +0000
++++ cdrp/src/lib/FHJsonGenerator.h	2026-12-28 17:59:18.222424144 +0000
+@@ -0,0 +1,152 @@
++/* Freihand: a drawing interface that writes every call as JSON.
++ * Part of the modified libfreehand build used by the Freihand drawing app.
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
++#ifndef FHJSONGENERATOR_H
++#define FHJSONGENERATOR_H
++#include <cmath>
++#include <cstdio>
++#include <string>
++#include <librevenge/librevenge.h>
++
++class FHJsonGenerator : public librevenge::RVNGDrawingInterface
++{
++public:
++  FHJsonGenerator() : m_list(nullptr), m_out("[") {}
++  FHJsonGenerator(librevenge::RVNGStringVector &list, const char *) : m_list(&list), m_out("[") {}
++  std::string str() const { return m_out + "]"; }
++
++  void startDocument(const librevenge::RVNGPropertyList &propList) override { call("startDocument", &propList); }
++  void endDocument() override { call("endDocument"); }
++  void setDocumentMetaData(const librevenge::RVNGPropertyList &propList) override { call("setDocumentMetaData", &propList); }
++  void defineEmbeddedFont(const librevenge::RVNGPropertyList &propList) override { call("defineEmbeddedFont", &propList); }
++  void startPage(const librevenge::RVNGPropertyList &propList) override { call("startPage", &propList); }
++  void endPage() override { call("endPage"); if (m_list) m_list->append(str().c_str()); }
++  void startMasterPage(const librevenge::RVNGPropertyList &propList) override { call("startMasterPage", &propList); }
++  void endMasterPage() override { call("endMasterPage"); }
++  void setStyle(const librevenge::RVNGPropertyList &propList) override { call("setStyle", &propList); }
++  void startLayer(const librevenge::RVNGPropertyList &propList) override { call("startLayer", &propList); }
++  void endLayer() override { call("endLayer"); }
++  void startEmbeddedGraphics(const librevenge::RVNGPropertyList &propList) override { call("startEmbeddedGraphics", &propList); }
++  void endEmbeddedGraphics() override { call("endEmbeddedGraphics"); }
++  void openGroup(const librevenge::RVNGPropertyList &propList) override { call("openGroup", &propList); }
++  void closeGroup() override { call("closeGroup"); }
++  void drawRectangle(const librevenge::RVNGPropertyList &propList) override { call("drawRectangle", &propList); }
++  void drawEllipse(const librevenge::RVNGPropertyList &propList) override { call("drawEllipse", &propList); }
++  void drawPolygon(const librevenge::RVNGPropertyList &propList) override { call("drawPolygon", &propList); }
++  void drawPolyline(const librevenge::RVNGPropertyList &propList) override { call("drawPolyline", &propList); }
++  void drawPath(const librevenge::RVNGPropertyList &propList) override { call("drawPath", &propList); }
++  void drawGraphicObject(const librevenge::RVNGPropertyList &propList) override { call("drawGraphicObject", &propList); }
++  void drawConnector(const librevenge::RVNGPropertyList &propList) override { call("drawConnector", &propList); }
++  void startTextObject(const librevenge::RVNGPropertyList &propList) override { call("startTextObject", &propList); }
++  void endTextObject() override { call("endTextObject"); }
++  void startTableObject(const librevenge::RVNGPropertyList &propList) override { call("startTableObject", &propList); }
++  void openTableRow(const librevenge::RVNGPropertyList &propList) override { call("openTableRow", &propList); }
++  void closeTableRow() override { call("closeTableRow"); }
++  void openTableCell(const librevenge::RVNGPropertyList &propList) override { call("openTableCell", &propList); }
++  void closeTableCell() override { call("closeTableCell"); }
++  void insertCoveredTableCell(const librevenge::RVNGPropertyList &propList) override { call("insertCoveredTableCell", &propList); }
++  void endTableObject() override { call("endTableObject"); }
++  void insertTab() override { call("insertTab"); }
++  void insertSpace() override { call("insertSpace"); }
++  void insertText(const librevenge::RVNGString &text) override { call("insertText", text); }
++  void insertLineBreak() override { call("insertLineBreak"); }
++  void insertField(const librevenge::RVNGPropertyList &propList) override { call("insertField", &propList); }
++  void openOrderedListLevel(const librevenge::RVNGPropertyList &propList) override { call("openOrderedListLevel", &propList); }
++  void openUnorderedListLevel(const librevenge::RVNGPropertyList &propList) override { call("openUnorderedListLevel", &propList); }
++  void closeOrderedListLevel() override { call("closeOrderedListLevel"); }
++  void closeUnorderedListLevel() override { call("closeUnorderedListLevel"); }
++  void openListElement(const librevenge::RVNGPropertyList &propList) override { call("openListElement", &propList); }
++  void closeListElement() override { call("closeListElement"); }
++  void defineParagraphStyle(const librevenge::RVNGPropertyList &propList) override { call("defineParagraphStyle", &propList); }
++  void openParagraph(const librevenge::RVNGPropertyList &propList) override { call("openParagraph", &propList); }
++  void closeParagraph() override { call("closeParagraph"); }
++  void defineCharacterStyle(const librevenge::RVNGPropertyList &propList) override { call("defineCharacterStyle", &propList); }
++  void openSpan(const librevenge::RVNGPropertyList &propList) override { call("openSpan", &propList); }
++  void closeSpan() override { call("closeSpan"); }
++  void openLink(const librevenge::RVNGPropertyList &propList) override { call("openLink", &propList); }
++  void closeLink() override { call("closeLink"); }
++
++private:
++  librevenge::RVNGStringVector *m_list;
++  std::string m_out;
++
++  void begin(const char *name)
++  {
++    if (m_out.size() > 1) m_out += ",\n";
++    m_out += "[\"";
++    m_out += name;
++    m_out += '"';
++  }
++  void call(const char *name, const librevenge::RVNGPropertyList *props = nullptr)
++  {
++    begin(name);
++    if (props) { m_out += ','; list(*props); }
++    m_out += ']';
++  }
++  void call(const char *name, const librevenge::RVNGString &text)
++  {
++    begin(name);
++    m_out += ',';
++    quote(text.cstr());
++    m_out += ']';
++  }
++  void quote(const char *s)
++  {
++    static const char hex[] = "0123456789abcdef";
++    m_out += '"';
++    for (; s && *s; ++s)
++    {
++      const unsigned char c = (unsigned char)*s;
++      if (c == '"' || c == '\\') { m_out += '\\'; m_out += char(c); }
++      else if (c < 0x20) { m_out += "\\u00"; m_out += hex[c >> 4]; m_out += hex[c & 15]; }
++      else m_out += char(c);
++    }
++    m_out += '"';
++  }
++  // lengths become numbers in points, percentages become fractions
++  void value(const librevenge::RVNGProperty &p)
++  {
++    double v = p.getDouble();
++    switch (p.getUnit())
++    {
++    case librevenge::RVNG_INCH: v *= 72.; break;
++    case librevenge::RVNG_TWIP: v /= 20.; break;
++    case librevenge::RVNG_POINT:
++    case librevenge::RVNG_PERCENT:
++    case librevenge::RVNG_GENERIC: break;
++    default: quote(p.getStr().cstr()); return;
++    }
++    char buf[40];
++    snprintf(buf, sizeof buf, "%.9g", std::isfinite(v) ? v : 0.);
++    m_out += buf;
++  }
++  void list(const librevenge::RVNGPropertyList &props)
++  {
++    m_out += '{';
++    bool first = true;
++    librevenge::RVNGPropertyList::Iter i(props);
++    for (i.rewind(); i.next();)
++    {
++      if (!first) m_out += ',';
++      first = false;
++      quote(i.key());
++      m_out += ':';
++      if (i.child())
++      {
++        m_out += '[';
++        for (unsigned long k = 0; k < i.child()->count(); ++k)
++        {
++          if (k) m_out += ',';
++          list((*i.child())[k]);
++        }
++        m_out += ']';
++      }
++      else if (i()) value(*i());
++      else m_out += "null";
++    }
++    m_out += '}';
++  }
++};
++#endif
+diff -ruN cdr/src/lib/freihand_api.cpp cdrp/src/lib/freihand_api.cpp
+--- cdr/src/lib/freihand_api.cpp	1970-01-01 00:00:00.000000000 +0000
++++ cdrp/src/lib/freihand_api.cpp	2026-12-28 17:59:18.234139985 +0000
+@@ -0,0 +1,34 @@
++/* Freihand: entry points for JavaScript.
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
++#include <string>
++#include <librevenge-stream/librevenge-stream.h>
++#include <libcdr/libcdr.h>
++#include "FHJsonGenerator.h"
++
++static std::string g_result;
++
++extern "C" {
++/* 0 = ok, 1 = not a readable CorelDRAW file, 2 = parsing failed */
++int cdr_parse(const unsigned char *data, int size)
++{
++  g_result.clear();
++  librevenge::RVNGStringStream input(data, unsigned(size));
++  FHJsonGenerator painter;
++  if (libcdr::CDRDocument::isSupported(&input))
++  {
++    if (!libcdr::CDRDocument::parse(&input, &painter)) return 2;
++  }
++  else if (libcdr::CMXDocument::isSupported(&input))
++  {
++    if (!libcdr::CMXDocument::parse(&input, &painter)) return 2;
++  }
++  else return 1;
++  g_result = painter.str();
++  return 0;
++}
++const char *cdr_result() { return g_result.c_str(); }
++int cdr_result_size() { return int(g_result.size()); }
++void cdr_free() { std::string().swap(g_result); }
++}
+diff -ruN cdr/src/lib/libcdr_utils.cpp cdrp/src/lib/libcdr_utils.cpp
+--- cdr/src/lib/libcdr_utils.cpp	2021-03-23 06:43:33.000000000 +0000
++++ cdrp/src/lib/libcdr_utils.cpp	2026-12-28 17:59:18.217121630 +0000
+@@ -14,8 +14,7 @@
+ #include <cstdio>
+ #include <string.h>
+ 
+-#include <unicode/ucsdet.h>
+-#include <unicode/ucnv.h>
++#include <emscripten.h>
+ #include <unicode/utypes.h>
+ #include <unicode/utf8.h>
+ 
+@@ -23,125 +22,17 @@
+ 
+ #define SURROGATE_VALUE(h,l) (((h) - 0xd800) * 0x400 + (l) - 0xdc00 + 0x10000)
+ 
+-namespace
+-{
++// Freihand: text decoding is done by the TextDecoder of the browser instead of ICU
++EM_JS(int, fh_decode, (const char *name, const unsigned char *src, int len, unsigned *dst), {
++  var out;
++  try { out = Array.from(new TextDecoder(UTF8ToString(name)).decode(HEAPU8.slice(src, src + len))); }
++  catch (e) { out = Array.from(HEAPU8.slice(src, src + len)).map(function(c) { return String.fromCharCode(c); }); }
++  for (var i = 0; i < out.length; i++) HEAPU32[(dst >> 2) + i] = out[i].codePointAt(0);
++  return out.length;
++});
+ 
+-static unsigned short getEncodingFromICUName(const char *name)
++namespace
+ {
+-  // ANSI
+-  if (strcmp(name, "ISO-8859-1") == 0)
+-    return 0;
+-  if (strcmp(name, "windows-1252") == 0)
+-    return 0;
+-  // CENTRAL EUROPE
+-  if (strcmp(name, "ISO-8859-2") == 0)
+-    return 0xee;
+-  if (strcmp(name, "windows-1250") == 0)
+-    return 0xee;
+-  // RUSSIAN
+-  if (strcmp(name, "ISO-8859-5") == 0)
+-    return 0xcc;
+-  if (strcmp(name, "windows-1251") == 0)
+-    return 0xcc;
+-  if (strcmp(name, "KOI8-R") == 0)
+-    return 0xcc;
+-  // ARABIC
+-  if (strcmp(name, "ISO-8859-6") == 0)
+-    return 0xb2;
+-  if (strcmp(name, "windows-1256") == 0)
+-    return 0xb2;
+-  // TURKISH
+-  if (strcmp(name, "ISO-8859-9") == 0)
+-    return 0xa2;
+-  if (strcmp(name, "windows-1254") == 0)
+-    return 0xa2;
+-  // GREEK
+-  if (strcmp(name, "ISO-8859-7") == 0)
+-    return 0xa1;
+-  if (strcmp(name, "windows-1253") == 0)
+-    return 0xa1;
+-  // HEBREW
+-  if (strcmp(name, "ISO-8859-8") == 0)
+-    return 0xb1;
+-  if (strcmp(name, "windows-1255") == 0)
+-    return 0xb1;
+-  // JAPANESE
+-  if (strcmp(name, "Shift_JIS") == 0)
+-    return 0x80;
+-  if (strcmp(name, "ISO-2022-JP") == 0)
+-    return 0x80;
+-  if (strcmp(name, "EUC-JP") == 0)
+-    return 0x80;
+-  if (strcmp(name, "windows-932") == 0)
+-    return 0x80;
+-  // KOREAN
+-  if (strcmp(name, "ISO-2022-KR") == 0)
+-    return 0x81;
+-  if (strcmp(name, "EUC-KR") == 0)
+-    return 0x81;
+-  if (strcmp(name, "windows-949") == 0)
+-    return 0x81;
+-  // CHINESE SIMPLIFIED
+-  if (strcmp(name, "ISO-2022-CN") == 0)
+-    return 0x86;
+-  if (strcmp(name, "GB18030") == 0)
+-    return 0x86;
+-  if (strcmp(name, "windows-936") == 0)
+-    return 0x86;
+-  // CHINESE TRADITIONAL
+-  if (strcmp(name, "Big5") == 0)
+-    return 0x88;
+-  if (strcmp(name, "windows-950") == 0)
+-    return 0x88;
+-
+-  return 0;
+-}
+-
+-static unsigned short getEncoding(const unsigned char *buffer, unsigned bufferLength)
+-{
+-  if (!buffer)
+-    return 0;
+-  UErrorCode status = U_ZERO_ERROR;
+-  UCharsetDetector *csd = nullptr;
+-  try
+-  {
+-    csd = ucsdet_open(&status);
+-    if (U_FAILURE(status) || !csd)
+-      return 0;
+-    ucsdet_enableInputFilter(csd, true);
+-    ucsdet_setText(csd, (const char *)buffer, bufferLength, &status);
+-    if (U_FAILURE(status))
+-      throw libcdr::EncodingException();
+-    const UCharsetMatch *csm = ucsdet_detect(csd, &status);
+-    if (U_FAILURE(status) || !csm)
+-      throw libcdr::EncodingException();
+-    const char *name = ucsdet_getName(csm, &status);
+-    if (U_FAILURE(status) || !name)
+-      throw libcdr::EncodingException();
+-    int32_t confidence = ucsdet_getConfidence(csm, &status);
+-    if (U_FAILURE(status))
+-      throw libcdr::EncodingException();
+-    CDR_DEBUG_MSG(("UCSDET: getEncoding name %s, confidence %i\n", name, confidence));
+-    unsigned short encoding = getEncodingFromICUName(name);
+-    ucsdet_close(csd);
+-    /* From ICU documentation
+-     * A confidence value of ten does have a general meaning - it is used
+-     * for charsets that can represent the input data, but for which there
+-     * is no other indication that suggests that the charset is the correct
+-     * one. Pure 7 bit ASCII data, for example, is compatible with a great
+-     * many charsets, most of which will appear as possible matches with
+-     * a confidence of 10.
+-     */
+-    if (confidence == 10)
+-      return 0;
+-    return encoding;
+-  }
+-  catch (const libcdr::EncodingException &)
+-  {
+-    ucsdet_close(csd);
+-    return 0;
+-  }
+-}
+ 
+ static void _appendUCS4(librevenge::RVNGString &text, UChar32 ucs4Character)
+ {
+@@ -158,6 +49,14 @@
+   text.append((char *)outbuf);
+ }
+ 
++static void _decode(librevenge::RVNGString &text, const std::vector<unsigned char> &characters, const char *name)
++{
++  std::vector<unsigned> buffer(characters.size() + 1);
++  const int n = fh_decode(name, &characters[0], int(characters.size()), &buffer[0]);
++  for (int i = 0; i < n; ++i)
++    _appendUCS4(text, UChar32(buffer[i]));
++}
++
+ } // anonymous namespace
+ 
+ uint8_t libcdr::readU8(librevenge::RVNGInputStream *input, bool /* bigEndian */)
+@@ -358,8 +257,8 @@
+     0x23A0, 0x23A4, 0x23A5, 0x23A6, 0x23AB, 0x23AC, 0x23AD, 0x0020  // .. 0xFE
+   };
+ 
+-  if (!charset && !characters.empty())
+-    charset = getEncoding(&characters[0], characters.size());
++  if (characters.empty())
++    return;
+ 
+   if (charset == 0x02) // SYMBOL
+   {
+@@ -376,66 +275,52 @@
+   }
+   else
+   {
+-    UErrorCode status = U_ZERO_ERROR;
+-    UConverter *conv = nullptr;
++    const char *name = "windows-1252";
+     switch (charset)
+     {
+-    case 0x80: // SHIFTJIS
+-      conv = ucnv_open("windows-932", &status);
++    case 0x80:
++      name = "shift_jis";
+       break;
+-    case 0x81: // HANGUL
+-      conv = ucnv_open("windows-949", &status);
++    case 0x81:
++      name = "euc-kr";
+       break;
+-    case 0x86: // GB2312
+-      conv = ucnv_open("windows-936", &status);
++    case 0x86:
++      name = "gbk";
+       break;
+-    case 0x88: // CHINESEBIG5
+-      conv = ucnv_open("windows-950", &status);
++    case 0x88:
++      name = "big5";
+       break;
+-    case 0xa1: // GREEEK
+-      conv = ucnv_open("windows-1253", &status);
++    case 0xa1:
++      name = "windows-1253";
+       break;
+-    case 0xa2: // TURKISH
+-      conv = ucnv_open("windows-1254", &status);
++    case 0xa2:
++      name = "windows-1254";
+       break;
+-    case 0xa3: // VIETNAMESE
+-      conv = ucnv_open("windows-1258", &status);
++    case 0xa3:
++      name = "windows-1258";
+       break;
+-    case 0xb1: // HEBREW
+-      conv = ucnv_open("windows-1255", &status);
++    case 0xb1:
++      name = "windows-1255";
+       break;
+-    case 0xb2: // ARABIC
+-      conv = ucnv_open("windows-1256", &status);
++    case 0xb2:
++      name = "windows-1256";
+       break;
+-    case 0xba: // BALTIC
+-      conv = ucnv_open("windows-1257", &status);
++    case 0xba:
++      name = "windows-1257";
+       break;
+-    case 0xcc: // RUSSIAN
+-      conv = ucnv_open("windows-1251", &status);
++    case 0xcc:
++      name = "windows-1251";
+       break;
+-    case 0xde: // THAI
+-      conv = ucnv_open("windows-874", &status);
++    case 0xde:
++      name = "windows-874";
+       break;
+-    case 0xee: // CENTRAL EUROPE
+-      conv = ucnv_open("windows-1250", &status);
++    case 0xee:
++      name = "windows-1250";
+       break;
+     default:
+-      conv = ucnv_open("windows-1252", &status);
+       break;
+     }
+-    if (U_SUCCESS(status) && conv)
+-    {
+-      const auto *src = (const char *)&characters[0];
+-      const char *srcLimit = (const char *)src + characters.size();
+-      while (src < srcLimit)
+-      {
+-        UChar32 ucs4Character = ucnv_getNextUChar(conv, &src, srcLimit, &status);
+-        if (U_SUCCESS(status) && U_IS_UNICODE_CHAR(ucs4Character))
+-          _appendUCS4(text, ucs4Character);
+-      }
+-    }
+-    if (conv)
+-      ucnv_close(conv);
++    _decode(text, characters, name);
+   }
+ }
+ 
+@@ -444,22 +329,7 @@
+   if (characters.empty())
+     return;
+ 
+-  UErrorCode status = U_ZERO_ERROR;
+-  UConverter *conv = ucnv_open("UTF-16LE", &status);
+-
+-  if (U_SUCCESS(status) && conv)
+-  {
+-    const auto *src = (const char *)&characters[0];
+-    const char *srcLimit = (const char *)src + characters.size();
+-    while (src < srcLimit)
+-    {
+-      UChar32 ucs4Character = ucnv_getNextUChar(conv, &src, srcLimit, &status);
+-      if (U_SUCCESS(status) && U_IS_UNICODE_CHAR(ucs4Character))
+-        _appendUCS4(text, ucs4Character);
+-    }
+-  }
+-  if (conv)
+-    ucnv_close(conv);
++  _decode(text, characters, "utf-16le");
+ }
+ 
+ void libcdr::appendUTF8Characters(librevenge::RVNGString &text, std::vector<unsigned char> characters)
