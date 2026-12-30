@@ -43,9 +43,9 @@ async function flatParts(A, o, flat) {
   const host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-99999px;top:0;width:10px;height:10px;overflow:hidden'; document.body.append(host);
   try {
     const pm = o.cs === 'cmyk', dpi = o.dpi || 300, parts = pm ? await rgbFxParts(artHtml(A, { ...o, text: false }), dpi) : artHtml(A, { ...o, text: false }), shot = async (list, b, bg) => { if (pm) return plateShot(list, b, A, o, !!bg); const q = { x: Math.max(b.x, A.x), y: Math.max(b.y, A.y) }; q.w = Math.min(b.x + b.w, A.x + A.w) - q.x; q.h = Math.min(b.y + b.h, A.y + A.h) - q.y; if (q.w <= 0 || q.h <= 0) return ''; const s = rasterSize(q, dpi), c = await svgCanvas(svgDoc(q, { parts: list, px: [s.w, s.h] }), s.w, s.h, bg); return `<image x="${n3(q.x)}" y="${n3(q.y)}" width="${n3(q.w)}" height="${n3(q.h)}" preserveAspectRatio="none" href="${bg && !o.cs ? c.toDataURL('image/jpeg', .94) : c.toDataURL('image/png')}"/>`; };
-    const out = []; out.ly = [];
+    const out = []; out.ly = []; out.it = [];
     for (const [i, p] of parts.entries()) {
-      out.ly[out.length] = parts.ly[i];
+      out.ly[out.length] = parts.ly[i]; out.it[out.length] = parts.it?.[i]; if (o.skip?.(parts.it?.[i])) { out.push(''); continue; }
       /* Mischmodus: nur den Ausschnitt des Objekts samt Untergrund flach rechnen */
       if (flat ? await flat(p) : p.includes('mix-blend-mode')) { out.push(await shot(parts.slice(0, i + 1), parts.bb[i], flat && !o.bg ? null : o.bg || '#ffffff')); continue; }
       if (!p.includes('data-r')) { out.push(p); continue; }

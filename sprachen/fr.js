@@ -3409,5 +3409,14 @@
 "Dégradés",
 "En vrais dégradés, modifiables",
 "En paliers de couleur, aspect exact",
-"Dans le texte et les formes trouées, les dégradés restent des paliers de couleur."
+"Dans le texte et les formes trouées, les dégradés restent des paliers de couleur.",
+"Images, ombres, transparence",
+"Conserver l’aspect",
+"Omettre, tracés seulement",
+"Résolution des images",
+"Les ombres et les parties transparentes deviennent des images qui contiennent déjà le fond. Tout le reste reste un tracé.",
+"une image",
+"{0} images",
+"une image à {0} dpi",
+"{0} images à {1} dpi"
 ];

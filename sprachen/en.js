@@ -3409,5 +3409,14 @@
 "Gradients",
 "As real gradients, editable",
 "As colour steps, exact look",
-"In text and in shapes with holes, gradients stay colour steps."
+"In text and in shapes with holes, gradients stay colour steps.",
+"Images, shadows, transparency",
+"Keep the look",
+"Leave out, paths only",
+"Image resolution",
+"Shadows and transparent parts become images that already include the background. Everything else stays a path.",
+"one image",
+"{0} images",
+"one image at {0} dpi",
+"{0} images at {1} dpi"
 ];

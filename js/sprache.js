@@ -36,7 +36,7 @@ function spCore(s, dep) {
 function spRest(s, dep) {
   let m; if ((m = /^([\d.,’'\u00a0\s×–−+-]+)(\s+)([\s\S]+)$/.exec(s))) { const q = spCore(m[3], dep + 1); if (q !== null) return m[1] + m[2] + q; }
   if ((m = /^([,.;:·(+„“>#*]\s*)([\s\S]+)$/.exec(s))) { const q = spCore(m[2], dep + 1); if (q !== null) return m[1] + q; }
-  if ((m = SPSUF.exec(s))) { const q = spCore(m[1], dep + 1); if (q !== null) return q + m[2]; }
+  if (!/ · \S/.test(s) && (m = SPSUF.exec(s))) { const q = spCore(m[1], dep + 1); if (q !== null) return q + m[2]; }
   /* mehrere Sätze: möglichst lange Folgen suchen, die als Ganzes in der Liste stehen */
   const Z = s.split(/(?<=[.!?…“])\s+/); if (Z.length > 1 && Z.length < 60) {
     const O = []; let hit = 0; for (let i = 0; i < Z.length;) { let j = Z.length, q; for (; j > i; j--) { const w = Z.slice(i, j).join(' '); if (j - i === Z.length) continue; q = SPM.get(w); if (q === undefined) { const v = SPM.get(w.replace(/[.:]$/, '')); if (v !== undefined) q = v + (/[.:]$/.test(w) ? w.slice(-1) : ''); else { const u = SPM.get(w + '.'); if (u !== undefined) q = u.replace(/\.$/, ''); } } if (q !== undefined) break; } if (q === undefined) { j = i + 1; q = spCore(Z[i], dep + 1); if (q === null) { q = Z[i]; } else hit++; } else hit++; O.push(q); i = j; } if (hit) return O.join(' ');

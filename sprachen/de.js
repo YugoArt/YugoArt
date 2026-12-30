@@ -3409,5 +3409,14 @@
 "Verläufe",
 "Als echte Verläufe, bearbeitbar",
 "Als Farbstufen, genaues Aussehen",
-"In Text und in Formen mit Loch bleiben Verläufe Farbstufen."
+"In Text und in Formen mit Loch bleiben Verläufe Farbstufen.",
+"Bilder, Schatten, Durchsichtiges",
+"Aussehen erhalten",
+"Weglassen, nur Pfade",
+"Auflösung der Bilder",
+"Schatten und Durchsichtiges werden zu Bildern, in denen der Untergrund schon enthalten ist. Alles andere bleibt ein Pfad.",
+"ein Bild",
+"{0} Bilder",
+"ein Bild mit {0} dpi",
+"{0} Bilder mit {1} dpi"
 ];

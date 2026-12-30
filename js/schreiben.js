@@ -4,11 +4,11 @@
 
 /* ---------- Zeichnung zerlegen ---------- */
 /* Liste aus {t: 'path', ops, eo, fill, shade, stroke}, {t: 'group', items}, {t: 'clip', ops, eo, items}, {t: 'img'} */
-function listDev(note, patterns) {
+function listDev(note, patterns, pics) {
   let m = [1, 0, 0, 1, 0, 0], cur = [], ga = 1; const root = cur, st = [], tf = (ops, M = m) => ops.map(o => { const r = [o[0]]; for (let i = 1; i < o.length; i += 2) { const q = ap(M, o[i], o[i + 1]); r.push(q.x, q.y); } return r; }), key = o => o.map(q => q[0] + q.slice(1).map(v => v.toFixed(2))).join();
   /* Füllung und Kontur mit gleicher Form gehören zu einem Objekt */
   const put = p => { p.key = key(p.ops); const l = cur[cur.length - 1]; if (p.stroke && l?.t === 'path' && !l.stroke && l.key === p.key) { l.stroke = p.stroke; l.sa = p.sa; return; } cur.push(p); };
-  const replay = (items, M) => items.map(i => { const r = { ...i }; if (i.ops) r.ops = tf(i.ops, M); if (i.items) r.items = replay(i.items, M); else { r.fa = i.fa * ga; r.sa = i.sa * ga; } if (i.stroke) r.stroke = { ...i.stroke, width: i.stroke.width * mScale(M), dash: i.stroke.dash.map(v => v * mScale(M)) }; if (i.shade) r.shade = { ...i.shade, m: mul(M, i.shade.m) }; return r; });
+  const replay = (items, M) => items.map(i => { const r = { ...i }; if (i.ops) r.ops = tf(i.ops, M); if (i.items) r.items = replay(i.items, M); else { r.fa = i.fa * ga; r.sa = i.sa * ga; } if (i.stroke) r.stroke = { ...i.stroke, width: i.stroke.width * mScale(M), dash: i.stroke.dash.map(v => v * mScale(M)) }; if (i.shade) r.shade = { ...i.shade, m: mul(M, i.shade.m) }; if (i.t === 'img') r.m = mul(M, i.m); return r; });
   return {
     root, plain: !patterns,
     save() { st.push([m, cur]); }, restore() { [m, cur] = st.pop(); }, concat(k) { m = mul(m, k); },
@@ -18,14 +18,16 @@ function listDev(note, patterns) {
     shade(ops, eo, c, stops) { put({ t: 'path', ops: tf(ops), eo, fill: stops[0][1], fa: ga, shade: { c, stops, m, box: opsBox(ops) } }); },
     async group(a, fn) { note.alpha++; const k = ga; ga *= a; await fn(); ga = k; },
     async tile(z, fn) { const k = [m, cur]; m = [1, 0, 0, 1, 0, 0]; cur = []; await fn(); const t = cur; [m, cur] = k; return t; }, useTile(t, x, y) { cur.push(...replay(t, mul(m, mT(x, y)))); },
-    async image() { note.images++; }, open() { const g = { t: 'group', items: [] }; st.push([m, cur]); cur.push(g); cur = g.items; }, close() { [m, cur] = st.pop(); }
+    async image(href, x, y, w, h) { if (pics) cur.push({ t: 'img', href, x, y, w, h, m, fa: ga }); else note.images++; }, mark(it) { cur.push({ t: 'adj', it }); }, open() { const g = { t: 'group', items: [] }; st.push([m, cur]); cur.push(g); cur = g.items; }, close() { [m, cur] = st.pop(); }
   };
 }
 async function artLayers(A, o, note, patterns) {
-  const parts = await flatParts(A, { ...o, nofx: note }, () => false), by = new Map(); parts.forEach((p, i) => { const k = parts.ly[i] || ''; (by.get(k) || by.set(k, []).get(k)).push(p); }); const out = [];
+  /* pics: Bilder, Schatten und Durchsichtiges mitnehmen (js/aibild.js), sonst fallen sie weg */
+  const pics = !!o.pics, skip = it => pics && it?.adjl && aiAdj(it, A), parts = await flatParts(A, pics ? { ...o, cs: undefined, bg: null, sh: 1, skip } : { ...o, nofx: note }, pics ? null : () => false), by = new Map(); parts.forEach((p, i) => { const k = parts.ly[i] || '', G = by.get(k) || by.set(k, [[]]).get(k); if (skip(parts.it[i])) G.push(parts.it[i], []); else G[G.length - 1].push(p); }); const out = [];
   for (const [id, L] of by) {
-    const d = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">${L.join('\n')}</svg>`, 'image/svg+xml'); if (d.querySelector('parsererror')) throw new Error('Die Zeichnung konnte nicht umgewandelt werden');
-    const dev = listDev(note, patterns), l = doc.layers.find(q => q.id === id); await drawSvg(d.documentElement, dev); const tidy = K => K.flatMap(i => { if (i.items) i.items = tidy(i.items); return i.t === 'group' ? i.items.length > 1 ? [i] : i.items : i.t === 'clip' && !i.items.length ? [] : [i]; }), items = tidy(dev.root); if (items.length) out.push({ id, pos: doc.layers.indexOf(l), name: l?.name || 'Musterseite', color: l?.color || '#4f80ff', items });
+    const dev = listDev(note, patterns, pics), l = doc.layers.find(q => q.id === id);
+    for (const G of L) { if (!Array.isArray(G)) { dev.mark(G); continue; } const d = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">${G.join('\n').replaceAll(' data-r data-b=', ' data-r="" data-b=')}</svg>`, 'image/svg+xml'); if (d.querySelector('parsererror')) throw new Error('Die Zeichnung konnte nicht umgewandelt werden'); await drawSvg(d.documentElement, dev); }
+     const tidy = K => K.flatMap(i => { if (i.items) i.items = tidy(i.items); return i.t === 'group' ? i.items.length > 1 ? [i] : i.items : i.t === 'clip' && !i.items.length ? [] : [i]; }), items = tidy(dev.root); if (items.length) out.push({ id, pos: doc.layers.indexOf(l), name: l?.name || 'Musterseite', color: l?.color || '#4f80ff', items });
   } return out;
 }
 const opSubs = ops => { const out = []; let s = null; for (const o of ops) { if (o[0] === 'M') out.push(s = { closed: false, ops: [o] }); else if (o[0] === 'Z') { if (s) s.closed = true; } else { if (s.closed) out.push(s = { closed: false, ops: [['M', ...s.ops[0].slice(1)]] }); s.ops.push(o); } } return out.filter(q => q.ops.length > 1); };
@@ -33,7 +35,7 @@ const opSubs = ops => { const out = []; let s = null; for (const o of ops) { if 
 /* ---------- Illustrator 8 ---------- */
 const isInky = () => !!(doc.icc || Object.keys(doc.cmyk || {}).length || Object.keys(doc.spots || {}).length);
 async function aiClassic(A, o) {
-  const note = { alpha: 0, images: 0 }, L = await artLayers(A, o, note, true), out = [], w = s => out.push(s), W = n4(A.w), H = n4(A.h), n = v => (Math.round(v * 1e4) / 1e4 || 0).toFixed(4).replace(/\.?0+$/, ''), X = x => n(x - A.x), Y = y => n(A.y + A.h - y);
+  const note = { alpha: 0, images: 0, pics: 0 }, pics = o.fmt === 'ai' && o.afx !== 'weg', dpi = o.adpi || 300, L0 = await artLayers(A, { ...o, pics, dpi: pics ? dpi : o.dpi }, note, true), L = pics ? await aiBake(L0, A, dpi, note) : L0, out = [], w = s => out.push(s), W = n4(A.w), H = n4(A.h), n = v => (Math.round(v * 1e4) / 1e4 || 0).toFixed(4).replace(/\.?0+$/, ''), X = x => n(x - A.x), Y = y => n(A.y + A.h - y);
   const str = s => '(' + [...s].map(c => { const k = c.charCodeAt(0); return '()\\'.includes(c) ? '\\' + c : k > 31 && k < 127 ? c : k > 159 && k < 256 ? '\\' + k.toString(8) : '_'; }).join('') + ')', used = new Set(), rgb = o.fmt === 'ai' && o.acs ? o.acs === 'rgb' : !isInky(), Q = !rgb && !doc.icc && o.fmt === 'ai' ? await loadProfile('i3') : null, /* ohne Farbprofil im Dokument rechnet ISO Coated v2 um, sonst verfärbt sich alles */ sep = c => { const h = hex2rgb(c); return !Q || spotOf(c.toLowerCase()) || doc.cmyk?.[c.toLowerCase()] ? cmykOf(c) : Math.max(...h) - Math.min(...h) < 4 ? [0, 0, 0, greyK(Q, h[1])] : Q.toCmyk(h); }, ink = c => sep(c).map(v => n(clamp(v, 0, 100) / 100)).join(' '), rink = c => `${ink(c)} ${hex2rgb(c).map(v => n(v / 255)).join(' ')}`, paint = (c, up) => { if (rgb && !spotOf(c.toLowerCase())) return `${rink(c)} ${up ? 'XA' : 'Xa'}`; const q = inkOf(c), k = Object.keys(q.s); if (k.length !== 1 || q.c.some(v => v)) return `${ink(c)} ${up ? 'K' : 'k'}`; used.add(k[0]); return `${(inkDef(k[0])?.c || [0, 0, 0, 100]).map(v => n(v / 100)).join(' ')} ${str(k[0])} ${n(1 - q.s[k[0]])} ${up ? 'X' : 'x'}`; };
   /* Geschlossene Pfade müssen den Startpunkt am Ende wiederholen. Sonst macht Illustrator aus dem letzten Punkt einen Kurvengriff und rundet die Ecke weg. */
   const line = s => { let q = s.ops, end = q[q.length - 1].slice(-2); const a = q[0].slice(1); if (s.closed && Math.hypot(end[0] - a[0], end[1] - a[1]) > 1e-3) { q = [...q, ['L', ...a]]; end = a; } w(`${X(a[0])} ${Y(a[1])} m`); q.slice(1).forEach((k, i) => { const nx = q[i + 2] || s.closed && Math.hypot(end[0] - a[0], end[1] - a[1]) < .01 && q[1], e = k.slice(-2); let sm = false; if (nx && nx[0] === 'C' && k[0] === 'C') { const u = [e[0] - k[3], e[1] - k[4]], v = [nx[1] - e[0], nx[2] - e[1]], p = Math.hypot(...u) * Math.hypot(...v); sm = p > 1e-6 && Math.abs(u[0] * v[1] - u[1] * v[0]) < .01 * p && u[0] * v[0] + u[1] * v[1] > 0; } let r = ''; for (let j = 1; j < k.length; j += 2) r += `${X(k[j])} ${Y(k[j + 1])} `; w(r + (k[0] === 'L' ? 'L' : sm ? 'c' : 'C')); }); };
@@ -62,7 +64,16 @@ async function aiClassic(A, o) {
       for (let i = 0; i < N; i++) { const e = i === N - 1 ? 1e9 : (i + 1) / N; if (e <= t0) continue; const a = first ? t0 : i / N; if (a >= t1) break; first = false; put(poly([pt(a, s0), pt(t1, s0), pt(t1, s1), pt(a, s1)]), col(i)); }
     });
   };
+  /* Deckendes Bild nach der Formatbeschreibung (Operator XI): erst die Breite, dann die Höhe. Ohne N danach stimmt der nächste Pfad nicht. */
+  const HX = Array.from({ length: 256 }, (_, i) => i.toString(16).padStart(2, '0').toUpperCase()), P3 = rgb ? null : Q || prof();
+  const pic = p => {
+    const { width: W, height: H } = p.c, d = p.c.getContext('2d').getImageData(0, 0, W, H).data, N = W * H, n = rgb ? 3 : 4, u = new Uint8Array(N * n), z = [], G = P3 && grid3(P3);
+    for (let i = 0, a = 0, b = 0; i < N; i++, a += 4, b += n) { const r = d[a], g = d[a + 1], l = d[a + 2]; if (rgb) { u[b] = r; u[b + 1] = g; u[b + 2] = l; } else if (Math.max(r, g, l) - Math.min(r, g, l) < 4) u[b + 3] = Math.round((P3 ? greyK(P3, g) : 100 - g / 2.55) * 2.55); else if (G) { simplex(G, 33, 3, 4, [r / 255, g / 255, l / 255], z); for (let k = 0; k < 4; k++) u[b + k] = z[k] + .5; } else { const q = cmykOf(rgb2hex([r, g, l])); for (let k = 0; k < 4; k++) u[b + k] = Math.round(q[k] * 2.55); } }
+    const R = []; for (let i = 0; i < u.length; i += 36) { let s = '%'; for (let j = i, e = Math.min(u.length, i + 36); j < e; j++) s += HX[u[j]]; R.push(s); }
+    w(`%AI5_File:\n%AI5_BeginRaster\n[ ${num6(1 / p.kx)} 0 0 ${num6(1 / p.ky)} ${X(p.x)} ${Y(p.y)} ] 0 0 ${W} ${H} ${W} ${H} 8 ${n} 0 0 0 0 XI`); w(R.join('\n')); w('%AI5_EndRaster\nN');
+  }, num6 = v => v.toFixed(6).replace(/\.?0+$/, '');
   const draw = K => { for (const p of K) {
+    if (p.t === 'pic') { if (p.ops) clip(p.ops, p.eo, () => pic(p)); else pic(p); continue; }
     if (p.t === 'group') { w('u'); draw(p.items); w('U'); continue; } if (p.t === 'clip') { clip(p.ops, p.eo, () => draw(p.items)); continue; } if (p.t !== 'path') continue; let f = p.fill && !p.shade; const s = p.stroke, g = p.shade && o.agr === 'echt' && native(p); if (p.shade && !g) bands(p); if (g) { w('0 O'); shape(p.ops, p.eo, () => `${g}\nf\n0 BB`); } if (!f && !s) continue;
     if (f) w(`0 O\n${paint(p.fill)}`); if (s) w(`0 R\n${paint(s.color, 1)}\n${n(Math.max(.01, s.width))} w ${s.cap} J ${s.join} j ${n(Math.max(1, s.miter))} M [${s.dash.map(n).join(' ')}]0 d`); shape(p.ops, p.eo, q => { const c = f && s ? 'b' : f ? 'f' : 's'; return q.closed ? c : c.toUpperCase(); });
   } };
@@ -105,6 +116,6 @@ async function dxfFile(A, o) {
 /* ---------- gemeinsamer Einstieg ---------- */
 async function cadExport(A, o) {
   const q = { ...o, bg: null, only: o.only, agr: o.fmt === 'ai' ? o.agr : '' }, viele = (k, a, b) => k === 1 ? a : `${k} ${b}`; if (o.fmt === 'dxf') { const r = await dxfFile(A, q), n = r.note; return { blob: r.blob, info: [viele(r.count, 'eine Kontur', 'Konturen'), 'Millimeter'].join(' · '), warn: [n.images && `${viele(n.images, 'Ein Bild fehlt', 'Bilder fehlen')}, DXF kennt nur Linien.`, n.fx && 'Schatten und andere Effekte fallen weg.', n.clips && 'Masken schneiden in DXF nichts ab, die Pfade darin sind vollständig.'].filter(Boolean).join(' ') }; }
-  if (o.av === '8') { const r = await aiClassic(A, q), n = r.note; return { blob: r.blob, info: 'Illustrator 8 · ' + (r.rgb ? 'RGB' : 'CMYK'), warn: [n.images && `${viele(n.images, 'Ein Bild fehlt', 'Bilder fehlen')} in dieser Fassung.`, n.fx && 'Schatten und andere Effekte fallen weg.', n.alpha && 'Durchsichtige Objekte erscheinen deckend.'].filter(Boolean).map((t, i, L) => i === L.length - 1 ? t + ' Mit der anderen Fassung bleibt alles erhalten.' : t).join(' ') }; }
+  if (o.av === '8') { const r = await aiClassic(A, q), n = r.note; return { blob: r.blob, info: ['Illustrator 8', r.rgb ? 'RGB' : 'CMYK', n.pics && viele(n.pics, 'ein Bild', 'Bilder') + (n.dpi < (o.adpi || 300) * .95 ? ` mit ${n.dpi} dpi` : '')].filter(Boolean).join(' · '), warn: [n.images && `${viele(n.images, 'Ein Bild fehlt', 'Bilder fehlen')} in dieser Fassung.`, n.fx && 'Schatten und andere Effekte fallen weg.', n.alpha && !(o.fmt === 'ai' && o.afx !== 'weg') && 'Durchsichtige Objekte erscheinen deckend.'].filter(Boolean).map((t, i, L) => i === L.length - 1 ? t + ' Mit der anderen Fassung bleibt alles erhalten.' : t).join(' ') }; }
   return { blob: (await printDoc([A], { fmt: 'pdf', cs: o.acs, dpi: o.dpi, bg: o.transparent ? null : o.bg || '#ffffff', only: o.only }))[0], info: o.acs === 'cmyk' ? 'CMYK' : 'RGB' };
 }

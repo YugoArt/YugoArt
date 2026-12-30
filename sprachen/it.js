@@ -3409,5 +3409,14 @@
 "Sfumature",
 "Come vere sfumature, modificabili",
 "A gradini di colore, aspetto esatto",
-"Nel testo e nelle forme con fori le sfumature restano gradini di colore."
+"Nel testo e nelle forme con fori le sfumature restano gradini di colore.",
+"Immagini, ombre, trasparenze",
+"Mantieni l’aspetto",
+"Ometti, solo tracciati",
+"Risoluzione delle immagini",
+"Le ombre e le parti trasparenti diventano immagini che contengono già lo sfondo. Tutto il resto rimane un tracciato.",
+"un’immagine",
+"{0} immagini",
+"un’immagine a {0} dpi",
+"{0} immagini a {1} dpi"
 ];

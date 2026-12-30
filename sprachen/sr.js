@@ -3409,5 +3409,14 @@
 "Prelivi",
 "Kao pravi prelivi, mogu se uređivati",
 "Kao stepenice boja, tačan izgled",
-"U tekstu i u oblicima s rupom prelivi ostaju stepenice boja."
+"U tekstu i u oblicima s rupom prelivi ostaju stepenice boja.",
+"Slike, sjenke, providnost",
+"Sačuvaj izgled",
+"Izostavi, samo putanje",
+"Rezolucija slika",
+"Sjenke i providni dijelovi postaju slike koje već sadrže podlogu. Sve ostalo ostaje putanja.",
+"jedna slika",
+"Slika: {0}",
+"jedna slika, {0} dpi",
+"Slika: {0}, {1} dpi"
 ];
