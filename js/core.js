@@ -290,6 +290,7 @@ function bounds(it) {
 const boundsAll = its => its.reduce((b, i) => uni(b, bounds(i)), null);
 /* Transformation einrechnen */
 function xf(it, m, sc) {
+  if (it.ub) xf(it.ub.it, m, sc);
   if (it.plg) it.plg.src.forEach(c => xf(c, m, sc));
   if (it.mask && it.mask.lk !== false) { it.mask.m = mul(m, it.mask.m); if (it.mask.fth) it.mask.fth *= mScale(m); }
   for (const a of it.attrs || []) { if (a.t === 'mesh') xfMesh(a, m); if (a.wp && m[0] * m[3] < m[1] * m[2]) a.wp.forEach(w => [w.l, w.r] = [w.r, w.l]); }
@@ -308,13 +309,13 @@ const symItems = it => { const s = sym(it.sym); return s ? s.items.filter(c => !
 /* In freien Pfad umwandeln */
 function bake(it) {
   if (it.type === 'path' || !isLeaf(it) || it.type === 'image') return it;
-  const subs = clone(geo(it)), keep = { id: it.id, type: 'path', name: it.name, subs, attrs: it.attrs, fx: it.fx, op: it.op, bm: it.bm }; if (it.mask) keep.mask = it.mask; if (it.type === 'text') keep.fr = 'nonzero'; if (it.wo !== undefined) keep.wo = it.wo;
+  const subs = clone(geo(it)), keep = { id: it.id, type: 'path', name: it.name, subs, attrs: it.attrs, fx: it.fx, op: it.op, bm: it.bm }; if (it.mask) keep.mask = it.mask; if (it.an) keep.an = it.an; if (it.type === 'text') keep.fr = 'nonzero'; if (it.wo !== undefined) keep.wo = it.wo;
   for (const k of Object.keys(it)) delete it[k]; return Object.assign(it, keep);
 }
 const leaves = it => it.type === 'group' ? [...(it.clip ? [it.clip] : []), ...it.items.flatMap(leaves)] : [it];
 /* Gruppe/Symbol/Überblendung in einfache Objekte auflösen, damit Verzerrungen greifen */
 function solidify(it) {
-  if (it.type === 'sym' || it.type === 'blend' || it.type === 'live') { const items = it.type === 'sym' ? symItems(it) : it.type === 'live' ? liveItems(it) : expandBlend(it); const g = { id: it.id, type: 'group', items: dupAll(items), attrs: [], fx: it.fx || [], op: it.op, bm: it.bm }; if (it.mask) g.mask = it.mask; for (const k of Object.keys(it)) delete it[k]; Object.assign(it, g); }
+  if (it.type === 'sym' || it.type === 'blend' || it.type === 'live') { const items = it.type === 'sym' ? symItems(it) : it.type === 'live' ? liveItems(it) : expandBlend(it); const g = { id: it.id, type: 'group', items: dupAll(items), attrs: [], fx: it.fx || [], op: it.op, bm: it.bm }; if (it.mask) g.mask = it.mask; if (it.an) g.an = it.an; for (const k of Object.keys(it)) delete it[k]; Object.assign(it, g); }
   if (it.type === 'group') { it.items.forEach(solidify); if (it.clip) solidify(it.clip); } else it.type === 'text' ? outline(it) : bake(it); return it;
 }
 function warpItem(it, f, k) { solidify(it); for (const l of leaves(it)) if (l.type === 'path') warpPath(l, f, k); return it; }

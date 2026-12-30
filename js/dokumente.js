@@ -8,10 +8,10 @@ const mkTab = (d, js = JSON.stringify(d)) => ({ id: uid(), doc: d, last: js, sav
 function stash() { if (TAB) Object.assign(TAB, { doc, last, past, future, view: sz.ok ? { ...view } : TAB.view, layer: ui.layer, page: ui.page, sel: [...ui.sel], psel: [...ui.psel], cm: [...CMEM], symEdit: ui.symEdit || null }); }
 /* Angefangenes abschließen, bevor das Dokument den Platz räumt */
 function settle() { endText(); T[ui.tool].leave?.(); if (D) { D = null; active = null; revert(); } }
-function showDoc(t) { wetDry(); if (bmCv) bmHide();
+function showDoc(t) { anStop(true); wetDry(); if (bmCv) bmHide();
   if (TAB === t) return; if (TAB) { settle(); stash(); }
   TAB = t; ({ doc, last, past, future } = t); ui.layer = clamp(t.layer, 0, doc.layers.length - 1); ui.page = clamp(t.page, 0, doc.pages.length - 1); ui.sel = t.sel.filter(id => find(id)); ui.psel.clear(); t.psel.forEach(k => ui.psel.add(k)); ui.symEdit = t.symEdit; ui.attr = ui.stop = 0; MIXC.clear(); SPX.clear(); SMIX.clear(); CMEM.clear(); for (const [h, c] of t.cm) CMEM.set(h, c); if (doc.icc && !prof()) loadProfile(doc.icc).then(() => { MIXC.clear(); if (TAB === t) refresh(); }, fail);
-  T.pen.d = null; snapCache = null; guidesLive = []; nodes.clear(); gLay.innerHTML = ''; restoreFonts(); if (t.view) Object.assign(view, t.view); else if (sz.ok) fit(page()); refresh(); lsSoon(); $('#dtabs .on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); autosave(50);
+  T.pen.d = null; snapCache = null; guidesLive = []; nodes.clear(); gLay.innerHTML = ''; ANM.key = null; ANM.cam = false; ANM.snd = null; anRebase(); if (doc.anim && anAny()) ANM.open = true; restoreFonts(); if (t.view) Object.assign(view, t.view); else if (sz.ok) fit(page()); refresh(); lsSoon(); $('#dtabs .on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); autosave(50);
 }
 /* Öffnet ein Dokument in einem neuen Reiter. Die unberührte Startzeichnung macht dabei Platz. */
 function loadDoc(j) {

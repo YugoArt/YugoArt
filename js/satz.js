@@ -66,8 +66,8 @@ function layoutText(it, frames = null) {
   /* Zeichen */
   const G = [], txt = it.text; { let si = 0; for (let i = 0; i < txt.length;) { while (styles[si + 1] && i >= styles[si].b) si++; const s = styles[si].s, c = String.fromCodePoint(txt.codePointAt(i)); for (const ch of s.caps ? c.toUpperCase() : c) { const vis = ch !== '\n' && ch !== '\t' && ch !== '\u00ad', g = vis ? s.f.charToGlyph(ch) : null; G.push({ i, ch, s, g, adv: g ? g.advanceWidth * s.k * s.x : 0 }); } i += c.length; } }
   const kn = (a, b) => a.g && b?.g && a.s === b.s ? kern(a.s.f, a.g, b.g) * a.s.k * a.s.x : 0, stAt = i => (styles.find(q => i < q.b) || styles[styles.length - 1]).s;
-  const res = F.map(nil), at = (fr, color) => { let p = res[fr].parts.find(q => q.color === color); if (!p) res[fr].parts.push(p = { color, subs: [] }); return p.subs; };
-  const draw = (fr, g, m) => { const k = g.s.size / 1000; at(fr, g.s.color).push(...tfSubs(mul(m, [k * g.s.x, 0, 0, k, 0, 0]), glyphSubs(g.s.f, g.g))); };
+  const res = F.map(nil), at = (fr, color) => { let p = res[fr].parts.find(q => q.color === color); if (!p) res[fr].parts.push(p = { color, subs: [], gs: [] }); return p; };
+  const draw = (fr, g, m) => { const k = g.s.size / 1000; const p = at(fr, g.s.color), S0 = tfSubs(mul(m, [k * g.s.x, 0, 0, k, 0, 0]), glyphSubs(g.s.f, g.g)); p.subs.push(...S0); p.gs.push([g.i ?? 1e6, S0.length]); };
   if (it.path) {
     const T = lut(it.path), L = G.filter(g => g.g || g.ch === '\n' || g.ch === '\t').map(g => g.g ? g : { ...g, g: g.s.f.charToGlyph(' '), adv: g.s.f.charToGlyph(' ').advanceWidth * g.s.k * g.s.x }); let W = 0; const X = L.map((g, i) => { const x = W; W += g.adv + kn(g, L[i + 1]) + g.s.tr; return x; }); if (L.length) W -= L[L.length - 1].s.tr;
     let st = (it.off || 0) / 100 * T.len; if (it.align === 'c') st += (T.len - W) / 2; if (it.align === 'r') st += T.len - W;
@@ -100,9 +100,9 @@ function layoutText(it, frames = null) {
     let hx = 0; if (o.hy) { hx = x; x += hyW(G[e - 1].s); } let ex = 0, dx = 0; const al = P.align; if (al === 'c') dx = (W - x) / 2; else if (al === 'r') dx = W - x; else if (al === 'j' && !o.last && W) { let n = 0; for (let j = tab0; j < e; j++) if (G[j].ch === ' ') n++; if (n && W > x) ex = (W - x) / n; }
     const L = { y, x: x0 + dx, w: x, W, x0, fr: c.fr, a: p < G.length ? G[p].i : txt.length, gl: [], str: '', last: o.last, just: ex > 0 }, R = []; let add = 0;
     for (let j = p; j < e; j++) { const g = G[j], gx = L.x + X[j - p] + add; if (g.g && g.ch !== ' ') draw(c.fr, g, mT(gx, y - g.s.shift)); const nx = j + 1 < e ? L.x + X[j + 1 - p] + add + (g.ch === ' ' && j >= tab0 ? ex : 0) : L.x + X[j - p] + g.adv + add; L.gl.push({ i: g.i, x: gx, r: nx, s: g.s, ch: g.ch }); if (g.ch === ' ' && j >= tab0) add += ex; if (g.ch !== '\u00ad') L.str += g.ch; if (g.s.ul || g.s.so) { const l = R[R.length - 1]; if (l && l.s === g.s && Math.abs(l.r - gx) < .01) l.r = nx; else R.push({ s: g.s, x: gx, r: nx }); } }
-    if (o.hy) { const s = G[e - 1].s, h = { s, g: s.f.charToGlyph('-') }; draw(c.fr, h, mT(L.x + hx + add, y - s.shift)); L.str += '-'; L.hyx = L.x + hx + add; }
+    if (o.hy) { const s = G[e - 1].s, h = { s, i: G[e - 1].i, g: s.f.charToGlyph('-') }; draw(c.fr, h, mT(L.x + hx + add, y - s.shift)); L.str += '-'; L.hyx = L.x + hx + add; }
     for (const [u, v, ch, s] of lead) { const g = s.f.charToGlyph(ch), w = g.advanceWidth * s.k * s.x * (ch === '.' ? 1.6 : 1); if (w > 0) for (let q = Math.ceil((L.x + u + w * .4) / w) * w; q + w <= L.x + v; q += w) draw(c.fr, { s, g }, mT(q, y - s.shift)); }
-    for (const { s, x: u, r: v } of R) for (const [on, d] of [[s.ul, .11], [s.so, -.27]]) if (on) at(c.fr, s.color).push({ closed: true, pts: [P0(u, y - s.shift + s.size * d), P0(v, y - s.shift + s.size * d), P0(v, y - s.shift + s.size * (d + .055)), P0(u, y - s.shift + s.size * (d + .055))] });
+    for (const { s, x: u, r: v } of R) for (const [on, d] of [[s.ul, .11], [s.so, -.27]]) if (on) { const p = at(c.fr, s.color); p.gs.push([1e6, 1]); p.subs.push({ closed: true, pts: [P0(u, y - s.shift + s.size * d), P0(v, y - s.shift + s.size * d), P0(v, y - s.shift + s.size * (d + .055)), P0(u, y - s.shift + s.size * (d + .055))] }); }
     L.b = end < G.length ? G[end].i : txt.length; if (L.gl.length < end - p) L.tail = end; return L;
   }
   const P0 = (x, y) => P(x, y); let ci = 0, C = B[0], y = null, over = false, p = 0, pi = 0; const lines = [];

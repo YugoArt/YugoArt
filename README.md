@@ -14,6 +14,9 @@ YugoArt ist ein kostenloses Zeichenprogramm für Vektoren, Bilder und 3D. Es lä
 
 - Zeichnen mit Zeichenstift, Formen, Pinseln und Text, mit Ebenen, Seiten, Symbolen, Überblendungen, Verläufen und Live-Effekten
 - Fotos bearbeiten, retuschieren und freistellen, malen, 3D-Körper formen
+- Animieren (Menü „Animation“ oder F9): Zeitleiste mit Schlüsselbildern, sanfte Übergänge für Form, Farbe, Verläufe und Effekte, Kamerafahrten, viele fertige Bewegungen für Buchstaben und alle anderen Objekte
+- Ton zur Animation: zuschneiden, ein- und ausblenden, Lautstärkekurve, Klangeffekte
+- Animation speichern als MP4, WebM, GIF, SVG, Lottie (.json), Einzelbilder und für 3D-Körper als GLB
 - Öffnen: FreeHand (3 bis MX), Illustrator, Photoshop, CorelDRAW, DXF, PDF
 - Photoshop-Dateien mit Mischmodi wie „Linear abwedeln“ und Ebeneneffekten (Relief, Schein, Schatten, Glanz). Änderst du den Text in einem Smart-Objekt, werden die Effekte neu gerechnet
 - Ladebalken mit aktuellem Schritt beim Öffnen großer Dateien
@@ -39,6 +42,7 @@ Fertige Pinsel, Effekte, Filter und zwei KI-Anbindungen (Versuchsfassungen) gibt
 - `lib/`, `fonts/`: eingebaute Teile anderer Urheber
 - `build.py`: baut `YugoArt.html` und `LIZENZEN.txt` (`python3 build.py`, braucht nur Python)
 - `quelle-libfreehand/`, `quelle-libcdr/`: geänderter Quelltext von libfreehand 0.1.2 und libcdr 0.1.7 (MPL 2.0) mit Liste der Änderungen und Bauanleitung. Das unveränderte librevenge 0.0.5 gibt es beim [Projekt libwpd](https://sourceforge.net/projects/libwpd/files/librevenge/).
+- `quelle-aac/`: Quelltext und Bauanleitung des Tonkodierers `lib/aac.js` (FFmpeg, LGPL 2.1, und @mediabunny/aac-encoder, MPL 2.0, beide unverändert)
 - `quelle-pdfjs/`, `quellen/`: Skripte, mit denen weitere Teile in `lib/` gebaut wurden
 
 ## Lizenz

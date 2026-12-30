@@ -82,7 +82,7 @@ function adjLayer(t) { const p = page(), it = mk('rect', { w: p.w, h: p.h, r: [0
 const belowOf = B => !B ? '' : B.col ? B.col.h + B.slice(B.col.n).join('') : B.join('');
 function adjCol(it, B) {
   if (it.hide) return; const n = B.length, own = B[n - 1], prev = B.col ? B.col.h + B.slice(B.col.n, n - 1).join('') : B.slice(0, n - 1).join(''), k = mkOn(it), op = it.op ?? 1, bm = it.bm && it.bm !== 'normal' ? BX[it.bm]?.alt || it.bm : '', fx = (it.fx || []).filter(f => !f.off); let h = prev + own;
-  if (!fx.length) h = prev; else if (!k && op >= .999 && !bm) h = own;
+  if (it.ub) h = prev + own; else if (!fx.length) h = prev; else if (!k && op >= .999 && !bm) h = own;
   else if (fx.every(f => XR[f.t] && !XG[f.t]) && (!k || !k.g && k.m[0] > 0 && k.m[3] > 0 && Math.abs(k.m[1]) + Math.abs(k.m[2]) < 1e-9)) {
     const b = bounds(it), i = nid(); let F = ''; fx.forEach((f, j) => { const x = XR[f.t](f, b); F += (j ? x.replaceAll('"SourceGraphic"', `"r${j}"`) : x) + `<feOffset dx="0" dy="0" result="r${j + 1}"/>`; }); const last = `r${fx.length}`, den = (k?.den ?? 100) / 100; let top = last;
     if (k) { F += `<feFlood flood-color="${k.bg || '#ffffff'}" result="mb"/><feImage href="${assets[k.a]}" x="${n3(k.m[4])}" y="${n3(k.m[5])}" width="${n3(k.w * k.m[0])}" height="${n3(k.h * k.m[3])}" preserveAspectRatio="none" result="mi"/><feMerge${k.fth ? '' : ' result="mm"'}><feMergeNode in="mb"/><feMergeNode in="mi"/></feMerge>${k.fth ? `<feGaussianBlur stdDeviation="${n3(k.fth / 2)}" result="mm"/>` : ''}<feColorMatrix in="mm" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ${LW.map(v => n3(v * den * op)).join(' ')} 0 ${n3((1 - den) * op)}" result="ma"/><feComposite in="${last}" in2="ma" operator="in" result="tp"/>`; top = 'tp'; }

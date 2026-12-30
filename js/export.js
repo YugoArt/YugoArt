@@ -80,7 +80,7 @@ function exportAreas(o) {
   return [{ ...o.page }];
 }
 const fname = s => (s || 'Zeichnung').replace(/[\\/:*?"<>|\x00-\x1f]+/g, '_').trim().slice(0, 80) || 'Zeichnung';
-const exportFonts = () => Promise.all(doc.layers.flatMap(l => [...walk(l.items)]).filter(r => r.it.type === 'text').map(r => loadFonts(r.it)));
+const exportFonts = () => Promise.all(doc.layers.flatMap(l => [...walk(l.items)]).flatMap(r => [r.it, ...(r.it.an?.k || []).flatMap(k => [...walk([k.s])].map(w => w.it))]).filter(i => i.type === 'text').map(i => loadFonts(i)));
 /* o: {fmt, what, dpi, q, transparent, bg, text, colors, dither, anim, delay, loop, sel, page} */
 /* Materialien: als Pfade, als Bild in der Auflösung der Ausgabe, oder (DXF) nur die Umrisse */
 let mtChain = Promise.resolve(); /* ein Export nach dem anderen, sonst verstellen sie sich gegenseitig mtMode */

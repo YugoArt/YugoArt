@@ -12,11 +12,11 @@ const usable = l => l.vis && !l.lock;
 
 /* ---------- Rückgängig, Sichern ---------- */
 let past = [], future = [], last = '', saveT;
-const ser = () => JSON.stringify(doc);
-function commit() { fixChains(); pruneCmyk(); const n = ser(); if (n === last) return refresh(); past.push(last); if (past.length > 150) past.shift(); last = n; future = []; refresh(); autosave(); lsSoon(); }
-function restoreDoc(s) { doc = JSON.parse(s); last = s; ui.layer = clamp(ui.layer, 0, doc.layers.length - 1); ui.page = clamp(ui.page, 0, doc.pages.length - 1); ui.sel = ui.sel.filter(id => find(id)); ui.psel.clear(); refresh(); autosave(); }
-const undo = () => { T[ui.tool].cancel?.(); if (past.length) { future.push(last); restoreDoc(past.pop()); } };
-const redo = () => { if (future.length) { past.push(last); restoreDoc(future.pop()); } };
+const ser = () => anReal(() => JSON.stringify(doc));
+function commit() { anCommit(); fixChains(); pruneCmyk(); const n = ser(); if (n === last) return refresh(); past.push(last); if (past.length > 150) past.shift(); last = n; future = []; refresh(); autosave(); lsSoon(); }
+function restoreDoc(s) { doc = JSON.parse(s); last = s; ui.layer = clamp(ui.layer, 0, doc.layers.length - 1); ui.page = clamp(ui.page, 0, doc.pages.length - 1); ui.sel = ui.sel.filter(id => find(id)); ui.psel.clear(); anRebase(); refresh(); autosave(); }
+const undo = () => { anStop(true); T[ui.tool].cancel?.(); if (past.length) { future.push(last); restoreDoc(past.pop()); } };
+const redo = () => { anStop(true); if (future.length) { past.push(last); restoreDoc(future.pop()); } };
 const revert = () => { doc = JSON.parse(last); };
 const packed = () => { const d = soPrune(JSON.parse(ser())), s = JSON.stringify(d); return { app: 'freihand', doc: d, assets: usedAssets(s) }; };
 
@@ -43,9 +43,9 @@ function draw() {
   doc.layers.forEach((l, li) => {
     let g = gLay.children[li]; if (!g) gLay.append(g = document.createElementNS('http://www.w3.org/2000/svg', 'g')); g.style.display = l.vis ? '' : 'none'; g.style.pointerEvents = l.lock ? 'none' : ''; g.classList.toggle('noprint', !l.print); g.style.setProperty('--lc', l.color);
     l.items.forEach((it, i) => {
-      seen.add(it.id); const js = JSON.stringify(it), key = js + fontEpoch + (bxHas(js) ? '%' + bxKey(it) : '') + (volatile.test(js) && !moving.test(js) ? '@' + symVer() : '') + ((!it.adjl && moving.test(js)) || fl && js.includes('"type":"text"') ? '#' + tick : ''); let n = nodes.get(it.id);
+      seen.add(it.id); const js = JSON.stringify(it), key = js + fontEpoch + (it.an && anOff(it) ? '~' : '') + (bxHas(js) ? '%' + bxKey(it) : '') + (volatile.test(js) && !moving.test(js) ? '@' + symVer() : '') + ((!it.adjl && moving.test(js)) || fl && js.includes('"type":"text"') ? '#' + tick : ''); let n = nodes.get(it.id);
       /* Einstellungsebenen nur neu zeichnen, wenn sich darunter etwas geändert hat */ if (it.adjl) { const u = l.vis ? belowOf(below) : ''; if (n && n.under !== u) n.key = null; adjU = u; }
-      if (!n || n.key !== key) { const h = renderItem(it, { below, paper: 1 }) || `<g data-id="${it.id}"></g>`; if (!n || n.html !== h) { tmp.innerHTML = h; const el = tmp.firstElementChild; n?.el.replaceWith(el); n = { el, html: h }; nodes.set(it.id, n); } n.key = key; if (it.adjl) n.under = adjU; }
+      if (!n || n.key !== key) { const h = renderItem(it, { below, paper: 1 }) || `<g data-id="${it.id}"></g>`; if (!n || n.html !== h) { tmp.innerHTML = h; let el = tmp.firstElementChild; if (ANM.play && n && anPatch(n.el, el)) el = n.el; else n?.el.replaceWith(el); n = { el, html: h }; nodes.set(it.id, n); } n.key = key; if (it.adjl) n.under = adjU; }
       if (useLens && l.vis) { below.push(n.html.replace(/ data-id="[^"]*"/g, '')); if (it.adjl) adjCol(it, below); } if (g.children[i] !== n.el) g.insertBefore(n.el, g.children[i] || null);
     });
     while (g.children.length > l.items.length) g.lastChild.remove();
@@ -69,7 +69,7 @@ function overlay() {
   if (t !== T.mock) for (const it of its) { const f = find(it.id), c = f.layer.color; let q = ''; for (const l of leaves(it)) { if (l.type === 'text') { const b = textLayout(l).box; q += OL.path(tfSubs(l.m, tfSubs(mT(b.x, b.y), rectSubs(b.w, b.h, [0, 0, 0, 0])))); if (l.path) q += OL.path(tfSubs(l.m, [l.path])); if (l.area) q += OL.path(tfSubs(l.m, l.area)); q += colLines(l); } else if (isLeaf(l)) q += OL.path(geo(l)); else q += OL.box(bounds(l), 'sp'); } h += `<g style="--lc:${c}">${q}</g>`; }
   if (t.points && its.length) for (const it of its) if (it.type === 'path') h += pointsOverlay(it);
   if (its.length && t.box) { const b = boundsAll(its); if (b) { h += OL.box(b); for (const k of handlesOf(b)) h += k.n === 'rot' ? `<line x1="${k.x}" y1="${k.y + 5}" x2="${k.x}" y2="${k.y + 20}" class="bx"/><circle cx="${k.x}" cy="${k.y}" r="5" class="hd"/>` : `<rect x="${k.x - 4}" y="${k.y - 4}" width="8" height="8" class="hd"/>`; } }
-  bmOverlay(); h += (t.overlay?.() || '') + calmOv() + lcOv() + tedOverlay(); ov.innerHTML = h; if (tedId) placeTed();
+  bmOverlay(); h += anOv() + (t.overlay?.() || '') + calmOv() + lcOv() + tedOverlay(); ov.innerHTML = h; if (tedId) placeTed();
 }
 function pointsOverlay(it) { let h = ''; it.subs.forEach((s, si) => s.pts.forEach((p, i) => { const k = `${it.id}:${si}:${i}`, on = ui.psel.has(k); const n = s.pts.length, near = on || ui.psel.has(`${it.id}:${si}:${(i + 1) % n}`) || ui.psel.has(`${it.id}:${si}:${(i + n - 1) % n}`); if (near) { if (p.ix || p.iy) { const q = { x: p.x + p.ix, y: p.y + p.iy }; h += OL.line(p, q) + OL.dot(q); } if (p.ox || p.oy) { const q = { x: p.x + p.ox, y: p.y + p.oy }; h += OL.line(p, q) + OL.dot(q); } } h += OL.pt(p, on); })); return h; }
 function perspGeo() { const p = page(), g = doc.persp, hy = p.y + p.h * g.hy, vl = { x: p.x + p.w * (g.n === 1 ? .5 : g.vl), y: hy }, vr = { x: p.x + p.w * (g.n === 1 ? .5 : g.vr), y: hy }, vc = { x: p.x + p.w / 2, y: hy }; return { p, hy, vl, vr, vc }; }

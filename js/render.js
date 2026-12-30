@@ -153,13 +153,23 @@ const brushGrow = a => { const s = sym(a.sym), b = s && boundsAll(s.items), k = 
 const strokeGrow = it => (it.attrs || []).reduce((m, a) => a.on && a.k === 'stroke' ? Math.max(m, a.t === 'brush' ? brushGrow(a) : a.width * (a.wp ? Math.max(1, ...a.wp.flatMap(w => [w.l, w.r])) : a.join === 'miter' ? 2 : .7) + (a.as || a.ae ? (a.width * 3.5 + 4) * (a.az || 100) / 100 : 0)) : m, 0);
 /* sichtbare Ausdehnung inkl. Kontur und Effekte */
 function visBounds(it) {
+  if (it.ub) { const { ub, ...a } = it; return uni(visBounds(a), visBounds({ ...ub.it, ub: undefined })); }
   let b; if (it.type === 'group') b = it.clip ? visBounds(it.clip) : it.items.reduce((r, c) => uni(r, visBounds(c)), null); else if (it.type === 'blend') b = expandBlend(it).reduce((r, c) => uni(r, visBounds(c)), null); else if (it.kind === 'trace') b = trBox(it); else if (it.type === 'sym' || it.type === 'live') b = (it.type === 'sym' ? symItems(it) : liveItems(it)).reduce((r, c) => uni(r, visBounds(c)), null); else { const L = vlists(it, geo(it)).flat(); b = subsBounds(L); if (b) b = grow(b, strokeGrow(it)); }
   if (!b) return null; for (const f of it.fx || []) if (!f.off) { if (VFX[f.t] && !isLeaf(it) && !['scribble', 'pf'].includes(f.t)) b = uni(b, subsBounds(applyVfx([tfSubs(mT(b.x, b.y), rectSubs(b.w, b.h, [0, 0, 0, 0]))], f, b).flat())); if (f.t === 'revolve') { const h = Math.abs(Math.sin(f.tilt * D2R)) * b.w, q = f.side === 'r' ? 0 : -b.w; b = { x: b.x + q - 1, y: b.y - h, w: b.w * 2 + 2, h: b.h + 2 * h }; } if (XG[f.t]) b = grow(b, XG[f.t](f, b)); if (f.t === 'shadow') b = uni(b, grow({ x: b.x + f.dx, y: b.y + f.dy, w: b.w, h: b.h }, f.blur * 1.6)); if (f.t === 'glow') b = grow(b, f.size + f.blur * 1.6); if (f.t === 'blur') b = grow(b, f.blur * 1.6); if (f.t === 'extrude') b = grow(b, Math.hypot(f.dx, f.dy) + Math.max(0, f.s / 100 - 1) * b.w); } return b;
 }
 /* ---------- Hauptfunktion ---------- */
+/* Überblenden zwischen zwei Fassungen: beide werden in einer eigenen Ebene addiert, Anteil 1 − u und u. So bleibt eine deckende Fläche unterwegs deckend. Bei verschiedenen Mischmodi liegen sie übereinander */
+function ubHtml(it, C, W) {
+  const { ub, ...a } = it, b = { ...ub.it, ub: undefined }; if (C.nofx || C.nz || C.text) return renderItem(a, C, W); const bm = a.bm || 'normal', gl = bm === (b.bm || 'normal') && !BX[bm], C2 = { ...C, noid: 1, sh: undefined }, L = [[a, 1 - ub.u], [b, ub.u]]; if (ub.v) L.reverse(); const id = C.noid ? '' : ` data-id="${it.id}"`;
+  if (!gl) return `<g${id}>${L.map(([q, w]) => renderItem({ ...q, an: undefined, op: (q.op ?? 1) * w }, C2, W)).join('')}</g>`;
+  /* Lottie: zwei deckende Füllungen derselben Form gehen als Vektoren, die neue legt sich über die alte */
+  const dicht = q => isLeaf(q) && q.type !== 'image' && !mkOn(q) && !(q.fx || []).some(f => !f.off) && (q.attrs || []).filter(s => s.on).length === 1 && q.attrs.some(s => s.on && s.k === 'fill' && (s.t === 'solid' ? s.alpha === 1 : ['linear', 'log', 'radial'].includes(s.t) && s.stops.every(p => p.a === 1)));
+  if (C.sh && bm === 'normal' && (it.op ?? 1) >= 1 && dicht(a) && dicht(b) && toD(geo(a)) === toD(geo(b))) return `<g${id}>${renderItem({ ...L[0][0], an: undefined }, { ...C, noid: 1 }, W)}<g opacity="${+L[1][1].toFixed(4)}">${renderItem({ ...L[1][0], an: undefined }, { ...C, noid: 1 }, W)}</g></g>`;
+  return `<g${id}${(it.op ?? 1) < 1 ? ` opacity="${n3(it.op)}"` : ''} ${bm === 'normal' ? '' : ` style="mix-blend-mode:${bm}"`}><g data-ub="" style="isolation:isolate">${L.map(([q, w], i) => `<g opacity="${+w.toFixed(4)}"${i ? ' style="mix-blend-mode:plus-lighter"' : ''}>${renderItem({ ...q, an: undefined, op: 1, bm: 'normal' }, C2, W)}</g>`).join('')}</g></g>`;
+}
 const xesc = s => esc(s).replace(/ {2}/g, ' \u00a0');
 function renderItem(it, C = {}, W = null) {
-  if (it.hide) return ''; let h = '';
+  if (it.hide || it.an && anOff(it)) return ''; if (it.ub) return ubHtml(it, C, W); let h = '';
   const vf = fxOrder(it).filter(f => VFX[f.t] && !f.off), rf = C.nz ? [] : (it.fx || []).filter(f => RFX[f.t] && !f.off && !GEOFX.has(f.t)), exA = (it.fx || []).filter(f => GEOFX.has(f.t) && !f.off), ex = exA.filter(f => f.t === 'extrude'), rv = exA.find(f => f.t === 'revolve'), mk0 = exA.filter(f => f.t === 'marks');
   const nf = !C.nz && nzOf(it), mf = !nf && !C.nz && mtOf(it); if (nf) h = nzRender(it, nf, C, W); else if (mf) h = mtRender(it, mf, C, W);
   else if (it.type === 'group' || it.type === 'sym' || it.type === 'blend' || it.type === 'live') {
