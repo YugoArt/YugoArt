@@ -3378,5 +3378,22 @@
 "Shapes with a stroke stay editable from Photoshop CS6 on, in older versions they are pixels.",
 "To keep the text editable in Photoshop, these fonts must be installed there: {0}",
 "Save fonts (ZIP)",
-"Your own loaded fonts are not in the ZIP."
+"Your own loaded fonts are not in the ZIP.",
+"With layers, editable",
+"With layers, every object as pixels",
+"Everything on one layer",
+"Everything on one layer, CMYK (print)",
+"Shapes with a stroke",
+"As one shape, from Photoshop CS6 on",
+"Fill and stroke separate, also for CS4",
+"Adjustment layers",
+"Editable",
+"Baked in",
+"Every object becomes a layer of pixels. This looks the same in all programs.",
+"The whole drawing becomes one image in RGB.",
+"Dashed strokes become pixels in versions before CS6.",
+"With layers, CMYK (print)",
+"Photoshop file in CMYK with layers and colour profile. Opaque shapes and simple text stay separate layers. Transparency, shadows and blend modes become an image including what is behind them, adjustment layers are baked in, so that the colours are right.",
+"The whole drawing becomes one image in CMYK with a colour profile.",
+"Transparency, blend modes and adjustments are baked in."
 ];

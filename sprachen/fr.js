@@ -3378,5 +3378,22 @@
 "Les formes avec contour restent modifiables à partir de Photoshop CS6, dans les versions plus anciennes ce sont des pixels.",
 "Pour que le texte reste modifiable dans Photoshop, ces polices doivent y être installées : {0}",
 "Enregistrer les polices (ZIP)",
-"Tes propres polices chargées ne sont pas dans le ZIP."
+"Tes propres polices chargées ne sont pas dans le ZIP.",
+"Avec calques, modifiable",
+"Avec calques, chaque objet en pixels",
+"Tout sur un seul calque",
+"Tout sur un seul calque, CMJN (impression)",
+"Formes avec contour",
+"En une seule forme, à partir de Photoshop CS6",
+"Fond et contour séparés, aussi pour CS4",
+"Calques de réglage",
+"Modifiable",
+"Intégrés aux pixels",
+"Chaque objet devient un calque de pixels. L'aspect est le même dans tous les programmes.",
+"Tout le dessin devient une image en RVB.",
+"Les contours en tirets deviennent des pixels dans les versions antérieures à CS6.",
+"Avec calques, CMJN (impression)",
+"Fichier Photoshop en CMJN avec calques et profil de couleur. Les formes opaques et le texte simple restent des calques séparés. La transparence, les ombres et les modes de fusion deviennent une image avec leur fond, les calques de réglage sont intégrés, pour que les couleurs soient justes.",
+"Tout le dessin devient une image en CMJN avec profil de couleur.",
+"La transparence, les modes de fusion et les réglages sont intégrés."
 ];

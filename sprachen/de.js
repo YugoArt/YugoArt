@@ -3378,5 +3378,22 @@
 "Formen mit Linie bleiben ab Photoshop CS6 bearbeitbar, in älteren Fassungen sind sie Pixel.",
 "Damit der Text in Photoshop bearbeitbar bleibt, müssen dort diese Schriften installiert sein: {0}",
 "Schriften speichern (ZIP)",
-"Eigene, selbst geladene Schriften sind nicht im ZIP."
+"Eigene, selbst geladene Schriften sind nicht im ZIP.",
+"Mit Ebenen, bearbeitbar",
+"Mit Ebenen, jedes Objekt als Pixel",
+"Alles auf einer Ebene",
+"Alles auf einer Ebene, CMYK (Druck)",
+"Formen mit Linie",
+"Als eine Form, ab Photoshop CS6",
+"Füllung und Linie getrennt, auch für CS4",
+"Einstellungsebenen",
+"Bearbeitbar",
+"Fest eingerechnet",
+"Jedes Objekt wird eine Ebene aus Pixeln. Das sieht in allen Programmen gleich aus.",
+"Die ganze Zeichnung wird ein Bild in RGB.",
+"Gestrichelte Linien werden in Fassungen vor CS6 zu Pixeln.",
+"Mit Ebenen, CMYK (Druck)",
+"Photoshop-Datei in CMYK mit Ebenen und Farbprofil. Deckende Formen und einfacher Text bleiben eigene Ebenen. Durchsichtiges, Schatten und Mischmodi werden zum Bild samt Untergrund, Einstellungsebenen werden eingerechnet, damit die Farben stimmen.",
+"Die ganze Zeichnung wird ein Bild in CMYK mit Farbprofil.",
+"Durchsichtiges, Mischmodi und Korrekturen sind fest eingerechnet."
 ];

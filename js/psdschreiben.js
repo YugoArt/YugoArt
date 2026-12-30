@@ -54,8 +54,25 @@ function psAdj(f) {
 /* Tabellen und Matrizen aus dem Filter der Korrektur selbst lesen, damit es nur eine Formel gibt */
 const XTAB = f => { const m = FX[f.t].x(f).match(/<feFunc([RGB]) type="table" tableValues="([^"]+)"/g); if (!m) return null; const T = {}; for (const q of m) { const z = q.match(/<feFunc([RGB]) type="table" tableValues="([^"]+)"/), v = z[2].trim().split(/[\s,]+/).map(Number), n = v.length - 1; T[z[1]] = x => { const i = Math.min(n - 1, Math.floor(x * n)), t = x * n - i; return lerp(v[i], v[i + 1], t); }; } return ['R', 'G', 'B'].map(k => T[k] || null); };
 const XMAT = f => [...FX[f.t].x(f).matchAll(/<feColorMatrix values="([^"]+)"/g)].map(m => m[1].trim().split(/[\s,]+/).map(Number));
+/* Umriss einer Linie, genauer als strokeOutline: Der Rand wird an Ecken, an Übergängen zwischen Gerade und Bogen und spätestens alle 80 Grad geteilt und dazwischen eng angepasst */
+function psOutline(subs, a) {
+  const K = 1000, o = new ClipperLib.ClipperOffset(a.miter || 4, .01 * K), r = new ClipperLib.Paths(), E = ClipperLib.EndType, J = ClipperLib.JoinType[JT[a.join || 'miter']], fine = s => { const q = new paper.Path({ insert: false, closed: s.closed, segments: s.pts.map(p => [[p.x, p.y], [p.ix, p.iy], [p.ox, p.oy]]) }); q.flatten(.01); return q.segments.map(g => ({ X: Math.round(g.point.x * K), Y: Math.round(g.point.y * K) })); };
+  for (const s of subs) o.AddPath(fine(s), J, s.closed ? E.etClosedLine : a.cap === 'round' ? E.etOpenRound : a.cap === 'square' ? E.etOpenSquare : E.etOpenButt);
+  o.Execute(r, a.width / 2 * K); return r.map(q => q.map(v => ({ x: v.X / K, y: v.Y / K }))).filter(q => q.length > 2).map(q => {
+    const n = q.length, len = i => Math.hypot(q[(i + 1) % n].x - q[i].x, q[(i + 1) % n].y - q[i].y), dir = i => Math.atan2(q[(i + 1) % n].y - q[i].y, q[(i + 1) % n].x - q[i].x), turn = i => { let d = dir(i) - dir((i + n - 1) % n); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return Math.abs(d); }, hard = i => { const u = len((i + n - 1) % n), v = len(i); return turn(i) > .25 || Math.max(u, v) > 6 * Math.min(u, v); };
+    let s0 = 0; while (s0 < n && !hard(s0)) s0++; s0 %= n; const cut = [0]; let t = 0; for (let j = 1; j < n; j++) { t += turn((s0 + j) % n); if (hard((s0 + j) % n) || t > 1.4) { cut.push(j); t = 0; } } cut.push(n);
+    const out = []; for (let c = 0; c < cut.length - 1; c++) { const run = []; for (let j = cut[c]; j <= cut[c + 1]; j++) run.push(q[(s0 + j) % n]); let f; if (run.length === 2) f = run.map(v => P(v.x, v.y)); else { const g = new paper.Path({ insert: false, segments: run.map(v => [v.x, v.y]) }); g.simplify(.0004); f = fromPaper(g)[0].pts; } if (out.length) { const l = out[out.length - 1]; l.ox = f[0].ox; l.oy = f[0].oy; f.shift(); } out.push(...f); }
+    const l = out.pop(); out[0].ix = l.ix; out[0].iy = l.iy; return { closed: true, pts: out };
+  });
+}
+/* Umrechnung der Bildpunkte nach CMYK für ag-psd: feste CMYK-Werte und Schmuckfarben der Zeichnung genau, alles andere über das Farbprofil. Eingabe und Ausgabe 0 bis 1 */
+function psInk() {
+  const T = new Map(), Q = prof(), G = Q && grid3(Q), z = [], add = h => { const [r, g, b] = hex2rgb(h), k = r << 16 | g << 8 | b; if (!T.has(k)) T.set(k, cmykOf(h).slice(0, 4).map(v => clamp(v, 0, 100) / 100)); return T.get(k); }; for (const h of new Set((JSON.stringify([doc.layers, doc.symbols, doc.masters]).match(/#[0-9a-f]{6}\b/gi) || []).map(q => q.toLowerCase()))) add(h); add('#ffffff'); add('#000000');
+  let last = -1, L = null; const f = (r, g, b, O) => { const R = Math.round(r * 255), H = Math.round(g * 255), B = Math.round(b * 255), k = R << 16 | H << 8 | B; if (k !== last) { last = k; L = T.get(k); if (!L) { if (G) { simplex(G, 33, 3, 4, [r, g, b], z); L = z.slice(0, 4).map(v => clamp(v / 255, 0, 1)); } else L = rgb2cmyk([R, H, B]).map(v => v / 100); } } O[0] = L[0]; O[1] = L[1]; O[2] = L[2]; O[3] = L[3]; }; f.add = add; return f;
+}
 async function psdFile(A, o) {
-  const X = await loadPsdLib(), S = rasterSize(A, o.dpi || 150), kx = S.w / A.w, ky = S.h / A.h, note = { merged: 0 }, fonts = new Set(); let sum = 0, tick = 0;
+  const cmy = o.pla === 'cmyke'; if (cmy) o = { ...o, pad: 'fest' };
+  if (o.pla === 'cmyk') return psCmyk(A, o); const flat1 = o.pla === 'eine', pix = o.pla === 'pix'; const X = await loadPsdLib(), S = rasterSize(A, o.dpi || 150), kx = S.w / A.w, ky = S.h / A.h, note = { merged: 0 }, fonts = new Set(); let sum = 0, tick = 0;
   /* Bild eines SVG-Stücks, auf ganze Bildpunkte gelegt und auf den Bereich beschnitten */
   const shot = async (h, b, free) => {
     const ex = free && sum < PSW.px / 4 && S.w * S.h < PSW.px / 8 ? 1 : 0, x0 = Math.max(-ex * S.w, Math.floor((b.x - A.x) * kx) - 1), y0 = Math.max(-ex * S.h, Math.floor((b.y - A.y) * ky) - 1), x1 = Math.min(S.w * (1 + ex), Math.ceil((b.x + b.w - A.x) * kx) + 1), y1 = Math.min(S.h * (1 + ex), Math.ceil((b.y + b.h - A.y) * ky) + 1), w = x1 - x0, H = y1 - y0; if (!(w > 0 && H > 0)) return null;
@@ -67,15 +84,21 @@ async function psdFile(A, o) {
   const adjOf = it => { const F = fxOf(it); if (F.length !== 1 && (F.length === 0 || mkOn(it) || (it.op ?? 1) < .999 || it.bm && it.bm !== 'normal')) return null; const L = F.map(psAdj); if (!L.every(q => q?.length)) return null; const R = L.flat(); return R.length < 2 || !(mkOn(it) || (it.op ?? 1) < .999 || it.bm && it.bm !== 'normal') ? R : null; };
   const isGrp = it => it.type === 'group' && !fxOf(it).length;
   /* kann die Gruppe als Ebenengruppe stehen bleiben? */
-  const native = it => it.adjl ? !!adjOf(it) : isGrp(it) ? it.items.every(native) : !lensIn(it) && !(it.items && adjIn(it.items));
+  const native = it => it.adjl ? o.pad !== 'fest' && !!adjOf(it) : isGrp(it) ? it.items.every(native) : !lensIn(it) && !(it.items && adjIn(it.items));
   const count = L => L.reduce((n, it) => n + (isGrp(it) && native(it) ? 1 + count(it.items) : 1), 0);
   const maskOf = async (it, cut) => { const m = mkOn(it), b = (m || cut) && box({ ...it, fx: [] }); if (!b) return null; const w = cut ? `<path d="${toD(geo(it))}" fill="#fff"/>` : `<rect x="${b.x - 4}" y="${b.y - 4}" width="${b.w + 8}" height="${b.h + 8}" fill="#fff"/>`, h = m ? maskWrap(w, m, b, it.id) : w, s = await shot(h, b, !cut); if (!s) return null; const g = s.canvas.getContext('2d'), d = g.getImageData(0, 0, s.canvas.width, s.canvas.height), q = d.data; for (let i = 0; i < q.length; i += 4) { q[i] = q[i + 1] = q[i + 2] = q[i + 3]; q[i + 3] = 255; } g.putImageData(d, 0, 0); return { ...s, defaultColor: 0 }; };
   const color = h => ({ type: 'color', color: psRgb(h) }), px = v => ({ units: 'Pixels', value: v });
   /* Form mit einer Farbe und höchstens einer einfachen Linie */
-  const shapeOf = it => {
-    const txt = it.type === 'text'; if (txt && (o.ptx !== 'form' || textLayout(it).parts.length > 1 || textLayout(it).parts[0]?.color) || it.type === 'image' || !txt && !isLeaf(it) || fxOf(it).length) return null; const at = (txt ? headOf(it) || it : it).attrs.filter(a => a.on), f = at.filter(a => a.k === 'fill'), s = at.filter(a => a.k === 'stroke'); if (f.length > 1 || s.length > 1 || !at.length || f[0] && s[0] && at.indexOf(f[0]) > at.indexOf(s[0])) return null; if (f[0] && f[0].t !== 'solid' || s[0] && (s[0].t !== 'basic' || s[0].wp || s[0].as || s[0].ae || s[0].inn) || at.some(a => a.ovp)) return null; if (f[0] && s[0] && at.some(a => (a.alpha ?? 1) < 1)) return null;
+  const shapeOf = (it, any) => {
+    const txt = it.type === 'text'; if (txt && (o.ptx !== 'form' || textLayout(it).parts.length > 1 || textLayout(it).parts[0]?.color) || it.type === 'image' || !txt && !isLeaf(it) || fxOf(it).length) return null; const at = (txt ? headOf(it) || it : it).attrs.filter(a => a.on), f = at.filter(a => a.k === 'fill'), s = at.filter(a => a.k === 'stroke'); if (f.length > 1 || s.length > 1 || !at.length || f[0] && s[0] && at.indexOf(f[0]) > at.indexOf(s[0])) return null; if (f[0] && f[0].t !== 'solid' || s[0] && (s[0].t !== 'basic' || s[0].wp || s[0].as || s[0].ae || s[0].inn) || /* Füllung und Linie als zwei Flächen, siehe splitOf */ s[0] && !any && o.pst === 'zwei' && !s[0].dash || at.some(a => a.ovp)) return null; if (f[0] && s[0] && at.some(a => (a.alpha ?? 1) < 1)) return null;
     let G = geo(it); if (txt && G.length) G = fromPaper(toPaper(G, 'nonzero').unite(undefined, { insert: false })); /* Buchstaben, die sich überlappen, bekämen sonst Löcher */ if (!G.length || G.reduce((n, q) => n + q.pts.length, 0) > (txt ? 12000 : 4000) || f[0] && !it.fo && G.some(q => !q.closed)) return null; const al = (f[0] || s[0]).alpha ?? 1, a = s[0], w = a ? a.width * kx : 1;
     return { al, vectorMask: { paths: psPaths(G, !txt && it.fr !== 'nonzero', A.x, A.y, kx) }, vectorFill: color(f[0]?.color || '#ffffff'), /* ohne Linie im alten Aufbau, den auch Photoshop vor CS6 als Form kennt */ ...(!a ? {} : { vectorStroke: { strokeEnabled: true, fillEnabled: !!f[0], lineWidth: px(w), lineDashOffset: px(0), miterLimit: a?.miter || 4, lineCapType: a?.cap || 'butt', lineJoinType: a?.join || 'miter', lineAlignment: 'center', scaleLock: false, strokeAdjust: false, lineDashSet: a ? String(a.dash || '').split(/[\s,]+/).filter(Boolean).map(v => ({ units: 'None', value: a.width ? v / a.width : 0 })) : [], blendMode: 'normal', opacity: 1, content: color(a?.color || '#000000'), resolution: S.dpi } }) };
+  };
+  /* Für Photoshop vor CS6: Linie als eigene Fläche, damit beides eine bearbeitbare Form ist. Ergebnis: Teile von unten nach oben */
+  const splitOf = it => {
+    if (o.pst !== 'zwei' || it.type === 'text' && o.ptx !== 'form' || it.type === 'image' || fxOf(it).length) return null; const H = it.type === 'text' ? headOf(it) || it : it, at = (H.attrs || []).filter(a => a.on), s = at.filter(a => a.k === 'stroke'), f = at.filter(a => a.k === 'fill'); if (s.length !== 1 || f.length > 1 || f[0] && at.indexOf(f[0]) > at.indexOf(s[0]) || s[0].dash || at.some(a => (a.alpha ?? 1) < 1)) return null;
+    const probe = { ...it, attrs: [...f, { ...s[0] }] }; if (!shapeOf(probe, 1)) return null; const L = psOutline(it.type === 'text' ? fromPaper(toPaper(geo(it), 'nonzero').unite(undefined, { insert: false })) : geo(it), s[0]); if (!L.length) return null;
+    const own = { op: 1, bm: 'normal', mask: null, hide: false, fx: [] }; return [...(f.length ? [{ ...it, ...own, id: uid(), attrs: f, runs: undefined, name: spT('Füllung') }] : []), { ...mkPath(L, [solid(s[0].color)]), name: spT('Linie') }];
   };
   const textOf = it => {
     if (it.type !== 'text' || o.ptx === 'form' || it.path || it.shape || it.link || it.chain?.length || it.runs?.length || it.paras?.some(Boolean) || it.caps || it.shift || it.cols > 1 || fxOf(it).length || !it.text?.trim() || /\t/.test(it.text)) return null; const at = it.attrs.filter(a => a.on); if (at.length !== 1 || at[0].k !== 'fill' || at[0].t !== 'solid') return null;
@@ -87,24 +110,56 @@ async function psdFile(A, o) {
     const b = box(it); if (!b || !it.adjl && !hits(b, A)) return [];
     if (it.adjl) { const L = adjOf(it), g = bounds(it), full = g && g.x <= A.x + .5 && g.y <= A.y + .5 && g.x + g.w >= A.x + A.w - .5 && g.y + g.h >= A.y + A.h - .5, m = await maskOf(it, !full); return L.map((a, i) => ({ ...base({ ...it, name: L.length > 1 ? `${it.name || spT('Korrektur')} ${i + 1}` : it.name }, 'Korrektur'), adjustment: a, ...(m ? { mask: m } : {}) })); }
     if (isGrp(it) && native(it)) {
-      const m = await maskOf(it), c = it.clip, kids = await layers(it.items, C); if (!kids.length && !c) return []; const g = { ...base(it, 'Gruppe'), opened: false, children: kids }; if (g.opacity > .999 && g.blendMode === 'normal' && !it.iso && !m) g.blendMode = 'pass through'; if (m) g.mask = m; if (!c) return [g];
+      const m = await maskOf(it), c = it.clip, CK = cmy && c ? { below: under(C) } : C; if (CK !== C) { const F = (c.attrs || []).filter(a => a.on && a.k === 'fill'); if (F.length) CK.below.push(...mtSplit(renderItem({ ...c, attrs: F, fx: [], id: uid() }, C))); } const kids = await layers(it.items, CK); if (!kids.length && !c) return []; const g = { ...base(it, 'Gruppe'), opened: false, children: kids }; if (g.opacity > .999 && g.blendMode === 'normal' && !it.iso && !m) g.blendMode = 'pass through'; if (m) g.mask = m; if (!c) return [g];
       /* in Form eingefügt: Form als Vektormaske, ihre eigene Füllung und Linie als Ebenen darunter und darüber */
-      const V = { paths: psPaths(geo(c), c.fr !== 'nonzero', A.x, A.y, kx) }, at = (c.attrs || []).filter(a => a.on), part = async k => { const L = at.filter(a => a.k === k), q = L.length && { ...c, attrs: L, fx: [], id: uid() }; return q ? layerOf(q, C) : []; }, dn = await part('fill'), up = await part('stroke');
+      const V = { paths: psPaths(geo(c), c.fr !== 'nonzero', A.x, A.y, kx) }, at = (c.attrs || []).filter(a => a.on), part = async k => { const L = at.filter(a => a.k === k), q = L.length && { ...c, attrs: L, fx: [], id: uid() }; return q ? cmy ? inkLayer(q, C) : layerOf(q, C) : []; }, dn = await part('fill'), up = await part('stroke');
       if (!dn.length && !up.length) { g.vectorMask = V; return [g]; } return [{ ...g, children: [...dn, { name: spT('Inhalt'), opacity: 1, blendMode: 'pass through', opened: false, children: kids, vectorMask: V }, ...up] }];
     }
+    const Q = splitOf(it); if (Q) { const kids = []; for (const q of Q) kids.push(...await layerOf(q, C)); const m = await maskOf(it); if (!kids.length) return []; return Q.length === 1 && !m ? [{ ...kids[0], ...base(it) }] : [{ ...base(it), opened: false, children: kids, ...(m ? { mask: m } : {}) }]; }
     const T = textOf(it) || shapeOf(it), m = !fxOf(it).length && await maskOf(it), bare = m ? { ...it, mask: null } : it, l = await pixel(bare, C); if (!l) return []; if (m) l.mask = m; if (!T) return [l];
     const { al, fnt, ...v } = T; if (fnt) fonts.add(fnt); if (al < .999) { const at = clone(bare.attrs); at.forEach(a => { a.alpha = 1; }); const s = await pixel({ ...bare, attrs: at }, C); Object.assign(l, s, { opacity: l.opacity * al }); } return [{ ...l, ...v }];
   };
-  const layers = async (L, C) => { const out = []; for (const it of L) out.push(...await layerOf(it, C)); return out; };
+  /* CMYK mit Ebenen: Photoshop mischt dort in Druckfarben, das gäbe andere Farben. Deckendes bleibt eine eigene, bearbeitbare Ebene.
+     Durchsichtiges und Mischmodi werden zum deckenden Bild samt Untergrund, Einstellungsebenen für die ganze Seite in die Farben gerechnet (post) */
+  let post = []; const ink = cmy && psInk(), done = new Map(), paper = c => { if (!o.bg) return c; const q = cvs(c.width, c.height); q.g.fillStyle = o.bg; q.g.fillRect(0, 0, c.width, c.height); q.g.drawImage(c, 0, 0); return q; }, mapped = async c0 => {
+    if (!post.length) return c0; const w = c0.width, h = c0.height; let c = cvs(w, h); c.g.drawImage(c0, 0, 0); const d = c.g.getImageData(0, 0, w, h), al = new Uint8Array(w * h); for (let i = 0; i < al.length; i++) { al[i] = d.data[i * 4 + 3]; if (al[i]) d.data[i * 4 + 3] = 255; } c.g.putImageData(d, 0, 0);
+    /* aiMap rechnet nur mit deckenden Bildern richtig, die Deckkraft kommt danach zurück */
+    for (const a of post) c = await aiMap(c, a); const r = c.getContext('2d').getImageData(0, 0, w, h); for (let i = 0; i < al.length; i++) r.data[i * 4 + 3] = al[i]; const q = cvs(w, h); q.g.putImageData(r, 0, 0); return q;
+  };
+  const inkOfRgb = async q => { let h = rgb2hex([q.r, q.g, q.b]); if (post.length) { const k = h + post.map(a => a.id); if (!done.has(k)) { const c = cvs(2, 2); c.g.fillStyle = h; c.g.fillRect(0, 0, 2, 2); const d = (await mapped(c)).getContext('2d').getImageData(0, 0, 1, 1).data; done.set(k, rgb2hex([d[0], d[1], d[2]])); } h = done.get(k); } const v = ink.add(h); return { h, c: v[0] * 255, m: v[1] * 255, y: v[2] * 255, k: v[3] * 255 }; };
+  const inked = async l => {
+    if (l.children) { for (const q of l.children) await inked(q); return l; } const solo = l.text || l.vectorFill && !l.vectorStroke, pick1 = l.text ? l.text.style.fillColor : l.vectorFill?.color; let h = '';
+    const cv = async q => { const { h: x, ...v } = await inkOfRgb(q); h = x; return v; }; if (l.vectorStroke) l.vectorStroke.content.color = await cv(l.vectorStroke.content.color); if (pick1) { const v = await cv(pick1); if (l.text) l.text.style.fillColor = v; else l.vectorFill.color = v; }
+    if (l.canvas) { if (solo) { const c = cvs(l.canvas.width, l.canvas.height); c.g.drawImage(l.canvas, 0, 0); c.g.globalCompositeOperation = 'source-in'; c.g.fillStyle = h; c.g.fillRect(0, 0, c.width, c.height); l.canvas = c; } else if (post.length) l.canvas = await mapped(l.canvas); } return l;
+  };
+  /* Bild eines Objekts samt allem darunter, genau so weit, wie das Objekt reicht */
+  const under = C => { const B = [...C.below]; if (C.below.col) B.col = { ...C.below.col }; return B; };
+  const bake = async (it, C) => {
+    const b = box(it), s = b && await shot(html(it, C), b); if (!s) return []; const B = under(C); B.push(...mtSplit(renderItem(it, C))); if (it.adjl) adjCol(it, B); for (const a of post) { B.push(...mtSplit(renderItem(a, { below: B }))); adjCol(a, B); } const t = await shot(belowOf(B), b); if (!t) return [];
+    const c = paper(t.canvas), q = cvs(c.width, c.height); q.g.drawImage(c, 0, 0); const d = q.g.getImageData(0, 0, c.width, c.height), a = s.canvas.getContext('2d').getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < a.length; i += 4) if (!a[i]) d.data[i] = 0; q.g.putImageData(d, 0, 0); note.inked = 1; return [{ ...base({ ...it, op: 1, bm: 'normal' }, it.adjl ? 'Korrektur (eingerechnet)' : ''), left: t.left, top: t.top, right: t.right, bottom: t.bottom, canvas: q }];
+  };
+  /* Hat das Bild Flächen, die weder deckend noch leer sind? Kanten zählen nicht */
+  const soft = c => { const w = c.width, h = c.height, d = c.getContext('2d').getImageData(0, 0, w, h).data, half = i => d[i * 4 + 3] > 6 && d[i * 4 + 3] < 249; let n = 0, all = 0; for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x; if (d[i * 4 + 3] > 6) all++; if (half(i) && half(i - 1) && half(i + 1) && half(i - w) && half(i + w) && half(i - w - 1) && half(i + w + 1) && half(i - w + 1) && half(i + w - 1)) n++; } return n > 8 && n > all * .004; };
+  const mixes = L => L.some(c => c.bm && c.bm !== 'normal' || c.adjl || c.items && mixes(c.items));
+  const inkLayer = async (it, C, one) => {
+    if (!box(it) || !hits(box(it), A)) return []; if (it.hide) return [await pixel(it, C)].filter(Boolean); if (it.adjl || (it.op ?? 1) < .999 || it.bm && it.bm !== 'normal' || mkOn(it) || lensIn(it) || it.iso && it.items && mixes(it.items)) return bake(it, C);
+    if (isGrp(it)) { if (!native(it) || one) return one && !mixes(it.items) ? inkPix(it, C) : bake(it, C); const L = await layerOf(it, C); return L; }
+    if (!one) { const T = textOf(it) || shapeOf(it, 1); if (T && T.al > .999) { const L = await layerOf(it, C); for (const l of L) await inked(l); return L; } }
+    return inkPix(it, C);
+  };
+  const inkPix = async (it, C) => { const l = await pixel(it, C); if (!l) return []; return soft(l.canvas) ? bake(it, C) : [await inked(l)]; };
+  const inkLayers = async (L, C) => { const out = [], C2 = { below: under(C) }; for (const it of L) { out.push(...await inkLayer(it, C2)); if (!it.hide) C2.below.push(...mtSplit(renderItem(it, C2))); } return out; };
+  const layers = async (L, C) => { if (cmy) return inkLayers(L, C); const out = []; for (const it of L) out.push(...await layerOf(it, C)); return out; };
 
-  const root = [], C0 = { below: [] };  if (o.bg) { const c = cvs(S.w, S.h); c.g.fillStyle = o.bg; c.g.fillRect(0, 0, S.w, S.h); root.push({ name: spT('Hintergrund'), left: 0, top: 0, right: S.w, bottom: S.h, canvas: c }); }
-  for (const p of doc.pages) if (hits(p, A)) { const h = masterHtml(p, C0); if (h) { C0.below.push(h); const s = await shot(h, p); if (s) root.push({ name: spT('Musterseite'), ...s }); } }
-  const LY = doc.layers.map(l => ({ l, L: l.items.filter(it => (!o.only || o.only.includes(it.id)) && (it.adjl || box(it) && hits(box(it), A))) })).filter(q => q.L.length && (q.l.vis || !o.only) && q.l.print), all = LY.reduce((n, q) => n + count(q.L), 0), tops = LY.reduce((n, q) => n + q.L.length, 0), lvl = all <= PSW.ebenen ? 0 : tops <= PSW.ebenen ? 1 : 2; if (lvl) note.merged = lvl;
-  for (const { l, L } of LY) {
-    const kids = [], C = l.vis ? C0 : { below: [] }; let pack = [];
+  const flat0 = flat1 && (await rasterArea(A, o.dpi || 150, { bg: o.bg, only: o.only })).c, root = [], C0 = { below: [] };  if (o.bg && !flat1) { const c = cvs(S.w, S.h); c.g.fillStyle = o.bg; c.g.fillRect(0, 0, S.w, S.h); root.push({ name: spT('Hintergrund'), left: 0, top: 0, right: S.w, bottom: S.h, canvas: c }); }
+  if (!flat1) for (const p of doc.pages) if (hits(p, A)) { const h = masterHtml(p, C0); if (h) { C0.below.push(h); const s = await shot(h, p); if (s) root.push({ name: spT('Musterseite'), ...s }); } }
+  const LY = doc.layers.map(l => ({ l, L: l.items.filter(it => (!o.only || o.only.includes(it.id)) && (it.adjl || box(it) && hits(box(it), A))) })).filter(q => q.L.length && (q.l.vis || !o.only) && q.l.print), all = LY.reduce((n, q) => n + count(q.L), 0), tops = LY.reduce((n, q) => n + q.L.length, 0), lvl = all <= PSW.ebenen && !pix ? 0 : tops <= PSW.ebenen ? 1 : 2; if (lvl > (pix ? 1 : 0) && !flat1) note.merged = lvl;
+  if (flat1) { if (LY.length) root.push({ name: spT(o.bg ? 'Hintergrund' : 'Zeichnung'), left: 0, top: 0, right: S.w, bottom: S.h, canvas: flat0 }); } else for (const { l, L } of LY) {
+    const late = i => cmy && l.vis ? L.slice(i + 1).filter(q => q.adjl && !q.hide && aiAdj(q, A)) : []; const kids = [], C = l.vis ? C0 : { below: [] }; let pack = [];
     for (const it of L) {
-      const h = l.vis && !it.hide ? mtSplit(renderItem(it, C)) : [], bake = !native(it); if (sum > PSW.px && !note.merged) note.merged = 1; const all1 = lvl === 2 || sum > PSW.px;
-      if (bake) { await flush(); const p = await pixel(it, C, it.adjl ? 'Korrektur (eingerechnet)' : ''); if (p) kids.push(p); note.baked = 1; }
+      const h = l.vis && !it.hide ? mtSplit(renderItem(it, C)) : [], bakeIt = !native(it); if (sum > PSW.px && !note.merged) note.merged = 1; const all1 = lvl === 2 || sum > PSW.px;
+      if (cmy && !all1) { const n = LY.findIndex(q => q.l === l), up = LY.slice(n + 1).filter(q => q.l.vis).flatMap(q => q.L.filter(w => w.adjl && !w.hide && aiAdj(w, A))); post = l.vis ? [...late(L.indexOf(it)), ...up] : []; if (it.adjl && !it.hide && l.vis && aiAdj(it, A)) note.inked = 1; else kids.push(...await inkLayer(it, C, lvl === 1)); }
+      else if (bakeIt) { await flush(); const p = await pixel(it, C, it.adjl ? 'Korrektur (eingerechnet)' : ''); if (p) kids.push(p); note.baked = 1; }
       else if (it.adjl) { await flush(); kids.push(...await layerOf(it, C)); }
       else if (all1) pack.push(...h); else if (lvl === 1) { const p = await pixel(it, C); if (p) kids.push(p); } else kids.push(...await layerOf(it, C));
       if (l.vis && !it.hide) { C0.below.push(...h); if (it.adjl) adjCol(it, C0.below); }
@@ -112,13 +167,26 @@ async function psdFile(A, o) {
     async function flush() { if (!pack.length) return; const s = await shot(pack, A); pack = []; if (s) kids.push({ name: l.name, ...s }); }
     await flush(); if (kids.length) root.push({ name: l.name || 'Ebene', opacity: 1, blendMode: 'pass through', opened: true, hidden: !l.vis, children: kids });
   }
-  if (!root.length || !LY.length && root.length === (o.bg ? 1 : 0)) throw new Error('Es gibt nichts zu exportieren');
+  if (!root.length || !LY.length && root.length === (o.bg && !flat1 ? 1 : 0)) throw new Error('Es gibt nichts zu exportieren');
   /* Das Papier ist in der Zeichnung kein Untergrund für Mischmodi. Mit Hintergrundebene muss die Zeichnung darum eine Gruppe für sich sein */
-  if (o.bg && LY.some(q => q.L.some(i => [...walk([i])].some(w => w.it.adjl || w.it.bm && w.it.bm !== 'normal')))) root.push({ name: spT('Zeichnung'), opacity: 1, blendMode: 'normal', opened: true, children: root.splice(1) });
-  const { c } = await rasterArea(A, o.dpi || 150, { bg: o.bg, only: o.only }), gd = (doc.guides || []).map(g => ({ direction: g.o === 'v' ? 'vertical' : 'horizontal', location: g.o === 'v' ? (g.p - A.x) * kx : (g.p - A.y) * ky })).filter(g => g.location >= 0 && g.location <= (g.direction === 'vertical' ? S.w : S.h));
-  const u = X.writePsdUint8Array({ width: S.w, height: S.h, channels: 3, bitsPerChannel: 8, colorMode: 3, children: root, canvas: c, imageResources: { iccProfile: psIcc(), resolutionInfo: { horizontalResolution: S.dpi, horizontalResolutionUnit: 'PPI', widthUnit: 'Centimeters', verticalResolution: S.dpi, verticalResolutionUnit: 'PPI', heightUnit: 'Centimeters' }, ...(gd.length ? { gridAndGuidesInformation: { grid: { horizontal: 576, vertical: 576 }, guides: gd } } : {}) } }, { generateThumbnail: true, trimImageData: true, noBackground: !o.bg });
+  if (o.bg && !flat1 && !cmy && LY.some(q => q.L.some(i => [...walk([i])].some(w => w.it.adjl || w.it.bm && w.it.bm !== 'normal')))) root.push({ name: spT('Zeichnung'), opacity: 1, blendMode: 'normal', opened: true, children: root.splice(1) });
+  const c = flat0 || (await rasterArea(A, o.dpi || 150, { bg: o.bg || (cmy ? '#ffffff' : null), only: o.only })).c, gd = (doc.guides || []).map(g => ({ direction: g.o === 'v' ? 'vertical' : 'horizontal', location: g.o === 'v' ? (g.p - A.x) * kx : (g.p - A.y) * ky })).filter(g => g.location >= 0 && g.location <= (g.direction === 'vertical' ? S.w : S.h));
+  if (cmy) { window.PSINK = ink; if (o.bg && root[0]) ink.add(o.bg); } let u; try { u = X.writePsdUint8Array({ width: S.w, height: S.h, channels: cmy ? 4 : 3, bitsPerChannel: 8, colorMode: cmy ? 4 : 3, children: root, canvas: c, imageResources: { ...(cmy ? prof()?.bytes ? { iccProfile: prof().bytes } : {} : { iccProfile: psIcc() }), resolutionInfo: { horizontalResolution: S.dpi, horizontalResolutionUnit: 'PPI', widthUnit: 'Centimeters', verticalResolution: S.dpi, verticalResolutionUnit: 'PPI', heightUnit: 'Centimeters' }, ...(gd.length ? { gridAndGuidesInformation: { grid: { horizontal: 576, vertical: 576 }, guides: gd } } : {}) } }, { generateThumbnail: true, trimImageData: true, noBackground: !o.bg }); } finally { delete window.PSINK; }
   let n = 0; (function f(L) { for (const l of L) { n++; if (l.children) f(l.children); } })(root);
-  return { blob: new Blob([u], { type: 'image/vnd.adobe.photoshop' }), fonts: [...fonts], info: `${n} Ebenen · ${S.w} × ${S.h} px`, warn: [note.merged && 'Die Zeichnung ist sehr groß, darum sind Objekte zusammengefasst.', note.baked && 'Lupen und einige Korrekturen sind fest eingerechnet.'].filter(Boolean).join(' ') };
+  return { blob: new Blob([u], { type: 'image/vnd.adobe.photoshop' }), fonts: [...fonts], info: flat1 ? `${S.w} × ${S.h} px` : `${cmy ? 'CMYK · ' : ''}${n} Ebenen · ${S.w} × ${S.h} px`, warn: [note.merged && 'Die Zeichnung ist sehr groß, darum sind Objekte zusammengefasst.', note.inked && 'Durchsichtiges, Mischmodi und Korrekturen sind fest eingerechnet.', note.baked && 'Lupen und einige Korrekturen sind fest eingerechnet.'].filter(Boolean).join(' ') };
+}
+/* Alles auf einer Ebene in CMYK, mit Farbprofil. Farben genau wie beim CMYK-TIFF */
+async function psCmyk(A, o) {
+  const { w, h, dpi } = rasterSize(A, o.dpi || 150), px = platesCmyk(await plates(A, dpi, artHtml(A, { text: false, only: o.only }), { kop: o.kop, px: [w, h] })), icc = prof()?.bytes, te = s => Uint8Array.from(s, c => c.charCodeAt(0)), be = (n, k) => { const u = new Uint8Array(k); for (let i = k - 1; i >= 0; i--) { u[i] = n & 255; n = Math.floor(n / 256); } return u; };
+  const res = (id, d) => [te('8BIM'), be(id, 2), be(0, 2), be(d.length, 4), d, new Uint8Array(d.length % 2)], fix = be(Math.round(dpi * 65536), 4), ri = new Uint8Array(16); ri.set(fix); ri.set([0, 1, 0, 2], 4); ri.set(fix, 8); ri.set([0, 1, 0, 2], 12); const R = [...res(1005, ri), ...(icc ? res(1039, icc instanceof Uint8Array ? icc : new Uint8Array(icc)) : [])];
+  /* PackBits, zeilenweise, 255 = keine Farbe */
+  const lens = new Uint8Array(4 * h * 2), rows = [], row = new Uint8Array(w), tmp = new Uint8Array(w + Math.ceil(w / 128) + 2);
+  for (let c = 0; c < 4; c++) for (let y = 0; y < h; y++) {
+    for (let x = 0, p = y * w * 4 + c; x < w; x++, p += 4) row[x] = 255 - px[p]; let n = 0, x = 0;
+    while (x < w) { let r = 1; while (r < 128 && x + r < w && row[x + r] === row[x]) r++; if (r > 2) { tmp[n++] = 257 - r; tmp[n++] = row[x]; x += r; continue; } let e = x + 1; while (e < w && e - x < 128 && !(e + 2 < w && row[e] === row[e + 1] && row[e] === row[e + 2])) e++; tmp[n++] = e - x - 1; tmp.set(row.subarray(x, e), n); n += e - x; x = e; }
+    lens.set(be(n, 2), (c * h + y) * 2); rows.push(tmp.slice(0, n));
+  }
+  return { blob: new Blob([te('8BPS'), be(1, 2), new Uint8Array(6), be(4, 2), be(h, 4), be(w, 4), be(8, 2), be(4, 2), be(0, 4), be(R.reduce((n, q) => n + q.length, 0), 4), ...R, be(0, 4), be(1, 2), lens, ...rows], { type: 'image/vnd.adobe.photoshop' }), info: `CMYK · ${w} × ${h} px`, warn: '', fonts: [] };
 }
 /* Schriften, die Photoshop zum Bearbeiten des Texts braucht: Name wie in Photoshop, eigene Schriften ohne Datei zum Mitgeben */
 const psFontName = e => { for (const f in FONTS) for (const s in FONTS[f]) if (FONTS[f][s] === e) return s === 'Regular' ? f : f + ' ' + s; return ''; };

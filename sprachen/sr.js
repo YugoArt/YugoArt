@@ -3378,5 +3378,22 @@
 "Oblici sa linijom mogu se mijenjati od verzije Photoshop CS6, u starijim verzijama su pikseli.",
 "Da bi se tekst u programu Photoshop mogao mijenjati, ovi fontovi moraju biti instalirani: {0}",
 "Sačuvaj fontove (ZIP)",
-"Tvoji učitani fontovi nisu u ZIP-u."
+"Tvoji učitani fontovi nisu u ZIP-u.",
+"Sa slojevima, može se mijenjati",
+"Sa slojevima, svaki objekat kao pikseli",
+"Sve na jednom sloju",
+"Sve na jednom sloju, CMYK (štampa)",
+"Oblici sa linijom",
+"Kao jedan oblik, od verzije Photoshop CS6",
+"Ispuna i linija odvojeno, i za CS4",
+"Slojevi za podešavanje",
+"Može se mijenjati",
+"Trajno uračunato",
+"Svaki objekat postaje sloj od piksela. To izgleda isto u svim programima.",
+"Cijeli crtež postaje jedna slika u RGB.",
+"Isprekidane linije u verzijama prije CS6 postaju pikseli.",
+"Sa slojevima, CMYK (štampa)",
+"Photoshop datoteka u CMYK sa slojevima i profilom boja. Neprozirni oblici i jednostavan tekst ostaju zasebni slojevi. Providno, sjenke i načini miješanja postaju slika zajedno sa pozadinom, slojevi za podešavanje se uračunavaju, da bi boje bile tačne.",
+"Cijeli crtež postaje jedna slika u CMYK sa profilom boja.",
+"Providno, načini miješanja i podešavanja su trajno uračunati."
 ];

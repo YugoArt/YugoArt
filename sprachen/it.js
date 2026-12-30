@@ -3378,5 +3378,22 @@
 "Le forme con traccia restano modificabili da Photoshop CS6 in poi, nelle versioni precedenti sono pixel.",
 "Perché il testo resti modificabile in Photoshop, questi font devono essere installati: {0}",
 "Salva i font (ZIP)",
-"I tuoi font caricati non sono nello ZIP."
+"I tuoi font caricati non sono nello ZIP.",
+"Con livelli, modificabile",
+"Con livelli, ogni oggetto in pixel",
+"Tutto su un livello",
+"Tutto su un livello, CMYK (stampa)",
+"Forme con traccia",
+"Come una sola forma, da Photoshop CS6",
+"Riempimento e traccia separati, anche per CS4",
+"Livelli di regolazione",
+"Modificabile",
+"Incorporati nei pixel",
+"Ogni oggetto diventa un livello di pixel. L'aspetto è uguale in tutti i programmi.",
+"Tutto il disegno diventa un'immagine in RGB.",
+"Le tracce tratteggiate diventano pixel nelle versioni precedenti a CS6.",
+"Con livelli, CMYK (stampa)",
+"File Photoshop in CMYK con livelli e profilo colore. Le forme coprenti e il testo semplice restano livelli separati. Trasparenze, ombre e metodi di fusione diventano un'immagine con il loro sfondo, i livelli di regolazione vengono incorporati, così i colori sono giusti.",
+"Tutto il disegno diventa un'immagine in CMYK con profilo colore.",
+"Trasparenze, metodi di fusione e regolazioni sono incorporati."
 ];
