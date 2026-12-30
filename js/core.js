@@ -233,9 +233,9 @@ function symbolsDefault() {
     { id: 'chalk', name: 'Trockener Pinsel', items: [[-5, 0, 150], [-2.6, 4, 162], [0, 0, 170], [2.4, 6, 158], [4.8, 2, 140]].map(([y, a, b]) => mkPath([{ closed: true, pts: [P(a, y, 0, 0, 30, -1.6), P(b, y, -40, -.4, -40, 1.8)] }], [solid('#3a3a40', .85)])) },
   ];
 }
-const newDoc = (w = 841.89, h = 595.28, n = 1, unit = 'mm', name = 'Unbenannt') => ({
+const newDoc = (w = 841.89, h = 595.28, n = 1, unit = 'mm', name = spT('Unbenannt')) => ({
   v: 1, name, unit, pages: Array.from({ length: n }, (_, i) => mkPage(i * (w + 40), 0, w, h, 'Seite ' + (i + 1))), masters: [],
-  layers: [mkLayer('Vordergrund', '#2f7de1')], symbols: symbolsDefault(), styles: [], guides: [], grid: { size: 14.173, show: false }, persp: { show: false, n: 2, hy: .4, vl: -.2, vr: 1.2, vv: 3 },
+  layers: [mkLayer(spT('Vordergrund'), '#2f7de1')], symbols: symbolsDefault(), styles: [], guides: [], grid: { size: 14.173, show: false }, persp: { show: false, n: 2, hy: .4, vl: -.2, vr: 1.2, vv: 3 },
   swatches: ['#ffffff', '#c8c8cc', '#7a7a80', '#1c1c1e', '#e23b2e', '#f28c1e', '#ffd23f', '#5aa84f', '#1c8c8a', '#2f7de1', '#28408f', '#7b4fb5', '#e8557f', '#8a5a34'].map(c => ({ name: c, c })), out: null
 });
 

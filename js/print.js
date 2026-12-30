@@ -163,7 +163,7 @@ async function needsFlat(p) { if (/ data-r[ =]|mix-blend-mode| opacity="|-opacit
 /* o: {fmt, cs, dpi, bg, only, bleed, marks, bars, x, kop, sep} */
 async function printDoc(areas, o) {
   if (doc.icc && o.cs === 'cmyk') await loadProfile(doc.icc); const icc = o.cs === 'cmyk' ? prof() : null, x1 = o.x === 'x1'; if (o.x && !icc) throw new Error('Für PDF/X bitte ein Farbprofil wählen'); PL.clear();
-  const pdf = o.fmt === 'pdf' ? pdfWriter(o.sep ? 'gray' : o.cs, doc.name, { x: o.sep ? '' : o.x, icc: o.x && !o.sep ? icc : null, kop: o.kop }) : null, out = [], when = new Date().toLocaleString('de-CH', { dateStyle: 'short', timeStyle: 'short' }); if (pdf) pdf.names = new Set();
+  const pdf = o.fmt === 'pdf' ? pdfWriter(o.sep ? 'gray' : o.cs, doc.name, { x: o.sep ? '' : o.x, icc: o.x && !o.sep ? icc : null, kop: o.kop }) : null, out = [], when = new Date().toLocaleString(spLoc(), { dateStyle: 'short', timeStyle: 'short' }); if (pdf) pdf.names = new Set();
   try {
     for (const [ti, T] of areas.entries()) {
       const bl = o.bleed ? T.bleed || 0 : 0, bars = o.bars && o.cs === 'cmyk', mg = bars ? bl + 29 : o.marks ? bl + 17 : bl, A = grow(T, mg), B = grow(T, bl), parts = await flatParts(B, { ...o, text: false, bg: x1 ? '#ffffff' : o.bg }, o.fmt === 'eps' || x1 ? needsFlat : null), root = svgNode(`${o.bg ? `<rect x="${n3(B.x)}" y="${n3(B.y)}" width="${n3(B.w)}" height="${n3(B.h)}" fill="${o.bg}"/>` : ''}${parts.join('\n')}`), d = root.ownerDocument, NS = root.namespaceURI;

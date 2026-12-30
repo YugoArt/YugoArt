@@ -8,7 +8,7 @@ const soUses = (s, d = doc) => JSON.stringify(d.layers).split(`"sym":"${s.id}"`)
 const soKeep = (it, m) => { const q = {}; for (const k of ['op', 'bm']) if (it[k] !== undefined) q[k] = it[k]; return { ...q, m }; };
 function soMake(name) {
   const s = need(1); if (!s) return null; if (s.length === 1 && soOf(s[0])) { toast('Das ist schon ein Smart-Objekt'); return null; } detachLive(s, true); const o = ordered(), b = boundsAll(o), id = uid(), one = o.length === 1 ? o[0] : null, c = dupAll(o).map(i => xf(i, mT(-b.x, -b.y))); let x = {};
-  if (one) { x = soKeep(one, mT(b.x, b.y)); c[0].op = 1; c[0].bm = 'normal'; } doc.symbols.push({ id, name: name || one?.name || 'Smart-Objekt ' + (doc.symbols.filter(q => q.so).length + 1), items: c, so: 1 }); const it = mk('sym', { sym: id, m: mT(b.x, b.y) }, [], x); replaceWith(o, [it]); return it;
+  if (one) { x = soKeep(one, mT(b.x, b.y)); c[0].op = 1; c[0].bm = 'normal'; } doc.symbols.push({ id, name: name || one?.name || spT('Smart-Objekt') + ' ' + (doc.symbols.filter(q => q.so).length + 1), items: c, so: 1 }); const it = mk('sym', { sym: id, m: mT(b.x, b.y) }, [], x); replaceWith(o, [it]); return it;
 }
 /* Inhalt als eigenständiges Dokument */
 function soDoc(s) {

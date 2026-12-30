@@ -61,7 +61,7 @@ const pct = v => Math.round(v * 100) + ' %', dg = v => Math.round(((v % 360) + 3
 const angAt = (it, q) => Math.atan2((q.y / it.h - .5), (q.x / it.w - .5)) / D2R, radAt = (it, q) => Math.hypot(q.x / it.w - .5, q.y / it.h - .5) * 2, near360 = (a, b) => { let d = (a - b) % 360; if (d > 180) d -= 360; if (d < -180) d += 360; return d; };
 const ringHandles = it => {
   const H = [], full = it.a1 - it.a0 >= 359.99, mid = full ? it.a0 + (it.kind === 'smart' ? 180 : 45) : (it.a0 + it.a1) / 2;
-  if (it.kind === 'smart') { H.push({ id: 'n', ...rimPt(it, -90 + 360 / it.n), t: 'Seiten: ' + it.n }); if (full && !it.cuts.length) H.push({ id: 'soft', ...rimPt(it, -90, 1 - .22 - it.round * .3), t: 'Ecken runden: ' + pct(it.round) }); }
+  if (it.kind === 'smart') { H.push({ id: 'n', ...rimPt(it, -90 + 360 / it.n), t: 'Zahl der Seiten: ' + it.n }); if (full && !it.cuts.length) H.push({ id: 'soft', ...rimPt(it, -90, 1 - .22 - it.round * .3), t: 'Ecken runden: ' + pct(it.round) }); }
   H.push({ id: 'ri', ...rimPt(it, mid, it.ri), t: it.ri > .001 ? 'Innenradius: ' + pct(it.ri) : 'Nach außen ziehen macht ein Loch' });
   if (!full || !it.cuts.length) H.push({ id: 'a0', ...rimPt(it, it.a0), t: full ? 'Ziehen öffnet die Form, Alt + Ziehen teilt sie' : 'Anfang: ' + dg(it.a0 + 90) + ' (Alt + Ziehen teilt)' }); if (!full) H.push({ id: 'a1', ...rimPt(it, it.a1), t: 'Ende: ' + dg(it.a1 + 90) + ' (Alt + Ziehen teilt)' });
   it.cuts.forEach((c, i) => H.push({ id: 'c' + i, ...rimPt(it, c), t: 'Teilung: ' + dg(c + 90) + ' (Alt + Ziehen teilt weiter, Alt + Klick entfernt)' })); return H;
@@ -155,7 +155,7 @@ for (const k of ['pointer', ...SHAPES.filter(k => k !== '-' && k !== 'dim' && k 
 function shapePanel(it) {
   const b = (l, a) => btn(l, a); let h = '';
   if (it.kind === 'corner') h += `<div class="g2">${['↖', '↗', '↘', '↙'].map((q, i) => fNum('Ecke ' + q, 'r.' + i, it.r[i], { t: 'len', min: 0 })).join('')}</div>` + ['↖', '↗', '↘', '↙'].map((q, i) => fSel('Art ' + q, 'ct.' + i, it.ct[i], CORNER)).join('');
-  if (it.kind === 'smart') h += fRng('Seiten', 'n', it.n, 3, 25) + (it.cuts.length || it.a1 - it.a0 < 359.99 ? '' : fRng('Rundung %', 'round', it.round, 0, 100, 1, 100));
+  if (it.kind === 'smart') h += fRng('Zahl der Seiten', 'n', it.n, 3, 25) + (it.cuts.length || it.a1 - it.a0 < 359.99 ? '' : fRng('Rundung %', 'round', it.round, 0, 100, 1, 100));
   if (it.cuts) h += fRng('Innenradius %', 'ri', it.ri, 0, 98, 1, 100) + fRng('Anfang °', 'a0', Math.round(it.a0), Math.round(it.a1 - 360), Math.round(it.a1 - 1)) + fRng('Ende °', 'a1', Math.round(it.a1), Math.round(it.a0 + 1), Math.round(it.a0 + 360)) + `<div class="bt">${b('Gleich große Stücke …', 'shcut')}${it.cuts.length ? b('Teilung entfernen', 'shnocut') : ''}${b('In einzelne Stücke zerlegen', 'shsplit')}</div>`;
   if (it.kind === 'ell') h += fRng('Breite senkrecht %', 'tx', it.tx, 2, 100, 1, 100) + fRng('Höhe waagerecht %', 'ty', it.ty, 2, 100, 1, 100) + fNum('Rundung', 'r', it.r, { t: 'len', min: 0 });
   if (it.kind === 'arrow') h += fRng('Spitze lang %', 'hl', it.hl, 2, 300, 1, 100) + fRng('Schaft dick %', 'sh', it.sh, 2, 100, 1, 100) + fRng('Widerhaken %', 'bk', it.bk, -100, 100, 1, 100) + (it.dbl ? '' : (it.bl ? '' : fRng('Kerbe %', 'nt', it.nt, -100, 100, 1, 100)) + fRng('Knick lang %', 'bl', it.bl || 0, -300, 300, 1, 100) + (it.bl ? fRng('Knick breit %', 'bw', it.bw ?? it.sh, 2, 200, 1, 100) + fRng('Knick runden %', 'br', it.br || 0, 0, 100, 1, 100) : '')) + fChk('Doppelpfeil', 'dbl', it.dbl);

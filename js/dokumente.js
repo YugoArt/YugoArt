@@ -32,7 +32,7 @@ const opened = () => `„${doc.name}“ geöffnet`;
 /* ---------- Reiter ---------- */
 const dtabs = $('#dtabs'); let dtabsH = '';
 function drawTabs() {
-  if (TAB) TAB.doc = doc; const h = DOCS.map((t, i) => { const n = esc(tabName(t)), d = isDirty(t); return `<div class="dt${t === TAB ? ' on' : ''}" data-i="${i}"><button role="tab" aria-selected="${t === TAB}" title="${n}${d ? ' (nicht als Datei gespeichert)' : ''}">${n}${d ? ' *' : ''}</button><button class="x" aria-label="${n} schließen" title="Schließen">×</button></div>`; }).join('') + '<button class="plus" aria-label="Neues Dokument" title="Neues Dokument">+</button>'; if (h !== dtabsH) dtabs.innerHTML = dtabsH = h;
+  if (TAB) TAB.doc = doc; const h = DOCS.map((t, i) => { const n = esc(tabName(t)), d = isDirty(t); return `<div class="dt${t === TAB ? ' on' : ''}" data-i="${i}"><button role="tab" aria-selected="${t === TAB}" data-roh title="${n}${d ? spT(' (nicht als Datei gespeichert)') : ''}">${n}${d ? ' *' : ''}</button><button class="x" aria-label="${n} schließen" title="Schließen">×</button></div>`; }).join('') + '<button class="plus" aria-label="Neues Dokument" title="Neues Dokument">+</button>'; if (h !== dtabsH) dtabs.innerHTML = dtabsH = h;
 }
 dtabs.onclick = e => { const b = e.target.closest('button'), i = b?.closest('.dt')?.dataset.i; if (!b) return; if (b.className === 'plus') return cmd.newDoc(); if (b.className === 'x') return closeDoc(DOCS[i]); showDoc(DOCS[i]); };
 dtabs.ondblclick = e => { if (e.target.closest('.dt.on [role=tab]')) cmd.docProps(); };

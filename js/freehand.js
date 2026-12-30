@@ -112,7 +112,7 @@ function fhToDoc(calls, name, cdr) {
     const put = it => { if (it) stack[stack.length - 1].push(it); }, open = () => { stack.push([]); }, shut = () => { const g = stack.pop(); if (g.length === 1) put(g[0]); else if (g.length) put(mk('group', { items: g }, [])); };
     for (const [c, q] of list) switch (c) {
       case 'startLayer': if (cdr) { open(); break; } stack.push([]); stack.meta = q; break;
-      case 'endLayer': if (cdr) { shut(); break; } { const its = stack.pop(), m = stack.meta || {}, v = +m['fh:visibility'], nm = { Foreground: 'Vordergrund', Background: 'Hintergrund', Guides: 'Hilfslinien' }[m['fh:name']] || m['fh:name'] || 'Ebene ' + (D.layers.length + 1); if (!its.length && v !== 3) break; const l = mkLayer(nm, ['#2f7de1', '#e23b2e', '#5aa84f', '#7b4fb5', '#f28c1e', '#1c8c8a'][D.layers.length % 6]); l.items = its; l.vis = !!(v & 1); l.print = !!(v & 2) && !(v & 8); if (!l.vis || !l.print) note.hidden++; D.layers.push(l); break; }
+      case 'endLayer': if (cdr) { shut(); break; } { const its = stack.pop(), m = stack.meta || {}, v = +m['fh:visibility'], nm = { Foreground: spT('Vordergrund'), Background: spT('Hintergrund'), Guides: spT('Hilfslinien') }[m['fh:name']] || m['fh:name'] || 'Ebene ' + (D.layers.length + 1); if (!its.length && v !== 3) break; const l = mkLayer(nm, ['#2f7de1', '#e23b2e', '#5aa84f', '#7b4fb5', '#f28c1e', '#1c8c8a'][D.layers.length % 6]); l.items = its; l.vis = !!(v & 1); l.print = !!(v & 2) && !(v & 8); if (!l.vis || !l.print) note.hidden++; D.layers.push(l); break; }
       case 'endPage': if (list === calls && cdr) { while (stack.length > 1) shut(); if (left) root.slice(from).forEach(i => xf(i, mT(left, 0))); left += D.pages[D.pages.length - 1].w + 40; } break;
       case 'openGroup': open(); stack[stack.length - 1].bl = +q?.['fh:blend-steps'] ? q : 0; break; case 'closeGroup': if (stack.length > 1) { const g = stack[stack.length - 1], n = +g.bl?.['fh:blend-originals']; if (n > 1 && g.length >= n) { /* Überblendung: erst die Originale, danach dieselben Formen mit zueinander passenden Punkten */ stack.pop(); const pair = n === 2 && g.length === 4; put(mk('blend', { items: pair ? g.slice(2) : g.slice(0, n), steps: +g.bl['fh:blend-steps'], ...(pair ? { raw: 1 } : {}) }, [])); } else shut(); } break;
       case 'setStyle': S = q; break;
@@ -134,7 +134,7 @@ function fhToDoc(calls, name, cdr) {
     }
     while (stack.length > 1) shut(); return root;
   }
-  const rest = run(calls); joinStrings(); if (rest.length || !D.layers.length) D.layers.push(Object.assign(mkLayer(cdr ? 'Ebene 1' : 'Vordergrund', '#2f7de1'), { items: rest })); if (!D.pages.length) D.pages = [mkPage(0, 0, 595.28, 841.89, 'Seite 1')];
+  const rest = run(calls); joinStrings(); if (rest.length || !D.layers.length) D.layers.push(Object.assign(mkLayer(spT(cdr ? 'Ebene 1' : 'Vordergrund'), '#2f7de1'), { items: rest })); if (!D.pages.length) D.pages = [mkPage(0, 0, 595.28, 841.89, 'Seite 1')];
   const used = [...names.keys()]; if (used.length) D.swatches = used.slice(0, 80).map(c => ({ name: names.get(c), c })); for (const c of ['#ffffff', '#000000']) if (!D.swatches.some(s => s.c === c)) D.swatches.push({ name: c, c });
   if (!Object.keys(D.cmyk).length) delete D.cmyk; return { doc: D, assets: A, note, count: D.layers.reduce((n, l) => n + l.items.length, 0) };
 }

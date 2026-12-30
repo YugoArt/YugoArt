@@ -1,11 +1,12 @@
 # YugoArt
 
-YugoArt ist ein kostenloses Zeichenprogramm für Vektoren, Bilder und 3D. Es läuft im Browser, braucht keine Anmeldung und keine Installation. Die Oberfläche ist deutsch.
+YugoArt ist ein kostenloses Zeichenprogramm für Vektoren, Bilder und 3D. Es läuft im Browser, braucht keine Anmeldung und keine Installation. Die Oberfläche gibt es auf Deutsch, Englisch, Französisch, Italienisch und Serbokroatisch (lateinisch und kyrillisch).
 
-*YugoArt is a free drawing program for vectors, images and 3D that runs in the browser. The user interface is in German.*
+*YugoArt is a free drawing program for vectors, images and 3D that runs in the browser. The user interface is available in English, German, French, Italian and Serbo-Croatian (Latin and Cyrillic).*
 
 ## Starten
 
+- **Im Browser:** <https://yugoart.github.io/YugoArt/>
 - **Ohne Internet:** [YugoArt.html](YugoArt.html) herunterladen (Knopf „Download raw file“) und doppelklicken. Alles steckt in dieser einen Datei.
 - **Aus dem Quelltext:** den Ordner mit einem kleinen Webserver öffnen, zum Beispiel `python3 -m http.server`, dann `http://localhost:8000` aufrufen.
 
@@ -23,6 +24,7 @@ Einige KI-Funktionen nutzen fremde Dienste und laufen nur, wenn du sie selbst st
 ## Aufbau
 
 - `index.html`, `style.css`, `js/`: das Programm
+- `sprachen/`: die Texte der Oberfläche, eine Datei je Sprache
 - `lib/`, `fonts/`: eingebaute Teile anderer Urheber
 - `build.py`: baut `YugoArt.html` und `LIZENZEN.txt` (`python3 build.py`, braucht nur Python)
 - `quelle-libfreehand/`, `quelle-libcdr/`: geänderter Quelltext von libfreehand 0.1.2 und libcdr 0.1.7 (MPL 2.0) mit Liste der Änderungen und Bauanleitung. Das unveränderte librevenge 0.0.5 gibt es beim [Projekt libwpd](https://sourceforge.net/projects/libwpd/files/librevenge/).

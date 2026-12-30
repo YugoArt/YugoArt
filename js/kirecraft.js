@@ -6,7 +6,7 @@ Object.assign(KIU, { rc: 'https://external.api.recraft.ai/v1' });
 const RCV = { svg: ['Kostenlos: Unlimited-SVG', 0], v1: ['Recraft, 1 Cent', 10], v1_pro: ['Recraft Pro, sauberere Kurven, 4 Cent', 40] }, RCT = { recraftv4_1_vector: ['Recraft, 8 Cent', 80], recraftv4_1_utility_vector: ['Recraft für Zeichen und Symbole, 8 Cent', 80], recraftv4_1_pro_vector: ['Recraft Pro, mehr Einzelheiten, 30 Cent', 300] };
 Object.assign(KI, { vq: 'bild', vd: 'svg', vm: 'recraftv4_1_vector', vtxt: '', vfo: 'q', rcg: null }); KI.keys.rc = ''; try { KI.keys.rc = String(JSON.parse(localStorage.getItem('freihand-ki') || 'null')?.rc || ''); } catch { }
 const rcOn = () => KI.vq === 'text' || KI.vd !== 'svg', rcPreis = () => KI.vq === 'text' ? RCT[KI.vm][1] : RCV[KI.vd][1];
-const rcGeld = u => u < 1000 ? `${(u / 10).toLocaleString('de', { maximumFractionDigits: 1 })} Cent` : `${(u / 1000).toLocaleString('de', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Dollar`;
+const rcGeld = u => u < 1000 ? `${(u / 10).toLocaleString(spLoc(), { maximumFractionDigits: 1 })} Cent` : `${(u / 1000).toLocaleString(spLoc(), { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Dollar`;
 function rcErr(st, t) {
   let m = String(t || ''); try { const j = JSON.parse(m); m = String(j.message || j.error?.message || j.error || j.code || m) + ' ' + (j.code || ''); } catch { }
   if (st === 401 || st === 403) return new KiErr('Recraft nimmt diesen Schlüssel nicht an. Bitte unter „Konto“ prüfen.', 1);

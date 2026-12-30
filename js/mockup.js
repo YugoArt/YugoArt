@@ -91,7 +91,7 @@ let moBusy = false; async function mockSync() {
 }
 
 /* ---------- Anlegen ---------- */
-function mockSample() { const a = [mk('ellipse', { w: 200, h: 200, a0: 0, a1: 360, mode: 'pie', m: mT(0, 0) }, [solid('#1f5fbf')]), mk('text', { text: 'Dein\nMotiv', font: 'Inter', style: 'Bold', size: 46, lead: 1.1, track: 0, align: 'c', hs: 100, m: mT(100, 92) }, [solid('#ffffff')])], id = uid(); doc.symbols.push({ id, name: 'Dein Motiv', items: a, so: 1 }); return { id, fr: { x: 0, y: 0, w: 200, h: 200 } }; }
+function mockSample() { const a = [mk('ellipse', { w: 200, h: 200, a0: 0, a1: 360, mode: 'pie', m: mT(0, 0) }, [solid('#1f5fbf')]), mk('text', { text: 'Dein\nMotiv', font: 'Inter', style: 'Bold', size: 46, lead: 1.1, track: 0, align: 'c', hs: 100, m: mT(100, 92) }, [solid('#ffffff')])], id = uid(); doc.symbols.push({ id, name: spT('Dein Motiv'), items: a, so: 1 }); return { id, fr: { x: 0, y: 0, w: 200, h: 200 } }; }
 async function mockMake(set) {
   finishPen(); if (tedId) endText(); const s = ordered().filter(i => !i.lock), g0 = s.find(i => mockIn(i).length && i.type === 'group'), ph = g0 ? g0.items.find(i => i.type === 'image' && !i.mock) : s.find(i => i.type === 'image' && !i.mock); if (!ph) return toast('Bitte das Foto auswählen, am besten zusammen mit dem Motiv'); const b = await bmGet(ph); if (!b) return toast('Das Foto wird noch geladen, bitte gleich noch einmal');
   const mo = s.filter(i => i !== ph && i !== g0), t = TAB; await Promise.all(mo.flatMap(i => [...walk([i])]).filter(w => w.it.type === 'text').map(w => loadFonts(w.it))); if (TAB !== t || !mo.every(i => find(i.id))) return; const n0 = past.length; let id, fr, q;
