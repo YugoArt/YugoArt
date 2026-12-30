@@ -3365,5 +3365,9 @@
 "Esportazione: {0}",
 "Comandi",
 "Comando",
-"Un plugin funziona isolato sul tuo dispositivo. Può usare internet solo se lo consenti al caricamento, e solo gli indirizzi indicati. Può allora inviare lì ciò a cui lo applichi e il tuo indirizzo IP. Del trattamento di questi dati è responsabile il fornitore del plugin o del servizio."
+"Un plugin funziona isolato sul tuo dispositivo. Può usare internet solo se lo consenti al caricamento, e solo gli indirizzi indicati. Può allora inviare lì ciò a cui lo applichi e il tuo indirizzo IP. Del trattamento di questi dati è responsabile il fornitore del plugin o del servizio.",
+"Larghezza dei pannelli",
+"Altezza dei pannelli",
+"Larghezza della barra",
+"Trascina per ridimensionare, doppio clic per ripristinare"
 ];

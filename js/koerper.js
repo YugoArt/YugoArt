@@ -14,7 +14,7 @@ const D3K = {
 };
 const D3MAT = { plast: 'Kunststoff', matt: 'Matt', lack: 'Lack', metal: 'Metall', chrom: 'Chrom', glas: 'Glas', holz: 'Holz', marmor: 'Marmor', stein: 'Stein', neon: 'Leuchtend', stoff: 'Stoff', rost: 'Rost', karo: 'Schachbrett' }, D3OP = { union: 'Vereinigen', sub: 'Stanzen', int: 'Schnittmenge', part: 'Teilen' }, D3ON = { union: 'Vereinigt', sub: 'Gestanzt', int: 'Schnitt', cell: 'Teil' };
 const D3ID = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], D3PAL = ['#e4572e', '#2e86de', '#f2b134', '#3aa76d', '#8e5bd0', '#d64f8b', '#20a4a9'];
-const d3Scene = S => ({ S, cam: { a: -28, e: 20, p: 35 }, lt: { a: -35, e: 50, k: 1, v: 1 }, sh: 0 }), d3Body = (k, g, c, m) => ({ id: uid(), n: D3K[k].n, m: m || [...D3ID], c: c || D3PAL[0], mt: 'plast', g: { k, ...clone(D3K[k].d), ...g } });
+const d3Scene = S => ({ S, cam: { a: -28, e: 20, p: 35 }, lt: { a: -35, e: 50, k: 1, v: 1 }, sh: 0 }), d3Body = (k, g, c, m) => ({ id: uid(), n: spT(D3K[k].n), m: m || [...D3ID], c: c || D3PAL[0], mt: 'plast', g: { k, ...clone(D3K[k].d), ...g } });
 const d3Leaf = b => b.g.k === 'csg' ? b.g.K.flatMap(d3Leaf) : [b];
 
 /* ---------- Grundformen ---------- */

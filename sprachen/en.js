@@ -3365,5 +3365,9 @@
 "Export: {0}",
 "Commands",
 "Command",
-"A plugin runs in isolation on your device. It may use the internet only if you allow it when loading, and only the addresses listed there. It can then send what you apply it to, and your IP address, to those addresses. The provider of the plugin or service is responsible for how that data is handled."
+"A plugin runs in isolation on your device. It may use the internet only if you allow it when loading, and only the addresses listed there. It can then send what you apply it to, and your IP address, to those addresses. The provider of the plugin or service is responsible for how that data is handled.",
+"Width of the panels",
+"Height of the panels",
+"Width of the sidebar",
+"Drag to resize, double-click to reset"
 ];

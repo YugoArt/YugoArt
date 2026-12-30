@@ -3365,5 +3365,9 @@
 "Exportation : {0}",
 "Commandes",
 "Commande",
-"Une extension s’exécute de façon isolée sur votre appareil. Elle n’accède à Internet que si vous l’autorisez au chargement, et seulement aux adresses indiquées. Elle peut alors y envoyer ce à quoi vous l’appliquez ainsi que votre adresse IP. Le fournisseur de l’extension ou du service est responsable du traitement de ces données."
+"Une extension s’exécute de façon isolée sur votre appareil. Elle n’accède à Internet que si vous l’autorisez au chargement, et seulement aux adresses indiquées. Elle peut alors y envoyer ce à quoi vous l’appliquez ainsi que votre adresse IP. Le fournisseur de l’extension ou du service est responsable du traitement de ces données.",
+"Largeur des palettes",
+"Hauteur des palettes",
+"Largeur du volet",
+"Glisser pour redimensionner, double-clic pour réinitialiser"
 ];

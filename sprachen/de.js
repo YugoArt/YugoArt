@@ -3365,5 +3365,9 @@
 "Export: {0}",
 "Befehle",
 "Befehl",
-"Ein Plugin läuft abgeschottet auf deinem Gerät. Ins Internet darf es nur, wenn du es beim Laden erlaubst, und nur zu den Adressen, die dort stehen. Dann kann es das, worauf du es anwendest, und deine IP-Adresse dorthin senden. Für den Umgang mit diesen Daten ist der Anbieter des Plugins oder des Dienstes verantwortlich."
+"Ein Plugin läuft abgeschottet auf deinem Gerät. Ins Internet darf es nur, wenn du es beim Laden erlaubst, und nur zu den Adressen, die dort stehen. Dann kann es das, worauf du es anwendest, und deine IP-Adresse dorthin senden. Für den Umgang mit diesen Daten ist der Anbieter des Plugins oder des Dienstes verantwortlich.",
+"Breite der Paletten",
+"Höhe der Paletten",
+"Breite der Leiste",
+"Ziehen ändert die Größe, Doppelklick stellt sie zurück"
 ];
