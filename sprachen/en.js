@@ -3394,5 +3394,20 @@
 "The AI data has been saved",
 "The AI data has been imported",
 "The AI data has been imported, but only until the program is closed",
-"If you export your AI data under “Account”, the keys are stored in the saved file in plain, readable text. {0} does not send it anywhere; you keep it yourself."
+"If you export your AI data under “Account”, the keys are stored in the saved file in plain, readable text. {0} does not send it anywhere; you keep it yourself.",
+"As drawn, a PDF inside",
+"This file is a PDF inside. It looks exactly like the drawing but has no layers. Text becomes curves.",
+"Real Illustrator format (version 8) with layers, groups and editable paths. Text becomes curves.",
+"Save for Photoshop (.psd)",
+"Photoshop file with layers. Simple shapes and simple text stay editable, everything else becomes pixels at the chosen resolution.",
+"“Open” and “Import” in the “File” menu read files from FreeHand 3 to MX, Adobe Illustrator, Adobe Photoshop (.psd with layers) and CorelDRAW as well as DXF and PDF. If a font is missing, it is replaced. “Text › Load own font” puts the original back. The way back is “Save for Illustrator”, “Save for Photoshop”, “Save as DXF” and “Save for CorelDRAW” in the “File” menu. The Photoshop file contains all layers.",
+"The drawing is very large, so objects have been combined",
+"Magnifiers and some adjustments are baked in",
+"Adjustment (baked in)",
+"{0} layers",
+"All pages (as ZIP)",
+"Gradients",
+"As real gradients, editable",
+"As colour steps, exact look",
+"In text and in shapes with holes, gradients stay colour steps."
 ];

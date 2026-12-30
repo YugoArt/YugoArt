@@ -3394,5 +3394,20 @@
 "Die KI-Daten sind gespeichert",
 "Die KI-Daten sind übernommen",
 "Die KI-Daten sind übernommen, aber nur bis zum Schließen des Programms",
-"Exportierst du unter „Konto“ deine KI-Daten, stehen die Schlüssel offen lesbar in der gespeicherten Datei. {0} schickt sie nirgendwohin, du bewahrst sie selbst auf."
+"Exportierst du unter „Konto“ deine KI-Daten, stehen die Schlüssel offen lesbar in der gespeicherten Datei. {0} schickt sie nirgendwohin, du bewahrst sie selbst auf.",
+"Wie gezeichnet, innen ein PDF",
+"Diese Datei ist innen ein PDF. Sie sieht genau aus wie die Zeichnung, hat aber keine Ebenen. Text wird zu Kurven.",
+"Echtes Illustrator-Format (Version 8) mit Ebenen, Gruppen und bearbeitbaren Pfaden. Text wird zu Kurven.",
+"Für Photoshop speichern (.psd)",
+"Photoshop-Datei mit Ebenen. Einfache Formen und einfacher Text bleiben bearbeitbar, alles andere wird zu Pixeln in der gewählten Auflösung.",
+"„Öffnen“ und „Importieren“ im Menü „Datei“ lesen Dateien aus FreeHand 3 bis MX, Adobe Illustrator, Adobe Photoshop (.psd mit Ebenen) und CorelDRAW sowie DXF und PDF. Fehlt eine Schrift, wird sie ersetzt. „Text › Eigene Schrift laden“ setzt das Original wieder ein. Zurück geht es über „Für Illustrator speichern“, „Für Photoshop speichern“, „Als DXF speichern“ und „Für CorelDRAW speichern“ im Menü „Datei“. Die Photoshop-Datei enthält alle Ebenen.",
+"Die Zeichnung ist sehr groß, darum sind Objekte zusammengefasst",
+"Lupen und einige Korrekturen sind fest eingerechnet",
+"Korrektur (eingerechnet)",
+"{0} Ebenen",
+"Alle Seiten (als ZIP)",
+"Verläufe",
+"Als echte Verläufe, bearbeitbar",
+"Als Farbstufen, genaues Aussehen",
+"In Text und in Formen mit Loch bleiben Verläufe Farbstufen."
 ];

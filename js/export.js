@@ -71,7 +71,7 @@ async function pdfDoc(areas, o = {}) {
 }
 async function shotLocal(n, b, dpi) { const s = rasterSize(b, dpi), c = await svgCanvas(svgDoc(b, { parts: [n.outerHTML], px: [s.w, s.h] }), s.w, s.h); return `<image x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" preserveAspectRatio="none" href="${c.toDataURL('image/png')}"/>`; }
 
-const FORMATS = { svg: 'SVG', pdf: 'PDF', png: 'PNG', jpg: 'JPEG', webp: 'WebP', gif: 'GIF', tif: 'TIFF', eps: 'EPS', ai: 'Illustrator', dxf: 'DXF', cdr: 'CorelDRAW' };
+const FORMATS = { svg: 'SVG', pdf: 'PDF', png: 'PNG', jpg: 'JPEG', webp: 'WebP', gif: 'GIF', tif: 'TIFF', eps: 'EPS', ai: 'Illustrator', dxf: 'DXF', cdr: 'CorelDRAW', psd: 'Photoshop' };
 function exportAreas(o) {
   if (o.what === 'pages') return doc.pages.map(p => ({ ...p })); if (o.what === 'out' && doc.out) return [{ ...doc.out, name: 'Ausgabebereich' }];
   if (o.what === 'sel') { const b = o.sel.map(id => find(id)).filter(Boolean).reduce((r, f) => uni(r, visBounds(f.it)), null); return b ? [{ ...b, name: 'Auswahl' }] : []; }
@@ -101,7 +101,7 @@ async function makeExport1(o) {
   }
   const files = [];
   for (const A of areas) {
-    let blob, info = '', warn = ''; if (['ai', 'dxf', 'cdr'].includes(o.fmt)) ({ blob, info, warn } = await cadExport(A, { ...o, only })); else if (o.fmt === 'svg') blob = new Blob([svgDoc(A, { text: o.text, bg: o.transparent ? null : bg, only, title: doc.name, named: true })], { type: 'image/svg+xml' });
+    let blob, info = '', warn = ''; if (['ai', 'dxf', 'cdr'].includes(o.fmt)) ({ blob, info, warn } = await cadExport(A, { ...o, only })); else if (o.fmt === 'psd') ({ blob, info, warn } = await psdFile(A, { ...o, bg, only })); else if (o.fmt === 'svg') blob = new Blob([svgDoc(A, { text: o.text, bg: o.transparent ? null : bg, only, title: doc.name, named: true })], { type: 'image/svg+xml' });
     else if (o.fmt === 'eps') { blob = (await printDoc([A], { fmt: 'eps', cs: o.ecs, dpi: o.dpi, bg: o.transparent ? null : bg, only, bleed: o.bleed, marks: o.marks, bars: o.bars, kop: o.kop }))[0]; info = o.ecs === 'cmyk' ? 'CMYK' : 'RGB'; }
     else if (o.fmt === 'tif' && o.tcs === 'cmyk') { const r = await tiffCmyk(A, { ...o, only }); blob = r.blob; info = `${r.w} × ${r.h} px · CMYK`; }
     else { const { c, dpi } = await rasterArea(A, o.dpi, { bg, only }); info = `${c.width} × ${c.height} px`; if (o.fmt === 'png') blob = await pngDpi(await toBlob(c, 'image/png'), dpi); if (o.fmt === 'jpg') blob = await jpgDpi(await toBlob(c, 'image/jpeg', o.q / 100), dpi); if (o.fmt === 'webp') blob = await toBlob(c, 'image/webp', o.q / 100); if (o.fmt === 'tif') blob = tiff(c, dpi); if (o.fmt === 'gif') { const e = gifenc.GIFEncoder(); gifFrame(e, c, { ...o, transparent: !bg }, 0); e.finish(); blob = new Blob([e.bytes()], { type: 'image/gif' }); } }
@@ -112,10 +112,10 @@ async function makeExport1(o) {
 /* Datei an den Benutzer geben: im Artefakt über die Download-Funktion, lokal direkt */
 let dl; const dlReady = (async () => { dl = window.claude?.use ? await window.claude.use('downloads') : null; })().catch(() => { });
 async function saveBlob(name, blob) {
-  /* EPS und DXF dürfen aus der Online-Ansicht nicht direkt gespeichert werden, darum als ZIP */
-  if (window.claude?.use && /\.(eps|dxf|stl|3mf|glb|js|md)$/.test(name)) { blob = zip([{ name, data: new Uint8Array(await blob.arrayBuffer()) }]); name = name.replace(/\.(\w+)$/, '-$1.zip'); }
+  /* EPS, DXF und Photoshop dürfen aus der Online-Ansicht nicht direkt gespeichert werden, darum als ZIP */
+  if (window.claude?.use && /\.(eps|dxf|psd|stl|3mf|glb|js|md)$/.test(name)) { blob = zip([{ name, data: new Uint8Array(await blob.arrayBuffer()) }]); name = name.replace(/\.(\w+)$/, '-$1.zip'); }
   if (window.claude?.use) { await Promise.race([dlReady, new Promise(r => setTimeout(r, 4000))]); if (!dl) throw new Error('Speichern ist in dieser Ansicht nicht möglich'); try { await dl.save({ filename: name, data: blob }); return true; } catch (e) { if (e.code === 'declined') return false; throw new Error({ rate_limited: 'Bitte kurz warten und noch einmal versuchen', too_large: 'Die Datei ist zu groß, bitte eine kleinere Auflösung wählen' }[e.code] || 'Speichern nicht möglich: ' + (e.message || e.code)); } }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30000); return true;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(/\.ai$/.test(name) ? new Blob([blob], { type: 'application/octet-stream' }) : blob); /* sonst hängt mancher Browser .pdf oder .ps an */ a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30000); return true;
 }
 
 /* ---------- SVG-Import über paper.js ---------- */

@@ -3394,5 +3394,20 @@
 "Les données IA sont enregistrées",
 "Les données IA sont importées",
 "Les données IA sont importées, mais seulement jusqu'à la fermeture du programme",
-"Si tu exportes tes données IA sous « Compte », les clés sont lisibles en clair dans le fichier enregistré. {0} ne l'envoie nulle part, tu le conserves toi-même."
+"Si tu exportes tes données IA sous « Compte », les clés sont lisibles en clair dans le fichier enregistré. {0} ne l'envoie nulle part, tu le conserves toi-même.",
+"Comme dessiné, PDF à l'intérieur",
+"Ce fichier est un PDF à l'intérieur. Il est identique au dessin, mais sans calques. Le texte devient des courbes.",
+"Vrai format Illustrator (version 8) avec calques, groupes et tracés modifiables. Le texte devient des courbes.",
+"Enregistrer pour Photoshop (.psd)",
+"Fichier Photoshop avec calques. Les formes simples et le texte simple restent modifiables, tout le reste devient des pixels dans la résolution choisie.",
+"« Ouvrir » et « Importer » dans le menu « Fichier » lisent les fichiers de FreeHand 3 à MX, Adobe Illustrator, Adobe Photoshop (.psd avec calques) et CorelDRAW ainsi que DXF et PDF. Une police manquante est remplacée. « Texte › Charger une police » remet l'original. Le retour se fait par « Enregistrer pour Illustrator », « Enregistrer pour Photoshop », « Enregistrer en DXF » et « Enregistrer pour CorelDRAW » dans le menu « Fichier ». Le fichier Photoshop contient tous les calques.",
+"Le dessin est très grand, des objets ont donc été regroupés",
+"Les loupes et certaines corrections sont intégrées de façon fixe",
+"Correction (intégrée)",
+"{0} calques",
+"Toutes les pages (en ZIP)",
+"Dégradés",
+"En vrais dégradés, modifiables",
+"En paliers de couleur, aspect exact",
+"Dans le texte et les formes trouées, les dégradés restent des paliers de couleur."
 ];

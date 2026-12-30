@@ -3394,5 +3394,20 @@
 "AI podaci su sačuvani",
 "AI podaci su preuzeti",
 "AI podaci su preuzeti, ali samo do zatvaranja programa",
-"Ako pod „Nalog” izvezeš svoje AI podatke, ključevi su otvoreno čitljivi u sačuvanoj datoteci. {0} je nikuda ne šalje, čuvaš je ti."
+"Ako pod „Nalog” izvezeš svoje AI podatke, ključevi su otvoreno čitljivi u sačuvanoj datoteci. {0} je nikuda ne šalje, čuvaš je ti.",
+"Kao nacrtano, iznutra PDF",
+"Ova datoteka je iznutra PDF. Izgleda tačno kao crtež, ali nema slojeve. Tekst postaje krive.",
+"Pravi Illustrator format (verzija 8) sa slojevima, grupama i putanjama koje se mogu uređivati. Tekst postaje krive.",
+"Sačuvaj za Photoshop (.psd)",
+"Photoshop datoteka sa slojevima. Jednostavni oblici i jednostavan tekst mogu se i dalje uređivati, sve ostalo postaje pikseli u izabranoj rezoluciji.",
+"„Otvori” i „Uvezi” u meniju „Datoteka” čitaju datoteke iz programa FreeHand 3 do MX, Adobe Illustrator, Adobe Photoshop (.psd sa slojevima) i CorelDRAW, kao i DXF i PDF. Font koji nedostaje se zamijeni. „Tekst › Učitaj sopstveni font” vraća original. Nazad se ide preko „Sačuvaj za Illustrator”, „Sačuvaj za Photoshop”, „Sačuvaj kao DXF” i „Sačuvaj za CorelDRAW” u meniju „Datoteka”. Photoshop datoteka sadrži sve slojeve.",
+"Crtež je veoma velik, zato su objekti spojeni",
+"Lupe i neke korekcije su trajno uračunate",
+"Korekcija (uračunata)",
+"Slojeva: {0}",
+"Sve stranice (kao ZIP)",
+"Prelivi",
+"Kao pravi prelivi, mogu se uređivati",
+"Kao stepenice boja, tačan izgled",
+"U tekstu i u oblicima s rupom prelivi ostaju stepenice boja."
 ];

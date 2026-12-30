@@ -3394,5 +3394,20 @@
 "I dati IA sono stati salvati",
 "I dati IA sono stati importati",
 "I dati IA sono stati importati, ma solo fino alla chiusura del programma",
-"Se esporti i tuoi dati IA in «Account», le chiavi sono leggibili in chiaro nel file salvato. {0} non lo invia da nessuna parte, lo conservi tu."
+"Se esporti i tuoi dati IA in «Account», le chiavi sono leggibili in chiaro nel file salvato. {0} non lo invia da nessuna parte, lo conservi tu.",
+"Come disegnato, PDF all'interno",
+"Questo file all'interno è un PDF. È identico al disegno, ma non ha livelli. Il testo diventa curve.",
+"Vero formato Illustrator (versione 8) con livelli, gruppi e tracciati modificabili. Il testo diventa curve.",
+"Salva per Photoshop (.psd)",
+"File Photoshop con livelli. Le forme semplici e il testo semplice restano modificabili, tutto il resto diventa pixel nella risoluzione scelta.",
+"«Apri» e «Importa» nel menu «File» leggono file da FreeHand 3 fino a MX, Adobe Illustrator, Adobe Photoshop (.psd con livelli) e CorelDRAW, oltre a DXF e PDF. Se manca un carattere, viene sostituito. «Testo › Carica carattere» rimette l'originale. Per tornare indietro ci sono «Salva per Illustrator», «Salva per Photoshop», «Salva come DXF» e «Salva per CorelDRAW» nel menu «File». Il file Photoshop contiene tutti i livelli.",
+"Il disegno è molto grande, perciò alcuni oggetti sono stati uniti",
+"Le lenti e alcune correzioni sono incorporate in modo fisso",
+"Correzione (incorporata)",
+"{0} livelli",
+"Tutte le pagine (come ZIP)",
+"Sfumature",
+"Come vere sfumature, modificabili",
+"A gradini di colore, aspetto esatto",
+"Nel testo e nelle forme con fori le sfumature restano gradini di colore."
 ];
