@@ -47,4 +47,4 @@ FreeHand, Illustrator, Photoshop, Fireworks und CorelDRAW sind Marken ihrer Inha
 
 ## Kontakt
 
-YugoArt ist ein privates, nicht kommerzielles Projekt. Hrgovic Modell, Schweiz, YugoArt1943@protonmail.com
+YugoArt ist ein privates, nicht kommerzielles Projekt. Hrgovic Modell, Bosnien und Herzegowina, YugoArt1943@protonmail.com

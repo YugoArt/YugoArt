@@ -2544,7 +2544,7 @@
 "Stanje: {9}",
 "Ime i prezime",
 "{0} je privatan, nekomercijalan projekat",
-"{1}, Švajcarska",
+"{1}, Bosna i Hercegovina",
 "Učitavaju se tekstovi licenci",
 "O programu {0} i licence",
 "Tekstovi licenci nisu mogli da se učitaju. U cjelosti su u datoteci za preuzimanje.",

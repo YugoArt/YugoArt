@@ -2544,7 +2544,7 @@
 "État : {9}",
 "Prénom et nom",
 "{0} est un projet privé, non commercial",
-"{1}, Suisse",
+"{1}, Bosnie-Herzégovine",
 "Chargement des textes de licence",
 "À propos de {0} et licences",
 "Les textes de licence n'ont pas pu être chargés. Ils figurent en entier dans le fichier à télécharger.",

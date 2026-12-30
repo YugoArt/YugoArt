@@ -2544,7 +2544,7 @@
 "As of: {9}",
 "First and last name",
 "{0} is a private, non-commercial project",
-"{1}, Switzerland",
+"{1}, Bosnia and Herzegovina",
 "Loading the license texts",
 "About {0} and licenses",
 "The license texts could not be loaded. They are complete in the file for download.",
