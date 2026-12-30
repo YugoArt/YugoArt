@@ -2544,7 +2544,7 @@
 "Aggiornato al: {9}",
 "Nome e cognome",
 "{0} è un progetto privato, non commerciale",
-"{1}, Bosnia ed Erzegovina",
+"{1}, Svizzera",
 "Caricamento dei testi delle licenze",
 "Informazioni su {0} e licenze",
 "Impossibile caricare i testi delle licenze. Sono completi nel file da scaricare.",
@@ -3369,5 +3369,7 @@
 "Larghezza dei pannelli",
 "Altezza dei pannelli",
 "Larghezza della barra",
-"Trascina per ridimensionare, doppio clic per ripristinare"
+"Trascina per ridimensionare, doppio clic per ripristinare",
+"{1}, Bosnia ed Erzegovina",
+"{0}, Bosnia ed Erzegovina, {1}"
 ];

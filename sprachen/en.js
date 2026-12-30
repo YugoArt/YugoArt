@@ -2544,7 +2544,7 @@
 "As of: {9}",
 "First and last name",
 "{0} is a private, non-commercial project",
-"{1}, Bosnia and Herzegovina",
+"{1}, Switzerland",
 "Loading the license texts",
 "About {0} and licenses",
 "The license texts could not be loaded. They are complete in the file for download.",
@@ -3369,5 +3369,7 @@
 "Width of the panels",
 "Height of the panels",
 "Width of the sidebar",
-"Drag to resize, double-click to reset"
+"Drag to resize, double-click to reset",
+"{1}, Bosnia and Herzegovina",
+"{0}, Bosnia and Herzegovina, {1}"
 ];

@@ -2544,7 +2544,7 @@
 "Stanje: {9}",
 "Ime i prezime",
 "{0} je privatan, nekomercijalan projekat",
-"{1}, Bosna i Hercegovina",
+"{1}, Švajcarska",
 "Učitavaju se tekstovi licenci",
 "O programu {0} i licence",
 "Tekstovi licenci nisu mogli da se učitaju. U cjelosti su u datoteci za preuzimanje.",
@@ -3369,5 +3369,7 @@
 "Širina paleta",
 "Visina paleta",
 "Širina trake",
-"Povlačenje mijenja veličinu, dvoklik je vraća"
+"Povlačenje mijenja veličinu, dvoklik je vraća",
+"{1}, Bosna i Hercegovina",
+"{0}, Bosna i Hercegovina, {1}"
 ];

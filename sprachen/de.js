@@ -2544,7 +2544,7 @@
 "Stand: {9}",
 "Vorname und Name",
 "{0} ist ein privates, nicht kommerzielles Projekt",
-"{1}, Bosnien und Herzegowina",
+"{1}, Schweiz",
 "Die Lizenztexte werden geladen",
 "Über {0} und Lizenzen",
 "Die Lizenztexte konnten nicht geladen werden. Sie stehen vollständig in der Datei zum Herunterladen.",
@@ -3369,5 +3369,7 @@
 "Breite der Paletten",
 "Höhe der Paletten",
 "Breite der Leiste",
-"Ziehen ändert die Größe, Doppelklick stellt sie zurück"
+"Ziehen ändert die Größe, Doppelklick stellt sie zurück",
+"{1}, Bosnien und Herzegowina",
+"{0}, Bosnien und Herzegowina, {1}"
 ];
