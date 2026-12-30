@@ -6,7 +6,7 @@ Object.assign(KIEN, { cf: 'FLUX.2 Klein bei Cloudflare', pol: 'FLUX.2 Klein bei 
 const kiQof = k => String(k).startsWith('pl:') ? 'pl' : k === 'cf' || k === 'pol' ? k : 'hf', kiQkey = q => q === 'pl' ? true : q === 'hf' ? !!KI.keys.hf : q === 'pol' ? !!KI.keys.poll : !!(KI.keys.cf && KI.keys.cfc), kiAny = () => ['hf', 'cf', 'pol'].some(kiQkey);
 /* Auswahl der Dienste: nur Quellen mit eingetragenem Schlüssel */
 const kiEqs = () => Object.fromEntries(Object.entries({ ...KIEQ, cf: KIEN.cf, pol: KIEN.pol }).filter(([k]) => kiQkey(kiQof(k)) || !kiAny() && kiQof(k) === 'hf').concat(Object.entries(plAiSel('edit'))));
-const kiEwgs = () => ({ ...(umgHas() ? { hier: KIEW.hier } : {}), ...kiEqs() });
+const kiEwgs = () => ({ ...Object.fromEntries(Object.entries(KILOK).map(([k, v]) => [k, v.n])), ...kiEqs() });
 /* gemerkt bis zum Neuladen: wo die Menge verbraucht ist und ab wann es wieder geht */
 const KILEER = {};
 function kiLeer(q, m) {
@@ -56,7 +56,7 @@ async function kiAsk(L, s, p, w, h, job, still) {
       job.say(last ? `${last}, jetzt übernimmt ${KIEN[k]} …` : 'Das Bild wird übertragen …'); const c = await kiOne(k, s, p, w, h, seed, job); delete KILEER[q]; return { c, k, by: why.length ? `${why.join(' ')} Dieses Ergebnis kommt von ${KIEN[k]}.` : '' };
     } catch (e) { if (job.sig.aborted || e.flag) throw e; console.warn(KIEN[k], e); if (e.leer) { kiLeer(q, e.message); out.add(q); last = kiMsg[q]; why.push(kiMsg[q] + (KILEER[q] && q === 'hf' && /\d:\d\d/.test(e.message) ? ' (wieder frei um ' + new Date(KILEER[q]).toLocaleTimeString(spLoc(), { hour: '2-digit', minute: '2-digit' }) + ' Uhr)' : '') + '.'); } else if (e.key) { out.add(q); key = 1; last = KIQN[q] + ' nimmt den Schlüssel nicht an'; why.push(e.message); } else { last = KIEN[k] + ' ist gestört'; why.push(e instanceof KiErr && q !== 'hf' ? e.message : last + '.'); } }
   }
-  const frei = kiAny() ? ['cf', 'pol', 'hf'].filter(q => !kiQkey(q)) : []; throw new KiErr(why.join(' ') + (frei.length ? ` Mit einem kostenlosen Konto bei ${KIQN[frei[0]]} geht es dann automatisch weiter.` : kiAny() || !key ? ' Bitte später noch einmal versuchen.' : '') + (KI.tab === 'edit' && KI.em === 'weg' && kiOpen() && umgHas() ? ' Entfernen geht außerhalb der USA auch „Ohne KI“.' : ''), key || frei.length ? 1 : 0);
+  const frei = kiAny() ? ['cf', 'pol', 'hf'].filter(q => !kiQkey(q)) : []; throw new KiErr(why.join(' ') + (frei.length ? ` Mit einem kostenlosen Konto bei ${KIQN[frei[0]]} geht es dann automatisch weiter.` : kiAny() || !key ? ' Bitte später noch einmal versuchen.' : ''), key || frei.length ? 1 : 0);
 }
 async function kiEdAsk(s, p, eng, job, E) { E.by = ''; if (String(eng).startsWith('pl:')) return plAiEdit(eng, s, p, s.width, s.height, 1 + Math.floor(Math.random() * 1e6), job); const r = await kiAsk(kiChain(eng), s, p, s.width, s.height, job); E.by = r.by; return r.c; }
 

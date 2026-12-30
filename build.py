@@ -11,7 +11,6 @@ lib['lizenzen'] = (R / 'lib/lizenzen.txt').read_text()
 name = re.search(r"name: '([^']+)'", (R / 'js/angaben.js').read_text())[1]
 icc = ''.join('<script>' + p.read_text() + '</script>' for p in sorted((R / 'lib').glob('icc_*.js')))
 h = h.replace('</head>', '<script>window.FONTDATA=' + json.dumps(fonts) + ';window.LIBTEXT=' + json.dumps(lib).replace('</', '<\\/') + '</script>' + icc + '</head>', 1)
-assert 'patchSearch' not in h, 'Das in den USA patentierte Verfahren darf nicht in die Datei'
 (R / f'{name}.html').write_text(h)
 print(f'{name}.html', len(h) // 1000, 'KB')
 (R / 'LIZENZEN.txt').write_text(lib['lizenzen'].replace('{NAME}', name).replace('[ADRESSE DES QUELLTEXTS EINTRAGEN]', re.search(r"quelltext: '([^']*)'", (R / 'js/angaben.js').read_text())[1]))

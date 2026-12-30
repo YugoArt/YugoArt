@@ -161,7 +161,7 @@ T.zoom = { n: 'Lupe', key: 'Z', tip: 'Klicken vergrößert, Alt verkleinert, Auf
 
 /* ---------- Zeigerereignisse ---------- */
 let spaceDown = false, active = null; const touches = new Map(); let pinch = null;
-function setTool(t) { if (t === ui.tool) return; endText(); T[ui.tool].leave?.(); D = null; ui.tool = t; if (T[t].umg) void umgNeed(); if (t === 'paint') ui.tabB = 'brush'; guidesLive = []; refresh(); }
+function setTool(t) { if (t === ui.tool) return; endText(); T[ui.tool].leave?.(); D = null; ui.tool = t; if (t === 'paint') ui.tabB = 'brush'; guidesLive = []; refresh(); }
 const ev = e => { const r = stage.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top, p = toW(sx, sy); return { p, s: snap(p), sx, sy, sh: e.shiftKey, alt: e.altKey, ctrl: e.ctrlKey || e.metaKey, pr: e.pressure || .5, pen: e.pointerType === 'pen' }; };
 stage.addEventListener('pointerdown', e => {
   if (e.target.closest('#ted')) return; if (tedId && e.button === 0 && e.pointerType !== 'touch' && textDown(e)) return; if (tedId) endText(); closeMenus?.(); document.activeElement?.blur?.();

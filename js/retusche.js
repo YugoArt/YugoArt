@@ -1,6 +1,5 @@
 'use strict';
-/* Retusche: Flächen aus der Umgebung füllen, Reparatur-Pinsel, Staub und Kratzer.
-   Das Füllen aus der Umgebung steht nicht hier, es kommt vom Server (js/umgebung.js). */
+/* Retusche: Reparatur-Pinsel, Staub und Kratzer */
 /* Unterschied am Rand weich nach innen verteilen: e hat auf dem Rand feste Werte (f = 1), innen wird geglättet */
 function spreadIn(e, f, w, h, ch = 3, rhs = null) {
   if (Math.min(w, h) > 3) { const W = w + 1 >> 1, H = h + 1 >> 1, E = new Float32Array(W * H * ch), F = new Uint8Array(W * H), Q = rhs && new Float32Array(W * H * ch); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let n = 0; const o = y * W + x; for (let j = 0; j < 4; j++) { const X = 2 * x + (j & 1), Y = 2 * y + (j >> 1); if (X >= w || Y >= h) continue; const i = Y * w + X; if (Q) for (let c = 0; c < ch; c++) Q[o * ch + c] += rhs[i * ch + c]; if (f[i]) { n++; for (let c = 0; c < ch; c++) E[o * ch + c] += e[i * ch + c]; } } if (n) { F[o] = 1; for (let c = 0; c < ch; c++) E[o * ch + c] /= n; } } spreadIn(E, F, W, H, ch, Q); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; if (!f[i]) { const o = (y >> 1) * W + (x >> 1); for (let c = 0; c < ch; c++) e[i * ch + c] = E[o * ch + c]; } } }
@@ -15,25 +14,9 @@ function healBlend(L) {
 
 /* ---------- Ausführen ---------- */
 const later = () => new Promise(r => setTimeout(r));
-let healing = false;
-/* Bereich füllen und sichern. Rechnet in kleinen Stücken, damit das Programm bedienbar bleibt. */
-async function healRun(it, b, a, keep) {
-  if (!UMG.fill && !await umgNeed()) return bmHide();
-  if (healing) return toast('Es wird noch gefüllt, bitte einen Moment'); healing = true; const as = it.asset, t0 = performance.now(), n = cvs(b.c.width, b.c.height, true); let t = t0, said = 0;
-  try {
-    n.g.drawImage(b.c, 0, 0); if (D?.k !== 'bm') bmShow(it, b.c); const G = healFill(n, a); let r; for (;;) { r = G.next(); if (r.done) break; if (performance.now() - t > 40) { if (performance.now() - t0 > 300 && performance.now() - said > 2500) { said = performance.now(); toast('Der Bereich wird aus der Umgebung gefüllt …'); } await later(); t = performance.now(); } }
-    const q = find(it.id)?.it; if (!q || q.asset !== as) { bmHide(); return toast('Das Bild wurde inzwischen geändert, darum wurde nichts gefüllt'); }
-    if (!r.value) { bmHide(); return toast('Ringsum ist zu wenig Bild übrig, aus dem sich etwas übernehmen lässt'); } const opaque = b.opaque, B = { c: n, opaque }; bmShow(q, n); bmCommit(q, B, keep); if (said) toast('Fertig gefüllt');
-  } catch (x) { bmHide(); fail(x); } finally { healing = false; }
-}
-const layMask = L => { const { c, lay, sel } = L, d = lay.g.getImageData(0, 0, c.width, c.height).data, a = new Uint8Array(c.width * c.height); for (let i = 0; i < a.length; i++) a[i] = sel ? d[i * 4 + 3] * sel.a[i] / 255 : d[i * 4 + 3]; return a; };
 Object.assign(T, {
-  b_spot: pixTool('Bereichsreparatur', 'Über Flecken, Kratzer oder Kabel malen. Beim Loslassen wird die Stelle passend zur Umgebung ersetzt. Der Pinsel sollte etwas breiter als der Fehler sein.' + UMGTIP, { opts: 'bmHeal', umg: true, start: e => healing ? (toast('Es wird noch gefüllt, bitte einen Moment'), null) : !UMG.fill ? (void umgNeed(), null) : layStart(e, false, { col: '#ff2d6f', op: .5 }), dab: layDab }),
   b_heal: pixTool('Reparatur-Pinsel', 'Alt + Klick setzt eine saubere Stelle als Quelle, danach über den Fehler malen. Anders als beim Stempel passen sich Farbe und Helligkeit beim Loslassen an.', { opts: 'bmStamp', alt: T.b_stamp.alt, over: T.b_stamp.over, start: e => { const L = T.b_stamp.start(e); if (L) L.finish = () => healBlend(L); return L; }, dab(L, q, e) { const r = dabR(L.it, L.b) + 4; L.box = uni(L.box, { x: Math.min(q.x, L.last?.x ?? q.x) - r, y: Math.min(q.y, L.last?.y ?? q.y) - r, w: Math.abs(q.x - (L.last?.x ?? q.x)) + 2 * r, h: Math.abs(q.y - (L.last?.y ?? q.y)) + 2 * r }); layDab(L, q, e); } }),
-  b_rem: { n: 'Objekt entfernen', key: '', bm: true, opts: '', tip: 'Ein störendes Objekt locker umfahren. Beim Loslassen verschwindet es und die Fläche wird aus der Umgebung gefüllt.' + UMGTIP, umg: true, down(e) { if (healing) return toast('Es wird noch gefüllt, bitte einen Moment'); if (!UMG.fill) return void umgNeed(); const t = bmTarget(e); if (t) D = { k: 'bmq', pts: [e.p], t }; }, drag(e) { D?.pts?.push(e.p); redraw(); },
-    up() { const d = D; D = null; if (!d) return; if (d.pts.length < 3) return refresh(); const { it, b } = d.t, m = cvs(b.c.width, b.c.height, true); m.g.fillStyle = '#000'; tracePoly(m.g, d.pts.map(p => toPix(it, b.c, p))); const x = m.g.getImageData(0, 0, m.width, m.height).data, a = new Uint8Array(m.width * m.height), P0 = pxFor(it, b.c); for (let i = 0; i < a.length; i++) a[i] = P0 ? x[i * 4 + 3] * P0.a[i] / 255 : x[i * 4 + 3]; void healRun(it, b, a, true); redraw(); }, overlay: () => D?.pts ? OL.path([polySub(D.pts, false)], 'mqp') : '' }
 });
-T.b_spot.up = () => { const L = bmLive; D = null; if (!L) return; const a = layMask(L); bmLive = null; L.c.g.globalCompositeOperation = 'copy'; L.c.g.drawImage(L.base, 0, 0); L.c.g.globalCompositeOperation = 'source-over'; layCompose(L, { x: 0, y: 0, w: L.c.width, h: L.c.height }); const show = cvs(L.c.width, L.c.height); show.g.drawImage(L.c, 0, 0); L.c.g.globalCompositeOperation = 'copy'; L.c.g.drawImage(L.base, 0, 0); L.c.g.globalCompositeOperation = 'source-over'; const it = find(L.it.id)?.it; if (!it) return bmHide(); void healRun(it, L.b, a, true); if (healing) bmShow(it, show); };
 
 /* ---------- Staub und Kratzer ---------- */
 const dustS = { r: 3, th: 40, what: 'all' };
@@ -60,9 +43,7 @@ async function dustDialog(it, b) {
   F.oninput = e => { const t = e.target, k = t.dataset.k; if (t.id === 'd_pre') { pre = t.checked; return show(); } if (t.id === 'd_mark') v.mark = t.checked; else if (k === 'what') v.what = t.value; else { const q = Math.round(+t.value); if (!isFinite(q) || t.value === '') return; v[k] = clamp(q, k === 'r' ? 1 : 0, k === 'r' ? 20 : 128); F.querySelectorAll(`[data-k="${k}"]`).forEach(o => o !== t && (o.value = v[k])); } again(); }; dlg.showModal();
 }
 Object.assign(BMCMD, {
-  bmHeal() { const x = needPx(); if (x) void healRun(x.it, x.b, x.P.a, true); },
   bmDust: () => withImg(dustDialog)
 });
-BMENU.splice(BMENU.findIndex(m => m[0] === 'Ausgewählte Pixel füllen') + 1, 0, [`Auswahl aus der Umgebung füllen (${UMGN})`, '', () => BMCMD.bmHeal()]);
-BMENU.push('-', { h: 'Retusche' }, [`Bereichsreparatur, Flecken übermalen (${UMGN})`, '', () => setTool('b_spot')], ['Reparatur-Pinsel mit Quelle', '', () => setTool('b_heal')], [`Objekt umfahren und entfernen (${UMGN})`, '', () => setTool('b_rem')], ['Staub und Kratzer entfernen …', '', () => void BMCMD.bmDust()]);
-BFLY.heal = { n: 'Retusche', L: ['b_spot', 'b_heal', 'b_rem'], at: 'b_spot' };
+BMENU.push('-', { h: 'Retusche' }, ['Reparatur-Pinsel mit Quelle', '', () => setTool('b_heal')], ['Staub und Kratzer entfernen …', '', () => void BMCMD.bmDust()]);
+BFLY.heal = { n: 'Retusche', L: ['b_heal'], at: 'b_heal' };

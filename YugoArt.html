@@ -124,7 +124,7 @@ dialog:has(#ki_slot){width:min(760px,calc(100vw - 24px))}#ki_slot{text-align:cen
 @media(max-width:640px){.kis button{padding:0 3px;font-size:12px}#ki .seg button{padding:0 3px}}
 .r3 nav .r3big{grid-column:1/-1}.mo{position:absolute;inset:0;z-index:5;background:var(--pan);display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:8px;padding:12px}.mot{display:flex;justify-content:space-between;align-items:center;font-size:15px}.mot button{min-width:34px;height:34px;font-size:18px}.mos input{width:100%;font-size:16px;padding:9px 11px}.moc{flex-wrap:wrap}.mol{overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;align-content:start}.mol>p,.mol>.mom{grid-column:1/-1}.mok{display:grid;grid-template-rows:auto auto;gap:4px;padding:6px;min-width:0;text-align:center}.mok img{width:100%;aspect-ratio:1;object-fit:contain;background:#eceef1;border-radius:4px}.mok img.aus{opacity:.25}.mok span{font-size:12px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.zlp{display:inline-flex;align-items:center;gap:5px}.zlp i{width:12px;height:12px;border-radius:3px}.k3t{display:grid;gap:4px}.k3t textarea{width:100%;resize:vertical}.k3p{width:100%;border-radius:4px;display:block}
 @media(max-width:760px){.moc{flex-wrap:nowrap;overflow-x:auto}.moc button{flex:none}.mol{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}.r3 nav .r3big{grid-column:auto}}
-#ue_b{max-height:min(60vh,560px)}#ue_b h3{margin:14px 0 4px;font-size:14px}#ue_b p{margin:6px 0}#ue_b mark{background:#ffd75e;color:#1b1d22;border-radius:3px;padding:0 4px}#ue_t{margin-bottom:8px}#ue_t button{flex:1;height:30px}#ue_liz{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;margin:0}dialog:has(#ue_b){width:min(620px,calc(100vw - 24px))}dialog:has(#umg_i){width:min(460px,calc(100vw - 24px))}.lnk{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+#ue_b{max-height:min(60vh,560px)}#ue_b h3{margin:14px 0 4px;font-size:14px}#ue_b p{margin:6px 0}#ue_b mark{background:#ffd75e;color:#1b1d22;border-radius:3px;padding:0 4px}#ue_t{margin-bottom:8px}#ue_t button{flex:1;height:30px}#ue_liz{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;margin:0}dialog:has(#ue_b){width:min(620px,calc(100vw - 24px))}.lnk{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 #lang{position:relative;display:flex;align-items:center;gap:4px;height:28px;padding:0 7px;border:1px solid var(--ln);border-radius:5px;flex:none;font-size:13px;cursor:pointer}#lang svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.300}#lang select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#lang:focus-within{outline:2px solid var(--ac)}
 #top.eng #menus button{padding-left:3px;padding-right:3px;font-size:13px}#top.eng2 #menus button{padding-left:2px;padding-right:2px;font-size:12px;letter-spacing:-.01em}#top.eng2 #undo,#top.eng2 #redo{padding:0 2px}#top.eng2 .sp{display:none}#top.eng3 #menus button{padding-left:1px;padding-right:1px;font-size:11px;letter-spacing:-.025em}
 
@@ -157,21 +157,18 @@ dialog:has(#ki_slot){width:min(760px,calc(100vw - 24px))}#ki_slot{text-align:cen
 <input type="file" id="file" multiple hidden accept=".stl,.3mf,.obj,.mtl,.glb,.gltf,.bin,.fbx,.zip,.psd,.psb,.PSD,.dxf,.DXF,.ai,.ait,.pdf,.eps,.cdr,.cmx,.AI,.CDR,.fh,.fh3,.fh4,.fh5,.fh7,.fh8,.fh9,.fh10,.fh11,.FH11,.tif,.tiff,.svg,.json,.png,.jpg,.jpeg,.gif,.webp,.ttf,.otf,.woff,image/*"><input type="file" id="ifile" multiple hidden><input type="file" id="ffile" multiple hidden accept=".ttf,.otf,.woff">
 <script>'use strict';
 /* Alle Angaben, die sich vor der Veröffentlichung noch ändern, stehen nur hier.
-   Leere Felder erscheinen im Fenster „Über und Lizenzen“ als „noch offen“.
-   umgebung: Adresse von umgebung.php auf dem Server mit Ländersperre (https://…). Solange sie leer ist, gelten die betroffenen Funktionen als „in dieser Fassung nicht enthalten“. */
+   Leere Felder erscheinen im Fenster „Über und Lizenzen“ als „noch offen“. */
 const ANG = {
   name: 'YugoArt',
   datei: '.yugoart.json', // Endung gespeicherter Zeichnungen, ältere .freihand.json gehen weiter auf
-  umgebung: '',
   verantwortlich: 'Hrgovic Modell',   // Vorname Name
   mail: 'YugoArt1943@protonmail.com',
   webspace: 'GitHub Pages, GitHub Inc., USA',         // Anbieter und Land
   aufbewahrung: 'GitHub nennt keine feste Dauer',     // wie lange der Anbieter Zugriffsdaten behält
-  server: '',           // Anbieter und Land des Servers mit der Ländersperre
   quelltext: 'https://github.com/YugoArt/YugoArt',        // Adresse des Quelltexts (auch von libcdr und libfreehand)
   stand: '29.12.2026'
 };
-document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' : ''); { const n = document.querySelector('#top strong'); if (n) n.textContent = ANG.name; }
+document.title = ANG.name + ' Zeichenprogramm' + (ANG.zusatz || ''); { const n = document.querySelector('#top strong'); if (n) n.textContent = ANG.name; }
 </script>
 <script>(window.SPRACHEN ||= {}).de = [
 "GitHub nennt keine feste Dauer",
@@ -233,7 +230,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Pixel kopiert",
 "Löschen",
 "Füllen",
-"Aus Umgebung füllen",
 "Kante verfeinern",
 "Als neues Bild",
 "Umkehren",
@@ -1115,7 +1111,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Verändern",
 "Ganzes Bild",
 "FLUX 3 Klein (neuer)",
-"Ohne KI, ohne Konto (nicht in den USA)",
 "Was soll dort sein?",
 "Eine Vase mit gelben Tulpen",
 "Was soll sich ändern?",
@@ -1124,10 +1119,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Mach daraus einen Winterabend mit Schnee",
 "hier",
 "mal",
-"Das Land wird geprüft",
-"{0} Entfernen mit einem der KI-Dienste geht trotzdem",
-"Die Stelle wird aus der Umgebung gefüllt",
-"Ringsum ist zu wenig Bild übrig. Bitte weniger markieren oder einen der KI-Dienste wählen.",
 "Das Ergebnis wird eingepasst",
 "Das Bild wurde inzwischen geändert oder gelöscht, darum wurde nichts übernommen.",
 "Die Änderung ist im Bild. Mit „Rückgängig“ kommt das alte Bild zurück.",
@@ -1146,7 +1137,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Den Gegenstand übermalen, der sich ändern soll, gern etwas großzügig.",
 "Die KI rechnet das ganze Bild neu, mit höchstens etwa 1024 Pixeln.",
 "Womit entfernen?",
-"In den USA gesperrt, weil dort ein Patent besteht. Vor dem ersten Mal prüft unser Server das Land. Füllt mit Stücken aus der Umgebung. Gut für kleinere Dinge vor ruhigem Hintergrund. Das Bild bleibt auf deinem Computer.",
 "Das Bild",
 "Nur der Ausschnitt um die Markierung",
 "{0} geht an den gewählten Dienst. Ist dort die Menge verbraucht oder eine Störung, geht es bei einem anderen deiner Dienste weiter. Bitte nichts Vertrauliches.",
@@ -1173,7 +1163,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "nimmt den Schlüssel nicht an",
 "ist gestört",
 "Mit einem kostenlosen Konto bei {0} geht es dann automatisch weiter.",
-"Entfernen geht außerhalb der USA auch „Ohne KI“",
 "Dieses Bild kommt vom Gratis-Dienst ohne Konto, darum ist es kleiner.",
 "Dieses Bild kommt von {0}",
 "Der Gratis-Dienst",
@@ -2430,16 +2419,7 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "spitz",
 "Quadrat",
 "Balken",
-"Es wird noch gefüllt, bitte einen Moment",
-"Der Bereich wird aus der Umgebung gefüllt",
-"Das Bild wurde inzwischen geändert, darum wurde nichts gefüllt",
-"Ringsum ist zu wenig Bild übrig, aus dem sich etwas übernehmen lässt",
-"Fertig gefüllt",
-"Bereichsreparatur",
-"Über Flecken, Kratzer oder Kabel malen. Beim Loslassen wird die Stelle passend zur Umgebung ersetzt. Der Pinsel sollte etwas breiter als der Fehler sein.",
 "Alt + Klick setzt eine saubere Stelle als Quelle, danach über den Fehler malen. Anders als beim Stempel passen sich Farbe und Helligkeit beim Loslassen an.",
-"Objekt entfernen",
-"Ein störendes Objekt locker umfahren. Beim Loslassen verschwindet es und die Fläche wird aus der Umgebung gefüllt.",
 "Größe der Fehler in Bildpixeln",
 "Schwelle (höher schont Einzelheiten)",
 "helle und dunkle Stellen",
@@ -2449,11 +2429,8 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Fundstellen rot zeigen",
 "Staub und Kratzer werden entfernt",
 "Staub und Kratzer entfernt",
-"Auswahl aus der Umgebung füllen ({0})",
 "Retusche",
-"Bereichsreparatur, Flecken übermalen ({0})",
 "Reparatur-Pinsel mit Quelle",
-"Objekt umfahren und entfernen ({0})",
 "Englisch",
 "Französisch",
 "Italienisch",
@@ -2690,12 +2667,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Kontakt",
 "Lizenzen",
 "Adresse des Quelltexts",
-"In den USA gesperrt",
-"„Bereichsreparatur“, „Objekt entfernen“, „Auswahl aus der Umgebung füllen“ und das Entfernen „Ohne KI“ sind in den USA nicht verfügbar, weil dort ein Patent auf das Verfahren besteht. {0} lädt sie erst, wenn der Server das Land geprüft hat. Ohne Internet oder ohne Ergebnis bleiben sie gesperrt. Entfernen mit KI kannst du überall nutzen.",
-"Länderdaten auf dem Server",
-"IP Geolocation by DB-IP",
-"Nicht enthalten",
-"„Bereichsreparatur“, „Objekt entfernen“ und „Auswahl aus der Umgebung füllen“ sind in dieser Fassung nicht enthalten, weil in den USA ein Patent auf das Verfahren besteht. Entfernen mit KI, den „Reparatur-Pinsel mit Quelle“ und „Staub und Kratzer entfernen“ kannst du überall nutzen.",
 "Das Programm YugoArt hat nichts mit der Theaterfirma Yugoart d.o.o. in Serbien zu tun.",
 "{0} ist ein kostenloses Zeichenprogramm für Vektoren, Bilder und 3D. Es darf frei genutzt, verändert und weitergegeben werden. Der eigene Code steht unter der Apache License 2.0. Eingebaute Teile anderer Urheber behalten ihre eigenen Lizenzen. Die zwei Farbprofile dürfen nicht verändert oder verkauft werden.",
 "Quelltext: {1}",
@@ -2705,9 +2676,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "FreeHand, Illustrator, Photoshop, Fireworks und CorelDRAW sind Marken ihrer Inhaber. {5} liest Dateien einiger dieser Programme, gehört aber nicht zu diesen Firmen und wird nicht von ihnen unterstützt.{6}",
 "Name und Land",
 "Dauer laut Anbieter",
-"Länderprüfung",
-"Nutzt du eine der in den USA gesperrten Funktionen, fragt {0} eine Datei von unserem Server ab. Der Server bestimmt aus der IP-Adresse das Land und liefert die Datei nur außerhalb der USA aus. Anbieter: {1}.",
-"{0}, Schweiz, {1}",
 "Auf deinem Gerät",
 "Deine Zeichnungen, Einstellungen und Pinsel speichert {2} nur in deinem Browser. Zugangsschlüssel für KI-Dienste bleiben ebenfalls dort, und nur dann dauerhaft, wenn du „merken“ wählst. Du löschst alles, indem du die Daten der Seite im Browser löschst. {3} verwendet keine Werbung und keine Besucherstatistik.",
 "Webseite",
@@ -2719,7 +2687,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Stand: {9}",
 "Vorname und Name",
 "{0} ist ein privates, nicht kommerzielles Projekt",
-"{1}, Schweiz",
 "Die Lizenztexte werden geladen",
 "Über {0} und Lizenzen",
 "Die Lizenztexte konnten nicht geladen werden. Sie stehen vollständig in der Datei zum Herunterladen.",
@@ -2901,14 +2868,10 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Voriges Dokument",
 "Palette „",
 "Hilfe",
-"Entfernen geht außerhalb der USA auch ohne KI und ohne Konto.",
-"In den USA sind „Bereichsreparatur“, „Objekt entfernen“ und „Auswahl aus der Umgebung füllen“ wegen eines Patents gesperrt. Darum prüft ein Server vor dem ersten Gebrauch das Land, und ohne Internet bleiben sie gesperrt.",
-"„Bereichsreparatur“, „Objekt entfernen“ und „Auswahl aus der Umgebung füllen“ sind in dieser Fassung nicht enthalten, weil in den USA ein Patent auf das Verfahren besteht.",
 "Alles bleibt im Browser. Alle offenen Zeichnungen werden automatisch gesichert. Mit „Datei › Speichern“ entsteht eine Datei, die sich auf jedem Rechner wieder öffnen lässt.",
 "Fertige 3D-Modelle und Teile",
 "„3D › Fertiges Modell suchen“ holt eines von rund 14 000 kostenlosen Modellen in den 3D-Raum, ohne Konto. „In Teile zerlegen“ trennt es, einen Hund zum Beispiel in Kopf, Rumpf, Beine und Schwanz. Danach lässt sich jedes Teil einzeln verschieben, vergrößern, kneten und färben. „Mit KI bemalen“ gibt gewählten Teilen eine neue Oberfläche, die Form bleibt dabei gleich. Wen du als Urheber nennen musst, steht unter „3D › Quellen der Modelle“.",
 "KI: Bild, Vektor und 3D",
-"Das Menü „KI“ macht aus Text ein Bild, aus einem Bild eine Vektorzeichnung oder einen 3D-Körper. Mit „Im Bild ändern oder entfernen“ übermalst du eine Stelle im Bild und lässt sie verschwinden, ersetzen oder verändern. {0} Gerechnet wird bei fremden Gratis-Diensten im Internet, darum bitte keine vertraulichen Bilder nehmen. Bilder gehen ohne Konto. Für Ändern, Vektor und 3D legt jeder Benutzer unter „KI › Konto und Zugangsschlüssel“ sein eigenes kostenloses Konto an. Wer dort auch Cloudflare oder Pollinations einträgt, arbeitet beim Bilderzeugen, Ändern und 3D-Bemalen automatisch weiter, wenn die Tagesmenge bei Hugging Face aufgebraucht ist. Für besonders saubere Vektoren gibt es im Reiter „Vektor“ freiwillig Recraft. Das kostet Geld, der Preis steht vor jedem Auftrag auf dem Knopf.",
 "Text, Formen oder Bilder auswählen und „Kreativ › Neon“ (auch unter „Effekt“) öffnen. Vier Arten der Röhre, 14 Farben und auf Wunsch eine dunkle Wand oder Backsteine dahinter. Bei Bildern leuchten die Linien im Motiv oder der Umriss. Text bleibt Text, und in der Palette „Objekt“ lässt sich mit „Ändern“ alles nachstellen oder das Licht ausschalten.",
 "Text, Form oder Bild auswählen und im Menü „Kreativ“ unter „Material und Look“ wählen, oder „Alle Materialien ansehen“. Es gibt 26: Metalle wie Gold, Chrom und Rost, Glänzendes wie Folienballon, Glas und Glitzer, Natur wie Eis, Feuer und Marmor, Gezeichnetes wie Kreide, Stickerei und Comic. Text bleibt bearbeitbar, die Regler stehen in der Palette „Objekt“ unter „Ändern“. Als SVG, PDF, EPS und für Illustrator werden sie als Vektoren gespeichert und bleiben auch auf einem Banner scharf. „Effekt › Effekte in Pfade umwandeln“ macht daraus einzelne Pfade zum Weiterbearbeiten.",
 "Menü „3D“ oder Gruppe „3D“ in der Werkzeugleiste. Körper auf der Seite aufziehen, zwei übereinanderlegen, beide auswählen und „Teilen“ oder „Vereinigen“ wählen. Doppelklick öffnet den 3D-Raum mit Maßen, Material und Licht. „Auflösen“ holt die Ausgangskörper zurück.",
@@ -2939,7 +2902,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Motive freistellen",
 "„Bild › Motiv freistellen“ erkennt Menschen, Tiere und Gegenstände von selbst und verdeckt den Hintergrund mit einer Maske. Für Haare und Fell den Kantenbereich vergrößern oder danach mit dem „Kanten-Pinsel“ über die Ränder malen. Mit „Motivauswahl“ ziehst du einen Rahmen um einen einzelnen Gegenstand. Alles rechnet auf deinem Gerät, das Bild wird nirgendwohin geschickt.",
 "Fotos retuschieren",
-"In der Werkzeuggruppe „Bild“ liegt hinter dem Pflaster die Retusche: Mit „Bereichsreparatur“ übermalst du Flecken und Kratzer, der „Reparatur-Pinsel“ holt sich die Struktur mit Alt + Klick von einer sauberen Stelle, „Objekt entfernen“ füllt eine umfahrene Fläche aus der Umgebung. {2} „Bild › Staub und Kratzer entfernen“ säubert ein ganzes Bild auf einmal.",
 "„Datei › Druckvorschau und Prüfung“ zeigt jede Druckfarbe einzeln und meldet, was in der Druckerei Ärger machen kann. „Druck-PDF für die Druckerei“ ist auf PDF/X-4 mit dem Farbprofil ISO Coated v2 300 % voreingestellt. Verlangt die Druckerei etwas anderes, lässt sich beides im Dialog ändern, auch ein eigenes Farbprofil (.icc) lässt sich laden. Schmuckfarben legst du in der Palette „Farbfelder“ an, „Überdrucken“ steht bei jeder Füllung und Kontur.",
 "Masken, Filter und Smart-Objekte",
 "Eine Maske verdeckt Teile eines Objekts, ohne etwas zu löschen: mit „Maske malen“ übermalen, mit „Verlaufsmaske“ weich ausblenden oder aus einer Auswahl anlegen. In der Palette „Objekt“ lässt sie sich ändern, ausschalten und löschen. Das Menü „Filter“ enthält Tonwertkorrektur, Gradationskurven und weitere Korrekturen. Sie bleiben änderbar, das Bild darunter bleibt unberührt. Eine Einstellungsebene wirkt auf alles, was unter ihr liegt; alle stehen in der Palette „Korrekturen“.",
@@ -3200,21 +3162,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Beispiel Küste",
 "Landschaft",
 "Boote",
-"nicht in den USA",
-"nicht enthalten",
-"Nicht in den USA verfügbar",
-"In dieser Fassung nicht enthalten",
-"Diese Funktion ist in dieser Fassung nicht enthalten, weil in den USA ein Patent auf das Verfahren besteht.",
-"In dieser Ansicht auf claude.ai lässt sich das Land nicht prüfen. Darum bleibt die Funktion hier gesperrt.",
-"Der Server ordnet deinen Anschluss den USA zu oder kennt sein Land nicht. Darum bleibt die Funktion gesperrt.",
-"Das Land ließ sich nicht prüfen. Entweder fehlt das Internet, oder der Server antwortet nicht. Bis dahin bleibt die Funktion gesperrt.",
-"Nicht enthalten: Aus der Umgebung füllen",
-"Hier gesperrt: Aus der Umgebung füllen",
-"Noch einmal prüfen",
-"In den USA besteht ein Patent auf das Verfahren. Überall sonst ist die Funktion frei, sobald der Server das Land bestätigt hat.",
-"Das geht überall: Entfernen mit KI, der „Reparatur-Pinsel mit Quelle“ und „Staub und Kratzer entfernen“.",
-"Mit KI entfernen",
-"Diese Funktion ist gesperrt, weil das Land nicht geprüft ist",
 "Halbkugel",
 "Vielflach",
 "Keil",
@@ -3593,7 +3540,9 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "ein Bild",
 "{0} Bilder",
 "ein Bild mit {0} dpi",
-"{0} Bilder mit {1} dpi"
+"{0} Bilder mit {1} dpi",
+"Das Menü „KI“ macht aus Text ein Bild, aus einem Bild eine Vektorzeichnung oder einen 3D-Körper. Mit „Im Bild ändern oder entfernen“ übermalst du eine Stelle im Bild und lässt sie verschwinden, ersetzen oder verändern. Gerechnet wird bei fremden Gratis-Diensten im Internet, darum bitte keine vertraulichen Bilder nehmen. Bilder gehen ohne Konto. Für Ändern, Vektor und 3D legt jeder Benutzer unter „KI › Konto und Zugangsschlüssel“ sein eigenes kostenloses Konto an. Wer dort auch Cloudflare oder Pollinations einträgt, arbeitet beim Bilderzeugen, Ändern und 3D-Bemalen automatisch weiter, wenn die Tagesmenge bei Hugging Face aufgebraucht ist. Für besonders saubere Vektoren gibt es im Reiter „Vektor“ freiwillig Recraft. Das kostet Geld, der Preis steht vor jedem Auftrag auf dem Knopf.",
+"In der Werkzeuggruppe „Bild“ findest du beim Pflaster den „Reparatur-Pinsel“: Er holt sich die Struktur mit Alt + Klick von einer sauberen Stelle und passt sie beim Loslassen an. „Bild › Staub und Kratzer entfernen“ säubert ein ganzes Bild auf einmal."
 ];
 </script><script>(window.SPRACHEN ||= {}).en = [
 "GitHub does not state a fixed period",
@@ -3655,7 +3604,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Pixels copied",
 "Delete",
 "Fill",
-"Fill from surroundings",
 "Refine edge",
 "As new image",
 "Invert",
@@ -4537,7 +4485,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Change",
 "Whole image",
 "FLUX 3 Klein (newer)",
-"Without AI, without account (not in the USA)",
 "What should be there?",
 "A vase with yellow tulips",
 "What should change?",
@@ -4546,10 +4493,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Turn it into a winter evening with snow",
 "here",
 "times",
-"Checking the country",
-"{0} Removing with one of the AI services still works",
-"Filling the spot from its surroundings",
-"There is too little image left around it. Please mark less or choose one of the AI services.",
 "Fitting in the result",
 "The image has been changed or deleted in the meantime, so nothing was applied.",
 "The change is in the image. “Undo” brings back the old image.",
@@ -4568,7 +4511,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Paint over the object that should change, feel free to be generous.",
 "The AI recalculates the whole image, with at most about 1024 pixels.",
 "Remove with what?",
-"Blocked in the USA because a patent exists there. Before the first use our server checks the country. Fills with pieces from the surroundings. Good for smaller things in front of a calm background. The image stays on your computer.",
 "The image",
 "Only the section around the marking",
 "{0} goes to the chosen service. If its quota is used up or it has a fault, another of your services continues. Nothing confidential, please.",
@@ -4595,7 +4537,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "does not accept the key",
 "has a fault",
 "With a free account at {0} it then continues automatically.",
-"Outside the USA, removing also works “Without AI”",
 "This image comes from the free service without an account, so it is smaller.",
 "This image comes from {0}",
 "The free service",
@@ -5852,16 +5793,7 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "pointed",
 "Square",
 "Bar",
-"Still filling, one moment please",
-"Filling the area from its surroundings",
-"The image has changed in the meantime, so nothing was filled",
-"There is too little image around it to take something from",
-"Filled",
-"Spot healing",
-"Paint over spots, scratches or cables. When you let go, the place is replaced to match its surroundings. The brush should be a little wider than the flaw.",
 "Alt + click sets a clean spot as the source, then paint over the flaw. Unlike the stamp, color and brightness adapt when you let go.",
-"Remove object",
-"Loosely outline a disturbing object. When you let go, it disappears and the area is filled from its surroundings.",
 "Size of the flaws in image pixels",
 "Threshold (higher preserves details)",
 "light and dark spots",
@@ -5871,11 +5803,8 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Show finds in red",
 "Removing dust and scratches",
 "Dust and scratches removed",
-"Fill selection from surroundings ({0})",
 "Retouching",
-"Spot healing, paint over flaws ({0})",
 "Healing brush with source",
-"Outline and remove object ({0})",
 "English",
 "French",
 "Italian",
@@ -6112,12 +6041,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Contact",
 "Licenses",
 "Address of the source code",
-"Blocked in the USA",
-"“Spot healing”, “Remove object”, “Fill selection from surroundings” and removing “Without AI” are not available in the USA because a patent on the method exists there. {0} loads them only after the server has checked the country. Without internet or without a result they stay blocked. You can use removing with AI everywhere.",
-"Country data on the server",
-"IP Geolocation by DB-IP",
-"Not included",
-"“Spot healing”, “Remove object” and “Fill selection from surroundings” are not included in this version because a patent on the method exists in the USA. You can use removing with AI, the “Healing brush with source” and “Remove dust and scratches” everywhere.",
 "The program YugoArt has nothing to do with the theater company Yugoart d.o.o. in Serbia.",
 "{0} is a free drawing program for vectors, images and 3D. It may be freely used, changed and passed on. Its own code is under the Apache License 2.0. Built-in parts by other authors keep their own licenses. The two color profiles may not be changed or sold.",
 "Source code: {1}",
@@ -6127,9 +6050,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "FreeHand, Illustrator, Photoshop, Fireworks and CorelDRAW are trademarks of their owners. {5} reads files of some of these programs, but does not belong to these companies and is not supported by them.{6}",
 "Name and country",
 "Period according to the provider",
-"Country check",
-"If you use one of the functions blocked in the USA, {0} requests a file from our server. The server determines the country from the IP address and delivers the file only outside the USA. Provider: {1}.",
-"{0}, Switzerland, {1}",
 "On your device",
 "{2} stores your drawings, settings and brushes only in your browser. Access keys for AI services also stay there, and permanently only if you choose “remember”. You delete everything by deleting the data of the page in the browser. {3} uses no advertising and no visitor statistics.",
 "Website",
@@ -6141,7 +6061,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "As of: {9}",
 "First and last name",
 "{0} is a private, non-commercial project",
-"{1}, Switzerland",
 "Loading the license texts",
 "About {0} and licenses",
 "The license texts could not be loaded. They are complete in the file for download.",
@@ -6323,14 +6242,10 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Previous document",
 "Panel “",
 "Help",
-"Outside the USA, removing also works without AI and without an account.",
-"In the USA “Spot healing”, “Remove object” and “Fill selection from surroundings” are blocked because of a patent. Therefore a server checks the country before the first use, and without internet they stay blocked.",
-"“Spot healing”, “Remove object” and “Fill selection from surroundings” are not included in this version because a patent on the method exists in the USA.",
 "Everything stays in the browser. All open drawings are saved automatically. “File › Save” creates a file that can be opened again on any computer.",
 "Ready-made 3D models and parts",
 "“3D › Find ready-made model” brings one of about 14,000 free models into the 3D space, without an account. “Break into parts” separates it, for example a dog into head, body, legs and tail. After that every part can be moved, enlarged, sculpted and colored on its own. “Paint with AI” gives chosen parts a new surface while the shape stays the same. Whom you must name as the author is listed under “3D › Sources of the models”.",
 "AI: image, vector and 3D",
-"The “AI” menu makes an image from text, and from an image a vector drawing or a 3D solid. With “Change or remove in image” you paint over a place in the image and let it disappear, be replaced or changed. {0} The computing is done by external free services on the internet, so please do not use confidential images. Images work without an account. For changing, vector and 3D every user creates their own free account under “AI › Account and access key”. If you also enter Cloudflare or Pollinations there, creating images, changing and 3D painting continue automatically when the daily quota at Hugging Face is used up. For especially clean vectors there is optionally Recraft in the “Vector” tab. It costs money, the price is on the button before every job.",
 "Select text, shapes or images and open “Creative › Neon” (also under “Effect”). Four tube types, 14 colors and if you like a dark wall or bricks behind. With images, the lines in the motif or the outline glow. Text stays text, and in the “Object” panel “Change” lets you readjust everything or switch the light off.",
 "Select text, shape or image and choose under “Material and look” in the “Creative” menu, or “See all materials”. There are 26: metals like gold, chrome and rust, shiny ones like foil balloon, glass and glitter, nature like ice, fire and marble, drawn ones like chalk, embroidery and comic. Text stays editable, the sliders are in the “Object” panel under “Change”. As SVG, PDF, EPS and for Illustrator they are saved as vectors and stay sharp even on a banner. “Effect › Convert effects to paths” turns them into single paths for further editing.",
 "Menu “3D” or group “3D” in the toolbar. Drag out solids on the page, place two on top of each other, select both and choose “Split” or “Union”. Double-click opens the 3D space with dimensions, material and light. “Dissolve” brings the original solids back.",
@@ -6361,7 +6276,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Cutting out subjects",
 "“Image › Cut out subject” recognizes people, animals and objects by itself and hides the background with a mask. For hair and fur enlarge the edge area or paint over the edges afterwards with the “Edge brush”. With “Subject selection” you draw a frame around a single object. Everything is computed on your device, the image is not sent anywhere.",
 "Retouching photos",
-"In the tool group “Image” the retouching is behind the plaster: with “Spot healing” you paint over spots and scratches, the “Healing brush” takes its texture with Alt + click from a clean place, “Remove object” fills an outlined area from its surroundings. {2} “Image › Remove dust and scratches” cleans a whole image at once.",
 "“File › Print preview and check” shows every ink separately and reports what may cause trouble at the print shop. “Print PDF for the print shop” is preset to PDF/X-4 with the color profile ISO Coated v2 300 %. If the print shop asks for something else, both can be changed in the dialog, and your own color profile (.icc) can be loaded. You create spot colors in the “Swatches” panel, “Overprint” is at every fill and stroke.",
 "Masks, filters and smart objects",
 "A mask hides parts of an object without deleting anything: paint over with “Paint mask”, fade softly with “Gradient mask” or create it from a selection. In the “Object” panel it can be edited, switched off and deleted. The “Filter” menu contains levels, tone curves and further adjustments. They stay changeable, the image below stays untouched. An adjustment layer affects everything below it; all of them are in the “Adjustments” panel.",
@@ -6622,21 +6536,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Example coast",
 "Landscape",
 "Boats",
-"not in the USA",
-"not included",
-"Not available in the USA",
-"Not included in this version",
-"This function is not included in this version because a patent on the method exists in the USA.",
-"In this view on claude.ai the country cannot be checked. Therefore the function stays blocked here.",
-"The server assigns your connection to the USA or does not know its country. Therefore the function stays blocked.",
-"The country could not be checked. Either there is no internet, or the server does not answer. Until then the function stays blocked.",
-"Not included: fill from surroundings",
-"Blocked here: fill from surroundings",
-"Check again",
-"In the USA there is a patent on the method. Everywhere else the function is free as soon as the server has confirmed the country.",
-"This works everywhere: removing with AI, the “Healing brush with source” and “Remove dust and scratches”.",
-"Remove with AI",
-"This function is blocked because the country has not been checked",
 "Hemisphere",
 "Polyhedron",
 "Wedge",
@@ -7015,7 +6914,9 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "one image",
 "{0} images",
 "one image at {0} dpi",
-"{0} images at {1} dpi"
+"{0} images at {1} dpi",
+"The “AI” menu makes an image from text, and from an image a vector drawing or a 3D solid. With “Change or remove in image” you paint over a place in the image and let it disappear, be replaced or changed. The computing is done by external free services on the internet, so please do not use confidential images. Images work without an account. For changing, vector and 3D every user creates their own free account under “AI › Account and access key”. If you also enter Cloudflare or Pollinations there, creating images, changing and 3D painting continue automatically when the daily quota at Hugging Face is used up. For especially clean vectors there is optionally Recraft in the “Vector” tab. It costs money, the price is on the button before every job.",
+"In the tool group “Image” you find the “Healing brush” at the plaster: it takes its texture with Alt + click from a clean place and blends it in when you release. “Image › Remove dust and scratches” cleans a whole image at once."
 ];
 </script><script>(window.SPRACHEN ||= {}).fr = [
 "GitHub n'indique pas de durée fixe",
@@ -7077,7 +6978,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Pixels copiés",
 "Supprimer",
 "Remplir",
-"Remplir avec l'entourage",
 "Améliorer le contour",
 "En nouvelle image",
 "Inverser",
@@ -7959,7 +7859,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Modifier",
 "Image entière",
 "FLUX 3 Klein (plus récent)",
-"Sans IA, sans compte (pas aux États-Unis)",
 "Que doit-il y avoir là ?",
 "Un vase avec des tulipes jaunes",
 "Qu'est-ce qui doit changer ?",
@@ -7968,10 +7867,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "En faire un soir d'hiver avec de la neige",
 "ici",
 "fois",
-"Vérification du pays",
-"{0} Supprimer avec un des services d'IA marche quand même",
-"La zone est remplie avec l'entourage",
-"Il reste trop peu d'image autour. Marquer moins ou choisir un des services d'IA.",
 "Intégration du résultat",
 "L'image a été modifiée ou supprimée entre-temps, rien n'a donc été repris.",
 "La modification est dans l'image. « Annuler » rétablit l'ancienne image.",
@@ -7990,7 +7885,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Peindre l'objet qui doit changer, un peu largement.",
 "L'IA recalcule toute l'image, avec environ 1024 pixels au maximum.",
 "Supprimer avec quoi ?",
-"Bloqué aux États-Unis car un brevet y existe. Avant la première fois, notre serveur vérifie le pays. Remplit avec des morceaux de l'entourage. Bien pour de petites choses devant un fond calme. L'image reste sur ton ordinateur.",
 "L'image",
 "Seulement la partie autour du marquage",
 "{0} va au service choisi. Si son quota est épuisé ou en cas de panne, un autre de tes services prend la suite. Rien de confidentiel.",
@@ -8017,7 +7911,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "n'accepte pas la clé",
 "est en panne",
 "Avec un compte gratuit chez {0}, cela continue ensuite automatiquement.",
-"Hors des États-Unis, on peut aussi supprimer « Sans IA »",
 "Cette image vient du service gratuit sans compte, elle est donc plus petite.",
 "Cette image vient de {0}",
 "Le service gratuit",
@@ -9274,16 +9167,7 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "pointu",
 "Carré",
 "Barre",
-"Remplissage encore en cours, un instant",
-"La zone est remplie avec l'entourage",
-"L'image a été modifiée entre-temps, rien n'a donc été rempli",
-"Il reste trop peu d'image autour pour en reprendre quelque chose",
-"Rempli",
-"Correcteur localisé",
-"Peindre sur taches, rayures ou câbles. Au relâchement, l'endroit est remplacé selon l'entourage. Le pinceau doit être un peu plus large que le défaut.",
 "Alt + clic définit un endroit propre comme source, puis peindre sur le défaut. Contrairement au tampon, couleur et luminosité s'adaptent au relâchement.",
-"Supprimer un objet",
-"Entourer largement un objet gênant. Au relâchement, il disparaît et la surface est remplie avec l'entourage.",
 "Taille des défauts en pixels d'image",
 "Seuil (plus haut préserve les détails)",
 "zones claires et sombres",
@@ -9293,11 +9177,8 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Montrer en rouge ce qui est trouvé",
 "Suppression des poussières et rayures",
 "Poussières et rayures supprimées",
-"Remplir la sélection avec l'entourage ({0})",
 "Retouche",
-"Correcteur localisé, peindre sur les taches ({0})",
 "Pinceau correcteur avec source",
-"Entourer et supprimer un objet ({0})",
 "Anglais",
 "Français",
 "Italien",
@@ -9534,12 +9415,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Contact",
 "Licences",
 "Adresse du code source",
-"Bloqué aux États-Unis",
-"« Correcteur localisé », « Supprimer un objet », « Remplir la sélection avec l'entourage » et la suppression « Sans IA » ne sont pas disponibles aux États-Unis, car un brevet sur le procédé y existe. {0} ne les charge qu'après vérification du pays par le serveur. Sans Internet ou sans résultat, elles restent bloquées. Supprimer avec l'IA est possible partout.",
-"Données de pays sur le serveur",
-"IP Geolocation by DB-IP",
-"Non inclus",
-"« Correcteur localisé », « Supprimer un objet » et « Remplir la sélection avec l'entourage » ne sont pas inclus dans cette version, car un brevet sur le procédé existe aux États-Unis. Supprimer avec l'IA, le « Pinceau correcteur avec source » et « Supprimer poussières et rayures » sont utilisables partout.",
 "Le programme YugoArt n'a aucun lien avec la société de théâtre Yugoart d.o.o. en Serbie.",
 "{0} est un logiciel de dessin gratuit pour vecteurs, images et 3D. Il peut être utilisé, modifié et transmis librement. Son propre code est sous Apache License 2.0. Les éléments intégrés d'autres auteurs gardent leurs propres licences. Les deux profils de couleur ne peuvent être ni modifiés ni vendus.",
 "Code source : {1}",
@@ -9549,9 +9424,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "FreeHand, Illustrator, Photoshop, Fireworks et CorelDRAW sont des marques de leurs propriétaires. {5} lit des fichiers de certains de ces programmes, mais n'appartient pas à ces entreprises et n'est pas soutenu par elles.{6}",
 "Nom et pays",
 "Durée selon le fournisseur",
-"Vérification du pays",
-"Si tu utilises une des fonctions bloquées aux États-Unis, {0} demande un fichier à notre serveur. Le serveur détermine le pays d'après l'adresse IP et ne livre le fichier que hors des États-Unis. Fournisseur : {1}.",
-"{0}, Suisse, {1}",
 "Sur ton appareil",
 "{2} n'enregistre tes dessins, réglages et pinceaux que dans ton navigateur. Les clés d'accès aux services d'IA y restent aussi, et durablement seulement si tu choisis « mémoriser ». Tu effaces tout en supprimant les données de la page dans le navigateur. {3} n'utilise ni publicité ni statistiques de visite.",
 "Site web",
@@ -9563,7 +9435,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "État : {9}",
 "Prénom et nom",
 "{0} est un projet privé, non commercial",
-"{1}, Suisse",
 "Chargement des textes de licence",
 "À propos de {0} et licences",
 "Les textes de licence n'ont pas pu être chargés. Ils figurent en entier dans le fichier à télécharger.",
@@ -9745,14 +9616,10 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Document précédent",
 "Palette «",
 "Aide",
-"Hors des États-Unis, on peut aussi supprimer sans IA et sans compte.",
-"Aux États-Unis, « Correcteur localisé », « Supprimer un objet » et « Remplir la sélection avec l'entourage » sont bloqués à cause d'un brevet. Un serveur vérifie donc le pays avant le premier usage, et sans Internet ils restent bloqués.",
-"« Correcteur localisé », « Supprimer un objet » et « Remplir la sélection avec l'entourage » ne sont pas inclus dans cette version, car un brevet sur le procédé existe aux États-Unis.",
 "Tout reste dans le navigateur. Tous les dessins ouverts sont enregistrés automatiquement. « Fichier › Enregistrer » crée un fichier qui se rouvre sur n'importe quel ordinateur.",
 "Modèles 3D tout faits et pièces",
 "« 3D › Chercher un modèle tout fait » amène un des quelque 14 000 modèles gratuits dans l'espace 3D, sans compte. « Décomposer en pièces » le sépare, par exemple un chien en tête, tronc, pattes et queue. Ensuite chaque pièce se déplace, s'agrandit, se modèle et se colore séparément. « Peindre avec l'IA » donne une nouvelle surface aux pièces choisies, la forme reste la même. L'auteur à nommer figure sous « 3D › Sources des modèles ».",
 "IA : image, vecteur et 3D",
-"Le menu « IA » fait d'un texte une image, d'une image un dessin vectoriel ou un solide 3D. Avec « Modifier ou supprimer dans l'image » tu peins un endroit de l'image et tu le fais disparaître, remplacer ou changer. {0} Le calcul se fait chez des services gratuits tiers sur Internet, donc pas d'images confidentielles. Les images marchent sans compte. Pour modifier, vecteur et 3D, chacun crée sous « IA › Compte et clé d'accès » son propre compte gratuit. Avec Cloudflare ou Pollinations en plus, créer des images, modifier et peindre en 3D continue automatiquement quand le quota du jour chez Hugging Face est épuisé. Pour des vecteurs très propres, il y a en option Recraft dans l'onglet « Vecteur ». C'est payant, le prix figure sur le bouton avant chaque tâche.",
 "Sélectionner texte, formes ou images et ouvrir « Créatif › Néon » (aussi sous « Effet »). Quatre types de tube, 14 couleurs et au choix un mur sombre ou des briques derrière. Pour les images, ce sont les lignes du motif ou le contour qui brillent. Le texte reste du texte, et dans la palette « Objet », « Modifier » permet de tout régler ou d'éteindre la lumière.",
 "Sélectionner texte, forme ou image et choisir dans le menu « Créatif » sous « Matière et look », ou « Voir toutes les matières ». Il y en a 26 : métaux comme or, chrome et rouille, brillants comme ballon en aluminium, verre et paillettes, nature comme glace, feu et marbre, dessinés comme craie, broderie et bande dessinée. Le texte reste modifiable, les curseurs sont dans la palette « Objet » sous « Modifier ». En SVG, PDF, EPS et pour Illustrator, ils sont enregistrés en vecteurs et restent nets même sur une banderole. « Effet › Convertir les effets en tracés » en fait des tracés séparés à retravailler.",
 "Menu « 3D » ou groupe « 3D » dans la barre d'outils. Tracer des solides sur la page, en superposer deux, sélectionner les deux et choisir « Diviser » ou « Réunir ». Double-clic ouvre l'espace 3D avec mesures, matière et lumière. « Dissoudre » rétablit les solides de départ.",
@@ -9783,7 +9650,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Détourer des sujets",
 "« Image › Détourer le sujet » reconnaît de lui-même personnes, animaux et objets et cache le fond avec un masque. Pour cheveux et pelage, agrandir la zone du bord ou peindre ensuite sur les bords avec le « Pinceau de contour ». Avec « Sélection du sujet » tu traces un cadre autour d'un seul objet. Tout est calculé sur ton appareil, l'image n'est envoyée nulle part.",
 "Retoucher des photos",
-"Dans le groupe d'outils « Image », la retouche est derrière le pansement : avec « Correcteur localisé » tu peins sur taches et rayures, le « Pinceau correcteur » prend la texture par Alt + clic à un endroit propre, « Supprimer un objet » remplit une surface entourée avec l'entourage. {2} « Image › Supprimer poussières et rayures » nettoie toute une image d'un coup.",
 "« Fichier › Aperçu et contrôle avant impression » montre chaque encre séparément et signale ce qui peut poser problème à l'imprimerie. « PDF d'impression pour l'imprimerie » est préréglé sur PDF/X-4 avec le profil ISO Coated v2 300 %. Si l'imprimerie demande autre chose, les deux se changent dans le dialogue, et un profil personnel (.icc) peut être chargé. Les tons directs se créent dans la palette « Nuancier », « Surimprimer » figure à chaque fond et contour.",
 "Masques, filtres et objets dynamiques",
 "Un masque cache des parties d'un objet sans rien supprimer : peindre avec « Peindre le masque », estomper en douceur avec « Masque en dégradé » ou le créer d'une sélection. Dans la palette « Objet » on peut le modifier, le désactiver et le supprimer. Le menu « Filtre » contient correction des niveaux, courbes de tonalité et d'autres corrections. Elles restent modifiables, l'image dessous reste intacte. Un calque de réglage agit sur tout ce qui est dessous ; tous figurent dans la palette « Corrections ».",
@@ -10044,21 +9910,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Exemple côte",
 "Paysage",
 "Bateaux",
-"pas aux États-Unis",
-"non inclus",
-"Non disponible aux États-Unis",
-"Non inclus dans cette version",
-"Cette fonction n'est pas incluse dans cette version, car un brevet sur le procédé existe aux États-Unis.",
-"Dans cette vue sur claude.ai, le pays ne peut pas être vérifié. La fonction reste donc bloquée ici.",
-"Le serveur situe ta connexion aux États-Unis ou ne connaît pas son pays. La fonction reste donc bloquée.",
-"Le pays n'a pas pu être vérifié. Soit Internet manque, soit le serveur ne répond pas. Jusque-là, la fonction reste bloquée.",
-"Non inclus : remplir avec l'entourage",
-"Bloqué ici : remplir avec l'entourage",
-"Vérifier à nouveau",
-"Aux États-Unis, un brevet existe sur le procédé. Partout ailleurs, la fonction est libre dès que le serveur a confirmé le pays.",
-"Cela marche partout : supprimer avec l'IA, le « Pinceau correcteur avec source » et « Supprimer poussières et rayures ».",
-"Supprimer avec l'IA",
-"Cette fonction est bloquée car le pays n'est pas vérifié",
 "Demi-sphère",
 "Polyèdre",
 "Coin",
@@ -10437,7 +10288,9 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "une image",
 "{0} images",
 "une image à {0} dpi",
-"{0} images à {1} dpi"
+"{0} images à {1} dpi",
+"Le menu « IA » fait d'un texte une image, d'une image un dessin vectoriel ou un solide 3D. Avec « Modifier ou supprimer dans l'image » tu peins un endroit de l'image et tu le fais disparaître, remplacer ou changer. Le calcul se fait chez des services gratuits tiers sur Internet, donc pas d'images confidentielles. Les images marchent sans compte. Pour modifier, vecteur et 3D, chacun crée sous « IA › Compte et clé d'accès » son propre compte gratuit. Avec Cloudflare ou Pollinations en plus, créer des images, modifier et peindre en 3D continue automatiquement quand le quota du jour chez Hugging Face est épuisé. Pour des vecteurs très propres, il y a en option Recraft dans l'onglet « Vecteur ». C'est payant, le prix figure sur le bouton avant chaque tâche.",
+"Dans le groupe d'outils « Image », le « Pinceau correcteur » se trouve au pansement : il prend la texture par Alt + clic à un endroit propre et l'adapte quand tu relâches. « Image › Supprimer poussières et rayures » nettoie toute une image d'un coup."
 ];
 </script><script>(window.SPRACHEN ||= {}).it = [
 "GitHub non indica una durata fissa",
@@ -10499,7 +10352,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Pixel copiati",
 "Elimina",
 "Riempi",
-"Riempi dai dintorni",
 "Migliora bordo",
 "Come nuova immagine",
 "Inverti",
@@ -11381,7 +11233,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Modifica",
 "Immagine intera",
 "FLUX 3 Klein (più recente)",
-"Senza IA, senza account (non negli USA)",
 "Cosa ci deve essere?",
 "Un vaso con tulipani gialli",
 "Cosa deve cambiare?",
@@ -11390,10 +11241,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Fanne una sera d'inverno con la neve",
 "qui",
 "volte",
-"Verifica del paese",
-"{0} Rimuovere con uno dei servizi IA funziona comunque",
-"Il punto viene riempito dai dintorni",
-"Intorno resta troppo poca immagine. Segna di meno o scegli uno dei servizi IA.",
 "Inserimento del risultato",
 "L'immagine è stata modificata o eliminata nel frattempo, quindi non è stato applicato nulla.",
 "La modifica è nell'immagine. «Annulla» riporta la vecchia immagine.",
@@ -11412,7 +11259,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Dipingi sopra l'oggetto che deve cambiare, anche un po' in abbondanza.",
 "L'IA ricalcola tutta l'immagine, con al massimo circa 1024 pixel.",
 "Con cosa rimuovere?",
-"Bloccato negli USA perché lì esiste un brevetto. Prima della prima volta il nostro server verifica il paese. Riempie con pezzi dei dintorni. Adatto a cose piccole su sfondo tranquillo. L'immagine resta sul tuo computer.",
 "L'immagine",
 "Solo la parte intorno al segno",
 "{0} va al servizio scelto. Se la quota è esaurita o c'è un guasto, continua un altro dei tuoi servizi. Niente di riservato, per favore.",
@@ -11439,7 +11285,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "non accetta la chiave",
 "ha un guasto",
 "Con un account gratuito su {0} poi si continua automaticamente.",
-"Fuori dagli USA si può rimuovere anche «Senza IA»",
 "Questa immagine viene dal servizio gratuito senza account, perciò è più piccola.",
 "Questa immagine viene da {0}",
 "Il servizio gratuito",
@@ -12696,16 +12541,7 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "appuntito",
 "Quadrato",
 "Barra",
-"Riempimento ancora in corso, un attimo",
-"L'area viene riempita dai dintorni",
-"L'immagine è stata modificata nel frattempo, quindi non è stato riempito nulla",
-"Intorno resta troppo poca immagine da cui prendere qualcosa",
-"Riempito",
-"Correzione localizzata",
-"Dipingi su macchie, graffi o cavi. Al rilascio il punto viene sostituito in modo adatto ai dintorni. Il pennello dovrebbe essere un po' più largo del difetto.",
 "Alt + clic imposta un punto pulito come origine, poi dipingi sul difetto. Diversamente dal timbro, colore e luminosità si adattano al rilascio.",
-"Rimuovi oggetto",
-"Contorna liberamente un oggetto che disturba. Al rilascio sparisce e l'area viene riempita dai dintorni.",
 "Dimensione dei difetti in pixel immagine",
 "Soglia (più alta preserva i dettagli)",
 "zone chiare e scure",
@@ -12715,11 +12551,8 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Mostra in rosso i punti trovati",
 "Rimozione di polvere e graffi",
 "Polvere e graffi rimossi",
-"Riempi selezione dai dintorni ({0})",
 "Ritocco",
-"Correzione localizzata, dipingi sulle macchie ({0})",
 "Pennello correttivo con origine",
-"Contorna e rimuovi oggetto ({0})",
 "Inglese",
 "Francese",
 "Italiano",
@@ -12956,12 +12789,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Contatto",
 "Licenze",
 "Indirizzo del codice sorgente",
-"Bloccato negli USA",
-"«Correzione localizzata», «Rimuovi oggetto», «Riempi selezione dai dintorni» e la rimozione «Senza IA» non sono disponibili negli USA, perché lì esiste un brevetto sul procedimento. {0} le carica solo dopo che il server ha verificato il paese. Senza Internet o senza risultato restano bloccate. Rimuovere con l'IA è possibile ovunque.",
-"Dati dei paesi sul server",
-"IP Geolocation by DB-IP",
-"Non incluso",
-"«Correzione localizzata», «Rimuovi oggetto» e «Riempi selezione dai dintorni» non sono inclusi in questa versione, perché negli USA esiste un brevetto sul procedimento. Rimuovere con l'IA, il «Pennello correttivo con origine» e «Rimuovi polvere e graffi» si possono usare ovunque.",
 "Il programma YugoArt non ha nulla a che fare con la società teatrale Yugoart d.o.o. in Serbia.",
 "{0} è un programma di disegno gratuito per vettori, immagini e 3D. Si può usare, modificare e distribuire liberamente. Il codice proprio è sotto Apache License 2.0. Le parti incluse di altri autori mantengono le proprie licenze. I due profili colore non si possono modificare né vendere.",
 "Codice sorgente: {1}",
@@ -12971,9 +12798,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "FreeHand, Illustrator, Photoshop, Fireworks e CorelDRAW sono marchi dei rispettivi proprietari. {5} legge file di alcuni di questi programmi, ma non appartiene a queste aziende e non è sostenuto da esse.{6}",
 "Nome e paese",
 "Durata secondo il fornitore",
-"Verifica del paese",
-"Se usi una delle funzioni bloccate negli USA, {0} richiede un file al nostro server. Il server determina il paese dall'indirizzo IP e fornisce il file solo fuori dagli USA. Fornitore: {1}.",
-"{0}, Svizzera, {1}",
 "Sul tuo dispositivo",
 "{2} salva i tuoi disegni, impostazioni e pennelli solo nel tuo browser. Anche le chiavi di accesso ai servizi IA restano lì, e in modo permanente solo se scegli «ricorda». Cancelli tutto eliminando i dati della pagina nel browser. {3} non usa pubblicità né statistiche dei visitatori.",
 "Sito web",
@@ -12985,7 +12809,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Aggiornato al: {9}",
 "Nome e cognome",
 "{0} è un progetto privato, non commerciale",
-"{1}, Svizzera",
 "Caricamento dei testi delle licenze",
 "Informazioni su {0} e licenze",
 "Impossibile caricare i testi delle licenze. Sono completi nel file da scaricare.",
@@ -13167,14 +12990,10 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Documento precedente",
 "Pannello «",
 "Aiuto",
-"Fuori dagli USA si può rimuovere anche senza IA e senza account.",
-"Negli USA «Correzione localizzata», «Rimuovi oggetto» e «Riempi selezione dai dintorni» sono bloccati a causa di un brevetto. Perciò un server verifica il paese prima del primo uso, e senza Internet restano bloccati.",
-"«Correzione localizzata», «Rimuovi oggetto» e «Riempi selezione dai dintorni» non sono inclusi in questa versione, perché negli USA esiste un brevetto sul procedimento.",
 "Tutto resta nel browser. Tutti i disegni aperti vengono salvati automaticamente. Con «File › Salva» nasce un file che si riapre su qualsiasi computer.",
 "Modelli 3D pronti e parti",
 "«3D › Cerca modello pronto» porta uno dei circa 14 000 modelli gratuiti nello spazio 3D, senza account. «Scomponi in parti» lo separa, ad esempio un cane in testa, tronco, zampe e coda. Poi ogni parte si può spostare, ingrandire, modellare e colorare da sola. «Dipingi con l'IA» dà una nuova superficie alle parti scelte, la forma resta uguale. L'autore da citare è indicato in «3D › Fonti dei modelli».",
 "IA: immagine, vettore e 3D",
-"Il menu «IA» crea da un testo un'immagine, da un'immagine un disegno vettoriale o un solido 3D. Con «Modifica o rimuovi nell'immagine» dipingi sopra un punto dell'immagine e lo fai sparire, sostituire o cambiare. {0} Il calcolo avviene su servizi gratuiti esterni in Internet, quindi niente immagini riservate. Le immagini funzionano senza account. Per modificare, vettore e 3D ogni utente crea in «IA › Account e chiave di accesso» il proprio account gratuito. Chi inserisce lì anche Cloudflare o Pollinations continua automaticamente a creare immagini, modificare e dipingere in 3D quando la quota giornaliera su Hugging Face è esaurita. Per vettori molto puliti c'è, facoltativo, Recraft nella scheda «Vettore». Costa, il prezzo è sul pulsante prima di ogni lavoro.",
 "Seleziona testo, forme o immagini e apri «Creativo › Neon» (anche in «Effetto»). Quattro tipi di tubo, 14 colori e, se vuoi, una parete scura o mattoni dietro. Nelle immagini brillano le linee del motivo o il contorno. Il testo resta testo, e nel pannello «Oggetto» con «Cambia» si regola tutto o si spegne la luce.",
 "Seleziona testo, forma o immagine e scegli nel menu «Creativo» in «Materiale e look», oppure «Vedi tutti i materiali». Sono 26: metalli come oro, cromo e ruggine, lucidi come palloncino di stagnola, vetro e glitter, natura come ghiaccio, fuoco e marmo, disegnati come gesso, ricamo e fumetto. Il testo resta modificabile, i cursori sono nel pannello «Oggetto» in «Cambia». Come SVG, PDF, EPS e per Illustrator vengono salvati come vettori e restano nitidi anche su uno striscione. «Effetto › Converti effetti in tracciati» ne fa singoli tracciati da rielaborare.",
 "Menu «3D» o gruppo «3D» nella barra degli strumenti. Traccia i solidi sulla pagina, sovrapponine due, selezionali e scegli «Dividi» o «Unisci». Doppio clic apre lo spazio 3D con misure, materiale e luce. «Sciogli» riporta i solidi di partenza.",
@@ -13205,7 +13024,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Scontornare soggetti",
 "«Immagine › Scontorna soggetto» riconosce da solo persone, animali e oggetti e copre lo sfondo con una maschera. Per capelli e pelo ingrandisci la zona del bordo o dipingi poi sui bordi con il «Pennello bordi». Con «Selezione soggetto» tracci un riquadro attorno a un singolo oggetto. Tutto viene calcolato sul tuo dispositivo, l'immagine non viene inviata da nessuna parte.",
 "Ritoccare foto",
-"Nel gruppo di strumenti «Immagine» il ritocco è dietro il cerotto: con «Correzione localizzata» dipingi su macchie e graffi, il «Pennello correttivo» prende la struttura con Alt + clic da un punto pulito, «Rimuovi oggetto» riempie un'area contornata dai dintorni. {2} «Immagine › Rimuovi polvere e graffi» pulisce un'intera immagine in una volta.",
 "«File › Anteprima e controllo di stampa» mostra ogni inchiostro separatamente e segnala cosa può dare problemi in tipografia. «PDF di stampa per la tipografia» è preimpostato su PDF/X-4 con il profilo colore ISO Coated v2 300 %. Se la tipografia chiede altro, entrambi si cambiano nella finestra, e si può caricare anche un profilo colore proprio (.icc). Le tinte piatte si creano nel pannello «Campioni», «Sovrastampa» si trova in ogni riempimento e contorno.",
 "Maschere, filtri e oggetti avanzati",
 "Una maschera copre parti di un oggetto senza eliminare nulla: dipingi con «Dipingi maschera», dissolvi morbidamente con «Maschera sfumata» o creala da una selezione. Nel pannello «Oggetto» si può modificare, disattivare ed eliminare. Il menu «Filtro» contiene correzione livelli, curve tonali e altre correzioni. Restano modificabili, l'immagine sotto resta intatta. Un livello di regolazione agisce su tutto ciò che sta sotto; tutti sono nel pannello «Correzioni».",
@@ -13466,21 +13284,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Esempio costa",
 "Paesaggio",
 "Barche",
-"non negli USA",
-"non incluso",
-"Non disponibile negli USA",
-"Non incluso in questa versione",
-"Questa funzione non è inclusa in questa versione, perché negli USA esiste un brevetto sul procedimento.",
-"In questa vista su claude.ai non si può verificare il paese. Perciò la funzione qui resta bloccata.",
-"Il server assegna la tua connessione agli USA o non ne conosce il paese. Perciò la funzione resta bloccata.",
-"Non si è potuto verificare il paese. O manca Internet, o il server non risponde. Fino ad allora la funzione resta bloccata.",
-"Non incluso: riempi dai dintorni",
-"Bloccato qui: riempi dai dintorni",
-"Verifica di nuovo",
-"Negli USA esiste un brevetto sul procedimento. Altrove la funzione è libera appena il server ha confermato il paese.",
-"Questo funziona ovunque: rimuovere con l'IA, il «Pennello correttivo con origine» e «Rimuovi polvere e graffi».",
-"Rimuovi con l'IA",
-"Questa funzione è bloccata perché il paese non è verificato",
 "Semisfera",
 "Poliedro",
 "Cuneo",
@@ -13859,7 +13662,9 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "un’immagine",
 "{0} immagini",
 "un’immagine a {0} dpi",
-"{0} immagini a {1} dpi"
+"{0} immagini a {1} dpi",
+"Il menu «IA» crea da un testo un'immagine, da un'immagine un disegno vettoriale o un solido 3D. Con «Modifica o rimuovi nell'immagine» dipingi sopra un punto dell'immagine e lo fai sparire, sostituire o cambiare. Il calcolo avviene su servizi gratuiti esterni in Internet, quindi niente immagini riservate. Le immagini funzionano senza account. Per modificare, vettore e 3D ogni utente crea in «IA › Account e chiave di accesso» il proprio account gratuito. Chi inserisce lì anche Cloudflare o Pollinations continua automaticamente a creare immagini, modificare e dipingere in 3D quando la quota giornaliera su Hugging Face è esaurita. Per vettori molto puliti c'è, facoltativo, Recraft nella scheda «Vettore». Costa, il prezzo è sul pulsante prima di ogni lavoro.",
+"Nel gruppo di strumenti «Immagine» trovi il «Pennello correttivo» al cerotto: prende la struttura con Alt + clic da un punto pulito e la adatta al rilascio. «Immagine › Rimuovi polvere e graffi» pulisce un'intera immagine in una volta."
 ];
 </script><script>(window.SPRACHEN ||= {}).sr = [
 "GitHub ne navodi određeno trajanje",
@@ -13921,7 +13726,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Pikseli kopirani",
 "Obriši",
 "Popuni",
-"Popuni iz okoline",
 "Dotjeraj ivicu",
 "Kao novu sliku",
 "Obrni",
@@ -14803,7 +14607,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Izmijeni",
 "Cijela slika",
 "FLUX 3 Klein (noviji)",
-"Bez AI, bez naloga (ne u SAD)",
 "Šta treba da bude tamo?",
 "Vaza sa žutim lalama",
 "Šta treba da se promijeni?",
@@ -14812,10 +14615,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Napravi od toga zimsko veče sa snijegom",
 "ovdje",
 "puta",
-"Provjerava se zemlja",
-"{0} Uklanjanje jednim od AI servisa ipak radi",
-"Mjesto se popunjava iz okoline",
-"Okolo je ostalo premalo slike. Označi manje ili izaberi neki od AI servisa.",
 "Rezultat se uklapa",
 "Slika je u međuvremenu promijenjena ili obrisana, zato ništa nije preuzeto.",
 "Izmjena je na slici. „Opozovi” vraća staru sliku.",
@@ -14834,7 +14633,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Preboj predmet koji treba da se promijeni, slobodno malo šire.",
 "AI ponovo računa cijelu sliku, sa najviše oko 1024 piksela.",
 "Čime ukloniti?",
-"Blokirano u SAD jer tamo postoji patent. Prije prvog puta naš server provjerava zemlju. Popunjava dijelovima iz okoline. Dobro za manje stvari ispred mirne pozadine. Slika ostaje na tvom računaru.",
 "Slika",
 "Samo isječak oko oznake",
 "{0} ide izabranom servisu. Ako je tamo količina potrošena ili postoji smetnja, nastavlja drugi od tvojih servisa. Ništa povjerljivo, molim.",
@@ -14861,7 +14659,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "ne prihvata ključ",
 "ima smetnju",
 "Uz besplatan nalog kod {0} tada se nastavlja automatski.",
-"Van SAD uklanjanje radi i „Bez AI”",
 "Ova slika je od besplatnog servisa bez naloga, zato je manja.",
 "Ova slika je od {0}",
 "Besplatni servis",
@@ -16118,16 +15915,7 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "šiljato",
 "Kvadrat",
 "Crta",
-"Još se popunjava, trenutak",
-"Područje se popunjava iz okoline",
-"Slika je u međuvremenu promijenjena, zato ništa nije popunjeno",
-"Okolo je ostalo premalo slike iz koje bi se nešto preuzelo",
-"Popunjeno",
-"Popravka mjesta",
-"Slikaj preko mrlja, ogrebotina ili kablova. Kad pustiš, mjesto se zamjenjuje prema okolini. Kist treba da bude malo širi od greške.",
 "Alt + klik postavlja čisto mjesto kao izvor, zatim slikaj preko greške. Za razliku od pečata, boja i osvijetljenost se prilagođavaju kad pustiš.",
-"Ukloni predmet",
-"Slobodno obiđi predmet koji smeta. Kad pustiš, nestaje i površina se popunjava iz okoline.",
 "Veličina grešaka u pikselima slike",
 "Prag (viši čuva pojedinosti)",
 "svijetla i tamna mjesta",
@@ -16137,11 +15925,8 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Prikaži nađena mjesta crveno",
 "Uklanjaju se prašina i ogrebotine",
 "Prašina i ogrebotine su uklonjene",
-"Popuni izbor iz okoline ({0})",
 "Retuš",
-"Popravka mjesta, slikaj preko mrlja ({0})",
 "Kist za popravku sa izvorom",
-"Obiđi i ukloni predmet ({0})",
 "Engleski",
 "Francuski",
 "Italijanski",
@@ -16378,12 +16163,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Kontakt",
 "Licence",
 "Adresa izvornog koda",
-"Blokirano u SAD",
-"„Popravka mjesta”, „Ukloni predmet”, „Popuni izbor iz okoline” i uklanjanje „Bez AI” nisu dostupni u SAD jer tamo postoji patent na taj postupak. {0} ih učitava tek kad server provjeri zemlju. Bez interneta ili bez rezultata ostaju blokirani. Uklanjanje pomoću AI možeš da koristiš svuda.",
-"Podaci o zemljama na serveru",
-"IP Geolocation by DB-IP",
-"Nije uključeno",
-"„Popravka mjesta”, „Ukloni predmet” i „Popuni izbor iz okoline” nisu uključeni u ovu verziju jer u SAD postoji patent na taj postupak. Uklanjanje pomoću AI, „Kist za popravku sa izvorom” i „Ukloni prašinu i ogrebotine” možeš da koristiš svuda.",
 "Program YugoArt nema nikakve veze sa pozorišnom firmom Yugoart d.o.o. u Srbiji.",
 "{0} je besplatan program za crtanje vektora, slika i 3D. Smije slobodno da se koristi, mijenja i daje dalje. Sopstveni kod je pod licencom Apache License 2.0. Ugrađeni dijelovi drugih autora zadržavaju svoje licence. Dva profila boja ne smiju da se mijenjaju ni prodaju.",
 "Izvorni kod: {1}",
@@ -16393,9 +16172,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "FreeHand, Illustrator, Photoshop, Fireworks i CorelDRAW su žigovi svojih vlasnika. {5} čita datoteke nekih od ovih programa, ali ne pripada tim firmama i one ga ne podržavaju.{6}",
 "Ime i zemlja",
 "Trajanje prema ponuđaču",
-"Provjera zemlje",
-"Ako koristiš neku od funkcija blokiranih u SAD, {0} traži datoteku od našeg servera. Server prema IP adresi određuje zemlju i daje datoteku samo van SAD. Ponuđač: {1}.",
-"{0}, Švajcarska, {1}",
 "Na tvom uređaju",
 "{2} čuva tvoje crteže, podešavanja i kistove samo u tvom pregledaču. Pristupni ključevi za AI servise takođe ostaju tamo, a trajno samo ako izabereš „zapamti”. Sve brišeš tako što u pregledaču obrišeš podatke stranice. {3} ne koristi reklame ni statistiku posjetilaca.",
 "Veb-stranica",
@@ -16407,7 +16183,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Stanje: {9}",
 "Ime i prezime",
 "{0} je privatan, nekomercijalan projekat",
-"{1}, Švajcarska",
 "Učitavaju se tekstovi licenci",
 "O programu {0} i licence",
 "Tekstovi licenci nisu mogli da se učitaju. U cjelosti su u datoteci za preuzimanje.",
@@ -16589,14 +16364,10 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Prethodni dokument",
 "Paleta „",
 "Pomoć",
-"Van SAD uklanjanje radi i bez AI i bez naloga.",
-"U SAD su „Popravka mjesta”, „Ukloni predmet” i „Popuni izbor iz okoline” blokirani zbog patenta. Zato server prije prve upotrebe provjerava zemlju, a bez interneta ostaju blokirani.",
-"„Popravka mjesta”, „Ukloni predmet” i „Popuni izbor iz okoline” nisu uključeni u ovu verziju jer u SAD postoji patent na taj postupak.",
 "Sve ostaje u pregledaču. Svi otvoreni crteži čuvaju se automatski. „Datoteka › Sačuvaj” pravi datoteku koja može da se otvori na svakom računaru.",
 "Gotovi 3D modeli i dijelovi",
 "„3D › Nađi gotov model” donosi jedan od oko 14 000 besplatnih modela u 3D prostor, bez naloga. „Rastavi na dijelove” ga dijeli, na primjer psa na glavu, trup, noge i rep. Zatim svaki dio može zasebno da se pomjera, uvećava, modelira i boji. „Oboji pomoću AI” daje izabranim dijelovima novu površinu, oblik ostaje isti. Koga moraš da navedeš kao autora, piše pod „3D › Izvori modela”.",
 "AI: slika, vektor i 3D",
-"Meni „AI” od teksta pravi sliku, od slike vektorski crtež ili 3D tijelo. Sa „Izmijeni ili ukloni na slici” prebojiš mjesto na slici, pa ono nestaje, zamjenjuje se ili mijenja. {0} Računanje obavljaju strani besplatni servisi na internetu, zato ne koristi povjerljive slike. Slike rade bez naloga. Za izmjene, vektor i 3D svaki korisnik pod „AI › Nalog i pristupni ključ” otvara svoj besplatan nalog. Ko tamo unese i Cloudflare ili Pollinations, automatski nastavlja pravljenje slika, izmjene i 3D bojenje kad se dnevna količina kod Hugging Face potroši. Za posebno čiste vektore u kartici „Vektor” po želji postoji Recraft. To se plaća, cijena stoji na dugmetu prije svakog naloga.",
 "Izaberi tekst, oblike ili slike i otvori „Kreativno › Neon” (i pod „Efekat”). Četiri vrste cijevi, 14 boja i po želji taman zid ili cigle iza. Kod slika svijetle linije u motivu ili obris. Tekst ostaje tekst, a u paleti „Objekat” sa „Promijeni” sve može da se podesi ili svjetlo ugasi.",
 "Izaberi tekst, oblik ili sliku i u meniju „Kreativno” izaberi pod „Materijal i izgled”, ili „Pogledaj sve materijale”. Ima ih 26: metali kao zlato, hrom i rđa, sjajni kao balon od folije, staklo i šljokice, priroda kao led, vatra i mermer, crtani kao kreda, vez i strip. Tekst ostaje promjenljiv, klizači su u paleti „Objekat” pod „Promijeni”. Kao SVG, PDF, EPS i za Illustrator čuvaju se kao vektori i ostaju oštri i na transparentu. „Efekat › Pretvori efekte u putanje” od njih pravi pojedinačne putanje za dalju obradu.",
 "Meni „3D” ili grupa „3D” u traci sa alatima. Razvuci tijela na stranici, stavi dva jedno preko drugog, izaberi oba i zatim „Podijeli” ili „Spoji”. Dvoklik otvara 3D prostor sa mjerama, materijalom i svjetlom. „Razloži” vraća polazna tijela.",
@@ -16627,7 +16398,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Isijecanje motiva",
 "„Slika › Isijeci motiv” sam prepoznaje ljude, životinje i predmete i pozadinu sakriva maskom. Za kosu i krzno povećaj područje ivice ili poslije preko ivica slikaj sa „Kist za ivice”. Sa „Izbor motiva” povlačiš okvir oko pojedinačnog predmeta. Sve se računa na tvom uređaju, slika se nigdje ne šalje.",
 "Retuširanje fotografija",
-"U grupi alata „Slika” retuš je iza flastera: sa „Popravka mjesta” slikaš preko mrlja i ogrebotina, „Kist za popravku” uzima strukturu pomoću Alt + klik sa čistog mjesta, „Ukloni predmet” popunjava obiđenu površinu iz okoline. {2} „Slika › Ukloni prašinu i ogrebotine” čisti cijelu sliku odjednom.",
 "„Datoteka › Pregled i provjera prije štampe” prikazuje svaku štamparsku boju posebno i javlja šta u štampariji može da napravi problem. „PDF za štampariju” je unaprijed podešen na PDF/X-4 sa profilom boja ISO Coated v2 300 %. Ako štamparija traži nešto drugo, oboje može da se promijeni u prozoru, a može da se učita i sopstveni profil boja (.icc). Spot boje praviš u paleti „Uzorci boja”, „Preštampaj” stoji kod svake ispune i konture.",
 "Maske, filteri i pametni objekti",
 "Maska sakriva dijelove objekta, a ništa ne briše: slikaj sa „Slikaj masku”, meko izblijedi sa „Maska sa prelivom” ili je napravi od izbora. U paleti „Objekat” može da se mijenja, isključi i obriše. Meni „Filter” sadrži korekciju tonova, tonske krive i druge korekcije. One ostaju promjenljive, slika ispod ostaje netaknuta. Sloj za podešavanje djeluje na sve ispod sebe; svi su u paleti „Korekcije”.",
@@ -16888,21 +16658,6 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "Primjer obala",
 "Pejzaž",
 "Čamci",
-"ne u SAD",
-"nije uključeno",
-"Nije dostupno u SAD",
-"Nije uključeno u ovu verziju",
-"Ova funkcija nije uključena u ovu verziju jer u SAD postoji patent na taj postupak.",
-"U ovom prikazu na claude.ai zemlja ne može da se provjeri. Zato funkcija ovdje ostaje blokirana.",
-"Server tvoj priključak svrstava u SAD ili ne zna njegovu zemlju. Zato funkcija ostaje blokirana.",
-"Zemlja nije mogla da se provjeri. Ili nema interneta, ili server ne odgovara. Do tada funkcija ostaje blokirana.",
-"Nije uključeno: popuni iz okoline",
-"Ovdje blokirano: popuni iz okoline",
-"Provjeri ponovo",
-"U SAD postoji patent na taj postupak. Svuda drugde funkcija je slobodna čim server potvrdi zemlju.",
-"Ovo radi svuda: uklanjanje pomoću AI, „Kist za popravku sa izvorom” i „Ukloni prašinu i ogrebotine”.",
-"Ukloni pomoću AI",
-"Ova funkcija je blokirana jer zemlja nije provjerena",
 "Polulopta",
 "Poliedar",
 "Klin",
@@ -17281,7 +17036,9 @@ document.title = ANG.name + ' Zeichenprogramm' + (window.UMGTEXT ? ' (privat)' :
 "jedna slika",
 "Slika: {0}",
 "jedna slika, {0} dpi",
-"Slika: {0}, {1} dpi"
+"Slika: {0}, {1} dpi",
+"Meni „AI” od teksta pravi sliku, od slike vektorski crtež ili 3D tijelo. Sa „Izmijeni ili ukloni na slici” prebojiš mjesto na slici, pa ono nestaje, zamjenjuje se ili mijenja. Računanje obavljaju strani besplatni servisi na internetu, zato ne koristi povjerljive slike. Slike rade bez naloga. Za izmjene, vektor i 3D svaki korisnik pod „AI › Nalog i pristupni ključ” otvara svoj besplatan nalog. Ko tamo unese i Cloudflare ili Pollinations, automatski nastavlja pravljenje slika, izmjene i 3D bojenje kad se dnevna količina kod Hugging Face potroši. Za posebno čiste vektore u kartici „Vektor” po želji postoji Recraft. To se plaća, cijena stoji na dugmetu prije svakog naloga.",
+"U grupi alata „Slika” kod flastera je „Kist za popravku”: uzima strukturu pomoću Alt + klik sa čistog mjesta i prilagođava je kad pustiš dugme. „Slika › Ukloni prašinu i ogrebotine” čisti cijelu sliku odjednom."
 ];
 </script>
 <script>'use strict';
@@ -17293,7 +17050,7 @@ const SPD = window.SPRACHEN || {}, SPHAS = k => k === 'de' || !!SPD[k === 'sc' ?
 let LANG = (() => { let v = ''; try { v = localStorage.getItem(SPKEY) || ''; } catch { } if (SPN[v] && SPHAS(v)) return v; for (const q of navigator.languages || [navigator.language || 'de']) { const l = q.toLowerCase(), k = /^(sr|sh|bs|hr|cnr|me)\b/.test(l) ? (/cyrl|^sr(-rs|-me|-ba)?$/.test(l) ? 'sc' : 'sr') : l.slice(0, 2); if (SPN[k] && SPHAS(k)) return k; } return SPHAS('en') ? 'en' : 'de'; })();
 const spLoc = () => LANG === 'de' ? 'de' : SPLOC[LANG], locNum = (n, o) => Number(n).toLocaleString(spLoc(), o);
 /* Latein zu Kyrillisch. Eigennamen, Abkürzungen, Dateiendungen und Tasten bleiben lateinisch. */
-const SPLAT = new Set(('YugoArt JavaScript Yugoart FreeHand Illustrator Photoshop Fireworks CorelDRAW Adobe Safari Blender Hugging Face Pollinations Cloudflare Recraft Kenney Quaternius Klein FLUX.2 FireRed Edit Image Workers Worker Pages Create Token create token application Hello World Deploy Settings Bindings Add code Code Read Compression Fast Stable Unlimited Look Lookup Color Shape Builder Mesh Trace Blend Brush Pen Calligraphic Width Contour Pro Coated Uncoated Black Yellow Web Ctrl Alt Shift Enter Esc Del Tab Maj Bearer Apache License Lab Duplex Draco Dithering Splines Browser Icon Pathfinder Letter PostScript glTF Sketchfab Objaverse Amazon Interleaved Compatible File Objects Space Separation DeviceN English Français Italiano Arial Inter Author Authorization cube cdr psd obj json html icc pollinations recraft claude dev workers schnitt beschnitt Story dog chair car GitHub EDÖB Hund d.o.o DB-IP Geolocation by px pt mm cm dpi ms hf_ sk_ workers.dev recraft.ai claude.ai pollinations.ai').split(' ')), SPCY = { Mockup: 'Мокап', mockup: 'мокап', Scribble: 'Скрибл', scribble: 'скрибл', Glitch: 'Глич', Knockout: 'Нокаут', dithering: 'дитеринг', Dithering: 'Дитеринг', SAD: 'САД', KI: 'КИ', AI: 'АИ', IP: 'IP', X: 'X', Y: 'Y', Z: 'Z' }, SPAB = { a: 'а', b: 'б', v: 'в', g: 'г', d: 'д', 'đ': 'ђ', e: 'е', 'ž': 'ж', z: 'з', i: 'и', j: 'ј', k: 'к', l: 'л', m: 'м', n: 'н', o: 'о', p: 'п', r: 'р', s: 'с', t: 'т', 'ć': 'ћ', u: 'у', f: 'ф', h: 'х', c: 'ц', 'č': 'ч', 'š': 'ш' }, SPDI = { lj: 'љ', nj: 'њ', 'dž': 'џ' };
+const SPLAT = new Set(('YugoArt JavaScript Yugoart FreeHand Illustrator Photoshop Fireworks CorelDRAW Adobe Safari Blender Hugging Face Pollinations Cloudflare Recraft Kenney Quaternius Klein FLUX.2 FireRed Edit Image Workers Worker Pages Create Token create token application Hello World Deploy Settings Bindings Add code Code Read Compression Fast Stable Unlimited Look Lookup Color Shape Builder Mesh Trace Blend Brush Pen Calligraphic Width Contour Pro Coated Uncoated Black Yellow Web Ctrl Alt Shift Enter Esc Del Tab Maj Bearer Apache License Lab Duplex Draco Dithering Splines Browser Icon Pathfinder Letter PostScript glTF Sketchfab Objaverse Amazon Interleaved Compatible File Objects Space Separation DeviceN English Français Italiano Arial Inter Author Authorization cube cdr psd obj json html icc pollinations recraft claude dev workers schnitt beschnitt Story dog chair car GitHub EDÖB Hund d.o.o by px pt mm cm dpi ms hf_ sk_ workers.dev recraft.ai claude.ai pollinations.ai').split(' ')), SPCY = { Mockup: 'Мокап', mockup: 'мокап', Scribble: 'Скрибл', scribble: 'скрибл', Glitch: 'Глич', Knockout: 'Нокаут', dithering: 'дитеринг', Dithering: 'Дитеринг', SAD: 'САД', KI: 'КИ', AI: 'АИ', IP: 'IP', X: 'X', Y: 'Y', Z: 'Z' }, SPAB = { a: 'а', b: 'б', v: 'в', g: 'г', d: 'д', 'đ': 'ђ', e: 'е', 'ž': 'ж', z: 'з', i: 'и', j: 'ј', k: 'к', l: 'л', m: 'м', n: 'н', o: 'о', p: 'п', r: 'р', s: 'с', t: 'т', 'ć': 'ћ', u: 'у', f: 'ф', h: 'х', c: 'ц', 'č': 'ч', 'š': 'ш' }, SPDI = { lj: 'љ', nj: 'њ', 'dž': 'џ' };
 const spWord = w => {
   if (SPCY[w]) return SPCY[w]; if (SPLAT.has(w) || /[qwxyQWXY\d_@/\\]/.test(w) || w.length > 1 && w === w.toUpperCase()) return w;
   return w.replace(/lj|nj|dž|./gi, (m, i) => { const l = m.toLowerCase(), c = l === 'nj' && /injekc|konj[uú]n/i.test(w) ? 'нј' : l === 'dž' && /^(nadž|podž|odž)/i.test(w) ? 'дж' : SPDI[l] || SPAB[l]; return !c ? m : m[0] === m[0].toUpperCase() && m[0] !== m[0].toLowerCase() ? c.toUpperCase().slice(0, 1) + c.slice(1) : c; });
@@ -17356,7 +17113,7 @@ addEventListener('resize', spFit); addEventListener('load', spFit); document.fon
 function spApply() { spMark();
   document.documentElement.lang = { sr: 'sr-Latn', sc: 'sr-Cyrl' }[LANG] || LANG; const w = SPM; if (!w) SPM = new Map(); /* Deutsch: gemerkte Vorlagen zurückholen */
   if (!w) { const back = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT); let n; while ((n = back.nextNode())) { const r = spOrg.get(n); if (!r) continue; if (n.nodeType === 3) { if (r.o === n.data) n.data = r.de; } else for (const k of SPAT) if (r[k] && n.getAttribute(k) === r[k].o) n.setAttribute(k, r[k].de); } SPM = null; } else spWalk(document.documentElement);
-  if (ANG?.name) document.title = ANG.name + ' ' + spT('Zeichenprogramm') + (window.UMGTEXT ? ' (privat)' : '');
+  if (ANG?.name) document.title = ANG.name + ' ' + spT('Zeichenprogramm') + (ANG.zusatz || '');
 }
 spLoad(); spApply();
 </script>
@@ -28982,7 +28739,7 @@ T.zoom = { n: 'Lupe', key: 'Z', tip: 'Klicken vergrößert, Alt verkleinert, Auf
 
 /* ---------- Zeigerereignisse ---------- */
 let spaceDown = false, active = null; const touches = new Map(); let pinch = null;
-function setTool(t) { if (t === ui.tool) return; endText(); T[ui.tool].leave?.(); D = null; ui.tool = t; if (T[t].umg) void umgNeed(); if (t === 'paint') ui.tabB = 'brush'; guidesLive = []; refresh(); }
+function setTool(t) { if (t === ui.tool) return; endText(); T[ui.tool].leave?.(); D = null; ui.tool = t; if (t === 'paint') ui.tabB = 'brush'; guidesLive = []; refresh(); }
 const ev = e => { const r = stage.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top, p = toW(sx, sy); return { p, s: snap(p), sx, sy, sh: e.shiftKey, alt: e.altKey, ctrl: e.ctrlKey || e.metaKey, pr: e.pressure || .5, pen: e.pointerType === 'pen' }; };
 stage.addEventListener('pointerdown', e => {
   if (e.target.closest('#ted')) return; if (tedId && e.button === 0 && e.pointerType !== 'touch' && textDown(e)) return; if (tedId) endText(); closeMenus?.(); document.activeElement?.blur?.();
@@ -33587,42 +33344,13 @@ function bmOverlay() {
 }
 const bmRefresh = () => { if (bmTool()) bmWarm(imgOf()); if (S().length === 1) { mkWarm(S()[0]); if (mkTool()) bmWarm(imgOf()); } };
 /* Knöpfe in der Optionsleiste, sobald etwas ausgewählt ist */
-const bmBar = () => PX ? [['bmDel', 'Löschen'], ['bmFill', 'Füllen'], ['bmHeal', 'Aus Umgebung füllen'], ['bmEdge', 'Kante verfeinern …'], ['bmLayer', 'Als neues Bild'], ['bmInv', 'Umkehren'], ['bmNone', 'Aufheben']].map(([k, n]) => `<button data-bm="${k}">${n}</button>`).join('') : '';
+const BMBAR = [['bmDel', 'Löschen'], ['bmFill', 'Füllen'], ['bmEdge', 'Kante verfeinern …'], ['bmLayer', 'Als neues Bild'], ['bmInv', 'Umkehren'], ['bmNone', 'Aufheben']], bmBar = () => PX ? BMBAR.map(([k, n]) => `<button data-bm="${k}">${n}</button>`).join('') : '';
 $('#opts').addEventListener('click', e => { const k = e.target.dataset?.bm; if (k) { e.target.blur(); try { BMCMD[k](); } catch (x) { fail(x); } } });
 const BMENU = [['Alles im Bild auswählen', '', () => BMCMD.bmAll()], ['Pixelauswahl aufheben', '', () => BMCMD.bmNone()], ['Pixelauswahl umkehren', '', () => BMCMD.bmInv()], ['Ähnliche Farben dazunehmen', '', () => BMCMD.bmSimilar()], ['Weiche Kante …', '', () => void BMCMD.bmFeather()], ['Auswahl vergrößern …', '', () => void BMCMD.bmResize()], '-', ['Ausgewählte Pixel löschen', '', () => BMCMD.bmDel()], ['Ausgewählte Pixel füllen', '', () => BMCMD.bmFill()], ['Als neues Bild kopieren', '', () => BMCMD.bmLayer(false)], ['Als neues Bild ausschneiden', '', () => BMCMD.bmLayer(true)], ['Bild auf Auswahl zuschneiden', '', () => BMCMD.bmCropSel()], ['Auswahl in Pfad umwandeln', '', () => BMCMD.bmPath()], '-', ['In Bild umwandeln …', '', () => void BMCMD.bmFlat().catch(fail)]];
 const BFLY = { marq: { n: 'Auswahlrahmen', L: ['b_rect', 'b_ell'], at: 'b_rect' }, blasso: { n: 'Lasso', L: ['b_lasso', 'b_poly'], at: 'b_lasso' }, drop: { n: 'Weichzeichnen und Belichten', L: ['b_blur', 'b_sharp', 'b_dodge', 'b_burn', 'b_smudge'], at: 'b_blur' }, stamp: { n: 'Stempel und Farbe', L: ['b_stamp', 'b_repl', 'b_eye'], at: 'b_stamp' } };
 </script>
 <script>'use strict';
-/* Aus der Umgebung füllen: Das Verfahren ist in den USA patentiert und darum nicht Teil dieses Programms.
-   Es wird bei Bedarf vom eigenen Server geholt, der das Land selbst prüft und Anfragen aus den USA ablehnt.
-   Ohne Adresse, ohne Internet oder bei Ablehnung bleibt alles gesperrt. Das Geholte gilt nur, bis das Programm geschlossen wird. */
-const UMG = { fill: null, run: null, why: '' }, umgHas = () => !!(UMG.fill || ANG.umgebung || window.UMGTEXT), UMGN = umgHas() ? 'nicht in den USA' : 'nicht enthalten', UMGTIP = umgHas() ? ' Nicht in den USA verfügbar.' : ' In dieser Fassung nicht enthalten.', UMGMSG = {
-  leer: 'Diese Funktion ist in dieser Fassung nicht enthalten, weil in den USA ein Patent auf das Verfahren besteht.',
-  ansicht: 'In dieser Ansicht auf claude.ai lässt sich das Land nicht prüfen. Darum bleibt die Funktion hier gesperrt.',
-  usa: 'Der Server ordnet deinen Anschluss den USA zu oder kennt sein Land nicht. Darum bleibt die Funktion gesperrt.',
-  netz: 'Das Land ließ sich nicht prüfen. Entweder fehlt das Internet, oder der Server antwortet nicht. Bis dahin bleibt die Funktion gesperrt.'
-};
-const umgSet = t => { UMG.fill = new Function(t)().healFill; UMG.why = ''; return true; };
-function umgLoad() {
-  if (UMG.fill) return Promise.resolve(true); if (window.UMGTEXT) return Promise.resolve(umgSet(window.UMGTEXT));
-  return UMG.run ||= (async () => {
-    const no = w => { UMG.why = w; return false; }; if (kiShut()) return no('ansicht'); if (!/^https:\/\/|^http:\/\/localhost[:/]/.test(ANG.umgebung)) return no('leer');
-    const ac = new AbortController(), h = setTimeout(() => ac.abort(), 12000);
-    try { const r = await fetch(ANG.umgebung, { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', signal: ac.signal }); if (r.status === 451 || r.status === 403) return no('usa'); const t = r.ok ? await r.text() : ''; if (!/javascript/.test(r.headers.get('content-type') || '') || !t.includes('healFill')) return no('netz'); return umgSet(t); } catch { return no('netz'); } finally { clearTimeout(h); }
-  })().finally(() => { UMG.run = null; });
-}
-/* true, wenn gefüllt werden darf. Sonst sagt ein Fenster, warum nicht und was stattdessen geht. */
-async function umgNeed() {
-  if (UMG.fill) return true; const t = setTimeout(() => toast('Das Land wird geprüft …'), 500), ok = await umgLoad(); clearTimeout(t); if (ok) return true; if (dlg.open) return false;
-  const p = form(UMG.why === 'leer' ? 'Nicht enthalten: Aus der Umgebung füllen' : 'Hier gesperrt: Aus der Umgebung füllen', [], UMG.why === 'leer' || UMG.why === 'ansicht' ? 'Schließen' : 'Noch einmal prüfen'), x = dlg.querySelector('[data-x]');
-  dlg.querySelector('h2').insertAdjacentHTML('afterend', `<div id="umg_i"><p>${UMGMSG[UMG.why]}</p>${UMG.why === 'leer' ? '' : '<p>In den USA besteht ein Patent auf das Verfahren. Überall sonst ist die Funktion frei, sobald der Server das Land bestätigt hat.</p>'}<p class="note">Das geht überall: Entfernen mit KI, der „Reparatur-Pinsel mit Quelle“ und „Staub und Kratzer entfernen“.</p></div>`);
-  x.textContent = 'Mit KI entfernen …'; x.onclick = () => { dlgDone?.(null); void kiOpenEd('weg'); };
-  const again = UMG.why !== 'leer' && UMG.why !== 'ansicht'; if (await p && again) return umgNeed(); return false;
-}
-function* healFill(...a) { if (!UMG.fill) throw new Error('Diese Funktion ist gesperrt, weil das Land nicht geprüft ist'); return yield* UMG.fill(...a); }
-</script><script>'use strict';
-/* Retusche: Flächen aus der Umgebung füllen, Reparatur-Pinsel, Staub und Kratzer.
-   Das Füllen aus der Umgebung steht nicht hier, es kommt vom Server (js/umgebung.js). */
+/* Retusche: Reparatur-Pinsel, Staub und Kratzer */
 /* Unterschied am Rand weich nach innen verteilen: e hat auf dem Rand feste Werte (f = 1), innen wird geglättet */
 function spreadIn(e, f, w, h, ch = 3, rhs = null) {
   if (Math.min(w, h) > 3) { const W = w + 1 >> 1, H = h + 1 >> 1, E = new Float32Array(W * H * ch), F = new Uint8Array(W * H), Q = rhs && new Float32Array(W * H * ch); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let n = 0; const o = y * W + x; for (let j = 0; j < 4; j++) { const X = 2 * x + (j & 1), Y = 2 * y + (j >> 1); if (X >= w || Y >= h) continue; const i = Y * w + X; if (Q) for (let c = 0; c < ch; c++) Q[o * ch + c] += rhs[i * ch + c]; if (f[i]) { n++; for (let c = 0; c < ch; c++) E[o * ch + c] += e[i * ch + c]; } } if (n) { F[o] = 1; for (let c = 0; c < ch; c++) E[o * ch + c] /= n; } } spreadIn(E, F, W, H, ch, Q); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; if (!f[i]) { const o = (y >> 1) * W + (x >> 1); for (let c = 0; c < ch; c++) e[i * ch + c] = E[o * ch + c]; } } }
@@ -33637,25 +33365,9 @@ function healBlend(L) {
 
 /* ---------- Ausführen ---------- */
 const later = () => new Promise(r => setTimeout(r));
-let healing = false;
-/* Bereich füllen und sichern. Rechnet in kleinen Stücken, damit das Programm bedienbar bleibt. */
-async function healRun(it, b, a, keep) {
-  if (!UMG.fill && !await umgNeed()) return bmHide();
-  if (healing) return toast('Es wird noch gefüllt, bitte einen Moment'); healing = true; const as = it.asset, t0 = performance.now(), n = cvs(b.c.width, b.c.height, true); let t = t0, said = 0;
-  try {
-    n.g.drawImage(b.c, 0, 0); if (D?.k !== 'bm') bmShow(it, b.c); const G = healFill(n, a); let r; for (;;) { r = G.next(); if (r.done) break; if (performance.now() - t > 40) { if (performance.now() - t0 > 300 && performance.now() - said > 2500) { said = performance.now(); toast('Der Bereich wird aus der Umgebung gefüllt …'); } await later(); t = performance.now(); } }
-    const q = find(it.id)?.it; if (!q || q.asset !== as) { bmHide(); return toast('Das Bild wurde inzwischen geändert, darum wurde nichts gefüllt'); }
-    if (!r.value) { bmHide(); return toast('Ringsum ist zu wenig Bild übrig, aus dem sich etwas übernehmen lässt'); } const opaque = b.opaque, B = { c: n, opaque }; bmShow(q, n); bmCommit(q, B, keep); if (said) toast('Fertig gefüllt');
-  } catch (x) { bmHide(); fail(x); } finally { healing = false; }
-}
-const layMask = L => { const { c, lay, sel } = L, d = lay.g.getImageData(0, 0, c.width, c.height).data, a = new Uint8Array(c.width * c.height); for (let i = 0; i < a.length; i++) a[i] = sel ? d[i * 4 + 3] * sel.a[i] / 255 : d[i * 4 + 3]; return a; };
 Object.assign(T, {
-  b_spot: pixTool('Bereichsreparatur', 'Über Flecken, Kratzer oder Kabel malen. Beim Loslassen wird die Stelle passend zur Umgebung ersetzt. Der Pinsel sollte etwas breiter als der Fehler sein.' + UMGTIP, { opts: 'bmHeal', umg: true, start: e => healing ? (toast('Es wird noch gefüllt, bitte einen Moment'), null) : !UMG.fill ? (void umgNeed(), null) : layStart(e, false, { col: '#ff2d6f', op: .5 }), dab: layDab }),
   b_heal: pixTool('Reparatur-Pinsel', 'Alt + Klick setzt eine saubere Stelle als Quelle, danach über den Fehler malen. Anders als beim Stempel passen sich Farbe und Helligkeit beim Loslassen an.', { opts: 'bmStamp', alt: T.b_stamp.alt, over: T.b_stamp.over, start: e => { const L = T.b_stamp.start(e); if (L) L.finish = () => healBlend(L); return L; }, dab(L, q, e) { const r = dabR(L.it, L.b) + 4; L.box = uni(L.box, { x: Math.min(q.x, L.last?.x ?? q.x) - r, y: Math.min(q.y, L.last?.y ?? q.y) - r, w: Math.abs(q.x - (L.last?.x ?? q.x)) + 2 * r, h: Math.abs(q.y - (L.last?.y ?? q.y)) + 2 * r }); layDab(L, q, e); } }),
-  b_rem: { n: 'Objekt entfernen', key: '', bm: true, opts: '', tip: 'Ein störendes Objekt locker umfahren. Beim Loslassen verschwindet es und die Fläche wird aus der Umgebung gefüllt.' + UMGTIP, umg: true, down(e) { if (healing) return toast('Es wird noch gefüllt, bitte einen Moment'); if (!UMG.fill) return void umgNeed(); const t = bmTarget(e); if (t) D = { k: 'bmq', pts: [e.p], t }; }, drag(e) { D?.pts?.push(e.p); redraw(); },
-    up() { const d = D; D = null; if (!d) return; if (d.pts.length < 3) return refresh(); const { it, b } = d.t, m = cvs(b.c.width, b.c.height, true); m.g.fillStyle = '#000'; tracePoly(m.g, d.pts.map(p => toPix(it, b.c, p))); const x = m.g.getImageData(0, 0, m.width, m.height).data, a = new Uint8Array(m.width * m.height), P0 = pxFor(it, b.c); for (let i = 0; i < a.length; i++) a[i] = P0 ? x[i * 4 + 3] * P0.a[i] / 255 : x[i * 4 + 3]; void healRun(it, b, a, true); redraw(); }, overlay: () => D?.pts ? OL.path([polySub(D.pts, false)], 'mqp') : '' }
 });
-T.b_spot.up = () => { const L = bmLive; D = null; if (!L) return; const a = layMask(L); bmLive = null; L.c.g.globalCompositeOperation = 'copy'; L.c.g.drawImage(L.base, 0, 0); L.c.g.globalCompositeOperation = 'source-over'; layCompose(L, { x: 0, y: 0, w: L.c.width, h: L.c.height }); const show = cvs(L.c.width, L.c.height); show.g.drawImage(L.c, 0, 0); L.c.g.globalCompositeOperation = 'copy'; L.c.g.drawImage(L.base, 0, 0); L.c.g.globalCompositeOperation = 'source-over'; const it = find(L.it.id)?.it; if (!it) return bmHide(); void healRun(it, L.b, a, true); if (healing) bmShow(it, show); };
 
 /* ---------- Staub und Kratzer ---------- */
 const dustS = { r: 3, th: 40, what: 'all' };
@@ -33682,12 +33394,10 @@ async function dustDialog(it, b) {
   F.oninput = e => { const t = e.target, k = t.dataset.k; if (t.id === 'd_pre') { pre = t.checked; return show(); } if (t.id === 'd_mark') v.mark = t.checked; else if (k === 'what') v.what = t.value; else { const q = Math.round(+t.value); if (!isFinite(q) || t.value === '') return; v[k] = clamp(q, k === 'r' ? 1 : 0, k === 'r' ? 20 : 128); F.querySelectorAll(`[data-k="${k}"]`).forEach(o => o !== t && (o.value = v[k])); } again(); }; dlg.showModal();
 }
 Object.assign(BMCMD, {
-  bmHeal() { const x = needPx(); if (x) void healRun(x.it, x.b, x.P.a, true); },
   bmDust: () => withImg(dustDialog)
 });
-BMENU.splice(BMENU.findIndex(m => m[0] === 'Ausgewählte Pixel füllen') + 1, 0, [`Auswahl aus der Umgebung füllen (${UMGN})`, '', () => BMCMD.bmHeal()]);
-BMENU.push('-', { h: 'Retusche' }, [`Bereichsreparatur, Flecken übermalen (${UMGN})`, '', () => setTool('b_spot')], ['Reparatur-Pinsel mit Quelle', '', () => setTool('b_heal')], [`Objekt umfahren und entfernen (${UMGN})`, '', () => setTool('b_rem')], ['Staub und Kratzer entfernen …', '', () => void BMCMD.bmDust()]);
-BFLY.heal = { n: 'Retusche', L: ['b_spot', 'b_heal', 'b_rem'], at: 'b_spot' };
+BMENU.push('-', { h: 'Retusche' }, ['Reparatur-Pinsel mit Quelle', '', () => setTool('b_heal')], ['Staub und Kratzer entfernen …', '', () => void BMCMD.bmDust()]);
+BFLY.heal = { n: 'Retusche', L: ['b_heal'], at: 'b_heal' };
 </script>
 <script>/* Nachzeichnen mit Vorgaben wie in Illustrator. Das Ergebnis ist ein Live-Objekt (kind 'trace'): Es merkt sich das Quellbild und die
    Einstellungen o und lässt sich jederzeit neu rechnen. Die Pfade selbst liegen als Text in assets[res], damit das Dokument klein bleibt. */
@@ -35516,9 +35226,11 @@ const KIMENU = [['Bild aus Text …', '', () => openKi('bild')], '-', ['Im Bild 
 /* Menü „KI“, Reiter „Ändern“: Stelle im Bild markieren und entfernen, ersetzen oder verändern.
    Der Dienst bekommt nur den Ausschnitt um die Markierung. Übernommen wird nur, was in der Markierung liegt, der Rest des Bildes bleibt genau gleich. */
 Object.assign(KIU, { flux3: 'https://black-forest-labs-flux-3-image-klein.hf.space', fire: 'https://prithivmlmods-firered-image-edit-1-0-fast.hf.space', flux: 'https://black-forest-labs-flux-2-klein-4b.hf.space' });
-const KIEM = { weg: 'Entfernen', neu: 'Ersetzen', um: 'Verändern', alles: 'Ganzes Bild' }, KIEQ = { flux: 'FLUX.2 Klein', flux3: 'FLUX 3 Klein (neuer)', fire: 'FireRed Image Edit' }, KIEN = { flux: 'FLUX.2 Klein', flux3: 'FLUX 3 Klein', fire: 'FireRed Image Edit' }, KIEW = { hier: 'Ohne KI, ohne Konto (nicht in den USA)', ...KIEQ };
+const KIEM = { weg: 'Entfernen', neu: 'Ersetzen', um: 'Verändern', alles: 'Ganzes Bild' }, KIEQ = { flux: 'FLUX.2 Klein', flux3: 'FLUX 3 Klein (neuer)', fire: 'FireRed Image Edit' }, KIEN = { flux: 'FLUX.2 Klein', flux3: 'FLUX 3 Klein', fire: 'FireRed Image Edit' };
+/* Rechenwege auf dem eigenen Gerät: { Kennung: { n: Name, info, run(bild, maske, rahmen, k, job) } } */
+const KILOK = {};
 const KIEX = { neu: ['Was soll dort sein?', 'Eine Vase mit gelben Tulpen'], um: ['Was soll sich ändern?', 'Das Auto soll blau sein'], alles: ['Was soll sich am Bild ändern?', 'Mach daraus einen Winterabend mit Schnee'] };
-Object.assign(KI, { em: 'weg', etxt: '', eng: 'flux', ewg: umgHas() ? 'hier' : 'flux', ed: null });
+Object.assign(KI, { em: 'weg', etxt: '', eng: 'flux', ewg: 'flux', ed: null });
 const KIPT = { tool: 'mal', r: 28 };
 /* Bild aus der Zeichnung laden; eine vorhandene Pixelauswahl wird zur Markierung */
 async function kiEdLoad() {
@@ -35540,7 +35252,7 @@ function kiEdCv(w, h) {
 /* Rechteck der Markierung in Punkten der Arbeitsgröße */
 function kiEdBox() { const E = KI.ed; if (!E) return null; const d = E.mk.g.getImageData(0, 0, E.w, E.h).data; let x0 = E.w, y0 = E.h, x1 = -1, y1 = -1; for (let i = 3, n = 0; i < d.length; i += 4, n++) if (d[i] > 90) { const x = n % E.w, y = n / E.w | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; y1 = y; } return x1 < 0 ? null : { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 }; }
 function kiEdBtn() { const g = $('#ki [data-k="go:edit"]'), u = $('#ki [data-k="ed:back"]'), c = $('#ki [data-k="ed:leer"]'), has = !!kiEdBox(); if (g) g.disabled = !!KI.job || !KI.ed || KI.em !== 'alles' && !has || kiShut() && !kiEdHere(); if (u) u.disabled = !KI.ed?.back.length; if (c) c.disabled = !has; }
-const kiEdHere = () => KI.em === 'weg' && KI.ewg === 'hier', kiEng = () => KI.em === 'weg' ? KI.ewg : KI.eng;
+const kiEdHere = () => KI.em === 'weg' && !!KILOK[KI.ewg], kiEng = () => KI.em === 'weg' ? KI.ewg : KI.eng;
 
 /* ---------- Auftrag ---------- */
 const kiSnap = (w, h) => { const k = 1024 / Math.max(w, h), r = v => clamp(Math.round(v * k / 16) * 16, 256, 1024); return [r(w), r(h)]; };
@@ -35553,10 +35265,7 @@ async function kiEditRun(job) {
   const E = KI.ed, em = KI.em, eng = kiEng(), txt = KI.etxt.trim().replace(/[.\s]+$/, '').slice(0, 800), C = E.b.c, W = C.width, H = C.height, z = 1 / E.k; let bx = em === 'alles' ? { x: 0, y: 0, w: E.w, h: E.h } : kiEdBox(), out = cvs(W, H, true); out.g.drawImage(C, 0, 0);
   /* Markierung in voller Größe, etwas größer als gemalt, damit keine Ränder und Schatten stehen bleiben */
   const full = (R, gr, so) => { const w = R.w, h = R.h, m = cvs(w, h, true); m.g.imageSmoothingQuality = 'high'; m.g.drawImage(E.mk, R.x * E.k, R.y * E.k, w * E.k, h * E.k, 0, 0, w, h); const d = m.g.getImageData(0, 0, w, h).data; let a = new Uint8Array(w * h); for (let i = 0; i < a.length; i++) a[i] = d[i * 4 + 3]; if (gr >= 1) { const b = blurMask(a, w, h, gr); a = Uint8Array.from(b, (v, i) => Math.max(a[i], Math.min(255, v * 6))); } if (so >= 1) a = Uint8Array.from(blurMask(a, w, h, so)); return a; };
-  if (eng === 'hier') {
-    if (!UMG.fill) { job.say('Das Land wird geprüft …'); if (!await umgLoad()) throw new KiErr(`${UMGMSG[UMG.why]} Entfernen mit einem der KI-Dienste geht trotzdem.`); }
-    job.say('Die Stelle wird aus der Umgebung gefüllt …'); await later(); const G = healFill(out, full({ x: 0, y: 0, w: W, h: H }, Math.max(1, Math.round(Math.max(bx.w, bx.h) * z * .015)), 1)); let r, t = performance.now(); for (; ;) { r = G.next(); if (r.done) break; if (performance.now() - t > 40) { await later(); if (job.sig.aborted) throw new DOMException('', 'AbortError'); t = performance.now(); } } if (!r.value) throw new KiErr('Ringsum ist zu wenig Bild übrig. Bitte weniger markieren oder einen der KI-Dienste wählen.'); return kiEdDone(E, out);
-  }
+  if (KILOK[eng]) { await KILOK[eng].run(out, full, bx, z, job); return kiEdDone(E, out); }
   /* Ausschnitt mit genug Umgebung, Seitenverhältnis höchstens 2 : 1 */
   let R = { x: 0, y: 0, w: W, h: H }; if (em !== 'alles') { const m = Math.max(bx.w, bx.h) * z; let w = bx.w * z + m * .9, h = bx.h * z + m * .9; w = Math.max(w, h / 2, 256); h = Math.max(h, w / 2, 256); w = Math.min(W, w); h = Math.min(H, h); const cx = (bx.x + bx.w / 2) * z, cy = (bx.y + bx.h / 2) * z; R = clipR(C, clamp(cx - w / 2, 0, W - w), clamp(cy - h / 2, 0, H - h), w, h); } const [w, h] = kiSnap(R.w, R.h), s = cvs(w, h, true); s.g.fillStyle = '#fff'; s.g.fillRect(0, 0, w, h); s.g.imageSmoothingQuality = 'high'; s.g.drawImage(C, R.x, R.y, R.w, R.h, 0, 0, w, h);
   const gr = Math.max(1, Math.round((bx.w + bx.h) * z * (em === 'um' ? .004 : .012))); if (em === 'weg' || em === 'neu') { const a = full(R, gr, 0), m = cvs(R.w, R.h, true), I = m.g.createImageData(R.w, R.h); for (let i = 0; i < a.length; i++) if (a[i] > 40) { I.data[i * 4] = I.data[i * 4 + 2] = I.data[i * 4 + 3] = 255; } m.g.putImageData(I, 0, 0); s.g.imageSmoothingEnabled = false; s.g.drawImage(m, 0, 0, w, h); }
@@ -35582,7 +35291,7 @@ function kiEdHtml({ B, Se, run, err, busy, J1 }) {
   if (!E) return { h: `<p class="kin">Bitte zuerst in der Zeichnung ein Bild anklicken und dann „KI › Im Bild ändern oder entfernen“ öffnen. Zeichnungen werden mit „Bild › In Bild umwandeln“ zu einem Bild.</p>`, foot: '' }; const res = !!E.res && !busy, need = !kiEdHere() && !kiAny() && !plKi('edit') ? `<p class="kin">Dafür brauchst du ein kostenloses Konto, zum Beispiel bei Hugging Face. ${B('tab:key', 'Konto einrichten')}</p>` : '';
   const tools = res ? `<div class="bt">${B('ed:old', E.old ? 'Ergebnis zeigen' : 'Vorher zeigen')}${B('ed:mark', em === 'alles' ? 'Zurück' : 'Markierung ändern')}</div>` : em === 'alles' || busy ? '' : `<div class="bt kit">${B('ed:t-mal', 'Pinsel', KIPT.tool === 'mal' ? 'on' : '')}${B('ed:t-um', 'Umfahren', KIPT.tool === 'um' ? 'on' : '')}${B('ed:t-weg', 'Radieren', KIPT.tool === 'weg' ? 'on' : '')}${KIPT.tool === 'um' ? '' : `<label class="kir">Größe<input type="range" id="ki_r" min="4" max="120" value="${KIPT.r}"></label>`}${B('ed:back', 'Schritt zurück')}${B('ed:leer', 'Leeren')}</div>`;
   const hint = res ? E.by && E.res && !kiEdHere() ? `<p class="note">${esc(E.by)}</p>` : '' : `<p class="note">${{ weg: 'Den Gegenstand übermalen oder umfahren, auch seinen Schatten.', neu: 'Die Stelle übermalen, an der etwas Neues stehen soll.', um: 'Den Gegenstand übermalen, der sich ändern soll, gern etwas großzügig.', alles: 'Die KI rechnet das ganze Bild neu, mit höchstens etwa 1024 Pixeln.' }[em]}</p>`;
-  const h = `${need}${seg(KIEM, em, 'ed:m-')}${hint}<div id="ki_slot"></div>${tools}${X ? `<label for="ki_etxt">${X[0]}</label><textarea id="ki_etxt" data-v="etxt" rows="2" maxlength="800" placeholder="${X[1]}">${esc(KI.etxt)}</textarea>` : ''}${em === 'weg' ? Se('ewg', 'Womit entfernen?', kiEwgs()) : Se('eng', 'Dienst', kiEqs())}${run}${err}${plKi('edit') ? plKiNote('edit') : `<p class="note">${kiEdHere() ? 'In den USA gesperrt, weil dort ein Patent besteht. Vor dem ersten Mal prüft unser Server das Land. Füllt mit Stücken aus der Umgebung. Gut für kleinere Dinge vor ruhigem Hintergrund. Das Bild bleibt auf deinem Computer.' : `${em === 'alles' ? 'Das Bild' : 'Nur der Ausschnitt um die Markierung'} geht an den gewählten Dienst. Ist dort die Menge verbraucht oder eine Störung, geht es bei einem anderen deiner Dienste weiter. Bitte nichts Vertrauliches.`}</p>`}`;
+  const h = `${need}${seg(KIEM, em, 'ed:m-')}${hint}<div id="ki_slot"></div>${tools}${X ? `<label for="ki_etxt">${X[0]}</label><textarea id="ki_etxt" data-v="etxt" rows="2" maxlength="800" placeholder="${X[1]}">${esc(KI.etxt)}</textarea>` : ''}${em === 'weg' ? Se('ewg', 'Womit entfernen?', kiEwgs()) : Se('eng', 'Dienst', kiEqs())}${run}${err}${plKi('edit') ? plKiNote('edit') : `<p class="note">${kiEdHere() ? KILOK[KI.ewg].info : `${em === 'alles' ? 'Das Bild' : 'Nur der Ausschnitt um die Markierung'} geht an den gewählten Dienst. Ist dort die Menge verbraucht oder eine Störung, geht es bei einem anderen deiner Dienste weiter. Bitte nichts Vertrauliches.`}</p>`}`;
   return { h, foot: (res ? B('put:edit', 'Übernehmen', 'pri') : '') + (busy ? B('stop', 'Anhalten') : B('go:edit', res ? 'Neuer Versuch' : em === 'weg' ? 'Entfernen' : 'Ändern', res ? '' : 'pri', J1)) };
 }
 function kiEdMount() { const s = $('#ki_slot'); if (s && KI.ed) { s.append(KI.ed.cv); KI.ed.cv.classList.toggle('mal', !KI.ed.res && KI.em !== 'alles'); kiEdShow(); kiEdBtn(); const r = $('#ki_r'); if (r) r.oninput = () => { KIPT.r = +r.value; }; } }
@@ -35594,7 +35303,7 @@ Object.assign(KIEN, { cf: 'FLUX.2 Klein bei Cloudflare', pol: 'FLUX.2 Klein bei 
 const kiQof = k => String(k).startsWith('pl:') ? 'pl' : k === 'cf' || k === 'pol' ? k : 'hf', kiQkey = q => q === 'pl' ? true : q === 'hf' ? !!KI.keys.hf : q === 'pol' ? !!KI.keys.poll : !!(KI.keys.cf && KI.keys.cfc), kiAny = () => ['hf', 'cf', 'pol'].some(kiQkey);
 /* Auswahl der Dienste: nur Quellen mit eingetragenem Schlüssel */
 const kiEqs = () => Object.fromEntries(Object.entries({ ...KIEQ, cf: KIEN.cf, pol: KIEN.pol }).filter(([k]) => kiQkey(kiQof(k)) || !kiAny() && kiQof(k) === 'hf').concat(Object.entries(plAiSel('edit'))));
-const kiEwgs = () => ({ ...(umgHas() ? { hier: KIEW.hier } : {}), ...kiEqs() });
+const kiEwgs = () => ({ ...Object.fromEntries(Object.entries(KILOK).map(([k, v]) => [k, v.n])), ...kiEqs() });
 /* gemerkt bis zum Neuladen: wo die Menge verbraucht ist und ab wann es wieder geht */
 const KILEER = {};
 function kiLeer(q, m) {
@@ -35644,7 +35353,7 @@ async function kiAsk(L, s, p, w, h, job, still) {
       job.say(last ? `${last}, jetzt übernimmt ${KIEN[k]} …` : 'Das Bild wird übertragen …'); const c = await kiOne(k, s, p, w, h, seed, job); delete KILEER[q]; return { c, k, by: why.length ? `${why.join(' ')} Dieses Ergebnis kommt von ${KIEN[k]}.` : '' };
     } catch (e) { if (job.sig.aborted || e.flag) throw e; console.warn(KIEN[k], e); if (e.leer) { kiLeer(q, e.message); out.add(q); last = kiMsg[q]; why.push(kiMsg[q] + (KILEER[q] && q === 'hf' && /\d:\d\d/.test(e.message) ? ' (wieder frei um ' + new Date(KILEER[q]).toLocaleTimeString(spLoc(), { hour: '2-digit', minute: '2-digit' }) + ' Uhr)' : '') + '.'); } else if (e.key) { out.add(q); key = 1; last = KIQN[q] + ' nimmt den Schlüssel nicht an'; why.push(e.message); } else { last = KIEN[k] + ' ist gestört'; why.push(e instanceof KiErr && q !== 'hf' ? e.message : last + '.'); } }
   }
-  const frei = kiAny() ? ['cf', 'pol', 'hf'].filter(q => !kiQkey(q)) : []; throw new KiErr(why.join(' ') + (frei.length ? ` Mit einem kostenlosen Konto bei ${KIQN[frei[0]]} geht es dann automatisch weiter.` : kiAny() || !key ? ' Bitte später noch einmal versuchen.' : '') + (KI.tab === 'edit' && KI.em === 'weg' && kiOpen() && umgHas() ? ' Entfernen geht außerhalb der USA auch „Ohne KI“.' : ''), key || frei.length ? 1 : 0);
+  const frei = kiAny() ? ['cf', 'pol', 'hf'].filter(q => !kiQkey(q)) : []; throw new KiErr(why.join(' ') + (frei.length ? ` Mit einem kostenlosen Konto bei ${KIQN[frei[0]]} geht es dann automatisch weiter.` : kiAny() || !key ? ' Bitte später noch einmal versuchen.' : ''), key || frei.length ? 1 : 0);
 }
 async function kiEdAsk(s, p, eng, job, E) { E.by = ''; if (String(eng).startsWith('pl:')) return plAiEdit(eng, s, p, s.width, s.height, 1 + Math.floor(Math.random() * 1e6), job); const r = await kiAsk(kiChain(eng), s, p, s.width, s.height, job); E.by = r.by; return r.c; }
 
@@ -37394,13 +37103,10 @@ const ueT = {
 <p>Quelltext: ${ANG.quelltext ? `<a href="${esc(ANG.quelltext)}" target="_blank" rel="noopener noreferrer">${esc(ANG.quelltext)}</a>` : ueO('quelltext', 'Adresse des Quelltexts')}</p>
 <p>Das Programm wird ohne Gewähr bereitgestellt. Eine Haftung ist ausgeschlossen, soweit das Gesetz es erlaubt.</p><p>Einzelne fremde KI-Dienste können Geld kosten. ${N} selbst verlangt nie Geld.</p>
 <p>Zeichnungen, die du mit ${N} machst, gehören dir. Bei Ergebnissen aus KI-Diensten und bei fremden 3D-Modellen gelten zusätzlich deren Bedingungen.</p>
-${umgHas() ? `<h3>In den USA gesperrt</h3><p>„Bereichsreparatur“, „Objekt entfernen“, „Auswahl aus der Umgebung füllen“ und das Entfernen „Ohne KI“ sind in den USA nicht verfügbar, weil dort ein Patent auf das Verfahren besteht. ${N} lädt sie erst, wenn der Server das Land geprüft hat. Ohne Internet oder ohne Ergebnis bleiben sie gesperrt. Entfernen mit KI kannst du überall nutzen.</p>
-<p class="note">Länderdaten auf dem Server: <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer">IP Geolocation by DB-IP</a></p>` : '<h3>Nicht enthalten</h3><p>„Bereichsreparatur“, „Objekt entfernen“ und „Auswahl aus der Umgebung füllen“ sind in dieser Fassung nicht enthalten, weil in den USA ein Patent auf das Verfahren besteht. Entfernen mit KI, den „Reparatur-Pinsel mit Quelle“ und „Staub und Kratzer entfernen“ kannst du überall nutzen.</p>'}
 <p class="note">FreeHand, Illustrator, Photoshop, Fireworks und CorelDRAW sind Marken ihrer Inhaber. ${N} liest Dateien einiger dieser Programme, gehört aber nicht zu diesen Firmen und wird nicht von ihnen unterstützt.${N === 'YugoArt' ? ' Das Programm YugoArt hat nichts mit der Theaterfirma Yugoart d.o.o. in Serbien zu tun.' : ''}</p>`; },
   daten: () => { const N = esc(ANG.name); return `<p><b>Verantwortlich:</b> ${ueO('verantwortlich', 'Name')}, Bosnien und Herzegowina, ${ueO('mail', 'E-Mail')}</p>
 <h3>Auf deinem Gerät</h3><p>Deine Zeichnungen, Einstellungen und Pinsel speichert ${N} nur in deinem Browser. Zugangsschlüssel für KI-Dienste bleiben ebenfalls dort, und nur dann dauerhaft, wenn du „merken“ wählst. Du löschst alles, indem du die Daten der Seite im Browser löschst. ${N} verwendet keine Werbung und keine Besucherstatistik.</p><p>Exportierst du unter „Konto“ deine KI-Daten, stehen die Schlüssel offen lesbar in der gespeicherten Datei. ${N} schickt sie nirgendwohin, du bewahrst sie selbst auf.</p>
 <h3>Webseite</h3><p>Beim Aufruf der Seite verarbeitet der Anbieter des Webspace technische Daten wie IP-Adresse, Uhrzeit und Browser, um die Seite auszuliefern und zu schützen. Anbieter: ${ueO('webspace', 'Name und Land')}. Aufbewahrung: ${ueO('aufbewahrung', 'Dauer laut Anbieter')}.</p>
-${ANG.umgebung ? `<h3>Länderprüfung</h3><p>Nutzt du eine der in den USA gesperrten Funktionen, fragt ${N} eine Datei von unserem Server ab. Der Server bestimmt aus der IP-Adresse das Land und liefert die Datei nur außerhalb der USA aus. Anbieter: ${ueO('server', 'Name und Land')}.</p>` : ''}
 <h3>KI-Dienste</h3><p>Erst wenn du eine KI-Funktion startest, gehen deine Beschreibung, das nötige Bild oder der Bildausschnitt, dein Zugangsschlüssel und deine IP-Adresse an den gewählten Dienst. Ist seine Gratis-Menge verbraucht, kann ${N} den Auftrag an einen anderen dieser Dienste schicken (nie an Recraft). Dienste sind Hugging Face, Pollinations, Cloudflare und Recraft. Sie können Daten weltweit verarbeiten, auch in den USA. Es gelten ihre eigenen Datenschutzregeln. Schicke keine Bilder von Personen ohne deren Einverständnis und keine vertraulichen Inhalte.</p>
 <h3>3D-Modelle</h3><p>Suchst du ein fertiges Modell, lädt ${N} Vorschau und Modell von Hugging Face. Dabei erhält der Dienst deine IP-Adresse.</p>
 <h3>Plugins</h3><p>Ein Plugin läuft abgeschottet auf deinem Gerät. Ins Internet darf es nur, wenn du es beim Laden erlaubst, und nur zu den Adressen, die dort stehen. Dann kann es das, worauf du es anwendest, und deine IP-Adresse dorthin senden. Für den Umgang mit diesen Daten ist der Anbieter des Plugins oder des Dienstes verantwortlich.</p><h3>Deine Rechte</h3><p>Du kannst Auskunft, Berichtigung oder Löschung deiner Daten verlangen. In der Schweiz ist der Eidgenössische Datenschutz- und Öffentlichkeitsbeauftragte (EDÖB) zuständig, in der EU die Behörde an deinem Wohnort.</p><p class="note">Stand: ${esc(ANG.stand)}</p>`; },
@@ -37876,7 +37582,7 @@ function form(title, fields, ok = 'Anwenden') {
     dlg.innerHTML = `<form method="dialog"><h2>${title}</h2>${fields.map(F).join('')}<menu><button type="button" data-x>Abbrechen</button><button class="pri">${ok}</button></menu></form>`; dlgDone = v => { dlgDone = null; dlg.close(); r(v); }; dlg.querySelector('[data-x]').onclick = () => dlgDone?.(null); dlg.querySelector('form').onsubmit = e => { e.preventDefault(); const o = {}; for (const [k, , t] of fields) { const n = $('#f_' + k); o[k] = t === 'check' ? n.checked : t === 'number' || t === 'range' ? +n.value || 0 : n.value; } dlgDone?.(o); }; dlg.showModal(); });
 }
 dlg.addEventListener('cancel', e => { e.preventDefault(); dlgDone?.(null); });
-function helpDialog() { form('Hilfe', [], 'Schließen'); dlg.querySelector('[data-x]').remove(); dlg.querySelector('h2').insertAdjacentHTML('afterend', `<div class="help"><p>Alles bleibt im Browser. Alle offenen Zeichnungen werden automatisch gesichert. Mit „Datei › Speichern“ entsteht eine Datei, die sich auf jedem Rechner wieder öffnen lässt.</p><h3>Fertige 3D-Modelle und Teile</h3><p>„3D › Fertiges Modell suchen“ holt eines von rund 14 000 kostenlosen Modellen in den 3D-Raum, ohne Konto. „In Teile zerlegen“ trennt es, einen Hund zum Beispiel in Kopf, Rumpf, Beine und Schwanz. Danach lässt sich jedes Teil einzeln verschieben, vergrößern, kneten und färben. „Mit KI bemalen“ gibt gewählten Teilen eine neue Oberfläche, die Form bleibt dabei gleich. Wen du als Urheber nennen musst, steht unter „3D › Quellen der Modelle“.</p><h3>KI: Bild, Vektor und 3D</h3><p>Das Menü „KI“ macht aus Text ein Bild, aus einem Bild eine Vektorzeichnung oder einen 3D-Körper. Mit „Im Bild ändern oder entfernen“ übermalst du eine Stelle im Bild und lässt sie verschwinden, ersetzen oder verändern. ${umgHas() ? 'Entfernen geht außerhalb der USA auch ohne KI und ohne Konto.' : ''} Gerechnet wird bei fremden Gratis-Diensten im Internet, darum bitte keine vertraulichen Bilder nehmen. Bilder gehen ohne Konto. Für Ändern, Vektor und 3D legt jeder Benutzer unter „KI › Konto und Zugangsschlüssel“ sein eigenes kostenloses Konto an. Wer dort auch Cloudflare oder Pollinations einträgt, arbeitet beim Bilderzeugen, Ändern und 3D-Bemalen automatisch weiter, wenn die Tagesmenge bei Hugging Face aufgebraucht ist. Für besonders saubere Vektoren gibt es im Reiter „Vektor“ freiwillig Recraft. Das kostet Geld, der Preis steht vor jedem Auftrag auf dem Knopf.</p><h3>Neon</h3><p>Text, Formen oder Bilder auswählen und „Kreativ › Neon“ (auch unter „Effekt“) öffnen. Vier Arten der Röhre, 14 Farben und auf Wunsch eine dunkle Wand oder Backsteine dahinter. Bei Bildern leuchten die Linien im Motiv oder der Umriss. Text bleibt Text, und in der Palette „Objekt“ lässt sich mit „Ändern“ alles nachstellen oder das Licht ausschalten.</p><h3>Gold, Eis, Feuer und mehr</h3><p>Text, Form oder Bild auswählen und im Menü „Kreativ“ unter „Material und Look“ wählen, oder „Alle Materialien ansehen“. Es gibt 26: Metalle wie Gold, Chrom und Rost, Glänzendes wie Folienballon, Glas und Glitzer, Natur wie Eis, Feuer und Marmor, Gezeichnetes wie Kreide, Stickerei und Comic. Text bleibt bearbeitbar, die Regler stehen in der Palette „Objekt“ unter „Ändern“. Als SVG, PDF, EPS und für Illustrator werden sie als Vektoren gespeichert und bleiben auch auf einem Banner scharf. „Effekt › Effekte in Pfade umwandeln“ macht daraus einzelne Pfade zum Weiterbearbeiten.</p><h3>3D-Körper</h3><p>Menü „3D“ oder Gruppe „3D“ in der Werkzeugleiste. Körper auf der Seite aufziehen, zwei übereinanderlegen, beide auswählen und „Teilen“ oder „Vereinigen“ wählen. Doppelklick öffnet den 3D-Raum mit Maßen, Material und Licht. „Auflösen“ holt die Ausgangskörper zurück.</p><p>Bühne drehen: im 3D-Raum neben den Körpern ziehen, mit gedrückter Alt-Taste überall ziehen, das Achsenkreuz oben rechts ziehen oder „Bühne drehen“ einschalten (Taste B). Ein Klick auf X, Y oder Z zeigt die Szene genau von dieser Seite. „Auf Auswahl“ (Taste F) dreht die Bühne um den gewählten Körper, der Knopf mit dem Dreieck lässt sie von allein kreisen.</p><p>Rechts im 3D-Raum stehen für den gewählten Körper auch Verformen, Vervielfachen, Ausrichten und „Foto auflegen“, für die ganze Szene die Lichtstimmungen. „Speichern als … Drehanimation“ macht aus der Szene ein GIF, das sich einmal im Kreis dreht.</p><p>Punkte, Kanten und Flächen: im 3D-Raum einen Körper auswählen und oben links „Punkte“, „Kanten“ oder „Flächen“ wählen (Tasten P, K und L). Aus dem Körper wird dabei ein Netz. Anklicken wählt aus, am farbigen Griff lässt sich die Auswahl schieben, drehen und vergrößern. Rechts stehen die Werkzeuge: „Herausziehen“ (D), „Nach innen“ (I), „Abschrägen“ (A), „Rundum schneiden“, „Messer“ (M), „Brücke“ und mehr. Nach dem Klick lassen sich die Maße mit den Reglern im blauen Kasten ändern. „Weiche Oberfläche“ macht aus einem groben Netz eine runde Form, „Scharf halten“ nimmt einzelne Kanten davon aus. Esc führt zurück zum ganzen Körper.</p><p>Form entlang einer Linie: eine Linie auf der Seite auswählen und im Menü „3D“ „Entlang einer Linie ziehen“ wählen, daraus wird ein Rohr, Kabel oder Rahmen. Eine kleine geschlossene Form, die mit ausgewählt ist, wird zum Querschnitt. Im 3D-Raum zeichnet der Knopf „Linie“ links direkt im Raum, Punkt für Punkt oder in einem Zug. Dicke, Querschnitt und „Linie bearbeiten“ stehen danach rechts. „Rohr daraus“ legt bei gewählten Kanten ein Rohr entlang dieser Kanten.</p><p>Symmetrisch bearbeiten: bei Punkten, Kanten, Flächen und beim Kneten rechts „Links und rechts“ einschalten. Ab dann passiert jede Änderung auf beiden Seiten.</p><p>Einen Körper halbieren oder vierteln: im 3D-Raum einen Körper auswählen und „Halbieren“ klicken. Zur Wahl stehen Hälften, Drittel, Viertel und Achtel, Scheiben, Tortenstücke und ein Raster, jeweils mit Achse, Anzahl, Lage und Neigung. Die Schnitte werden vorher farbig gezeigt.</p><p>Kneten: im 3D-Raum oben links oder im Menü „3D“ (Taste O). Mit dem Pinsel auf den Körper drücken und ziehen formt die Oberfläche wie Ton. Umschalt glättet, Strg kehrt um, Plus und Minus ändern die Pinselgröße. „Feiner“ macht kleine Einzelheiten möglich.</p><h3>Ebenen</h3><p>Die Palette „Ebenen“ zeigt alle Objekte. Ein Klick wählt auf der Seite aus, Umschalt oder Strg wählt mehrere. Doppelklick benennt um, Ziehen ändert die Reihenfolge. 3D-Objekte lassen sich mit dem kleinen Dreieck aufklappen, ein Doppelklick auf einen Körper öffnet ihn im 3D-Raum.</p><p>3D-Dateien öffnen: STL, 3MF, OBJ, GLB, glTF und FBX, auch in einer ZIP-Datei. OBJ und glTF bitte zusammen mit ihren Nebendateien auswählen. Speichern: STL, 3MF, OBJ und GLB im Menü „3D“.</p><h3>Laser-Check</h3><p>Unter „Xtras“. Findet doppelte Linien, Lücken und offene Konturen vor dem Schneiden und behebt sie auf Knopfdruck. Rot ist doppelt, Orange eine Lücke, Violett offen.</p><h3>Nasses Aquarell</h3><p>Unter „Malen“. Die Farbe läuft nach dem Strich weiter, bis sie trocknet. „Nur Wasser“ macht das Papier nass oder löst Farbe wieder an.</p><h3>Farbeimer</h3><p>Taste U. In eine umschlossene Fläche klicken, sie wird gefüllt. Die Farbfläche liegt unter den Linien und lässt sich danach wie jede Form bearbeiten. Läuft die Farbe durch eine Lücke, hilft ein höherer Wert bei „Lücken schließen“.</p><h3>Ruhige Hand</h3><p>Steht oben in der Leiste, sobald ein Stift oder Pinsel gewählt ist. Je höher der Wert, desto weicher zieht der Strich dem Zeiger nach und Zittern verschwindet. 25 ist leicht, 80 ist stark.</p><h3>Pinsel aus Fotos</h3><p>In der Palette „Malen“ auf „Pinsel aus Foto“ klicken. „Struktur“ malt mit Rost, Fels oder Stoff aus dem Bild, „Abdruck“ stempelt ein Motiv entlang des Strichs. Ist im Bild eine Pixelauswahl aufgezogen, zählt nur sie.</p><h3>Mockups</h3><p>Foto und Motiv zusammen auswählen, dann im Menü „Mockup“ den Punkt „Motiv auf Foto legen“. Das Motiv übernimmt Falten, Licht und Schatten des Fotos. An den Ecken in die richtige Perspektive ziehen, mit „Anschmiegen“ an Wölbungen anlegen, für Tassen und Flaschen den Regler „Rundung“ benutzen. „Andersfarbiges aussparen“ lässt Hände, Haare oder Knöpfe vor dem Motiv. Mit „Motiv bearbeiten“ und „Motiv ersetzen“ ändert sich nur das Motiv, alles andere bleibt. Der neue Inhalt wird in den Rahmen des alten eingepasst. Im Export ist das gedruckte Motiv ein Bild.</p><h3>Mehrere Dokumente</h3><p>„Datei › Öffnen“ öffnet jede Datei in einem eigenen Reiter. „Datei › Importieren“ setzt eine Datei in das offene Dokument, ebenso das Ziehen einer Datei auf die Zeichenfläche. Kopieren und Einfügen geht auch von einem Dokument ins andere. Ein Stern im Reiter heißt: noch nicht als Datei gespeichert.</p><h3>Werkzeuge</h3><dl>${Object.values(T).map(t => `<dt>${t.n}${t.key ? ` <kbd>${t.key}</kbd>` : ''}</dt><dd>${t.tip}</dd>`).join('')}</dl><h3>Filter für Fotos</h3><p>Unter „Filter“ liegen Dynamik, Selektive Farbkorrektur und 16 Farblooks, jederzeit änderbar und auch als Einstellungsebene. „Rauschen reduzieren“ und „Tiefenschärfe“ rechnen direkt in den Bildpunkten. Zum Verflüssigen gibt es sechs Pinsel in der Werkzeuggruppe „Bild“.</p><h3>Kreativ</h3><p>Das Menü „Kreativ“ enthält automatische Vektormaske, Bilderrahmen, Drehen und Ausblenden, Graustufen, Pfeilspitzen, Schatten und Sepia. Zuerst ein Objekt auswählen, die Vorschau erscheint direkt in der Zeichnung.</p><h3>Motive freistellen</h3><p>„Bild › Motiv freistellen“ erkennt Menschen, Tiere und Gegenstände von selbst und verdeckt den Hintergrund mit einer Maske. Für Haare und Fell den Kantenbereich vergrößern oder danach mit dem „Kanten-Pinsel“ über die Ränder malen. Mit „Motivauswahl“ ziehst du einen Rahmen um einen einzelnen Gegenstand. Alles rechnet auf deinem Gerät, das Bild wird nirgendwohin geschickt.</p><h3>Fotos retuschieren</h3><p>In der Werkzeuggruppe „Bild“ liegt hinter dem Pflaster die Retusche: Mit „Bereichsreparatur“ übermalst du Flecken und Kratzer, der „Reparatur-Pinsel“ holt sich die Struktur mit Alt + Klick von einer sauberen Stelle, „Objekt entfernen“ füllt eine umfahrene Fläche aus der Umgebung. ${umgHas() ? 'In den USA sind „Bereichsreparatur“, „Objekt entfernen“ und „Auswahl aus der Umgebung füllen“ wegen eines Patents gesperrt. Darum prüft ein Server vor dem ersten Gebrauch das Land, und ohne Internet bleiben sie gesperrt.' : '„Bereichsreparatur“, „Objekt entfernen“ und „Auswahl aus der Umgebung füllen“ sind in dieser Fassung nicht enthalten, weil in den USA ein Patent auf das Verfahren besteht.'} „Bild › Staub und Kratzer entfernen“ säubert ein ganzes Bild auf einmal.</p><h3>Drucken</h3><p>„Datei › Druckvorschau und Prüfung“ zeigt jede Druckfarbe einzeln und meldet, was in der Druckerei Ärger machen kann. „Druck-PDF für die Druckerei“ ist auf PDF/X-4 mit dem Farbprofil ISO Coated v2 300 % voreingestellt. Verlangt die Druckerei etwas anderes, lässt sich beides im Dialog ändern, auch ein eigenes Farbprofil (.icc) lässt sich laden. Schmuckfarben legst du in der Palette „Farbfelder“ an, „Überdrucken“ steht bei jeder Füllung und Kontur.</p><h3>Masken, Filter und Smart-Objekte</h3><p>Eine Maske verdeckt Teile eines Objekts, ohne etwas zu löschen: mit „Maske malen“ übermalen, mit „Verlaufsmaske“ weich ausblenden oder aus einer Auswahl anlegen. In der Palette „Objekt“ lässt sie sich ändern, ausschalten und löschen. Das Menü „Filter“ enthält Tonwertkorrektur, Gradationskurven und weitere Korrekturen. Sie bleiben änderbar, das Bild darunter bleibt unberührt. Eine Einstellungsebene wirkt auf alles, was unter ihr liegt; alle stehen in der Palette „Korrekturen“.</p><p>Ein Smart-Objekt schützt sein Original. Doppelklick öffnet den Inhalt in einem eigenen Reiter, „Übernehmen“ aktualisiert alle Kopien. Beim Ersetzen bleiben Lage, Größe, Maske und Filter.</p><h3>Effekte</h3><p>Das Menü „Effekt“ legt Effekte auf Objekte, Gruppen und Text. Die Form darunter bleibt erhalten: In der Palette „Objekt“ lässt sich jeder Effekt später ändern, ausblenden oder entfernen. „Effekte in Pfade umwandeln“ macht daraus gewöhnliche Pfade.</p><h3>Ansicht</h3><p>Mausrad verschiebt, Strg + Mausrad zoomt, Leertaste verschiebt. Hilfslinien aus den Linealen ziehen und zum Löschen dorthin zurück. Pfeiltasten schieben um 1 pt, mit Umschalt um 10 pt.</p><h3>Absatz- und Zeichenformate</h3><p>Die Palette „Formate“ sammelt Absatzformate (Schrift, Größe, Abstände) und Zeichenformate (einzelne Wörter). Ein Klick wendet ein Format an. „Ändern …“ passt alle Texte an, die es benutzen. Was du von Hand geändert hast, bleibt dabei stehen und wird mit einem Stern angezeigt.</p><h3>Text</h3><p>Doppelklick auf einen Text öffnet ihn. Wer darin etwas markiert, kann für die Stelle Schrift, Größe, Schnitt und Farbe einzeln wählen. Tabulatoren, Einzüge, Absatzabstände, Spalten und Silbentrennung stehen in der Palette „Objekt“.</p><p>Neben der rechten unteren Ecke eines Textrahmens sitzt ein kleines Kästchen. Von dort auf eine leere Stelle, eine Form oder einen anderen Textrahmen ziehen: Der Text läuft dort weiter. Ist das Kästchen rot, passt nicht der ganze Text hinein.</p><p>„Text › Objekt umfließen“ lässt Text um das ausgewählte Objekt herumlaufen. Unbekannte Wörter unterstreicht der Browser beim Tippen im Textfeld.</p><h3>Dateien aus anderen Programmen</h3><p>„Öffnen“ und „Importieren“ im Menü „Datei“ lesen Dateien aus FreeHand 3 bis MX, Adobe Illustrator, Adobe Photoshop (.psd mit Ebenen) und CorelDRAW sowie DXF und PDF. Fehlt eine Schrift, wird sie ersetzt. „Text › Eigene Schrift laden“ setzt das Original wieder ein. Zurück geht es über „Für Illustrator speichern“, „Für Photoshop speichern“, „Als DXF speichern“ und „Für CorelDRAW speichern“ im Menü „Datei“. Die Photoshop-Datei enthält alle Ebenen.</p><h3>Druck</h3><p>Im Farbfenster unter CMYK lassen sich feste Druckwerte eingeben. Sie kommen unverändert in CMYK-PDF, EPS und CMYK-TIFF an. Alle anderen Farben werden ohne Farbprofil umgerechnet. Der Beschnitt steht unter „Seiten“.</p></div>`); }
+function helpDialog() { form('Hilfe', [], 'Schließen'); dlg.querySelector('[data-x]').remove(); dlg.querySelector('h2').insertAdjacentHTML('afterend', `<div class="help"><p>Alles bleibt im Browser. Alle offenen Zeichnungen werden automatisch gesichert. Mit „Datei › Speichern“ entsteht eine Datei, die sich auf jedem Rechner wieder öffnen lässt.</p><h3>Fertige 3D-Modelle und Teile</h3><p>„3D › Fertiges Modell suchen“ holt eines von rund 14 000 kostenlosen Modellen in den 3D-Raum, ohne Konto. „In Teile zerlegen“ trennt es, einen Hund zum Beispiel in Kopf, Rumpf, Beine und Schwanz. Danach lässt sich jedes Teil einzeln verschieben, vergrößern, kneten und färben. „Mit KI bemalen“ gibt gewählten Teilen eine neue Oberfläche, die Form bleibt dabei gleich. Wen du als Urheber nennen musst, steht unter „3D › Quellen der Modelle“.</p><h3>KI: Bild, Vektor und 3D</h3><p>Das Menü „KI“ macht aus Text ein Bild, aus einem Bild eine Vektorzeichnung oder einen 3D-Körper. Mit „Im Bild ändern oder entfernen“ übermalst du eine Stelle im Bild und lässt sie verschwinden, ersetzen oder verändern. Gerechnet wird bei fremden Gratis-Diensten im Internet, darum bitte keine vertraulichen Bilder nehmen. Bilder gehen ohne Konto. Für Ändern, Vektor und 3D legt jeder Benutzer unter „KI › Konto und Zugangsschlüssel“ sein eigenes kostenloses Konto an. Wer dort auch Cloudflare oder Pollinations einträgt, arbeitet beim Bilderzeugen, Ändern und 3D-Bemalen automatisch weiter, wenn die Tagesmenge bei Hugging Face aufgebraucht ist. Für besonders saubere Vektoren gibt es im Reiter „Vektor“ freiwillig Recraft. Das kostet Geld, der Preis steht vor jedem Auftrag auf dem Knopf.</p><h3>Neon</h3><p>Text, Formen oder Bilder auswählen und „Kreativ › Neon“ (auch unter „Effekt“) öffnen. Vier Arten der Röhre, 14 Farben und auf Wunsch eine dunkle Wand oder Backsteine dahinter. Bei Bildern leuchten die Linien im Motiv oder der Umriss. Text bleibt Text, und in der Palette „Objekt“ lässt sich mit „Ändern“ alles nachstellen oder das Licht ausschalten.</p><h3>Gold, Eis, Feuer und mehr</h3><p>Text, Form oder Bild auswählen und im Menü „Kreativ“ unter „Material und Look“ wählen, oder „Alle Materialien ansehen“. Es gibt 26: Metalle wie Gold, Chrom und Rost, Glänzendes wie Folienballon, Glas und Glitzer, Natur wie Eis, Feuer und Marmor, Gezeichnetes wie Kreide, Stickerei und Comic. Text bleibt bearbeitbar, die Regler stehen in der Palette „Objekt“ unter „Ändern“. Als SVG, PDF, EPS und für Illustrator werden sie als Vektoren gespeichert und bleiben auch auf einem Banner scharf. „Effekt › Effekte in Pfade umwandeln“ macht daraus einzelne Pfade zum Weiterbearbeiten.</p><h3>3D-Körper</h3><p>Menü „3D“ oder Gruppe „3D“ in der Werkzeugleiste. Körper auf der Seite aufziehen, zwei übereinanderlegen, beide auswählen und „Teilen“ oder „Vereinigen“ wählen. Doppelklick öffnet den 3D-Raum mit Maßen, Material und Licht. „Auflösen“ holt die Ausgangskörper zurück.</p><p>Bühne drehen: im 3D-Raum neben den Körpern ziehen, mit gedrückter Alt-Taste überall ziehen, das Achsenkreuz oben rechts ziehen oder „Bühne drehen“ einschalten (Taste B). Ein Klick auf X, Y oder Z zeigt die Szene genau von dieser Seite. „Auf Auswahl“ (Taste F) dreht die Bühne um den gewählten Körper, der Knopf mit dem Dreieck lässt sie von allein kreisen.</p><p>Rechts im 3D-Raum stehen für den gewählten Körper auch Verformen, Vervielfachen, Ausrichten und „Foto auflegen“, für die ganze Szene die Lichtstimmungen. „Speichern als … Drehanimation“ macht aus der Szene ein GIF, das sich einmal im Kreis dreht.</p><p>Punkte, Kanten und Flächen: im 3D-Raum einen Körper auswählen und oben links „Punkte“, „Kanten“ oder „Flächen“ wählen (Tasten P, K und L). Aus dem Körper wird dabei ein Netz. Anklicken wählt aus, am farbigen Griff lässt sich die Auswahl schieben, drehen und vergrößern. Rechts stehen die Werkzeuge: „Herausziehen“ (D), „Nach innen“ (I), „Abschrägen“ (A), „Rundum schneiden“, „Messer“ (M), „Brücke“ und mehr. Nach dem Klick lassen sich die Maße mit den Reglern im blauen Kasten ändern. „Weiche Oberfläche“ macht aus einem groben Netz eine runde Form, „Scharf halten“ nimmt einzelne Kanten davon aus. Esc führt zurück zum ganzen Körper.</p><p>Form entlang einer Linie: eine Linie auf der Seite auswählen und im Menü „3D“ „Entlang einer Linie ziehen“ wählen, daraus wird ein Rohr, Kabel oder Rahmen. Eine kleine geschlossene Form, die mit ausgewählt ist, wird zum Querschnitt. Im 3D-Raum zeichnet der Knopf „Linie“ links direkt im Raum, Punkt für Punkt oder in einem Zug. Dicke, Querschnitt und „Linie bearbeiten“ stehen danach rechts. „Rohr daraus“ legt bei gewählten Kanten ein Rohr entlang dieser Kanten.</p><p>Symmetrisch bearbeiten: bei Punkten, Kanten, Flächen und beim Kneten rechts „Links und rechts“ einschalten. Ab dann passiert jede Änderung auf beiden Seiten.</p><p>Einen Körper halbieren oder vierteln: im 3D-Raum einen Körper auswählen und „Halbieren“ klicken. Zur Wahl stehen Hälften, Drittel, Viertel und Achtel, Scheiben, Tortenstücke und ein Raster, jeweils mit Achse, Anzahl, Lage und Neigung. Die Schnitte werden vorher farbig gezeigt.</p><p>Kneten: im 3D-Raum oben links oder im Menü „3D“ (Taste O). Mit dem Pinsel auf den Körper drücken und ziehen formt die Oberfläche wie Ton. Umschalt glättet, Strg kehrt um, Plus und Minus ändern die Pinselgröße. „Feiner“ macht kleine Einzelheiten möglich.</p><h3>Ebenen</h3><p>Die Palette „Ebenen“ zeigt alle Objekte. Ein Klick wählt auf der Seite aus, Umschalt oder Strg wählt mehrere. Doppelklick benennt um, Ziehen ändert die Reihenfolge. 3D-Objekte lassen sich mit dem kleinen Dreieck aufklappen, ein Doppelklick auf einen Körper öffnet ihn im 3D-Raum.</p><p>3D-Dateien öffnen: STL, 3MF, OBJ, GLB, glTF und FBX, auch in einer ZIP-Datei. OBJ und glTF bitte zusammen mit ihren Nebendateien auswählen. Speichern: STL, 3MF, OBJ und GLB im Menü „3D“.</p><h3>Laser-Check</h3><p>Unter „Xtras“. Findet doppelte Linien, Lücken und offene Konturen vor dem Schneiden und behebt sie auf Knopfdruck. Rot ist doppelt, Orange eine Lücke, Violett offen.</p><h3>Nasses Aquarell</h3><p>Unter „Malen“. Die Farbe läuft nach dem Strich weiter, bis sie trocknet. „Nur Wasser“ macht das Papier nass oder löst Farbe wieder an.</p><h3>Farbeimer</h3><p>Taste U. In eine umschlossene Fläche klicken, sie wird gefüllt. Die Farbfläche liegt unter den Linien und lässt sich danach wie jede Form bearbeiten. Läuft die Farbe durch eine Lücke, hilft ein höherer Wert bei „Lücken schließen“.</p><h3>Ruhige Hand</h3><p>Steht oben in der Leiste, sobald ein Stift oder Pinsel gewählt ist. Je höher der Wert, desto weicher zieht der Strich dem Zeiger nach und Zittern verschwindet. 25 ist leicht, 80 ist stark.</p><h3>Pinsel aus Fotos</h3><p>In der Palette „Malen“ auf „Pinsel aus Foto“ klicken. „Struktur“ malt mit Rost, Fels oder Stoff aus dem Bild, „Abdruck“ stempelt ein Motiv entlang des Strichs. Ist im Bild eine Pixelauswahl aufgezogen, zählt nur sie.</p><h3>Mockups</h3><p>Foto und Motiv zusammen auswählen, dann im Menü „Mockup“ den Punkt „Motiv auf Foto legen“. Das Motiv übernimmt Falten, Licht und Schatten des Fotos. An den Ecken in die richtige Perspektive ziehen, mit „Anschmiegen“ an Wölbungen anlegen, für Tassen und Flaschen den Regler „Rundung“ benutzen. „Andersfarbiges aussparen“ lässt Hände, Haare oder Knöpfe vor dem Motiv. Mit „Motiv bearbeiten“ und „Motiv ersetzen“ ändert sich nur das Motiv, alles andere bleibt. Der neue Inhalt wird in den Rahmen des alten eingepasst. Im Export ist das gedruckte Motiv ein Bild.</p><h3>Mehrere Dokumente</h3><p>„Datei › Öffnen“ öffnet jede Datei in einem eigenen Reiter. „Datei › Importieren“ setzt eine Datei in das offene Dokument, ebenso das Ziehen einer Datei auf die Zeichenfläche. Kopieren und Einfügen geht auch von einem Dokument ins andere. Ein Stern im Reiter heißt: noch nicht als Datei gespeichert.</p><h3>Werkzeuge</h3><dl>${Object.values(T).map(t => `<dt>${t.n}${t.key ? ` <kbd>${t.key}</kbd>` : ''}</dt><dd>${t.tip}</dd>`).join('')}</dl><h3>Filter für Fotos</h3><p>Unter „Filter“ liegen Dynamik, Selektive Farbkorrektur und 16 Farblooks, jederzeit änderbar und auch als Einstellungsebene. „Rauschen reduzieren“ und „Tiefenschärfe“ rechnen direkt in den Bildpunkten. Zum Verflüssigen gibt es sechs Pinsel in der Werkzeuggruppe „Bild“.</p><h3>Kreativ</h3><p>Das Menü „Kreativ“ enthält automatische Vektormaske, Bilderrahmen, Drehen und Ausblenden, Graustufen, Pfeilspitzen, Schatten und Sepia. Zuerst ein Objekt auswählen, die Vorschau erscheint direkt in der Zeichnung.</p><h3>Motive freistellen</h3><p>„Bild › Motiv freistellen“ erkennt Menschen, Tiere und Gegenstände von selbst und verdeckt den Hintergrund mit einer Maske. Für Haare und Fell den Kantenbereich vergrößern oder danach mit dem „Kanten-Pinsel“ über die Ränder malen. Mit „Motivauswahl“ ziehst du einen Rahmen um einen einzelnen Gegenstand. Alles rechnet auf deinem Gerät, das Bild wird nirgendwohin geschickt.</p><h3>Fotos retuschieren</h3><p>In der Werkzeuggruppe „Bild“ findest du beim Pflaster den „Reparatur-Pinsel“: Er holt sich die Struktur mit Alt + Klick von einer sauberen Stelle und passt sie beim Loslassen an. „Bild › Staub und Kratzer entfernen“ säubert ein ganzes Bild auf einmal.</p><h3>Drucken</h3><p>„Datei › Druckvorschau und Prüfung“ zeigt jede Druckfarbe einzeln und meldet, was in der Druckerei Ärger machen kann. „Druck-PDF für die Druckerei“ ist auf PDF/X-4 mit dem Farbprofil ISO Coated v2 300 % voreingestellt. Verlangt die Druckerei etwas anderes, lässt sich beides im Dialog ändern, auch ein eigenes Farbprofil (.icc) lässt sich laden. Schmuckfarben legst du in der Palette „Farbfelder“ an, „Überdrucken“ steht bei jeder Füllung und Kontur.</p><h3>Masken, Filter und Smart-Objekte</h3><p>Eine Maske verdeckt Teile eines Objekts, ohne etwas zu löschen: mit „Maske malen“ übermalen, mit „Verlaufsmaske“ weich ausblenden oder aus einer Auswahl anlegen. In der Palette „Objekt“ lässt sie sich ändern, ausschalten und löschen. Das Menü „Filter“ enthält Tonwertkorrektur, Gradationskurven und weitere Korrekturen. Sie bleiben änderbar, das Bild darunter bleibt unberührt. Eine Einstellungsebene wirkt auf alles, was unter ihr liegt; alle stehen in der Palette „Korrekturen“.</p><p>Ein Smart-Objekt schützt sein Original. Doppelklick öffnet den Inhalt in einem eigenen Reiter, „Übernehmen“ aktualisiert alle Kopien. Beim Ersetzen bleiben Lage, Größe, Maske und Filter.</p><h3>Effekte</h3><p>Das Menü „Effekt“ legt Effekte auf Objekte, Gruppen und Text. Die Form darunter bleibt erhalten: In der Palette „Objekt“ lässt sich jeder Effekt später ändern, ausblenden oder entfernen. „Effekte in Pfade umwandeln“ macht daraus gewöhnliche Pfade.</p><h3>Ansicht</h3><p>Mausrad verschiebt, Strg + Mausrad zoomt, Leertaste verschiebt. Hilfslinien aus den Linealen ziehen und zum Löschen dorthin zurück. Pfeiltasten schieben um 1 pt, mit Umschalt um 10 pt.</p><h3>Absatz- und Zeichenformate</h3><p>Die Palette „Formate“ sammelt Absatzformate (Schrift, Größe, Abstände) und Zeichenformate (einzelne Wörter). Ein Klick wendet ein Format an. „Ändern …“ passt alle Texte an, die es benutzen. Was du von Hand geändert hast, bleibt dabei stehen und wird mit einem Stern angezeigt.</p><h3>Text</h3><p>Doppelklick auf einen Text öffnet ihn. Wer darin etwas markiert, kann für die Stelle Schrift, Größe, Schnitt und Farbe einzeln wählen. Tabulatoren, Einzüge, Absatzabstände, Spalten und Silbentrennung stehen in der Palette „Objekt“.</p><p>Neben der rechten unteren Ecke eines Textrahmens sitzt ein kleines Kästchen. Von dort auf eine leere Stelle, eine Form oder einen anderen Textrahmen ziehen: Der Text läuft dort weiter. Ist das Kästchen rot, passt nicht der ganze Text hinein.</p><p>„Text › Objekt umfließen“ lässt Text um das ausgewählte Objekt herumlaufen. Unbekannte Wörter unterstreicht der Browser beim Tippen im Textfeld.</p><h3>Dateien aus anderen Programmen</h3><p>„Öffnen“ und „Importieren“ im Menü „Datei“ lesen Dateien aus FreeHand 3 bis MX, Adobe Illustrator, Adobe Photoshop (.psd mit Ebenen) und CorelDRAW sowie DXF und PDF. Fehlt eine Schrift, wird sie ersetzt. „Text › Eigene Schrift laden“ setzt das Original wieder ein. Zurück geht es über „Für Illustrator speichern“, „Für Photoshop speichern“, „Als DXF speichern“ und „Für CorelDRAW speichern“ im Menü „Datei“. Die Photoshop-Datei enthält alle Ebenen.</p><h3>Druck</h3><p>Im Farbfenster unter CMYK lassen sich feste Druckwerte eingeben. Sie kommen unverändert in CMYK-PDF, EPS und CMYK-TIFF an. Alle anderen Farben werden ohne Farbprofil umgerechnet. Der Beschnitt steht unter „Seiten“.</p></div>`); }
 
 /* ---------- Export-Dialog ---------- */
 const exS = { mat: 'vec', fmt: 'svg', what: 'page', dpi: 150, q: 90, transparent: true, text: false, colors: 256, dither: true, anim: '', delay: 200, pcs: 'rgb', ecs: 'cmyk', tcs: 'rgb', bleed: false, marks: false, av: '8', acs: '', agr: 'echt', afx: 'bild', adpi: 300, cv: '8', dcurve: 'spline', pstd: 'x4', sep: false, bars: false, kop: false }; let exRes = null, exN = 0;
@@ -37949,21 +37655,21 @@ const ICON = {
   m_water: 'M10 2C13 6.500 15.500 9 15.500 12.500A5.500 5.500 0 0 1 4.500 12.500C4.500 9 7 6.500 10 2ZM7.500 12.500A2.600 2.600 0 0 0 10 15', m_ink: 'M10 1.500V9M8 9H12C13.500 12 12 15 10 18.500C8 15 6.500 12 8 9Z', m_air: 'M9 9H15V18H9ZM10.500 9V6H13.500V9M7 4H7.200M4 2.500H4.200M4 5.500H4.200M7 7H7.200M1.500 4H1.700', m_sponge: 'M3 6C5 4 15 4 17 6V14C15 16 5 16 3 14ZM6.500 8H7M11 7.500H11.500M14 10H14.500M8 12H8.500M12 13H12.500',
   m_chalk: 'M12.500 3L17 7.500L8.500 16L4 11.500ZM2.500 17.500L5 15', m_past: 'M8 8H14V18H8ZM8 8L10 3H12.500L14 8M8 11H14', m_char: 'M14 2.500L17.500 5L7.500 17L3 17.500L4 13.500Z|f', m_pencil: 'M3 17L4 13L14 3L17 6L7 16ZM12 5L15 8', m_marker: 'M7 9H13V18H7ZM7 9L8.500 5H11.500L13 9M8.500 5V3L11.500 2V5', m_stump: 'M13 2.500L17.500 7L9 14L6 11ZM2.500 17.500C4 14 6 16.500 7.500 12.500', m_wash: 'M3 7C5 4.500 7.500 9.500 10 7S15 4.500 17 7M3 12C5 9.500 7.500 14.500 10 12S15 9.500 17 12M10 14.500V18',
   s_cut: 'M7 4H17V16H3V8Z', s_round: 'M7 3H13C15.500 3 17 4.500 17 7V13C17 15.500 15.500 17 13 17H7C4.500 17 3 15.500 3 13V7C3 4.500 4.500 3 7 3Z', s_scoop: 'M8 4H17V16H3V9C5.800 9 8 6.800 8 4Z', s_ring: 'M10 3A7 7 0 1 0 10 17A7 7 0 1 0 10 3M10 7.500A2.500 2.500 0 1 0 10 12.500A2.500 2.500 0 1 0 10 7.500', s_smart: 'M10 2.500L17.500 8L14.600 16.800H5.400L2.500 8Z', s_ell: 'M3 4H17V9H9V16H3Z', s_abend: 'M2.500 7H11.500V3.500L18 9L11.500 14.500V11H6.500V16H2.500Z', s_arrow: 'M2 7.500H10V3.500L17.500 10L10 16.500V12.500H2Z', s_aline: 'M2 10H17M11.500 5L17 10L11.500 15', s_star: 'M10 2L12.400 7.300L18 8L13.800 11.800L15 17.500L10 14.600L5 17.500L6.200 11.800L2 8L7.600 7.300Z', s_pie: 'M10 3A7 7 0 1 0 10 17A7 7 0 1 0 10 3M10 10V17M10 10H3M10 10L15 5',
-  b_rect: 'M3 6V3H6M9 3H11M14 3H17V6M17 9V11M17 14V17H14M11 17H9M6 17H3V14M3 11V9', b_ell: 'M7 3.500C9 2.800 11 2.800 13 3.500M15.500 5.200C16.800 6.600 17.500 8.200 17.500 10M16.600 13.200C15.700 14.800 14.400 16 12.700 16.700M9.500 17C7.600 16.900 5.900 16.200 4.500 14.800M2.900 12.200C2.300 10.300 2.500 8.200 3.500 6.400', b_lasso: 'M8 13C4 13 2 11 2 8S6 3 11 3S18 5 18 8S15 12.500 11 13M8 13A1.800 1.800 0 1 0 11 13M8.600 14.500C8.500 16.500 7 17.500 5.500 17.500', b_poly: 'M7 13L2.500 4L10 8L17.500 2.500V12L10 14M7 12.500A1.600 1.600 0 1 0 10 13.500M7.800 15C7.800 17 6.500 17.800 5 17.800', b_wand: 'M8 8L18 18M6 1.500V4.500M6 7.500V10.500M1.500 6H4.500M7.500 6H10.500M2.800 2.800L4.500 4.500M9.200 2.800L7.500 4.500M2.800 9.200L4.500 7.500', b_brush: 'M17.500 2L10 9.500L12 11.500L18 3.500M10 9.500C6 9.500 6.500 14 2 16.500C7 18 12 16 12 11.500', b_pencil: 'M3 17L4.200 12.800L13.500 3.500L16.500 6.500L7.200 15.800ZM11.500 5.500L14.500 8.500M3 17L6 14|', b_eraser: 'M2.500 13L8.500 5H17.500L11.500 13ZM2.500 13V16.500H11.500V13M11.500 16.500L17.500 8.500V5', b_blur: 'M10 2C13 7 15.500 9.500 15.500 12.500A5.500 5.500 0 0 1 4.500 12.500C4.500 9.500 7 7 10 2Z', b_sharp: 'M10 2L16 17H4ZM10 7V13', b_dodge: 'M8 3A5 5 0 1 0 8 13A5 5 0 1 0 8 3M11.500 11.500L18 18', b_burn: 'M4 12C2.500 9 5 6.500 7 7.500C7.500 4 12 3 14 6C17.500 5.500 18.500 9.500 16 11.500L13 14V18H7V14Z', b_smudge: 'M8 11V4C8 2.500 10 2.500 10 4V9M10 8C10 7 12 7 12 8.500M12 9C12 8 14 8 14 9.500V14C14 16.500 12.500 18 10 18C7.500 18 6.500 16.500 4 13C3.500 12 5 11 6 12L8 14', b_stamp: 'M10 2A2.800 2.800 0 0 1 11.500 7.200L12 11H16V15H4V11H8L8.500 7.200A2.800 2.800 0 0 1 10 2ZM4 17.500H16', b_spot: 'M4.500 11L11 4.500A3.200 3.200 0 0 1 15.500 9L9 15.500A3.200 3.200 0 0 1 4.500 11ZM8 7.500L12.500 12M9.500 9.500H9.600M10.500 10.500H10.600M2 4.500V2H4.500M18 15.500V18H15.500', b_heal: 'M4.500 11L11 4.500A3.200 3.200 0 0 1 15.500 9L9 15.500A3.200 3.200 0 0 1 4.500 11ZM8 7.500L12.500 12M14 16H18M16 14V18', b_rem: 'M4 8C2.500 4.500 6 2.500 10 2.500S17.500 5 17 9.500S13 17 9.500 17S5 14.500 5 12M7.500 7.500L12.500 12.500M12.500 7.500L7.500 12.500', b_lq1: 'M3 6C6 6 7 3 10 5S14 8 17 6M3 10C7 10 8 13 11 11S15 9 17 10M3 14H8M12 14H17', b_lq2: 'M10 10C10 8.500 12 8.500 12 10.500S8 13.500 7 10.500S9 5.500 12.500 6.500S16 13 12 15.500M12.500 3.500V6.500L9.500 7.500', b_lq3: 'M10 10C10 8.500 8 8.500 8 10.500S12 13.500 13 10.500S11 5.500 7.500 6.500S4 13 8 15.500M7.500 3.500V6.500L10.500 7.500', b_lq4: 'M3 3L8 8M8 4.500V8H4.500M17 3L12 8M12 4.500V8H15.500M3 17L8 12M4.500 12H8V15.500M17 17L12 12M15.500 12H12V15.500', b_lq5: 'M8 8L3 3M3 6.500V3H6.500M12 8L17 3M13.500 3H17V6.500M8 12L3 17M3 13.500V17H6.500M12 12L17 17M17 13.500V17H13.500', b_lq6: 'M4 10A6 6 0 1 0 6 5.500M6 2V6H10M7.500 10C8.500 8.500 9.500 11.500 10.500 10S12.500 9 13 10', b_repl: 'M3 3H10V10H3ZM10 10H17V17H10M13 3.500C15.500 3.500 16.500 5 16.500 7.500M14.800 6L16.500 7.700L18.200 6M7 16.500C4.500 16.500 3.500 15 3.500 12.500', b_eye: 'M2 10C5 5 15 5 18 10C15 15 5 15 2 10ZM10 7.500A2.500 2.500 0 1 0 10 12.500A2.500 2.500 0 1 0 10 7.500',
+  b_rect: 'M3 6V3H6M9 3H11M14 3H17V6M17 9V11M17 14V17H14M11 17H9M6 17H3V14M3 11V9', b_ell: 'M7 3.500C9 2.800 11 2.800 13 3.500M15.500 5.200C16.800 6.600 17.500 8.200 17.500 10M16.600 13.200C15.700 14.800 14.400 16 12.700 16.700M9.500 17C7.600 16.900 5.900 16.200 4.500 14.800M2.900 12.200C2.300 10.300 2.500 8.200 3.500 6.400', b_lasso: 'M8 13C4 13 2 11 2 8S6 3 11 3S18 5 18 8S15 12.500 11 13M8 13A1.800 1.800 0 1 0 11 13M8.600 14.500C8.500 16.500 7 17.500 5.500 17.500', b_poly: 'M7 13L2.500 4L10 8L17.500 2.500V12L10 14M7 12.500A1.600 1.600 0 1 0 10 13.500M7.800 15C7.800 17 6.500 17.800 5 17.800', b_wand: 'M8 8L18 18M6 1.500V4.500M6 7.500V10.500M1.500 6H4.500M7.500 6H10.500M2.800 2.800L4.500 4.500M9.200 2.800L7.500 4.500M2.800 9.200L4.500 7.500', b_brush: 'M17.500 2L10 9.500L12 11.500L18 3.500M10 9.500C6 9.500 6.500 14 2 16.500C7 18 12 16 12 11.500', b_pencil: 'M3 17L4.200 12.800L13.500 3.500L16.500 6.500L7.200 15.800ZM11.500 5.500L14.500 8.500M3 17L6 14|', b_eraser: 'M2.500 13L8.500 5H17.500L11.500 13ZM2.500 13V16.500H11.500V13M11.500 16.500L17.500 8.500V5', b_blur: 'M10 2C13 7 15.500 9.500 15.500 12.500A5.500 5.500 0 0 1 4.500 12.500C4.500 9.500 7 7 10 2Z', b_sharp: 'M10 2L16 17H4ZM10 7V13', b_dodge: 'M8 3A5 5 0 1 0 8 13A5 5 0 1 0 8 3M11.500 11.500L18 18', b_burn: 'M4 12C2.500 9 5 6.500 7 7.500C7.500 4 12 3 14 6C17.500 5.500 18.500 9.500 16 11.500L13 14V18H7V14Z', b_smudge: 'M8 11V4C8 2.500 10 2.500 10 4V9M10 8C10 7 12 7 12 8.500M12 9C12 8 14 8 14 9.500V14C14 16.500 12.500 18 10 18C7.500 18 6.500 16.500 4 13C3.500 12 5 11 6 12L8 14', b_stamp: 'M10 2A2.800 2.800 0 0 1 11.500 7.200L12 11H16V15H4V11H8L8.500 7.200A2.800 2.800 0 0 1 10 2ZM4 17.500H16', b_heal: 'M4.500 11L11 4.500A3.200 3.200 0 0 1 15.500 9L9 15.500A3.200 3.200 0 0 1 4.500 11ZM8 7.500L12.500 12M14 16H18M16 14V18', b_lq1: 'M3 6C6 6 7 3 10 5S14 8 17 6M3 10C7 10 8 13 11 11S15 9 17 10M3 14H8M12 14H17', b_lq2: 'M10 10C10 8.500 12 8.500 12 10.500S8 13.500 7 10.500S9 5.500 12.500 6.500S16 13 12 15.500M12.500 3.500V6.500L9.500 7.500', b_lq3: 'M10 10C10 8.500 8 8.500 8 10.500S12 13.500 13 10.500S11 5.500 7.500 6.500S4 13 8 15.500M7.500 3.500V6.500L10.500 7.500', b_lq4: 'M3 3L8 8M8 4.500V8H4.500M17 3L12 8M12 4.500V8H15.500M3 17L8 12M4.500 12H8V15.500M17 17L12 12M15.500 12H12V15.500', b_lq5: 'M8 8L3 3M3 6.500V3H6.500M12 8L17 3M13.500 3H17V6.500M8 12L3 17M3 13.500V17H6.500M12 12L17 17M17 13.500V17H13.500', b_lq6: 'M4 10A6 6 0 1 0 6 5.500M6 2V6H10M7.500 10C8.500 8.500 9.500 11.500 10.500 10S12.500 9 13 10', b_repl: 'M3 3H10V10H3ZM10 10H17V17H10M13 3.500C15.500 3.500 16.500 5 16.500 7.500M14.800 6L16.500 7.700L18.200 6M7 16.500C4.500 16.500 3.500 15 3.500 12.500', b_eye: 'M2 10C5 5 15 5 18 10C15 15 5 15 2 10ZM10 7.500A2.500 2.500 0 1 0 10 12.500A2.500 2.500 0 1 0 10 7.500',
   knife: 'M3 17L14 3C17 5 15 9 12 11L8 14.500Z', eraser: 'M3 13L11 4L17 9L10 17H6ZM7 8.500L13 14', blend: 'M2 2H8V8H2ZM5.500 5.500H11V11H5.500M9 9H14.500V14.500H9M18.500 15.500A3 3 0 1 1 12.500 15.500A3 3 0 1 1 18.500 15.500', conn: 'M2 3H7V8H2ZM13 12H18V17H13ZM7 5.500H15.500V12', hose: 'M7 9H13V18H7ZM8.500 9V6H11.500V9M14 5H14.200M16.500 3H16.700M16.500 6.500H16.700M14.500 2H14.700', grad: 'M3 3H17V17H3ZM6 14L14 6M12 6H14V8', dropper: 'M3 17L4 13L11 6L14 9L7 16ZM10 5L15 10M12.500 6.500L15 4C16.500 2.500 18.500 5 17 6.500L14.500 8.500', trace: 'M2 18L11 9M13.500 2V5M13.500 9V12M8.500 7H11.500M15.500 7H18.500M10 3.500L11.500 5M17 3.500L15.500 5M17 10.500L15.500 9', out: 'M5 1V15H19M1 5H15V19', build: 'M7.500 2.500A5.500 5.500 0 1 0 7.500 13.500A5.500 5.500 0 1 0 7.500 2.500M12.500 6.500A5.500 5.500 0 1 0 12.500 17.500A5.500 5.500 0 1 0 12.500 6.500M8 10H12M10 8V12', width: 'M2 10C6 9 7 4 10 4S14 9 18 10C14 11 13 16 10 16S6 11 2 10ZM10 1.500V18.500', mesh: 'M3 3H17V17H3ZM3 8C8 6 12 11 17 9M3 13C8 11 12 15 17 13M8 3C6 8 10 12 8 17M13 3C11 8 14 12 13 17', dim: 'M2.500 5V17M17.500 5V17M2.500 9H17.500M5.500 6.500L2.500 9L5.500 11.500M14.500 6.500L17.500 9L14.500 11.500', contour: 'M8 8H12V12H8ZM5 5H15V15H5ZM2 2H18V18H2Z', hand: 'M6 11V5C6 3.500 8 3.500 8 5V3.500C8 2 10 2 10 3.500V5C10 3.500 12 3.500 12 5V6.500C12 5.500 14 5.500 14 7V13C14 16 12.500 18 10 18C7 18 6 16.500 3 12C2.500 10.800 4 10 6 12', zoom: 'M8.500 3A5.500 5.500 0 1 0 8.500 14A5.500 5.500 0 1 0 8.500 3M12.500 12.500L18 18M6 8.500H11M8.500 6V11'
 };
 const icoSvg = t => { const [d, f] = ICON[t].split('|'); return `<svg viewBox="0 0 20 20"><path d="${d}"${f ? ' fill="currentColor"' : ''}/></svg>`; };
 /* Ausklappmenüs in der Werkzeugleiste: links das zuletzt benutzte Werkzeug, daneben der Pfeil für das Menü */
 const FLY = { shapes: { n: 'Formen', L: SHAPES, names: SHMENU, at: 's_arrow' }, ...BFLY, ...MFLY, ...D3FLY };
-const flyBtns = k => k !== 'shapes' ? `<button data-t="${FLY[k].at}" data-fly="${k}" class="cor"></button>` : `<button data-t="${FLY[k].at}" data-fly="${k}"></button><button class="flyb" data-flyo="${k}" title="${FLY[k].n}: Menü öffnen" aria-label="${FLY[k].n}: Menü öffnen" aria-haspopup="menu"><svg viewBox="0 0 20 20"><path d="M5 8L10 13L15 8Z" fill="currentColor"/></svg></button>`;
+const flyOne = k => FLY[k].L.length === 1, flyBtns = k => k !== 'shapes' ? `<button data-t="${FLY[k].at}" data-fly="${k}"${flyOne(k) ? '' : ' class="cor"'}></button>` : `<button data-t="${FLY[k].at}" data-fly="${k}"></button><button class="flyb" data-flyo="${k}" title="${FLY[k].n}: Menü öffnen" aria-label="${FLY[k].n}: Menü öffnen" aria-haspopup="menu"><svg viewBox="0 0 20 20"><path d="M5 8L10 13L15 8Z" fill="currentColor"/></svg></button>`;
 const flyItems = k => FLY[k].L.map(t => t === '-' ? sep : [FLY[k].names?.[t] || T[t].n, T[t].key || '', () => setTool(t), () => ui.tool === t, icoSvg(t)]);
-function flySync() { for (const k in FLY) { const b = $(`#tools [data-fly=${k}]`); if (FLY[k].L.includes(ui.tool) && !$(`#tools [data-t=${ui.tool}]:not([data-fly])`)) FLY[k].at = ui.tool; const t = FLY[k].at; if (b.dataset.t !== t || !b.innerHTML) { b.dataset.t = t; b.innerHTML = icoSvg(t) + (k === 'shapes' ? '' : '<i></i>'); b.title = T[t].n + ' (' + FLY[k].n + ': Klick auf das Dreieck oder gedrückt halten öffnet das Menü)'; b.setAttribute('aria-label', T[t].n); } } }
+function flySync() { for (const k in FLY) { const b = $(`#tools [data-fly=${k}]`); if (FLY[k].L.includes(ui.tool) && !$(`#tools [data-t=${ui.tool}]:not([data-fly])`)) FLY[k].at = ui.tool; const t = FLY[k].at; if (b.dataset.t !== t || !b.innerHTML) { b.dataset.t = t; b.innerHTML = icoSvg(t) + (k === 'shapes' || flyOne(k) ? '' : '<i></i>'); b.title = flyOne(k) ? T[t].n : T[t].n + ' (' + FLY[k].n + ': Klick auf das Dreieck oder gedrückt halten öffnet das Menü)'; b.setAttribute('aria-label', T[t].n); } } }
 function openFly(k) { MENUS['+' + k] = flyItems(k); const b = ($(`#tools [data-flyo=${k}]`) || $(`#tools [data-fly=${k}]`)).getBoundingClientRect(); showMenu('+' + k, b.right + 6, b.top - 40); }
 const BMEDGE = { hard: 'hart', aa: 'geglättet', soft: 'weich' };
 const TBOX = [['pointer', 'subsel', 'lasso', 'page'], ['#Bild', '+marq', '+blasso', 'b_wand', 'b_obj', 'b_brush', 'b_pencil', 'b_eraser', '+heal', '+drop', '+stamp', '+liq'], ['#Maske', 'mk_brush', 'mk_grad', 'mk_edge'], ['#Malen', 'b_foto', '+mfarb', '+mnass', '+mtrock', '+mwisch'], ['#3D', '+d3k', 'd3_turn'], ['#Vektor', 'pen', 'bezigon', 'pencil', 'paint', 'calli', 'text', 'bucket'], ['line', 'arc', 'rect', 'ellipse', 'polygon', 'dim', '+shapes'], ['scale', 'rotate', 'reflect', 'skew', 'rot3d', 'persp', 'fisheye', 'freeform', 'mock'], ['roughen', 'bend', 'shadow', 'extrude'], ['build', 'width', 'knife', 'eraser', 'blend', 'contour', 'conn', 'hose', 'trace'], ['grad', 'mesh', 'dropper', 'out', 'hand', 'zoom']];
 $('#tools').innerHTML = TBOX.map(g => `<div>${g.map(t => { if (t[0] === '#') return `<b>${t.slice(1)}</b>`; if (t[0] === '+') return flyBtns(t.slice(1)); const [d, f] = ICON[t].split('|'); return `<button data-t="${t}" title="${T[t].n}${T[t].key ? ' (' + T[t].key + ')' : ''}" aria-label="${T[t].n}"><svg viewBox="0 0 20 20"><path d="${d}"${f ? ' fill="currentColor"' : ''}/></svg></button>`; }).join('')}</div>`).join('');
 let flyT = 0, flyHeld = false;
-$('#tools').addEventListener('pointerdown', e => { const b = e.target.closest('[data-fly]'); flyHeld = false; clearTimeout(flyT); if (b && !e.button) flyT = setTimeout(() => { flyHeld = true; openFly(b.dataset.fly); }, 350); });
+$('#tools').addEventListener('pointerdown', e => { const b = e.target.closest('[data-fly]'); flyHeld = false; clearTimeout(flyT); if (b && !e.button && !flyOne(b.dataset.fly)) flyT = setTimeout(() => { flyHeld = true; openFly(b.dataset.fly); }, 350); });
 for (const t of ['pointerup', 'pointerleave', 'pointercancel']) $('#tools').addEventListener(t, () => clearTimeout(flyT));
 $('#tools').addEventListener('contextmenu', e => { const b = e.target.closest('[data-fly],[data-flyo]'); if (b) { e.preventDefault(); clearTimeout(flyT); openFly(b.dataset.fly || b.dataset.flyo); } });
 $('#tools').onclick = e => { const o = e.target.closest('[data-flyo]')?.dataset.flyo; if (o) return mopen === '+' + o ? closeMenus() : openFly(o); if (flyHeld) { flyHeld = false; return; } const w = e.target.closest('.cor'); if (w && (e.target.localName === 'i' || w.dataset.t === ui.tool)) return mopen ? closeMenus() : openFly(w.dataset.fly); const b = e.target.closest('[data-t]'); if (b) { setTool(b.dataset.t); b.blur(); } };
@@ -38053,7 +37759,7 @@ function optBar() {
     bmSel: () => s('Kante', 'bmEdge', BMEDGE) + (o.bmEdge === 'soft' ? n('Weich px', 'bmFth', 0, 500) : ''), bmWand: () => n('Toleranz', 'bmTol', 0, 255) + c('Zusammenhängend', 'bmCont') + s('Kante', 'bmEdge', BMEDGE) + (o.bmEdge === 'soft' ? n('Weich px', 'bmFth', 0, 500) : ''),
     med: () => (MED[medOf(ui.tool)].smear ? '' : bmc) + n('Größe', 'bmS', 1, 600) + s('Papier', 'pmPap', PAPIERE) + s('Spiegeln', 'pmMir', MIRR) + (ui.tool === 'm_wet' ? c('Nur Wasser', 'wetClean') + '<button data-bm="wetDry">Jetzt trocknen</button>' : MED[medOf(ui.tool)].smear ? '' : c('Farben vom Foto', 'pmCl')) + (imgOf()?.cl ? c('Pauspapier', 'pmTr') : ''),
     mkBrush: () => s('Malen', 'mkV', { hide: 'verdecken (schwarz)', show: 'zeigen (weiß)' }) + bms + n('Deckkraft %', 'bmOp', 1, 100) + c('Verdecktes rot zeigen', 'mkRed'), mkGrad: () => s('Verlauf', 'mkGt', { lin: 'gerade', rad: 'kreisförmig' }) + c('Zur vorhandenen Maske dazu', 'mkAdd') + c('Verdecktes rot zeigen', 'mkRed'),
-    bmBrush: () => bmc + bms + n('Deckkraft %', 'bmOp', 1, 100), bmPencil: () => bmc + n('Größe px', 'bmPen', 1, 200) + n('Deckkraft %', 'bmOp', 1, 100), bmEraser: () => bms + n('Deckkraft %', 'bmOp', 1, 100), bmBlur: () => bms + n('Stärke %', 'bmAmt', 1, 100), bmTone: () => bms + s('Bereich', 'bmRange', { sh: 'Tiefen', mid: 'Mitteltöne', hi: 'Lichter' }) + n('Belichtung %', 'bmExp', 1, 100), bmStamp: () => bms + n('Deckkraft %', 'bmOp', 1, 100) + c('Quelle wandert mit', 'bmAl'), bmRepl: () => bmc.replace('Farbe', 'Neue Farbe') + bms + n('Toleranz', 'bmRTol', 1, 100), bmEye: () => n('Toleranz', 'bmETol', 1, 100), bmHeal: () => bms, liq: () => n('Größe', 'liqS', 5, 1000) + n('Stärke %', 'liqP', 1, 100), mkEdge: () => bms + c('Verdecktes rot zeigen', 'mkRed'), bmObj: () => s('Kante', 'bmEdge', BMEDGE) + (o.bmEdge === 'soft' ? n('Weich px', 'bmFth', 0, 500) : '') + (PX ? '' : '<button data-bm="bmCut">Motiv freistellen …</button>'), brush: () => n('Größe', 'brush', 2, 300), eraser: () => n('Größe', 'eraser', 1, 300), blend: () => n('Stufen', 'blend', 1, 200), trace: () => s('Vorgabe', 'trPre', { '': 'eigene Einstellungen', ...Object.fromEntries(Object.entries(TRP).map(([k, v]) => [k, v[0]])) }) + (o.trPre ? '' : s('Ergebnis', 'trMode', TRMODE) + (o.trMode === 'fill' ? n('Farben', 'trCol', 1, 256) + c('Graustufen', 'trGray') : '') + n('Genauigkeit', 'trConf', 0, 10) + n('Flecken', 'trNoise', 0, 20) + s('Auflösung', 'trRes', TRRES)), conn: () => s('Verlauf', 'conn', { elbow: 'rechtwinklig', straight: 'gerade', curve: 'geschwungen' }), hose: () => s('Symbol', 'hose', symOpts()) + n('Abstand', 'hoseGap', 4, 300) }[t.opts]?.() || '');
+    bmBrush: () => bmc + bms + n('Deckkraft %', 'bmOp', 1, 100), bmPencil: () => bmc + n('Größe px', 'bmPen', 1, 200) + n('Deckkraft %', 'bmOp', 1, 100), bmEraser: () => bms + n('Deckkraft %', 'bmOp', 1, 100), bmBlur: () => bms + n('Stärke %', 'bmAmt', 1, 100), bmTone: () => bms + s('Bereich', 'bmRange', { sh: 'Tiefen', mid: 'Mitteltöne', hi: 'Lichter' }) + n('Belichtung %', 'bmExp', 1, 100), bmStamp: () => bms + n('Deckkraft %', 'bmOp', 1, 100) + c('Quelle wandert mit', 'bmAl'), bmRepl: () => bmc.replace('Farbe', 'Neue Farbe') + bms + n('Toleranz', 'bmRTol', 1, 100), bmEye: () => n('Toleranz', 'bmETol', 1, 100), bmSize: () => bms, liq: () => n('Größe', 'liqS', 5, 1000) + n('Stärke %', 'liqP', 1, 100), mkEdge: () => bms + c('Verdecktes rot zeigen', 'mkRed'), bmObj: () => s('Kante', 'bmEdge', BMEDGE) + (o.bmEdge === 'soft' ? n('Weich px', 'bmFth', 0, 500) : '') + (PX ? '' : '<button data-bm="bmCut">Motiv freistellen …</button>'), brush: () => n('Größe', 'brush', 2, 300), eraser: () => n('Größe', 'eraser', 1, 300), blend: () => n('Stufen', 'blend', 1, 200), trace: () => s('Vorgabe', 'trPre', { '': 'eigene Einstellungen', ...Object.fromEntries(Object.entries(TRP).map(([k, v]) => [k, v[0]])) }) + (o.trPre ? '' : s('Ergebnis', 'trMode', TRMODE) + (o.trMode === 'fill' ? n('Farben', 'trCol', 1, 256) + c('Graustufen', 'trGray') : '') + n('Genauigkeit', 'trConf', 0, 10) + n('Flecken', 'trNoise', 0, 20) + s('Auflösung', 'trRes', TRRES)), conn: () => s('Verlauf', 'conn', { elbow: 'rechtwinklig', straight: 'gerade', curve: 'geschwungen' }), hose: () => s('Symbol', 'hose', symOpts()) + n('Abstand', 'hoseGap', 4, 300) }[t.opts]?.() || '');
 }
 /* ---------- Oberfläche auffrischen ---------- */
 let lastTool;
