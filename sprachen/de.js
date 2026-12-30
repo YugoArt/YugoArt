@@ -3370,5 +3370,13 @@
 "ein Bild mit {0} dpi",
 "{0} Bilder mit {1} dpi",
 "Das Menü „KI“ macht aus Text ein Bild, aus einem Bild eine Vektorzeichnung oder einen 3D-Körper. Mit „Im Bild ändern oder entfernen“ übermalst du eine Stelle im Bild und lässt sie verschwinden, ersetzen oder verändern. Gerechnet wird bei fremden Gratis-Diensten im Internet, darum bitte keine vertraulichen Bilder nehmen. Bilder gehen ohne Konto. Für Ändern, Vektor und 3D legt jeder Benutzer unter „KI › Konto und Zugangsschlüssel“ sein eigenes kostenloses Konto an. Wer dort auch Cloudflare oder Pollinations einträgt, arbeitet beim Bilderzeugen, Ändern und 3D-Bemalen automatisch weiter, wenn die Tagesmenge bei Hugging Face aufgebraucht ist. Für besonders saubere Vektoren gibt es im Reiter „Vektor“ freiwillig Recraft. Das kostet Geld, der Preis steht vor jedem Auftrag auf dem Knopf.",
-"In der Werkzeuggruppe „Bild“ findest du beim Pflaster den „Reparatur-Pinsel“: Er holt sich die Struktur mit Alt + Klick von einer sauberen Stelle und passt sie beim Loslassen an. „Bild › Staub und Kratzer entfernen“ säubert ein ganzes Bild auf einmal."
+"In der Werkzeuggruppe „Bild“ findest du beim Pflaster den „Reparatur-Pinsel“: Er holt sich die Struktur mit Alt + Klick von einer sauberen Stelle und passt sie beim Loslassen an. „Bild › Staub und Kratzer entfernen“ säubert ein ganzes Bild auf einmal.",
+"Text in Photoshop",
+"Bearbeitbar, braucht die Schrift",
+"Als Form, braucht keine Schrift",
+"Photoshop-Datei mit Ebenen. Einfache Formen bleiben bearbeitbar, einfacher Text wird zu Formen, alles andere wird zu Pixeln in der gewählten Auflösung.",
+"Formen mit Linie bleiben ab Photoshop CS6 bearbeitbar, in älteren Fassungen sind sie Pixel.",
+"Damit der Text in Photoshop bearbeitbar bleibt, müssen dort diese Schriften installiert sein: {0}",
+"Schriften speichern (ZIP)",
+"Eigene, selbst geladene Schriften sind nicht im ZIP."
 ];

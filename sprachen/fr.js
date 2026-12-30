@@ -3370,5 +3370,13 @@
 "une image à {0} dpi",
 "{0} images à {1} dpi",
 "Le menu « IA » fait d'un texte une image, d'une image un dessin vectoriel ou un solide 3D. Avec « Modifier ou supprimer dans l'image » tu peins un endroit de l'image et tu le fais disparaître, remplacer ou changer. Le calcul se fait chez des services gratuits tiers sur Internet, donc pas d'images confidentielles. Les images marchent sans compte. Pour modifier, vecteur et 3D, chacun crée sous « IA › Compte et clé d'accès » son propre compte gratuit. Avec Cloudflare ou Pollinations en plus, créer des images, modifier et peindre en 3D continue automatiquement quand le quota du jour chez Hugging Face est épuisé. Pour des vecteurs très propres, il y a en option Recraft dans l'onglet « Vecteur ». C'est payant, le prix figure sur le bouton avant chaque tâche.",
-"Dans le groupe d'outils « Image », le « Pinceau correcteur » se trouve au pansement : il prend la texture par Alt + clic à un endroit propre et l'adapte quand tu relâches. « Image › Supprimer poussières et rayures » nettoie toute une image d'un coup."
+"Dans le groupe d'outils « Image », le « Pinceau correcteur » se trouve au pansement : il prend la texture par Alt + clic à un endroit propre et l'adapte quand tu relâches. « Image › Supprimer poussières et rayures » nettoie toute une image d'un coup.",
+"Texte dans Photoshop",
+"Modifiable, nécessite la police",
+"En forme, sans police nécessaire",
+"Fichier Photoshop avec calques. Les formes simples restent modifiables, le texte simple devient des formes, tout le reste devient des pixels à la résolution choisie.",
+"Les formes avec contour restent modifiables à partir de Photoshop CS6, dans les versions plus anciennes ce sont des pixels.",
+"Pour que le texte reste modifiable dans Photoshop, ces polices doivent y être installées : {0}",
+"Enregistrer les polices (ZIP)",
+"Tes propres polices chargées ne sont pas dans le ZIP."
 ];

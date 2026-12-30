@@ -3370,5 +3370,13 @@
 "one image at {0} dpi",
 "{0} images at {1} dpi",
 "The “AI” menu makes an image from text, and from an image a vector drawing or a 3D solid. With “Change or remove in image” you paint over a place in the image and let it disappear, be replaced or changed. The computing is done by external free services on the internet, so please do not use confidential images. Images work without an account. For changing, vector and 3D every user creates their own free account under “AI › Account and access key”. If you also enter Cloudflare or Pollinations there, creating images, changing and 3D painting continue automatically when the daily quota at Hugging Face is used up. For especially clean vectors there is optionally Recraft in the “Vector” tab. It costs money, the price is on the button before every job.",
-"In the tool group “Image” you find the “Healing brush” at the plaster: it takes its texture with Alt + click from a clean place and blends it in when you release. “Image › Remove dust and scratches” cleans a whole image at once."
+"In the tool group “Image” you find the “Healing brush” at the plaster: it takes its texture with Alt + click from a clean place and blends it in when you release. “Image › Remove dust and scratches” cleans a whole image at once.",
+"Text in Photoshop",
+"Editable, needs the font",
+"As a shape, needs no font",
+"Photoshop file with layers. Simple shapes stay editable, simple text becomes shapes, everything else becomes pixels at the chosen resolution.",
+"Shapes with a stroke stay editable from Photoshop CS6 on, in older versions they are pixels.",
+"To keep the text editable in Photoshop, these fonts must be installed there: {0}",
+"Save fonts (ZIP)",
+"Your own loaded fonts are not in the ZIP."
 ];

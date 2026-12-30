@@ -3370,5 +3370,13 @@
 "un’immagine a {0} dpi",
 "{0} immagini a {1} dpi",
 "Il menu «IA» crea da un testo un'immagine, da un'immagine un disegno vettoriale o un solido 3D. Con «Modifica o rimuovi nell'immagine» dipingi sopra un punto dell'immagine e lo fai sparire, sostituire o cambiare. Il calcolo avviene su servizi gratuiti esterni in Internet, quindi niente immagini riservate. Le immagini funzionano senza account. Per modificare, vettore e 3D ogni utente crea in «IA › Account e chiave di accesso» il proprio account gratuito. Chi inserisce lì anche Cloudflare o Pollinations continua automaticamente a creare immagini, modificare e dipingere in 3D quando la quota giornaliera su Hugging Face è esaurita. Per vettori molto puliti c'è, facoltativo, Recraft nella scheda «Vettore». Costa, il prezzo è sul pulsante prima di ogni lavoro.",
-"Nel gruppo di strumenti «Immagine» trovi il «Pennello correttivo» al cerotto: prende la struttura con Alt + clic da un punto pulito e la adatta al rilascio. «Immagine › Rimuovi polvere e graffi» pulisce un'intera immagine in una volta."
+"Nel gruppo di strumenti «Immagine» trovi il «Pennello correttivo» al cerotto: prende la struttura con Alt + clic da un punto pulito e la adatta al rilascio. «Immagine › Rimuovi polvere e graffi» pulisce un'intera immagine in una volta.",
+"Testo in Photoshop",
+"Modificabile, richiede il font",
+"Come forma, senza font",
+"File Photoshop con livelli. Le forme semplici restano modificabili, il testo semplice diventa forme, tutto il resto diventa pixel alla risoluzione scelta.",
+"Le forme con traccia restano modificabili da Photoshop CS6 in poi, nelle versioni precedenti sono pixel.",
+"Perché il testo resti modificabile in Photoshop, questi font devono essere installati: {0}",
+"Salva i font (ZIP)",
+"I tuoi font caricati non sono nello ZIP."
 ];

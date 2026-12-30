@@ -3370,5 +3370,13 @@
 "jedna slika, {0} dpi",
 "Slika: {0}, {1} dpi",
 "Meni „AI” od teksta pravi sliku, od slike vektorski crtež ili 3D tijelo. Sa „Izmijeni ili ukloni na slici” prebojiš mjesto na slici, pa ono nestaje, zamjenjuje se ili mijenja. Računanje obavljaju strani besplatni servisi na internetu, zato ne koristi povjerljive slike. Slike rade bez naloga. Za izmjene, vektor i 3D svaki korisnik pod „AI › Nalog i pristupni ključ” otvara svoj besplatan nalog. Ko tamo unese i Cloudflare ili Pollinations, automatski nastavlja pravljenje slika, izmjene i 3D bojenje kad se dnevna količina kod Hugging Face potroši. Za posebno čiste vektore u kartici „Vektor” po želji postoji Recraft. To se plaća, cijena stoji na dugmetu prije svakog naloga.",
-"U grupi alata „Slika” kod flastera je „Kist za popravku”: uzima strukturu pomoću Alt + klik sa čistog mjesta i prilagođava je kad pustiš dugme. „Slika › Ukloni prašinu i ogrebotine” čisti cijelu sliku odjednom."
+"U grupi alata „Slika” kod flastera je „Kist za popravku”: uzima strukturu pomoću Alt + klik sa čistog mjesta i prilagođava je kad pustiš dugme. „Slika › Ukloni prašinu i ogrebotine” čisti cijelu sliku odjednom.",
+"Tekst u programu Photoshop",
+"Može se mijenjati, treba font",
+"Kao oblik, ne treba font",
+"Photoshop datoteka sa slojevima. Jednostavni oblici se i dalje mogu mijenjati, jednostavan tekst postaje oblik, sve ostalo postaje pikseli u izabranoj rezoluciji.",
+"Oblici sa linijom mogu se mijenjati od verzije Photoshop CS6, u starijim verzijama su pikseli.",
+"Da bi se tekst u programu Photoshop mogao mijenjati, ovi fontovi moraju biti instalirani: {0}",
+"Sačuvaj fontove (ZIP)",
+"Tvoji učitani fontovi nisu u ZIP-u."
 ];
