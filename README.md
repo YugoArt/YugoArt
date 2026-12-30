@@ -17,7 +17,7 @@ YugoArt ist ein kostenloses Zeichenprogramm für Vektoren, Bilder und 3D. Es lä
 - Öffnen: FreeHand (3 bis MX), Illustrator, Photoshop, CorelDRAW, DXF, PDF
 - Exportieren: SVG, PDF, EPS, PNG, JPEG, WebP, GIF, TIFF, DXF, STL und weitere, für den Druck auch in CMYK
 
-Einige KI-Funktionen nutzen fremde Dienste und laufen nur, wenn du sie selbst startest. Einzelne dieser Dienste können Geld kosten, YugoArt selbst nie.
+Einige KI-Funktionen nutzen fremde Dienste und laufen nur, wenn du sie selbst startest. Einzelne dieser Dienste können Geld kosten, YugoArt selbst nie. Deine Schlüssel und Adressen lassen sich unter „KI › Konto“ in eine Datei exportieren und auf einem anderen Gerät importieren.
 
 „Bereichsreparatur“, „Objekt entfernen“ und „Auswahl aus der Umgebung füllen“ sind in dieser Fassung nicht enthalten, weil in den USA ein Patent auf das Verfahren besteht.
 
