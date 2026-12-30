@@ -24,13 +24,16 @@ Einige KI-Funktionen nutzen fremde Dienste und laufen nur, wenn du sie selbst st
 
 Mit Plugins lassen sich eigene Pinsel, Effekte, Filter, KI-Dienste, Befehle und Dateiformate ergänzen. Sie laufen abgeschottet vom Programm. So schreibst du eines: [Anleitung](plugins/ANLEITUNG.md).
 
-*YugoArt can be extended with plugins: [developer guide](plugins/README.md).*
+Fertige Pinsel, Effekte, Filter und zwei KI-Anbindungen (Versuchsfassungen) gibt es unter [fertige-plugins](fertige-plugins/README.md).
+
+*YugoArt can be extended with plugins: [developer guide](plugins/README.md), [ready-made plugins](fertige-plugins/README.md).*
 
 ## Aufbau
 
 - `index.html`, `style.css`, `js/`: das Programm
 - `sprachen/`: die Texte der Oberfläche, eine Datei je Sprache
 - `plugins/`: Anleitung und Beispiel für Plugins. Nach Änderungen dort `python3 plugins/einbetten.py` ausführen, dann neu bauen
+- `fertige-plugins/`: fertige Plugins zum Laden, mit Quelltext
 - `lib/`, `fonts/`: eingebaute Teile anderer Urheber
 - `build.py`: baut `YugoArt.html` und `LIZENZEN.txt` (`python3 build.py`, braucht nur Python)
 - `quelle-libfreehand/`, `quelle-libcdr/`: geänderter Quelltext von libfreehand 0.1.2 und libcdr 0.1.7 (MPL 2.0) mit Liste der Änderungen und Bauanleitung. Das unveränderte librevenge 0.0.5 gibt es beim [Projekt libwpd](https://sourceforge.net/projects/libwpd/files/librevenge/).

@@ -38,7 +38,7 @@ Plugin code runs in its own Web Worker inside a sandboxed frame.
 * It receives only what the user applies it to. Other drawings and the AI keys stored in YugoArt are never handed over.
 * It has no network, unless it names the hosts in `network` and the user agrees when loading it.
 * `OffscreenCanvas`, `createImageBitmap`, `Path2D` and WebAssembly work. Libraries must be pasted into the file, `import` from the internet is blocked.
-* A plugin without network is stopped after 60 seconds, one with network after 10 minutes. The user can stop it at any time.
+* A plugin without network is stopped after 60 seconds, one with network after 10 minutes, an AI service with network after 30 minutes. The user can stop it at any time.
 
 Do not keep state between calls. The worker is ended when it is idle, and `run` may be called many times while the user moves a slider.
 

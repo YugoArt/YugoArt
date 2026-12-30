@@ -3396,6 +3396,7 @@
 "File Photoshop in CMYK con livelli e profilo colore. Le forme coprenti e il testo semplice restano livelli separati. Trasparenze, ombre e metodi di fusione diventano un'immagine con il loro sfondo, i livelli di regolazione vengono incorporati, così i colori sono giusti.",
 "Tutto il disegno diventa un'immagine in CMYK con profilo colore.",
 "Trasparenze, metodi di fusione e regolazioni sono incorporati.",
+"I pennelli dei plugin dipingono sempre a mano libera. Dimensione, colore e impostazioni sono in alto.",
 "Schermo intero",
 "Attiva o disattiva schermo intero (F11)",
 "Solo tavola da disegno",
@@ -3403,5 +3404,8 @@
 "Mostra di nuovo menu, strumenti e pannelli (W)",
 "Lo schermo intero è bloccato qui. Al suo posto sono nascosti menu e pannelli.",
 "Il browser non ha consentito lo schermo intero",
-"F11 o il pulsante con i quattro angoli in alto a destra riempie tutto lo schermo. Il tasto W nasconde e mostra di nuovo menu, strumenti e pannelli. Le due cose funzionano anche insieme e si trovano nel menu «Vista»."
+"F11 o il pulsante con i quattro angoli in alto a destra riempie tutto lo schermo. Il tasto W nasconde e mostra di nuovo menu, strumenti e pannelli. Le due cose funzionano anche insieme e si trovano nel menu «Vista».",
+"I plugin pronti di YugoArt sono gratuiti:",
+"Scarica i plugin (ZIP)",
+". Decomprimi il file e carica i plugin che vuoi."
 ];

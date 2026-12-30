@@ -38,7 +38,7 @@ Der Code eines Plugins läuft in einem eigenen Web Worker in einem abgeschottete
 * Das Plugin bekommt nur, worauf der Benutzer es anwendet. Andere Zeichnungen und die KI-Schlüssel in YugoArt werden nie übergeben.
 * Es hat kein Internet, außer es nennt die Adressen unter `network` und der Benutzer stimmt beim Laden zu.
 * `OffscreenCanvas`, `createImageBitmap`, `Path2D` und WebAssembly gehen. Bibliotheken müssen mit in der Datei stehen, `import` aus dem Internet ist gesperrt.
-* Ein Plugin ohne Internet wird nach 60 Sekunden angehalten, eines mit Internet nach 10 Minuten. Der Benutzer kann es jederzeit anhalten.
+* Ein Plugin ohne Internet wird nach 60 Sekunden angehalten, eines mit Internet nach 10 Minuten, ein KI-Dienst mit Internet nach 30 Minuten. Der Benutzer kann es jederzeit anhalten.
 
 Merke dir nichts zwischen zwei Aufrufen. Der Worker wird beendet, wenn er nichts zu tun hat, und `run` wird oft aufgerufen, während der Benutzer an einem Regler zieht.
 
