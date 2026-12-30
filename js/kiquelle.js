@@ -3,9 +3,9 @@
    Ist bei einer Quelle die Menge verbraucht, geht es bei der nächsten weiter. Auf allen läuft auch FLUX.2 Klein. */
 const KIQN = { hf: 'Hugging Face', cf: 'Cloudflare', pol: 'Pollinations' }, KIFM = 'black-forest-labs/flux.2-klein-4b';
 Object.assign(KIEN, { cf: 'FLUX.2 Klein bei Cloudflare', pol: 'FLUX.2 Klein bei Pollinations' });
-const kiQof = k => k === 'cf' || k === 'pol' ? k : 'hf', kiQkey = q => q === 'hf' ? !!KI.keys.hf : q === 'pol' ? !!KI.keys.poll : !!(KI.keys.cf && KI.keys.cfc), kiAny = () => ['hf', 'cf', 'pol'].some(kiQkey);
+const kiQof = k => String(k).startsWith('pl:') ? 'pl' : k === 'cf' || k === 'pol' ? k : 'hf', kiQkey = q => q === 'pl' ? true : q === 'hf' ? !!KI.keys.hf : q === 'pol' ? !!KI.keys.poll : !!(KI.keys.cf && KI.keys.cfc), kiAny = () => ['hf', 'cf', 'pol'].some(kiQkey);
 /* Auswahl der Dienste: nur Quellen mit eingetragenem Schlüssel */
-const kiEqs = () => Object.fromEntries(Object.entries({ ...KIEQ, cf: KIEN.cf, pol: KIEN.pol }).filter(([k]) => kiQkey(kiQof(k)) || !kiAny() && kiQof(k) === 'hf'));
+const kiEqs = () => Object.fromEntries(Object.entries({ ...KIEQ, cf: KIEN.cf, pol: KIEN.pol }).filter(([k]) => kiQkey(kiQof(k)) || !kiAny() && kiQof(k) === 'hf').concat(Object.entries(plAiSel('edit'))));
 const kiEwgs = () => ({ ...(umgHas() ? { hier: KIEW.hier } : {}), ...kiEqs() });
 /* gemerkt bis zum Neuladen: wo die Menge verbraucht ist und ab wann es wieder geht */
 const KILEER = {};
@@ -58,7 +58,7 @@ async function kiAsk(L, s, p, w, h, job, still) {
   }
   const frei = kiAny() ? ['cf', 'pol', 'hf'].filter(q => !kiQkey(q)) : []; throw new KiErr(why.join(' ') + (frei.length ? ` Mit einem kostenlosen Konto bei ${KIQN[frei[0]]} geht es dann automatisch weiter.` : kiAny() || !key ? ' Bitte später noch einmal versuchen.' : '') + (KI.tab === 'edit' && KI.em === 'weg' && kiOpen() && umgHas() ? ' Entfernen geht außerhalb der USA auch „Ohne KI“.' : ''), key || frei.length ? 1 : 0);
 }
-async function kiEdAsk(s, p, eng, job, E) { E.by = ''; const r = await kiAsk(kiChain(eng), s, p, s.width, s.height, job); E.by = r.by; return r.c; }
+async function kiEdAsk(s, p, eng, job, E) { E.by = ''; if (String(eng).startsWith('pl:')) return plAiEdit(eng, s, p, s.width, s.height, 1 + Math.floor(Math.random() * 1e6), job); const r = await kiAsk(kiChain(eng), s, p, s.width, s.height, job); E.by = r.by; return r.c; }
 
 /* ---------- Bild aus Text: Pollinations, sonst Cloudflare, der Gratis-Weg ohne Konto und Hugging Face ---------- */
 async function kiImage(o, job) {

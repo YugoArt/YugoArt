@@ -290,6 +290,7 @@ function bounds(it) {
 const boundsAll = its => its.reduce((b, i) => uni(b, bounds(i)), null);
 /* Transformation einrechnen */
 function xf(it, m, sc) {
+  if (it.plg) it.plg.src.forEach(c => xf(c, m, sc));
   if (it.mask && it.mask.lk !== false) { it.mask.m = mul(m, it.mask.m); if (it.mask.fth) it.mask.fth *= mScale(m); }
   for (const a of it.attrs || []) { if (a.t === 'mesh') xfMesh(a, m); if (a.wp && m[0] * m[3] < m[1] * m[2]) a.wp.forEach(w => [w.l, w.r] = [w.r, w.l]); }
   if (it.type === 'path') it.subs = tfSubs(m, it.subs);
