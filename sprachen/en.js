@@ -3407,5 +3407,9 @@
 "F11 or the button with the four corners at the top right fills the whole screen. The W key hides and shows the menu, tools and panels. Both work together and are in the “View” menu.",
 "Ready-made YugoArt plugins are free:",
 "Download plugins (ZIP)",
-". Unzip the file and load the plugins you want."
+". Unzip the file and load the plugins you want.",
+"Width of the toolbar",
+"Drag to move the window, double-click to put it back",
+"Windows and toolbar",
+"If a window covers the drawing, drag it aside by its title bar. Double-click the title bar to put it back. Drag the right edge of the toolbar to make it wider or narrower, and the left edge of the panels."
 ];

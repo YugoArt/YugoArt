@@ -3407,5 +3407,9 @@
 "F11 ou le bouton aux quatre coins en haut à droite remplit tout l'écran. La touche W masque et réaffiche le menu, les outils et les palettes. Les deux fonctionnent ensemble et se trouvent dans le menu « Affichage ».",
 "Des extensions YugoArt prêtes à l'emploi sont gratuites :",
 "Télécharger les extensions (ZIP)",
-". Décompresse le fichier et charge les extensions que tu veux."
+". Décompresse le fichier et charge les extensions que tu veux.",
+"Largeur de la barre d'outils",
+"Glisser pour déplacer la fenêtre, double-clic pour la remettre en place",
+"Fenêtres et barre d'outils",
+"Si une fenêtre cache le dessin, faites-la glisser par sa barre de titre. Un double-clic sur la barre de titre la remet en place. La barre d'outils s'élargit ou se rétrécit par son bord droit, les palettes par leur bord gauche."
 ];

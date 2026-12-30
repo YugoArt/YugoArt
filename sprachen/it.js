@@ -3407,5 +3407,9 @@
 "F11 o il pulsante con i quattro angoli in alto a destra riempie tutto lo schermo. Il tasto W nasconde e mostra di nuovo menu, strumenti e pannelli. Le due cose funzionano anche insieme e si trovano nel menu «Vista».",
 "I plugin pronti di YugoArt sono gratuiti:",
 "Scarica i plugin (ZIP)",
-". Decomprimi il file e carica i plugin che vuoi."
+". Decomprimi il file e carica i plugin che vuoi.",
+"Larghezza della barra degli strumenti",
+"Trascina per spostare la finestra, doppio clic per rimetterla a posto",
+"Finestre e barra degli strumenti",
+"Se una finestra copre il disegno, trascinala di lato dalla barra del titolo. Un doppio clic sulla barra del titolo la rimette a posto. La barra degli strumenti si allarga o si restringe dal bordo destro, i pannelli dal bordo sinistro."
 ];

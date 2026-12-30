@@ -3407,5 +3407,9 @@
 "F11 ili dugme sa četiri ugla gore desno popunjava cijeli ekran. Taster W sakriva i ponovo prikazuje meni, alate i palete. Oboje radi i zajedno i nalazi se u meniju „Prikaz“.",
 "Gotovi dodaci za YugoArt su besplatni:",
 "Preuzmi dodatke (ZIP)",
-". Raspakuj datoteku i učitaj dodatke koje želiš."
+". Raspakuj datoteku i učitaj dodatke koje želiš.",
+"Širina trake s alatima",
+"Povlačenje pomjera prozor, dvoklik ga vraća na mjesto",
+"Prozori i traka s alatima",
+"Ako prozor prekriva crtež, povuci ga u stranu za naslovnu traku. Dvoklik na naslovnu traku vraća ga na mjesto. Traka s alatima se širi ili sužava povlačenjem desne ivice, a palete povlačenjem lijeve ivice."
 ];

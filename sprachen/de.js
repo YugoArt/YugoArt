@@ -3407,5 +3407,9 @@
 "F11 oder der Knopf mit den vier Ecken oben rechts füllt den ganzen Bildschirm. Die Taste W blendet Menü, Werkzeuge und Paletten aus und wieder ein. Beides geht auch zusammen und steht im Menü „Ansicht“.",
 "Fertige Plugins von YugoArt gibt es gratis:",
 "Plugins herunterladen (ZIP)",
-". Entpacke die Datei und lade die Plugins, die du willst."
+". Entpacke die Datei und lade die Plugins, die du willst.",
+"Breite der Werkzeugleiste",
+"Ziehen verschiebt das Fenster, Doppelklick stellt es zurück",
+"Fenster und Werkzeugleiste",
+"Verdeckt ein Fenster die Zeichnung, zieh es an seiner Titelleiste zur Seite. Ein Doppelklick auf die Titelleiste stellt es zurück. Die Werkzeugleiste wird am rechten Rand breiter oder schmaler gezogen, die Paletten am linken."
 ];
