@@ -28068,7 +28068,7 @@ function renderItem(it, C = {}, W = null) {
     const quick = it.kind === 'trace' && !C.nz && !W && !vf.length && !ex.length && !rv; let items = quick ? [] : it.type === 'group' ? it.items : it.type === 'sym' ? symItems(it) : it.type === 'live' ? liveItems(it) : expandBlend(it), gb = vf.length ? it.clip ? bounds(it.clip) : boundsAll(items) : null, one = vf.filter(f => f.t !== 'sketch' && f.t !== 'duet' && f.t !== 'xform' && f.t !== 'pf');
     for (const f of vf) if (f.t === 'pf') items = pfItems(items, f);
     const W2 = one.length ? L => { const r = one.reduce((A, f) => applyVfx(A, f, gb), [L])[0]; return W ? W(r) : r; } : W, C2 = it.type === 'group' ? C : { ...C, noid: 1 };
-    const deep = ex.length || rv ? items.flatMap(deepLeaves).filter(l => l.type !== 'image') : [], gw = l => { const q = geo(l); return W2 ? W2(q) : q; }, body = () => rv ? deep.map(l => revolve(rv, gw(l), l)).join('') : ex.map(f => deep.map(l => extrude(f, gw(l), l, boundsAll(items))).join('')).join('') + (quick ? trHtml(it) : !C.nz && (it.iso || it.type === 'sym') && items.some(c => c.adjl) ? isoHtml(items, C2, W2) : items.map(c => renderItem(c, C2, W2)).join(''));
+    const deep = ex.length || rv ? items.flatMap(deepLeaves).filter(l => l.type !== 'image') : [], gw = l => { const q = geo(l); return W2 ? W2(q) : q; }, body = () => rv ? deep.map(l => revolve(rv, gw(l), l)).join('') : ex.map(f => deep.map(l => extrude(f, gw(l), l, boundsAll(items))).join('')).join('') + (quick ? trHtml(it) : !C.nz && (it.type === 'group' || it.type === 'sym') && adjIn(items) ? isoHtml(items, C2, W2, it.iso || it.type === 'sym' || it.op < 1 || it.bm && it.bm !== 'normal' || it.fx?.some(f => !f.off) || mkOn(it) ? null : C.below) : items.map(c => renderItem(c, C2, W2)).join(''));
     if (it.clip) { let L = geo(it.clip); L = vlists(it.clip, L)[0]; if (W2) L = W2(L); const i = nid(), A = it.clip.attrs.filter(a => a.on); h = (C.nz ? '' : A.filter(a => a.k === 'fill').map(a => paintFill(a, L, it.clip, C)).join('')) + `<defs><clipPath id="${i}"><path d="${toD(L)}" clip-rule="${it.clip.fr || 'evenodd'}"/></clipPath></defs><g clip-path="url(#${i})">${body()}</g>` + (C.nz ? A.length ? nzLeaf(L, A, it.clip, C) : '' : A.filter(a => a.k === 'stroke').map(a => paintStroke(a, L, it.clip, C)).join('')); }
     else h = body();
     for (const f of vf) if (f.t === 'duet' || f.t === 'xform') { const n = f.n + (f.t === 'xform' ? 1 : 0); let r = '', m = [1, 0, 0, 1, 0, 0]; const cx = gb.x + gb.w / 2, cy = gb.y + gb.h / 2; for (let k = 0; k < n; k++) { const q = f.t === 'duet' ? mR(360 / n * k, gb.x + gb.w * f.ox / 100, gb.y + gb.h * f.oy / 100) : m; const g = `<g transform="matrix(${q.map(v => +v.toFixed(5)).join(' ')})">${body()}</g>`; r = f.t === 'duet' ? r + g : g + r; m = mul(m, mul(mT(f.dx || 0, f.dy || 0), mul(mR(f.r || 0, cx, cy), mS((f.s || 100) / 100, (f.s || 100) / 100, cx, cy)))); } h = r; }
@@ -29278,7 +29278,9 @@ async function placeDoc(d, A, into, name) {
   }
   if (hidden) N.push('Ausgeblendete Ebenen der Datei wurden nicht importiert.'); if (!L.length) return N;
   await Promise.all(L.flatMap(l => [...walk(l.items)]).filter(r => r.it.type === 'text').map(r => loadFonts(r.it).catch(() => { }))); comeBack(into);
-  const all = L.flatMap(l => l.items), G = L.length > 1 ? L.map(l => mk('group', { items: l.items, name: l.name }, [])) : L[0].items, one = G.length === 1 ? G : [mk('group', { items: G, name }, [])], [it] = adopt(one, srcOf(all, d, null)); if (!it) return N;
+  const all = L.flatMap(l => l.items), G = L.length > 1 ? L.map(l => mk('group', { items: l.items, name: l.name }, [])) : L[0].items, one = G.length === 1 ? G : [mk('group', { items: G, name }, [])], special = i => i.adjl || i.bm && i.bm !== 'normal' || i.type === 'group' && !i.iso && i.items.some(special);
+  /* Einstellungsebenen und Mischmodi der Datei sollen nur auf die Datei selbst wirken */ if (one[0].type === 'group' && one[0].items.some(special)) one[0].iso = 1;
+  const [it] = adopt(one, srcOf(all, d, null)); if (!it) return N;
   addItem(it); const b = bounds(it), p = page(), c = into.at || { x: p.x + p.w / 2, y: p.y + p.h / 2 }; if (b) { xf(it, mT(c.x - b.x - b.w / 2, c.y - b.y - b.h / 2)); const q = bounds(it), v = viewBox(); if (q.x < v.x || q.y < v.y || q.x + q.w > v.x + v.w || q.y + q.h > v.y + v.h) fit(uni(p, q)); if (q.w > p.w + 1 || q.h > p.h + 1) N.push('Die Zeichnung ist größer als die Seite. Sie wurde in Originalgröße eingesetzt und lässt sich mit dem Zeiger verkleinern.'); }
   if (ui.tool !== 'pointer') setTool('pointer'); ui.sel = [it.id]; commit(); return N;
 }
@@ -34325,8 +34327,10 @@ function adjCol(it, B) {
   }
   B.col = { n, h };
 }
-/* Gruppe für sich: Einstellungsebenen darin wirken nur auf ihre Geschwister darunter */
-function isoHtml(items, C, W) { const B = [], C2 = { ...C, below: B, iso: 1 }; for (const c of items) { B.push(renderItem(c, C2, W)); if (c.adjl) adjCol(c, B); } return B.join(''); }
+/* Gruppe mit Einstellungsebenen. Ohne under steht sie für sich: die Ebenen wirken nur auf ihre Geschwister darunter.
+   Mit under (gewöhnliche Gruppe) wirken sie auf die Geschwister und auf alles, was unter der Gruppe liegt. */
+const adjIn = L => L.some(c => !c.hide && (c.adjl || c.type === 'group' && !c.iso && adjIn(c.items)));
+function isoHtml(items, C, W, under) { const B = under ? under.slice() : [], n0 = B.length, C2 = { ...C, below: B, ...(under ? {} : { iso: 1 }) }; if (under?.col) B.col = under.col; for (const c of items) { B.push(renderItem(c, C2, W)); if (c.adjl) adjCol(c, B); } return B.slice(n0).join(''); }
 const adjAll = () => doc.layers.flatMap(l => l.items).filter(i => i.adjl);
 const korM = t => fxm(t), adjM = t => [FX[t].n + ' …', '', () => adjLayer(t)];
 const FILTERMENU = [{ h: 'Korrekturen für die Auswahl' }, ...['levels', 'curves', 'bricon', 'expo', 'shadhi', 'huesat', 'vib', 'balance', 'selc', 'bw', 'pfilter', 'look', 'gmap', 'mixer'].map(t => () => korM(t)), fxm('poster'), korM('thresh'), korM('negativ'),

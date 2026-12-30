@@ -91,8 +91,10 @@ function adjCol(it, B) {
   }
   B.col = { n, h };
 }
-/* Gruppe für sich: Einstellungsebenen darin wirken nur auf ihre Geschwister darunter */
-function isoHtml(items, C, W) { const B = [], C2 = { ...C, below: B, iso: 1 }; for (const c of items) { B.push(renderItem(c, C2, W)); if (c.adjl) adjCol(c, B); } return B.join(''); }
+/* Gruppe mit Einstellungsebenen. Ohne under steht sie für sich: die Ebenen wirken nur auf ihre Geschwister darunter.
+   Mit under (gewöhnliche Gruppe) wirken sie auf die Geschwister und auf alles, was unter der Gruppe liegt. */
+const adjIn = L => L.some(c => !c.hide && (c.adjl || c.type === 'group' && !c.iso && adjIn(c.items)));
+function isoHtml(items, C, W, under) { const B = under ? under.slice() : [], n0 = B.length, C2 = { ...C, below: B, ...(under ? {} : { iso: 1 }) }; if (under?.col) B.col = under.col; for (const c of items) { B.push(renderItem(c, C2, W)); if (c.adjl) adjCol(c, B); } return B.slice(n0).join(''); }
 const adjAll = () => doc.layers.flatMap(l => l.items).filter(i => i.adjl);
 const korM = t => fxm(t), adjM = t => [FX[t].n + ' …', '', () => adjLayer(t)];
 const FILTERMENU = [{ h: 'Korrekturen für die Auswahl' }, ...['levels', 'curves', 'bricon', 'expo', 'shadhi', 'huesat', 'vib', 'balance', 'selc', 'bw', 'pfilter', 'look', 'gmap', 'mixer'].map(t => () => korM(t)), fxm('poster'), korM('thresh'), korM('negativ'),

@@ -98,7 +98,9 @@ async function placeDoc(d, A, into, name) {
   }
   if (hidden) N.push('Ausgeblendete Ebenen der Datei wurden nicht importiert.'); if (!L.length) return N;
   await Promise.all(L.flatMap(l => [...walk(l.items)]).filter(r => r.it.type === 'text').map(r => loadFonts(r.it).catch(() => { }))); comeBack(into);
-  const all = L.flatMap(l => l.items), G = L.length > 1 ? L.map(l => mk('group', { items: l.items, name: l.name }, [])) : L[0].items, one = G.length === 1 ? G : [mk('group', { items: G, name }, [])], [it] = adopt(one, srcOf(all, d, null)); if (!it) return N;
+  const all = L.flatMap(l => l.items), G = L.length > 1 ? L.map(l => mk('group', { items: l.items, name: l.name }, [])) : L[0].items, one = G.length === 1 ? G : [mk('group', { items: G, name }, [])], special = i => i.adjl || i.bm && i.bm !== 'normal' || i.type === 'group' && !i.iso && i.items.some(special);
+  /* Einstellungsebenen und Mischmodi der Datei sollen nur auf die Datei selbst wirken */ if (one[0].type === 'group' && one[0].items.some(special)) one[0].iso = 1;
+  const [it] = adopt(one, srcOf(all, d, null)); if (!it) return N;
   addItem(it); const b = bounds(it), p = page(), c = into.at || { x: p.x + p.w / 2, y: p.y + p.h / 2 }; if (b) { xf(it, mT(c.x - b.x - b.w / 2, c.y - b.y - b.h / 2)); const q = bounds(it), v = viewBox(); if (q.x < v.x || q.y < v.y || q.x + q.w > v.x + v.w || q.y + q.h > v.y + v.h) fit(uni(p, q)); if (q.w > p.w + 1 || q.h > p.h + 1) N.push('Die Zeichnung ist größer als die Seite. Sie wurde in Originalgröße eingesetzt und lässt sich mit dem Zeiger verkleinern.'); }
   if (ui.tool !== 'pointer') setTool('pointer'); ui.sel = [it.id]; commit(); return N;
 }
