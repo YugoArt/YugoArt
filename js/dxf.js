@@ -121,15 +121,15 @@ function dxfToDoc(R, name, unit) {
 }
 
 async function openDxf(file, into) {
-  toast('DXF-Datei wird gelesen …'); const R = dxfParse(new Uint8Array(await readAs(file, 'ArrayBuffer'))), nm = file.name.replace(/\.dxf$/i, ''); let code = +R.vars.$INSUNITS?.[70] || 0, unit = DXFUNIT[code]; const size = r => r.doc.layers.reduce((b, l) => l.items.length ? uni(b, boundsAll(l.items)) : b, null);
+  ladeSag('DXF-Datei wird gelesen …'); const buf = new Uint8Array(await readAs(file, 'ArrayBuffer')); await lade('Aufbau der Datei wird gelesen', .15); const R = dxfParse(buf); await lade('Objekte werden übersetzt', .45); const nm = file.name.replace(/\.dxf$/i, ''); let code = +R.vars.$INSUNITS?.[70] || 0, unit = DXFUNIT[code]; const size = r => r.doc.layers.reduce((b, l) => l.items.length ? uni(b, boundsAll(l.items)) : b, null);
   if (!unit) {
     /* Einheit fehlt: vergleichsweise kleine Zahlen oder das Zollblatt 12 × 9 sprechen für Zoll */
     const b = size(dxfToDoc(R, nm, 1)), g = Math.max(b?.w || 0, b?.h || 0), lx = +R.vars.$LIMMAX?.[10], ly = +R.vars.$LIMMAX?.[20], inch = g < 40 && (g < 12 || lx === 12 && ly === 9), f = (k, d) => `${((b?.w || 0) * k).toLocaleString(spLoc(), { maximumFractionDigits: d })} × ${((b?.h || 0) * k).toLocaleString(spLoc(), { maximumFractionDigits: d })} mm`;
-    const o = await form('Maße der Zeichnung', [['u', 'Einheit, in der Datei nicht angegeben', { e4: `Millimeter: ${f(1, 1)}`, e5: `Zentimeter: ${f(10, 0)}`, e1: `Zoll: ${f(25.4, 0)}`, e6: `Meter: ${f(1000, 0)}` }, inch ? 'e1' : 'e4']], into ? 'Importieren' : 'Öffnen'); if (!o) return; unit = DXFUNIT[o.u.slice(1)];
+    const o = await ladeFrage(() => form('Maße der Zeichnung', [['u', 'Einheit, in der Datei nicht angegeben', { e4: `Millimeter: ${f(1, 1)}`, e5: `Zentimeter: ${f(10, 0)}`, e1: `Zoll: ${f(25.4, 0)}`, e6: `Meter: ${f(1000, 0)}` }, inch ? 'e1' : 'e4']], into ? 'Importieren' : 'Öffnen')); if (!o) return; unit = DXFUNIT[o.u.slice(1)];
   }
   let r = dxfToDoc(R, nm, unit), b = size(r), k = 1; const lim = 14400; if (b && Math.max(b.w, b.h) > lim) { k = [10, 20, 50, 100, 200, 500, 1000, 5000, 10000, 1e5, 1e6].find(q => Math.max(b.w, b.h) / q <= lim) || 1e7; r = dxfToDoc(R, nm, unit / k); b = size(r); }
   if (b) { const p = 10 * 72 / 25.4; r.doc.pages = [mkPage(0, 0, Math.max(10, b.w + 2 * p), Math.max(10, b.h + 2 * p), 'Seite 1')]; const m = mT(p - b.x, p - b.y); r.doc.layers.forEach(l => l.items.forEach(i => xf(i, m))); }
-  await Promise.all(r.texts.map(q => loadFont(q.it.font, q.it.style))); const X = into && await placeDoc(r.doc, r.assets, into, nm); if (into && !X) return; if (!into) loadDoc({ doc: r.doc, assets: r.assets });
+  await lade('Schriften werden geladen', .85); await Promise.all(r.texts.map(q => loadFont(q.it.font, q.it.style))); await lade('Zeichnung wird aufgebaut', .94); const X = into && await placeDoc(r.doc, r.assets, into, nm); if (into && !X) return; if (!into) loadDoc({ doc: r.doc, assets: r.assets });
   const n = r.note, L = X || []; if (!r.count) L.push('In der Datei wurden keine lesbaren Objekte gefunden.'); if (k > 1) L.push(`Die Zeichnung ist sehr groß und wurde im Maßstab 1:${k.toLocaleString(spLoc())} ${into ? 'importiert' : 'geöffnet'}.`); if (n.fonts.size) L.push(fontNote(n.fonts)); if (n.hatch) L.push('Schraffuren mit Linienmuster erscheinen als helle Flächen.'); if (n.hidden && !into) L.push('Ausgeschaltete Ebenen wurden als ausgeblendete Ebenen übernommen.'); if (n.skipped.size) L.push(`Nicht übernommen wurden: ${[...n.skipped].map(([a, c]) => `${esc(a)} (${c})`).join(', ')}.`);
   if (L.length) await report(`DXF-Datei ${into ? 'importiert' : 'geöffnet'}`, L); else toast(into ? `„${nm}“ importiert` : opened());
 }

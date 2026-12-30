@@ -6,7 +6,8 @@ async function svgCanvas(svg, w, h, bg) {
 }
 const MAXPX = 16000;
 function rasterSize(area, dpi) { let k = dpi / 72; k = Math.min(k, MAXPX / area.w, MAXPX / area.h, Math.sqrt(120e6 / (area.w * area.h))); return { w: Math.max(1, Math.round(area.w * k)), h: Math.max(1, Math.round(area.h * k)), dpi: k * 72 }; }
-async function rasterArea(area, dpi, o = {}) { const s = rasterSize(area, dpi); return { c: await svgCanvas(svgDoc(area, { ...o, bg: null, px: [s.w, s.h] }), s.w, s.h, o.bg), dpi: s.dpi }; }
+/* Gerechnete Mischmodi brauchen den Hintergrund schon beim Zeichnen, siehe js/mischen.js */
+async function rasterArea(area, dpi, o = {}) { const s = rasterSize(area, dpi); return { c: await svgCanvas(svgDoc(area, { ...o, bg: o.bg && bxHas(last) ? o.bg : null, px: [s.w, s.h] }), s.w, s.h, o.bg), dpi: s.dpi }; }
 const toBlob = (c, type, q) => new Promise((r, j) => c.toBlob(b => b && (!type || b.type === type) ? r(b) : j(new Error('Dieser Browser kann das Format nicht schreiben, Safari zum Beispiel kein WebP. Bitte PNG oder JPEG nehmen')), type, q));
 
 const CRC = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ n >>> 1 : n >>> 1; return n >>> 0; });
@@ -42,7 +43,7 @@ function gifFrame(enc, c, o, delay) {
 async function flatParts(A, o, flat) {
   const host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-99999px;top:0;width:10px;height:10px;overflow:hidden'; document.body.append(host);
   try {
-    const pm = o.cs === 'cmyk', dpi = o.dpi || 300, parts = pm ? await rgbFxParts(artHtml(A, { ...o, text: false }), dpi) : artHtml(A, { ...o, text: false }), shot = async (list, b, bg) => { if (pm) return plateShot(list, b, A, o, !!bg); const q = { x: Math.max(b.x, A.x), y: Math.max(b.y, A.y) }; q.w = Math.min(b.x + b.w, A.x + A.w) - q.x; q.h = Math.min(b.y + b.h, A.y + A.h) - q.y; if (q.w <= 0 || q.h <= 0) return ''; const s = rasterSize(q, dpi), c = await svgCanvas(svgDoc(q, { parts: list, px: [s.w, s.h] }), s.w, s.h, bg); return `<image x="${n3(q.x)}" y="${n3(q.y)}" width="${n3(q.w)}" height="${n3(q.h)}" preserveAspectRatio="none" href="${bg && !o.cs ? c.toDataURL('image/jpeg', .94) : c.toDataURL('image/png')}"/>`; };
+    const pm = o.cs === 'cmyk', dpi = o.dpi || 300, AO = { ...o, text: false, paper: flat ? !!o.bg : true }, parts = pm ? await rgbFxParts(artHtml(A, AO), dpi) : artHtml(A, AO), shot = async (list, b, bg) => { if (pm) return plateShot(list, b, A, o, !!bg); const q = { x: Math.max(b.x, A.x), y: Math.max(b.y, A.y) }; q.w = Math.min(b.x + b.w, A.x + A.w) - q.x; q.h = Math.min(b.y + b.h, A.y + A.h) - q.y; if (q.w <= 0 || q.h <= 0) return ''; const s = rasterSize(q, dpi), c = await svgCanvas(svgDoc(q, { parts: list, px: [s.w, s.h], bg: bg && list.some(p => p.includes('data-bx')) ? bg : null }), s.w, s.h, bg); return `<image x="${n3(q.x)}" y="${n3(q.y)}" width="${n3(q.w)}" height="${n3(q.h)}" preserveAspectRatio="none" href="${bg && !o.cs ? c.toDataURL('image/jpeg', .94) : c.toDataURL('image/png')}"/>`; };
     const out = []; out.ly = []; out.it = [];
     for (const [i, p] of parts.entries()) {
       out.ly[out.length] = parts.ly[i]; out.it[out.length] = parts.it?.[i]; if (o.skip?.(parts.it?.[i])) { out.push(''); continue; }

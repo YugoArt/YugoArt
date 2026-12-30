@@ -13,7 +13,7 @@ const usable = l => l.vis && !l.lock;
 /* ---------- Rückgängig, Sichern ---------- */
 let past = [], future = [], last = '', saveT;
 const ser = () => JSON.stringify(doc);
-function commit() { fixChains(); pruneCmyk(); const n = ser(); if (n === last) return refresh(); past.push(last); if (past.length > 150) past.shift(); last = n; future = []; refresh(); autosave(); }
+function commit() { fixChains(); pruneCmyk(); const n = ser(); if (n === last) return refresh(); past.push(last); if (past.length > 150) past.shift(); last = n; future = []; refresh(); autosave(); lsSoon(); }
 function restoreDoc(s) { doc = JSON.parse(s); last = s; ui.layer = clamp(ui.layer, 0, doc.layers.length - 1); ui.page = clamp(ui.page, 0, doc.pages.length - 1); ui.sel = ui.sel.filter(id => find(id)); ui.psel.clear(); refresh(); autosave(); }
 const undo = () => { T[ui.tool].cancel?.(); if (past.length) { future.push(last); restoreDoc(past.pop()); } };
 const redo = () => { if (future.length) { past.push(last); restoreDoc(future.pop()); } };
@@ -43,9 +43,9 @@ function draw() {
   doc.layers.forEach((l, li) => {
     let g = gLay.children[li]; if (!g) gLay.append(g = document.createElementNS('http://www.w3.org/2000/svg', 'g')); g.style.display = l.vis ? '' : 'none'; g.style.pointerEvents = l.lock ? 'none' : ''; g.classList.toggle('noprint', !l.print); g.style.setProperty('--lc', l.color);
     l.items.forEach((it, i) => {
-      seen.add(it.id); const js = JSON.stringify(it), key = js + fontEpoch + (volatile.test(js) && !moving.test(js) ? '@' + symVer() : '') + ((!it.adjl && moving.test(js)) || fl && js.includes('"type":"text"') ? '#' + tick : ''); let n = nodes.get(it.id);
+      seen.add(it.id); const js = JSON.stringify(it), key = js + fontEpoch + (bxHas(js) ? '%' + bxKey(it) : '') + (volatile.test(js) && !moving.test(js) ? '@' + symVer() : '') + ((!it.adjl && moving.test(js)) || fl && js.includes('"type":"text"') ? '#' + tick : ''); let n = nodes.get(it.id);
       /* Einstellungsebenen nur neu zeichnen, wenn sich darunter etwas geändert hat */ if (it.adjl) { const u = l.vis ? belowOf(below) : ''; if (n && n.under !== u) n.key = null; adjU = u; }
-      if (!n || n.key !== key) { const h = renderItem(it, { below }) || `<g data-id="${it.id}"></g>`; if (!n || n.html !== h) { tmp.innerHTML = h; const el = tmp.firstElementChild; n?.el.replaceWith(el); n = { el, html: h }; nodes.set(it.id, n); } n.key = key; if (it.adjl) n.under = adjU; }
+      if (!n || n.key !== key) { const h = renderItem(it, { below, paper: 1 }) || `<g data-id="${it.id}"></g>`; if (!n || n.html !== h) { tmp.innerHTML = h; const el = tmp.firstElementChild; n?.el.replaceWith(el); n = { el, html: h }; nodes.set(it.id, n); } n.key = key; if (it.adjl) n.under = adjU; }
       if (useLens && l.vis) { below.push(n.html.replace(/ data-id="[^"]*"/g, '')); if (it.adjl) adjCol(it, below); } if (g.children[i] !== n.el) g.insertBefore(n.el, g.children[i] || null);
     });
     while (g.children.length > l.items.length) g.lastChild.remove();

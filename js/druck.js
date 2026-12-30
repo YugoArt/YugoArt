@@ -10,7 +10,7 @@ const hexesIn = s => new Set((s.replace(/href="data:[^"]*"/g, '').match(/"(?:#[0
 function spotsIn(s) { const r = new Set(); if (doc.inks?.length) for (const h of hexesIn(s)) for (const n in inkOf(h).s) r.add(n); return (doc.inks || []).map(q => q.n).filter(n => r.has(n)); }
 
 /* Diese Effekte und Mischmodi rechnen fest mit Bildschirmfarben: erst in RGB zeichnen, dann über das Farbprofil umwandeln */
-const RGBFX = /feColorMatrix|feDiffuse|feSpecular|feTurbulence|feBlend|feTile|feFunc[RGB]/, RGBMIX = /mix-blend-mode:(?:difference|exclusion|hue|saturation|color|luminosity|color-dodge|color-burn)\b/;
+const RGBFX = /feColorMatrix|feDiffuse|feSpecular|feTurbulence|feBlend|feTile|feFunc[RGB]/, RGBMIX = /mix-blend-mode:(?:difference|exclusion|hue|saturation|color|luminosity|color-dodge|color-burn|plus-lighter)\b|data-bx=/;
 const svgNode = html => { const d = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">${html.replaceAll(' data-r data-b=', ' data-r="" data-b=')}</svg>`, 'image/svg+xml'); if (d.querySelector('parsererror')) throw new Error('Die Zeichnung konnte nicht umgewandelt werden'); return d.documentElement; };
 const svgInner = root => { const x = new XMLSerializer(); return [...root.childNodes].map(n => x.serializeToString(n)).join(''); };
 async function rgbFxParts(parts, dpi) {
@@ -38,7 +38,7 @@ async function inkMarkup(html, names, one, kop) {
 /* Auszüge eines Bereichs: {w, h, names, ch: je Farbe ein Feld 0 bis 255, al: Deckung oder null} */
 async function plates(A, dpi, parts, o = {}) {
   parts = await rgbFxParts(parts, dpi); const bad = parts.findLastIndex(p => RGBMIX.test(p)); const s = o.px ? { w: o.px[0], h: o.px[1] } : rasterSize(A, dpi);
-  if (bad >= 0) { const c = await svgCanvas(svgDoc(A, { parts: parts.slice(0, bad + 1), px: [s.w, s.h] }), s.w, s.h, o.paper === false ? null : '#ffffff'); parts = [`<image x="${A.x}" y="${A.y}" width="${A.w}" height="${A.h}" preserveAspectRatio="none" href="${c.toDataURL('image/png')}"/>`, ...parts.slice(bad + 1)]; }
+  if (bad >= 0) { const c = await svgCanvas(svgDoc(A, { parts: parts.slice(0, bad + 1), px: [s.w, s.h], bg: o.paper !== false && parts.some(p => p.includes('data-bx')) ? '#ffffff' : null }), s.w, s.h, o.paper === false ? null : '#ffffff'); parts = [`<image x="${A.x}" y="${A.y}" width="${A.w}" height="${A.h}" preserveAspectRatio="none" href="${c.toDataURL('image/png')}"/>`, ...parts.slice(bad + 1)]; }
   const all = parts.join('\n'), names = o.names || [...PROC, ...spotsIn(all)], one = / data-op="/.test(all) || !!o.kop && [...hexesIn(all)].some(pureK), N = s.w * s.h, ch = names.map(() => new Uint8Array(N)); let al = null, st = one ? 1 : 3;
   for (let i = 0; i < names.length; i += st) {
     const n = names.slice(i, i + st), c = await svgCanvas(svgDoc(A, { parts: [await inkMarkup(all, n, one, o.kop)], px: [s.w, s.h] }), s.w, s.h, o.paper === false ? null : '#ffffff'), px = c.getContext('2d').getImageData(0, 0, s.w, s.h).data;

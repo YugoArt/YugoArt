@@ -11,7 +11,7 @@ function settle() { endText(); T[ui.tool].leave?.(); if (D) { D = null; active =
 function showDoc(t) { wetDry(); if (bmCv) bmHide();
   if (TAB === t) return; if (TAB) { settle(); stash(); }
   TAB = t; ({ doc, last, past, future } = t); ui.layer = clamp(t.layer, 0, doc.layers.length - 1); ui.page = clamp(t.page, 0, doc.pages.length - 1); ui.sel = t.sel.filter(id => find(id)); ui.psel.clear(); t.psel.forEach(k => ui.psel.add(k)); ui.symEdit = t.symEdit; ui.attr = ui.stop = 0; MIXC.clear(); SPX.clear(); SMIX.clear(); CMEM.clear(); for (const [h, c] of t.cm) CMEM.set(h, c); if (doc.icc && !prof()) loadProfile(doc.icc).then(() => { MIXC.clear(); if (TAB === t) refresh(); }, fail);
-  T.pen.d = null; snapCache = null; guidesLive = []; nodes.clear(); gLay.innerHTML = ''; restoreFonts(); if (t.view) Object.assign(view, t.view); else if (sz.ok) fit(page()); refresh(); $('#dtabs .on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); autosave(50);
+  T.pen.d = null; snapCache = null; guidesLive = []; nodes.clear(); gLay.innerHTML = ''; restoreFonts(); if (t.view) Object.assign(view, t.view); else if (sz.ok) fit(page()); refresh(); lsSoon(); $('#dtabs .on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); autosave(50);
 }
 /* Öffnet ein Dokument in einem neuen Reiter. Die unberührte Startzeichnung macht dabei Platz. */
 function loadDoc(j) {
@@ -93,7 +93,7 @@ const comeBack = into => { if (into.home !== TAB && DOCS.includes(into.home)) sh
 async function placeDoc(d, A, into, name) {
   Object.assign(assets, A || {}); restoreFonts(d.fonts); let L = d.layers.filter(l => l.vis && l.items.length).map(l => ({ name: l.name, items: l.items })); const hidden = d.layers.some(l => !l.vis && l.items.length), N = [];
   if (d.pages.length > 1) {
-    const v = await form('Seite importieren', [['p', `„${esc(name)}“ hat ${d.pages.length} Seiten`, { ...Object.fromEntries(d.pages.map((p, i) => ['s' + i, 'Seite ' + (i + 1)])), all: 'Alle Seiten nebeneinander' }, 's0']], 'Importieren'); if (!v) return null;
+    const v = await ladeFrage(() => form('Seite importieren', [['p', `„${esc(name)}“ hat ${d.pages.length} Seiten`, { ...Object.fromEntries(d.pages.map((p, i) => ['s' + i, 'Seite ' + (i + 1)])), all: 'Alle Seiten nebeneinander' }, 's0']], 'Importieren')); if (!v) return null;
     if (v.p !== 'all') { const p = d.pages[v.p.slice(1)], keep = doc; doc = d; try { L = L.map(l => ({ ...l, items: l.items.filter(i => { const b = bounds(i); return b && b.x + b.w / 2 >= p.x && b.x + b.w / 2 <= p.x + p.w && b.y + b.h / 2 >= p.y && b.y + b.h / 2 <= p.y + p.h; }) })).filter(l => l.items.length); } finally { doc = keep; } }
   }
   if (hidden) N.push('Ausgeblendete Ebenen der Datei wurden nicht importiert.'); if (!L.length) return N;

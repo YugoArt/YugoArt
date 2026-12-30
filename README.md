@@ -15,6 +15,8 @@ YugoArt ist ein kostenloses Zeichenprogramm für Vektoren, Bilder und 3D. Es lä
 - Zeichnen mit Zeichenstift, Formen, Pinseln und Text, mit Ebenen, Seiten, Symbolen, Überblendungen, Verläufen und Live-Effekten
 - Fotos bearbeiten, retuschieren und freistellen, malen, 3D-Körper formen
 - Öffnen: FreeHand (3 bis MX), Illustrator, Photoshop, CorelDRAW, DXF, PDF
+- Photoshop-Dateien mit Mischmodi wie „Linear abwedeln“ und Ebeneneffekten (Relief, Schein, Schatten, Glanz). Änderst du den Text in einem Smart-Objekt, werden die Effekte neu gerechnet
+- Ladebalken mit aktuellem Schritt beim Öffnen großer Dateien
 - Exportieren: SVG, PDF, EPS, PNG, JPEG, WebP, GIF, TIFF, DXF, STL und weitere, für den Druck auch in CMYK
 - Speichern für Illustrator (.ai mit Ebenen, Pfaden, Verläufen und Bildern, in RGB oder CMYK) und für Photoshop (.psd mit Ebenen, in RGB oder CMYK)
 
