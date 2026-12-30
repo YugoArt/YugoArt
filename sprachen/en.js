@@ -3395,5 +3395,13 @@
 "With layers, CMYK (print)",
 "Photoshop file in CMYK with layers and colour profile. Opaque shapes and simple text stay separate layers. Transparency, shadows and blend modes become an image including what is behind them, adjustment layers are baked in, so that the colours are right.",
 "The whole drawing becomes one image in CMYK with a colour profile.",
-"Transparency, blend modes and adjustments are baked in."
+"Transparency, blend modes and adjustments are baked in.",
+"Full screen",
+"Full screen on or off (F11)",
+"Artboard only",
+"Show panels",
+"Show menu, tools and panels again (W)",
+"Full screen is blocked here. Menu and panels are hidden instead.",
+"The browser did not allow full screen",
+"F11 or the button with the four corners at the top right fills the whole screen. The W key hides and shows the menu, tools and panels. Both work together and are in the “View” menu."
 ];

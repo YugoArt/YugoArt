@@ -3395,5 +3395,13 @@
 "Mit Ebenen, CMYK (Druck)",
 "Photoshop-Datei in CMYK mit Ebenen und Farbprofil. Deckende Formen und einfacher Text bleiben eigene Ebenen. Durchsichtiges, Schatten und Mischmodi werden zum Bild samt Untergrund, Einstellungsebenen werden eingerechnet, damit die Farben stimmen.",
 "Die ganze Zeichnung wird ein Bild in CMYK mit Farbprofil.",
-"Durchsichtiges, Mischmodi und Korrekturen sind fest eingerechnet."
+"Durchsichtiges, Mischmodi und Korrekturen sind fest eingerechnet.",
+"Vollbild",
+"Vollbild ein oder aus (F11)",
+"Nur Zeichenfläche",
+"Paletten zeigen",
+"Menü, Werkzeuge und Paletten wieder zeigen (W)",
+"Vollbild ist hier gesperrt. Dafür sind Menü und Paletten jetzt ausgeblendet.",
+"Der Browser hat das Vollbild nicht erlaubt",
+"F11 oder der Knopf mit den vier Ecken oben rechts füllt den ganzen Bildschirm. Die Taste W blendet Menü, Werkzeuge und Paletten aus und wieder ein. Beides geht auch zusammen und steht im Menü „Ansicht“."
 ];

@@ -9,13 +9,14 @@
 </head>
 <body>
 <div id="app" class="dk">
-<claude-header id="top"><strong>YugoArt</strong><nav id="menus" aria-label="Menü"></nav><button id="dname" data-roh title="Dokument einrichten"></button><span class="sp"></span><button id="undo" title="Rückgängig (Strg Z)" aria-label="Rückgängig"><svg viewBox="0 0 20 20"><path d="M7 4L3 8L7 12M3 8H12C18 8 18 16 12 16H9"/></svg></button><button id="redo" title="Wiederholen (Strg Umschalt Z)" aria-label="Wiederholen"><svg viewBox="0 0 20 20"><path d="M13 4L17 8L13 12M17 8H8C2 8 2 16 8 16H11"/></svg></button><button id="exbtn" class="pri">Exportieren</button><label id="lang" data-roh title="Sprache · Language"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.500"/><path d="M2.500 10H17.500M10 2.500C5.500 7 5.500 13 10 17.500C14.500 13 14.500 7 10 2.500"/></svg><span></span><select aria-label="Sprache · Language"></select></label><button id="dtog" title="Paletten ein- oder ausblenden">Paletten</button></claude-header>
+<claude-header id="top"><strong>YugoArt</strong><nav id="menus" aria-label="Menü"></nav><button id="dname" data-roh title="Dokument einrichten"></button><span class="sp"></span><button id="undo" title="Rückgängig (Strg Z)" aria-label="Rückgängig"><svg viewBox="0 0 20 20"><path d="M7 4L3 8L7 12M3 8H12C18 8 18 16 12 16H9"/></svg></button><button id="redo" title="Wiederholen (Strg Umschalt Z)" aria-label="Wiederholen"><svg viewBox="0 0 20 20"><path d="M13 4L17 8L13 12M17 8H8C2 8 2 16 8 16H11"/></svg></button><button id="exbtn" class="pri">Exportieren</button><label id="lang" data-roh title="Sprache · Language"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.500"/><path d="M2.500 10H17.500M10 2.500C5.500 7 5.500 13 10 17.500C14.500 13 14.500 7 10 2.500"/></svg><span></span><select aria-label="Sprache · Language"></select></label><button id="full" title="Vollbild ein oder aus (F11)" aria-label="Vollbild" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M3 7.500V3H7.500M12.500 3H17V7.500M17 12.500V17H12.500M7.500 17H3V12.500"/></svg></button><button id="dtog" title="Paletten ein- oder ausblenden">Paletten</button></claude-header>
 <div id="opts"></div>
 <div id="tools" role="toolbar" aria-label="Werkzeuge"></div>
 <div id="dtabs" role="tablist" aria-label="Offene Dokumente"></div>
 <main><canvas id="rh"></canvas><canvas id="rv"></canvas><div id="stage"><svg id="art" xmlns="http://www.w3.org/2000/svg"><g id="vp"><g id="gPages"></g><g id="gMast"></g><g id="gLay"></g></g></svg><svg id="ov" xmlns="http://www.w3.org/2000/svg"></svg><div id="ted" hidden><textarea id="ta" rows="4" placeholder="Text eingeben" aria-label="Text eingeben" spellcheck="true" lang="de"></textarea><button id="tedok" class="pri">Fertig</button></div></div></main>
 <aside id="dock"><div id="pa" class="pal"></div><div id="pb" class="pal"></div></aside>
 <footer><label>Seite <select id="pg" aria-label="Seite"></select></label><button id="mode" title="Vorschau oder Umriss (Strg Y)"></button><span id="pos"></span><span id="saved"></span><span class="sp"></span><button id="zout" aria-label="Verkleinern">−</button><input id="zoomv" aria-label="Zoom"><button id="zin" aria-label="Vergrößern">+</button><button id="zfit">Einpassen</button></footer>
+<button id="vbback" title="Menü, Werkzeuge und Paletten wieder zeigen (W)" hidden>Paletten zeigen</button>
 </div>
 <div id="mpop" role="menu" hidden></div><dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
 <input type="file" id="file" multiple hidden accept=".stl,.3mf,.obj,.mtl,.glb,.gltf,.bin,.fbx,.zip,.psd,.psb,.PSD,.dxf,.DXF,.ai,.ait,.pdf,.eps,.cdr,.cmx,.AI,.CDR,.fh,.fh3,.fh4,.fh5,.fh7,.fh8,.fh9,.fh10,.fh11,.FH11,.tif,.tiff,.svg,.json,.png,.jpg,.jpeg,.gif,.webp,.ttf,.otf,.woff,image/*"><input type="file" id="ifile" multiple hidden><input type="file" id="ffile" multiple hidden accept=".ttf,.otf,.woff">
@@ -94,5 +95,6 @@
 <script src="js/pluginhilfe.js"></script><script src="js/plugins.js"></script>
 <script src="js/paletten.js"></script>
 <script src="js/ui.js"></script>
+<script src="js/vollbild.js"></script>
 </body>
 </html>

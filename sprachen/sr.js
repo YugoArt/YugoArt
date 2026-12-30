@@ -3395,5 +3395,13 @@
 "Sa slojevima, CMYK (štampa)",
 "Photoshop datoteka u CMYK sa slojevima i profilom boja. Neprozirni oblici i jednostavan tekst ostaju zasebni slojevi. Providno, sjenke i načini miješanja postaju slika zajedno sa pozadinom, slojevi za podešavanje se uračunavaju, da bi boje bile tačne.",
 "Cijeli crtež postaje jedna slika u CMYK sa profilom boja.",
-"Providno, načini miješanja i podešavanja su trajno uračunati."
+"Providno, načini miješanja i podešavanja su trajno uračunati.",
+"Cijeli ekran",
+"Uključi ili isključi cijeli ekran (F11)",
+"Samo radna površina",
+"Prikaži palete",
+"Ponovo prikaži meni, alate i palete (W)",
+"Cijeli ekran je ovdje blokiran. Umjesto toga su meni i palete sada sakriveni.",
+"Pregledač nije dozvolio cijeli ekran",
+"F11 ili dugme sa četiri ugla gore desno popunjava cijeli ekran. Taster W sakriva i ponovo prikazuje meni, alate i palete. Oboje radi i zajedno i nalazi se u meniju „Prikaz“."
 ];

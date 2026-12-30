@@ -3395,5 +3395,13 @@
 "Avec calques, CMJN (impression)",
 "Fichier Photoshop en CMJN avec calques et profil de couleur. Les formes opaques et le texte simple restent des calques séparés. La transparence, les ombres et les modes de fusion deviennent une image avec leur fond, les calques de réglage sont intégrés, pour que les couleurs soient justes.",
 "Tout le dessin devient une image en CMJN avec profil de couleur.",
-"La transparence, les modes de fusion et les réglages sont intégrés."
+"La transparence, les modes de fusion et les réglages sont intégrés.",
+"Plein écran",
+"Activer ou quitter le plein écran (F11)",
+"Plan de travail seul",
+"Afficher les palettes",
+"Réafficher le menu, les outils et les palettes (W)",
+"Le plein écran est bloqué ici. Le menu et les palettes sont masqués à la place.",
+"Le navigateur n'a pas autorisé le plein écran",
+"F11 ou le bouton aux quatre coins en haut à droite remplit tout l'écran. La touche W masque et réaffiche le menu, les outils et les palettes. Les deux fonctionnent ensemble et se trouvent dans le menu « Affichage »."
 ];
