@@ -6,7 +6,7 @@ const camOf = (D1 = doc) => D1?.anim?.cam?.k?.length ? D1.anim.cam : null, camPa
 function camMix(a, b, u) { const q = b.w / a.w; if (Math.abs(q - 1) < 1e-3) return { x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u), w: lerp(a.w, b.w, u) }; const w = a.w * q ** u, v = (w - a.w) / (b.w - a.w); return { x: lerp(a.x, b.x, v), y: lerp(a.y, b.y, v), w }; }
 /* Ausschnitt auf der Seite halten, wenn nichts anderes gewünscht ist (cam.frei) */
 function camHalt(s, c, p) { if (c?.frei || !s) return s; const w = Math.min(s.w, p.w), h = w * p.h / p.w; return { x: clamp(s.x, p.x + w / 2, p.x + p.w - w / 2), y: clamp(s.y, p.y + h / 2, p.y + p.h - h / 2), w }; }
-function camAt(t, D1 = doc, p = D1.pages[D1.pg] || D1.pages[0]) { const c = camOf(D1); if (!c) return null; const K = c.k, i = anIdx(K, t), a = K[i], b = K[i + 1]; return camHalt(!b || t <= a.t + 1e-6 ? a.s : camMix(a.s, b.s, ANEASE[a.e || 'io'][1]((t - a.t) / (b.t - a.t))), c, p); }
+function camAt(t, D1 = doc, p = D1.pages[D1.pg] || D1.pages[0]) { const c = camOf(D1); if (!c) return null; const K = c.k, i = anIdx(K, t), a = K[i], b = K[i + 1]; return camHalt(!b || t <= a.t + 1e-6 ? a.s : camMix(a.s, b.s, anEase(a.e)((t - a.t) / (b.t - a.t))), c, p); }
 /* Alles, was die Kamera im Film je sieht */
 function camUnion(D1, A, N, f) { let u = null; for (let i = 0; i < N; i++) u = uni(u, camRect(camAt(i / f, D1, A), A)); return u; }
 /* Zeile der Zeitleiste zu einer Kennung: Objekt oder Kamera */

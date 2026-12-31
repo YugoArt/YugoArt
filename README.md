@@ -20,6 +20,7 @@ YugoArt ist ein kostenloses Zeichenprogramm für Vektoren, Bilder und 3D. Es lä
 - Rauch, Wasserdampf, Dunst, Nebel, Wolken, Regen, Schnee und Feuer im selben Fenster, mit Richtung, Tempo, Menge und eigenen Quellen
 - Fließendes Wasser: gießt, spritzt und sammelt sich, füllt Formen wie ein Glas und prallt an der Zeichnung ab, dazu ein Fluss von oben
 - Animieren (Menü „Animation“ oder F9): Zeitleiste mit Schlüsselbildern, sanfte Übergänge für Form, Farbe, Verläufe und Effekte, Kamerafahrten, viele fertige Bewegungen für Buchstaben und alle anderen Objekte
+- Freie Tempokurve: den Übergang zwischen zwei Schlüsselbildern mit der Maus formen, mit weiteren Punkten, 15 fertigen und eigenen gemerkten Kurven
 - Ton zur Animation: zuschneiden, ein- und ausblenden, Lautstärkekurve, Klangeffekte
 - Animation speichern als MP4, WebM, GIF, SVG, Lottie (.json), Einzelbilder und für 3D-Körper als GLB
 - Öffnen: FreeHand (3 bis MX), Illustrator, Photoshop, CorelDRAW, DXF, PDF

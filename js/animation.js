@@ -1,7 +1,7 @@
 'use strict';
 /* Animation: Schlüsselbilder je Objekt, dazwischen wird gerechnet.
    it.an = { k: [{ t, s, e, turn }], i, o, sm, p, dr }
-     k   Schlüsselbilder: t Sekunde, s vollständiger Zustand des Objekts, e Übergang zum nächsten, turn zusätzliche ganze Drehungen bis dahin
+     k   Schlüsselbilder: t Sekunde, s vollständiger Zustand des Objekts, e Übergang zum nächsten (Name oder eigene Kurve, siehe anEase), turn zusätzliche ganze Drehungen bis dahin
      i,o sichtbar von, bis        sm runde Bahn durch die Schlüsselbilder
      p   Bahn { sub, a, b, or, e }: das Objekt fährt von Sekunde a bis b einer Linie entlang
      dr  { a, b }: die Linien entstehen von Sekunde a bis b
@@ -13,6 +13,13 @@ const ANEASE = {
   back: ['Überschwingen', u => 1 + 2.70158 * (u - 1) ** 3 + 1.70158 * (u - 1) ** 2], bounce: ['Aufprallen', u => { const n = 7.5625, d = 2.75; return u < 1 / d ? n * u * u : u < 2 / d ? n * (u -= 1.5 / d) * u + .75 : u < 2.5 / d ? n * (u -= 2.25 / d) * u + .9375 : n * (u -= 2.625 / d) * u + .984375; }],
   feder: ['Federn', u => u <= 0 ? 0 : u >= 1 ? 1 : 2 ** (-10 * u) * Math.sin((u * 10 - .75) * 2 * Math.PI / 3) + 1], halt: ['Springen (ohne Übergang)', u => u < 1 ? 0 : 1]
 };
+/* Übergang als Funktion. e ist ein Name aus ANEASE oder eine eigene Kurve: kubische Bézier-Stücke von (0,0) nach (1,1) als flache Zahlenliste
+   c1, c2, Punkt, c1, c2, Punkt, … c1, c2 (Länge 6n-2), x Zeit, y Weg. Mit einem Stück ist das dasselbe wie cubic-bezier in CSS */
+const ANBEZ = new WeakMap();
+function anEOk(e) { if (!Array.isArray(e)) return typeof e === 'string' && Object.hasOwn(ANEASE, e) ? e : 'io'; if (e.length < 4 || e.length > 118 || (e.length + 2) % 6 || !e.every(v => typeof v === 'number' && isFinite(v))) return 'io'; const r = e.map((v, i) => +clamp(v, i % 2 ? -5 : 0, i % 2 ? 6 : 1).toFixed(4)); let x = 0; for (let i = 4; i < r.length; i += 6) x = r[i] = Math.max(x, r[i]); for (let i = 0; i < r.length; i += 6) { const a = i ? r[i - 2] : 0, b = i + 4 < r.length ? r[i + 4] : 1; r[i] = clamp(r[i], a, b); r[i + 2] = clamp(r[i + 2], a, b); } return r; }
+function anEase(e) {
+  if (!Array.isArray(e)) return (Object.hasOwn(ANEASE, e || 'io') ? ANEASE[e || 'io'] : ANEASE.io)[1]; let f = ANBEZ.get(e); if (f) return f; const q = anEOk(e); if (!Array.isArray(q)) f = ANEASE.io[1]; else { const a = [0, 0, ...q, 1, 1], B = (p, t) => { const u = 1 - t; return u * u * u * a[p] + 3 * u * u * t * a[p + 2] + 3 * u * t * t * a[p + 4] + t * t * t * a[p + 6]; }; f = u => { if (u <= 0) return 0; if (u >= 1) return 1; let i = 0; while (i + 12 < a.length && a[i + 6] <= u) i += 6; let lo = 0, hi = 1; for (let n = 0; n < 34; n++) { const m = (lo + hi) / 2; B(i, m) < u ? lo = m : hi = m; } return B(i + 1, (lo + hi) / 2); }; } ANBEZ.set(e, f); return f;
+}
 const anDef = () => ({ d: 5, f: 25, l: true, t: 0 }), anT = () => doc.anim?.t || 0, anSnap = t => Math.round(t * (doc.anim?.f || 25)) / (doc.anim?.f || 25);
 const ANFIX = ['id', 'an', 'name', 'lock', 'hide'], anState = it => { const o = {}; for (const k in it) if (!ANFIX.includes(k)) o[k] = it[k]; return anOhne(clone(o)); };
 /* Kennungen der Teile zählen beim Vergleichen nicht */
@@ -107,14 +114,14 @@ function anMix1(A, B, u, turn, at) {
 const anIdx = (K, t) => { let i = 0; while (i < K.length - 1 && K[i + 1].t <= t + 1e-6) i++; return i; };
 function anCurve(K, i, s, u) { const a = i ? anMid(K[i - 1].s) : s.p0, d = K[i + 2] ? anMid(K[i + 2].s) : s.p1, f = k => { const A = s.p0[k], B = s.p1[k], m0 = (B - a[k]) / 2, m1 = (d[k] - A) / 2, v = u * u, w = v * u; return (2 * w - 3 * v + 1) * A + (w - 2 * v + u) * m0 + (3 * v - 2 * w) * B + (w - v) * m1; }; return { x: f('x'), y: f('y') }; }
 /* Mitte und Drehung auf der Bahn */
-function anRail(an, t) { const p = an.p; if (!p) return null; const T1 = lut(p.sub), u = clamp((t - p.a) / Math.max(1e-6, p.b - p.a), 0, 1), q = atLen(T1, T1.len * clamp(ANEASE[p.e || 'io'][1](u), 0, 1)); return { x: q.x, y: q.y, a: p.or ? q.a / D2R : 0 }; }
+function anRail(an, t) { const p = an.p; if (!p) return null; const T1 = lut(p.sub), u = clamp((t - p.a) / Math.max(1e-6, p.b - p.a), 0, 1), q = atLen(T1, T1.len * clamp(anEase(p.e)(u), 0, 1)); return { x: q.x, y: q.y, a: p.or ? q.a / D2R : 0 }; }
 /* Zustand des Objekts zur Zeit t, ohne die festen Felder. null heißt: unverändert */
 function anPose(it, t) {
-  const an = it.an, K = an.k; let r; if (!K.length) r = anState(it); else { const i = anIdx(K, t), a = K[i], b = K[i + 1]; if (!b || t <= a.t + 1e-6) r = clone(a.s); else { const u = ANEASE[a.e || 'io'][1]((t - a.t) / (b.t - a.t)), s = anSeg(a.s, b.s, a.turn); r = u === 0 && !a.turn ? clone(a.s) : anMix(a.s, b.s, u, a.turn || 0, an.sm && K.length > 2 ? anCurve(K, i, s, u) : undefined); } }
+  const an = it.an, K = an.k; let r; if (!K.length) r = anState(it); else { const i = anIdx(K, t), a = K[i], b = K[i + 1]; if (!b || t <= a.t + 1e-6) r = clone(a.s); else { const u = anEase(a.e)((t - a.t) / (b.t - a.t)), s = anSeg(a.s, b.s, a.turn); r = u === 0 && !a.turn ? clone(a.s) : anMix(a.s, b.s, u, a.turn || 0, an.sm && K.length > 2 ? anCurve(K, i, s, u) : undefined); } }
   const R = anRail(an, t); if (R) { const c = anMid(r); xf(r, mul(mT(R.x, R.y), mul(mR(R.a), mT(-c.x, -c.y)))); if (r.d3 && R.a) { r.neu = 1; if (r.ub?.it.d3) r.ub.it.neu = 1; } } if (an.sub) suApply(r, an, t); if (an.dr && t < an.dr.b - 1e-6) r = anBeide(r, q => anTrace(q, clamp((t - an.dr.a) / Math.max(1e-6, an.dr.b - an.dr.a), 0, 1))); return an.tx || an.tz || an.tw ? anBeide(r, q => buPose(q, an, t, it.id)) : r;
 }
 /* nur die Mitte, für die Bahn auf der Zeichenfläche */
-function anCentre(it, t) { const R = anRail(it.an, t); if (R) return R; const K = it.an.k, i = anIdx(K, t), a = K[i], b = K[i + 1]; if (!b || t <= a.t) return anMid(a.s); const s = anSeg(a.s, b.s, a.turn), u = ANEASE[a.e || 'io'][1]((t - a.t) / (b.t - a.t)); return it.an.sm && K.length > 2 ? anCurve(K, i, s, u) : anAt(s, u); }
+function anCentre(it, t) { const R = anRail(it.an, t); if (R) return R; const K = it.an.k, i = anIdx(K, t), a = K[i], b = K[i + 1]; if (!b || t <= a.t) return anMid(a.s); const s = anSeg(a.s, b.s, a.turn), u = anEase(a.e)((t - a.t) / (b.t - a.t)); return it.an.sm && K.length > 2 ? anCurve(K, i, s, u) : anAt(s, u); }
 
 /* ---------- Linie entsteht ---------- */
 function anCut(sub, f) {
@@ -182,9 +189,9 @@ const anBlob = u => { const i = u.indexOf(','), h = u.slice(5, i), b = /base64/.
 async function anPlay(from) {
   if (ANM.play) return anStop(); if (!anAny()) return toast('Noch bewegt sich nichts. Wähle ein Objekt und eine fertige Bewegung, oder stelle den Zeiger weiter und verschiebe das Objekt.'); if (anHas3() && !an3On()) try { toast('3D wird vorbereitet …'); await an3Load(); } catch (e) { return d3Fail(e); } if (ANM.play || !doc.anim) return; if (!await fluPlay() || ANM.play || !doc.anim) return; if (toList().length) try { toCx().resume?.(); } catch { } if (!toBereit()) { if (toList().some(x => !toRoh(x))) toast('Der Ton wird berechnet …'); await toLoad(); } if (ANM.play || !doc.anim) return;
   settle(); let t0 = from ?? anT(); if (t0 >= doc.anim.d - 1e-3) t0 = 0; const { N, U } = anImgs(), L = []; await Promise.all(U.map(u => { const i = new Image(); i.src = u; return i.decode().catch(() => { }); })); for (const l of doc.layers) l.items.forEach((it, i) => { if (it.an) L.push([l.items, i, it]); }); const Q = ANM.play = { doc, L, as: N, U, k: Math.min(1.5, view.z * (devicePixelRatio || 1)), s: performance.now(), t0, t: t0, ov: true }; ov.style.visibility = 'hidden'; if (bmCv) bmHide(); anUi();
-  const go = n => { if (ANM.play !== Q) return; let t = Q.t0 + Math.max(0, n - Q.s) / 1000; const d = doc.anim.d; if (t >= d) { if (!doc.anim.l) { Q.t = d; return anStop(); } Q.s = n; Q.t0 = 0; t = 0; toStart(Q, 0); } t = Math.floor(t * doc.anim.f + 1e-6) / doc.anim.f; if (t !== Q.last) { Q.last = Q.t = t; try { anFrame(t); } catch (e) { console.error(e); anStop(); return toast('Das Abspielen hat nicht geklappt'); } } Q.r = requestAnimationFrame(go); }; toStart(Q, t0); Q.r = requestAnimationFrame(go);
+  const go = n => { if (ANM.play !== Q) return; let t = Q.t0 + Math.max(0, n - Q.s) / 1000; const d = doc.anim.d; if (Q.von !== undefined) { /* nur ein Übergang, immer wieder */ if (t >= Q.bis + .35) { Q.s = n; t = Q.t0 = Q.von; toStart(Q, t); } t = Math.min(t, Q.bis); } else if (t >= d) { if (!doc.anim.l) { Q.t = d; return anStop(); } Q.s = n; Q.t0 = 0; t = 0; toStart(Q, 0); } t = Math.floor(t * doc.anim.f + 1e-6) / doc.anim.f; if (t !== Q.last) { Q.last = Q.t = t; try { anFrame(t); } catch (e) { console.error(e); anStop(); return toast('Das Abspielen hat nicht geklappt'); } } Q.r = requestAnimationFrame(go); }; toStart(Q, t0); Q.r = requestAnimationFrame(go);
 }
-function anStop(quiet) { const Q = ANM.play; if (!Q) return; ANM.play = null; camOff(Q); toStop(Q); cancelAnimationFrame(Q.r); for (const [L, i, it] of Q.L) L[i] = it; FINDM.clear(); nodes.clear(); gLay.innerHTML = ''; ov.style.visibility = ''; setTimeout(() => Q.U.forEach(u => URL.revokeObjectURL(u)), 2000); if (!quiet) anSeek(Q.t); else { redraw(); anUi(); } }
+function anStop(quiet) { const Q = ANM.play; if (!Q) return; ANM.play = null; camOff(Q); toStop(Q); cancelAnimationFrame(Q.r); for (const [L, i, it] of Q.L) L[i] = it; FINDM.clear(); nodes.clear(); gLay.innerHTML = ''; ov.style.visibility = ''; setTimeout(() => Q.U.forEach(u => URL.revokeObjectURL(u)), 2000); kvNach(); if (!quiet) anSeek(Q.von ?? Q.t); else { redraw(); anUi(); } }
 /* Beim Abspielen stehen Zwischenbilder im Dokument. Gespeichert werden immer die Objekte selbst mit ihren Bewegungen */
 function anReal(f) { const Q = ANM.play; if (!Q || Q.doc !== doc) return f(); const now = Q.L.map(([L, i]) => L[i]); Q.L.forEach(([L, i, it]) => L[i] = it); try { return f(); } finally { Q.L.forEach(([L, i], n) => L[i] = now[n]); } }
 /* Beim Abspielen vorhandene Knoten ändern statt ersetzen, sonst flackern Bilder */
