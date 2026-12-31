@@ -43,7 +43,7 @@ async function anShots(D1, t, k, f0) { const f = () => { const a = FLU.t; FLU.t 
 const anFilm = o => { const p = mtChain.then(() => anFilm0(o)); mtChain = p.catch(() => { }); return p; };
 async function anFilm0(o) {
   wetDry(); anStop(true); await exportFonts(); if (anHas3()) await an3Load(); const D1 = JSON.parse(ser()), A = { ...page() }, { d, f, l } = D1.anim, N = Math.max(1, Math.round(d * f)), z = anSize(A, o.h), k = z.w / A.w, name = fname(D1.name), bg = o.bg || (['mp4', 'webm'].includes(o.fmt) ? '#ffffff' : null);
-  FLU.res = fluRes(Math.min(z.w, z.h)); mtMode = { v: 'img', k: 1 }; ladeAuf({ name: `${name}.${{ png: 'zip', lottie: 'json' }[o.fmt] || o.fmt}`, size: LDBIG + 1 }, null, 0, 1, 'Film wird gespeichert'); $('#ld_n').textContent = name;
+  FLU.res = fluRes(Math.min(z.w, z.h)); FLU.vor = 1 / (o.fmt === 'gif' ? Math.min(f, 50) : f); FLU.soll.clear(); mtMode = { v: 'img', k: 1 }; ladeAuf({ name: `${name}.${{ png: 'zip', lottie: 'json' }[o.fmt] || o.fmt}`, size: LDBIG + 1 }, null, 0, 1, 'Film wird gespeichert'); $('#ld_n').textContent = name;
   try {
     const shot = async i => { const q = at(i), s = await anShots(D1, i / f, clamp(z.w / q.w, k, 8 * k), () => svgDoc(q, { ...artOpt, bg: bg && bxHas(last) ? bg : null, px: [z.w, z.h] })); return svgCanvas(s, z.w, z.h, bg); }, cam = camOf(D1), at = i => cam ? camRect(camAt(i / f, D1, A), A) : A, U = cam ? camUnion(D1, A, N, f) : A, kz = cam ? Math.max(...Array.from({ length: N }, (_, i) => z.w / at(i).w)) : k, artOpt = {}, step = i => lade('Bilder werden gerechnet', i / N * .98, `${i} / ${N}`);
     mtMode.k = clamp(kz, 1, Math.max(4, k)); if (o.fmt === 'svg') { const r = await anSvg(D1, A, U, cam ? at : null, N, f, d, l, k, bg, step); return { name: name + '.svg', blob: r, info: mbOf(r) }; }
@@ -56,7 +56,7 @@ async function anFilm0(o) {
       C.m = R.find(r => r.m?.decoderConfig)?.m; const L = anWhole(R, N, lead); if (!L) { console.warn(C.cfg.codec, R.length, N); continue; } const pcm = toList(D1).length ? await toMix(D1) : null, au = pcm && await toEnc(pcm, C.box), b = anMux(C, L, f, au), ton = !toList(D1).length ? '' : !pcm || !au ? 'Ohne Ton, dieser Browser kann keinen Ton schreiben. In Chrome oder Edge geht es.' : C.box === 'mp4' && au.id === 'opus' ? 'Ton als Opus. Manche Geräte spielen ihn im MP4 nicht ab, Chrome und Edge auf Windows oder Mac schreiben AAC.' : ''; return { name: name + '.' + o.fmt, blob: b, info: `${z.w} × ${z.h} px · ${mbOf(b)}`, ton };
     }
     throw new Error('Dieser Browser kann den Film in dieser Größe nicht schreiben. Bitte kleiner wählen oder GIF nehmen');
-  } finally { ladeZu(); mtMode = null; for (const q of [...MTI.keys()]) if (/\|img/.test(q)) MTI.delete(q); mtStale(); redraw(); }
+  } finally { FLU.vor = 0; ladeZu(); mtMode = null; for (const q of [...MTI.keys()]) if (/\|img/.test(q)) MTI.delete(q); mtStale(); redraw(); }
 }
 const mbOf = b => b.size < 1e5 ? Math.max(1, Math.round(b.size / 1024)) + ' KB' : ldMB(b.size);
 /* Bewegtes SVG: was stillsteht, kommt einmal hinein, jedes bewegte Objekt mit seinen Einzelbildern, die nacheinander sichtbar werden */
