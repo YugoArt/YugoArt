@@ -87,7 +87,7 @@ let mtChain = Promise.resolve(); /* ein Export nach dem anderen, sonst verstelle
 const makeExport = o => { const p = mtChain.then(() => makeExport0(o)); mtChain = p.catch(() => { }); return p; };
 async function makeExport0(o) {
   const vec = ['svg', 'pdf', 'eps', 'ai', 'cdr'].includes(o.fmt); mtMode = o.fmt === 'dxf' ? null : { v: vec && o.mat !== 'img' ? 'vec' : 'img', k: vec ? Math.max(4, (o.dpi || 300) / 72) : Math.max(1, (o.dpi || 72) / 72) };
-  FLU.dxf = o.fmt === 'dxf'; MU.ex = ['svg', 'dxf', 'ai', 'cdr'].includes(o.fmt); try { return await makeExport1(o); } finally { FLU.dxf = MU.ex = false; mtMode = null; for (const k of [...MTI.keys()]) if (/\|img/.test(k)) MTI.delete(k); mtStale(); redraw(); }
+  FLU.dxf = o.fmt === 'dxf'; MU.ex = ['svg', 'dxf', 'ai', 'cdr'].includes(o.fmt); AHB = new WeakMap(); try { return await makeExport1(o); } finally { AHB = null; FLU.dxf = MU.ex = false; mtMode = null; for (const k of [...MTI.keys()]) if (/\|img/.test(k)) MTI.delete(k); mtStale(); redraw(); }
 }
 async function makeExport1(o) {
   wetDry();
