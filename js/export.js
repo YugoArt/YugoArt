@@ -114,7 +114,7 @@ async function makeExport1(o) {
 let dl; const dlReady = (async () => { dl = window.claude?.use ? await window.claude.use('downloads') : null; })().catch(() => { });
 async function saveBlob(name, blob) {
   /* EPS, DXF und Photoshop dürfen aus der Online-Ansicht nicht direkt gespeichert werden, darum als ZIP */
-  if (window.claude?.use && /\.(eps|dxf|psd|stl|3mf|glb|js|md)$/.test(name)) { blob = zip([{ name, data: new Uint8Array(await blob.arrayBuffer()) }]); name = name.replace(/\.(\w+)$/, '-$1.zip'); }
+  if (window.claude?.use && /\.(eps|dxf|psd|stl|3mf|glb|js|jsx|md)$/.test(name)) { blob = zip([{ name, data: new Uint8Array(await blob.arrayBuffer()) }]); name = name.replace(/\.(\w+)$/, '-$1.zip'); }
   if (window.claude?.use) { await Promise.race([dlReady, new Promise(r => setTimeout(r, 4000))]); if (!dl) throw new Error('Speichern ist in dieser Ansicht nicht möglich'); try { await dl.save({ filename: name, data: blob }); return true; } catch (e) { if (e.code === 'declined') return false; throw new Error({ rate_limited: 'Bitte kurz warten und noch einmal versuchen', too_large: 'Die Datei ist zu groß, bitte eine kleinere Auflösung wählen' }[e.code] || 'Speichern nicht möglich: ' + (e.message || e.code)); } }
   const a = document.createElement('a'); a.href = URL.createObjectURL(/\.ai$/.test(name) ? new Blob([blob], { type: 'application/octet-stream' }) : blob); /* sonst hängt mancher Browser .pdf oder .ps an */ a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30000); return true;
 }
