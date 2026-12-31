@@ -22,11 +22,11 @@ const boUniq = () => { const S = new Set(); return n => { let r = n, i = 2; whil
 
 /* ---------- Welche Figuren gibt es? ---------- */
 /* Alle Objekte, die irgendwann auf der Seite zu sehen sind, von hinten nach vorn */
-function boItems() {
-  const p = page(), d = doc.anim?.d || 0, auf = it => { const b = visBounds(it) || bounds(it); return b && hits(b, p); }; return doc.layers.filter(l => l.vis && l.print).flatMap(l => l.items).filter(it => { if (it.hide || it.adjl) return false; if (auf(it)) return true; if (!it.an) return false; for (let i = 0; i <= 12; i++) { const q = anPose(it, d * i / 12); q.id = it.id; if (auf(q)) return true; } return false; });
+function boItems(p = page()) {
+  const d = doc.anim?.d || 0, auf = it => { const b = visBounds(it) || bounds(it); return b && hits(b, p); }; return doc.layers.filter(l => l.vis && l.print).flatMap(l => l.items).filter(it => { if (it.hide || it.adjl) return false; if (auf(it)) return true; if (!it.an) return false; for (let i = 0; i <= 12; i++) { const q = anPose(it, d * i / 12); q.id = it.id; if (auf(q)) return true; } return false; });
 }
-function boFigs(S, sel = ui.sel) {
-  const L = boItems(), w = S.o.was; if (w === 'seite') return [{ id: '*', name: doc.name || 'Seite', its: L, all: true }]; if (w === 'auswahl') { const T1 = L.filter(i => sel.includes(i.id)); return T1.length ? [{ id: T1[0].id, name: T1.length === 1 ? ebName(T1[0]) : T1.find(i => i.name)?.name || ebName(T1[0]), its: T1 }] : []; }
+function boFigs(S, sel = ui.sel, p = page()) {
+  const L = boItems(p), w = S.o.was; if (w === 'seite') return [{ id: '*', name: doc.name || 'Seite', its: L, all: true }]; if (w === 'auswahl') { const T1 = L.filter(i => sel.includes(i.id)); return T1.length ? [{ id: T1[0].id, name: T1.length === 1 ? ebName(T1[0]) : T1.find(i => i.name)?.name || ebName(T1[0]), its: T1 }] : []; }
   return L.map(it => ({ id: it.id, name: ebName(it), its: [it] }));
 }
 const boStill = it => { const j = JSON.stringify(it); return !it.an && !moving.test(j) && !fluMov(j) && !j.includes('"wo":'); }, boKb = () => doc.unit === 'pt' ? 1 : 4 / 3;
@@ -34,10 +34,10 @@ const boStill = it => { const j = JSON.stringify(it); return !it.an && !moving.t
 function boTimes(c, fps) { const n = Math.max(1, Math.round((c.b - c.a) * fps)); return Array.from({ length: c.l ? n : n + (c.b > c.a ? 1 : 0) }, (_, i) => c.a + (c.b - c.a) * i / n); }
 
 /* ---------- Zeichnen ---------- */
-/* say(anteil, i, n) meldet den Stand und antwortet false, wenn abgebrochen werden soll. Dann kommt null zurück. mem merkt sich fertige Bilder für den nächsten Aufruf, solange die Zeichnung gleich bleibt. x: { namen: neue Namen je Kennung, wahl: ausgewählte Objekte } */
+/* say(anteil, i, n) meldet den Stand und antwortet false, wenn abgebrochen werden soll. Dann kommt null zurück. mem merkt sich fertige Bilder für den nächsten Aufruf, solange die Zeichnung gleich bleibt. x: { namen: neue Namen je Kennung, wahl: ausgewählte Objekte, seite: andere Seite als die offene, gross: Map für unbewegte Figuren, die auf keinen Bogen passen. Sie kommen dort in Kacheln hinein statt ins Ergebnis } */
 const boRender = (S, say = () => true, mem = new Map(), x = {}) => { const p = mtChain.then(() => boRender0(S, say, mem, x)); mtChain = p.catch(() => { }); return p; };
 async function boRender0(S, say, mem, x) {
-  if (!say(0, 0, 1)) return null; await exportFonts(); if (anHas3()) await an3Load(); const o = S.o, A = { ...page() }, aus = new Set(S.aus), D0 = JSON.parse(ser()); D0.anim ||= anDef(); const k = o.k / 100 * boKb(), F = boFigs(S, x.wahl).filter(f => f.all || !aus.has(f.id)).map(f => ({ ...f, name: x.namen?.get(f.id) ?? f.name })), un = boUniq(), plan = [], cam = camOf(D0), d = D0.anim.d;
+  if (!say(0, 0, 1)) return null; await exportFonts(); if (anHas3()) await an3Load(); const o = S.o, A = { ...(x.seite || page()) }, aus = new Set(S.aus), D0 = JSON.parse(ser()); D0.anim ||= anDef(); const k = o.k / 100 * boKb(), F = boFigs(S, x.wahl, A).filter(f => f.all || !aus.has(f.id)).map(f => ({ ...f, name: x.namen?.get(f.id) ?? f.name })), un = boUniq(), plan = [], cam = camOf(D0), d = D0.anim.d;
   const figs = F.map(f => { const name = un(boSlug(f.name)), still = f.its.every(boStill) && !(f.all && cam), uc = boUniq(), C = still ? [] : S.clips.filter(c => !c.f || c.f === f.id || !F.some(q => q.id === c.f)).map(c => ({ name: uc(boSlug(c.n, 'Bewegung')), loop: c.l, T: boTimes({ ...c, a: Math.min(c.a, d), b: Math.min(c.b, d) }, o.fps) })); const g = { id: f.id, name, its: f.its.map(i => i.id), all: f.all, clips: C.length ? C : [{ name: '', loop: false, T: [anT()] }] }; for (const c of g.clips) plan.push(...c.T.map((t, i) => ({ g, c, t, i }))); return g; });
   if (plan.length > BOMAX) throw new Error(`Das ergäbe ${plan.length} Bilder, höchstens ${BOMAX} gehen. Bitte weniger Bilder je Sekunde oder kürzere Bewegungen nehmen.`);
   const imgs = [], byKey = new Map(), src = new Map(D0.layers.flatMap(l => l.items).map(i => [i.id, i]));
@@ -49,6 +49,14 @@ async function boRender0(S, say, mem, x) {
       const mid = t => { let x = 0, y = 0; for (const id of g.its) { const it = src.get(id), m = it.an && (it.an.p || it.an.k.length) ? anCentre(it, t) : anMid(it); x += m.x; y += m.y; } return { x: x / g.its.length, y: y / g.its.length }; };
       if (!g.o) { const m = g.q = g.all ? { x: A.x, y: A.y } : anWith(D0, () => mid(c.T[0])); /* auf ganze Pixel der Seite legen, sonst wird die Figur im Spiel unscharf */ g.o = { x: A.x + Math.round((m.x - A.x) * k) / k, y: A.y + Math.round((m.y - A.y) * k) / k }; }
       const q = g.all ? g.q : anWith(D0, () => mid(t)), at = g.all ? g.o : { x: g.o.x + (o.ort === 'bleibt' ? 0 : q.x - g.q.x), y: g.o.y + (o.ort === 'xy' ? q.y - g.q.y : 0) }; (c.weg ||= []).push([n3((at.x - g.o.x) * k), n3((at.y - g.o.y) * k)]);
+      if (x.gross && !g.all && g.clips.length === 1 && !c.name && c.T.length === 1) {
+        const mk1 = 'gross|' + [g.its.join(), t, k, n3(at.x), n3(at.y)].join('|'); let B1 = mem.get(mk1); if (B1 === undefined) {
+          const b = anWith(D0, () => { let b = null; for (const l of doc.layers) for (const it of l.items) if (g.its.includes(it.id) && !it.hide) b = uni(b, visBounds(it) || bounds(it)); return b; }), X = b && Math.floor((b.x - at.x) * k) - 2, Y = b && Math.floor((b.y - at.y) * k) - 2, w = b && Math.ceil((b.x + b.w - at.x) * k) + 2 - X, h = b && Math.ceil((b.y + b.h - at.y) * k) + 2 - Y; B1 = null; if (b && (w > 4080 || h > 4080)) {
+            if (w * h > 1.2e8 || w > 60000 || h > 60000) throw new Error(`„${g.name}“ wird mit ${w} × ${h} Pixeln zu groß. Bitte eine kleinere Größe wählen.`); const teile = [], Z = 2000; for (let v = 0; v < h; v += Z) for (let u = 0; u < w; u += Z) { if (!say(n / plan.length, n, plan.length)) return null; await ladePause(); /* zwei Pixel Überlappung, sonst blitzt eine Naht durch */ const tw = Math.min(Z + 2, w - u), th = Math.min(Z + 2, h - v), V = { x: at.x + (X + u) / k, y: at.y + (Y + v) / k, w: tw / k, h: th / k }, q = boTrim(await svgCanvas(await anShots(D0, t, k, () => { let P1 = artHtml(V, { only: g.its }); const I = P1.it; P1 = P1.filter((_, i) => I[i]); return svgDoc(V, { parts: P1, px: [tw, th] }); }), tw, th), X + u, Y + v); if (q) teile.push(q); }
+            if (teile.length) { const x0 = Math.min(...teile.map(q => q.x)), y0 = Math.min(...teile.map(q => q.y)), x1 = Math.max(...teile.map(q => q.x + q.w)), y1 = Math.max(...teile.map(q => q.y + q.h)); B1 = { teile, x: x0, y: y0, w: x1 - x0, h: y1 - y0 }; }
+          } mem.set(mk1, B1);
+        } if (B1) { x.gross.set(g.id, { ...B1, ox: (g.o.x - A.x) * k, oy: (g.o.y - A.y) * k, pv: o.piv === 'ecke' ? [0, 0] : [Math.round(B1.w / 2), o.piv === 'fuss' ? B1.h : Math.round(B1.h / 2)] }); (c.fr ||= []).push(-1); continue; }
+      }
       const mk0 = [g.its.join(), g.all ? 1 : 0, t, k, n3(at.x), n3(at.y)].join('|'); let im = mem.get(mk0); if (im === undefined) {
       if (!say(n / plan.length, n, plan.length)) return null; await ladePause(); const R = await anShots(D0, t, k, () => {
         let B, V; if (g.all) { V = cam ? camRect(camAt(t, D0, A), A) : A; B = [0, 0, Math.round(A.w * k), Math.round(A.h * k)]; }
