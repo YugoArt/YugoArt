@@ -1,6 +1,6 @@
 'use strict';
 /* Bilderbogen für Spiele (Sprite-Sheet): aus der Animation werden Einzelbilder, eng auf einen Bogen gepackt, dazu eine Datei mit Lage und Reihenfolge.
-   doc.spiel = { v, clips: [{ n Name, a von, b bis, l wiederholen, f Kennung der Figur oder '' für alle }], aus: [Kennungen, die nicht mitkommen], o: Einstellungen }
+   doc.spiel = { v, clips: [{ n Name, a von, b bis, l wiederholen, f Kennung der Figur oder '' für alle }], aus: [Kennungen, die nicht mitkommen], o: Einstellungen, s: Skript, siehe js/spiel.js }
    Ablauf in drei Stufen, jede für sich benutzbar, auch für Skripte in Spielen:
      boRender  zeichnet die Figuren     { W, H, k, figs: [{ id, name, x, y, box, clips: [{ name, loop, fr, weg }] }], imgs: [{ c, x, y, w, h }] }
      boPack    verteilt sie auf Bögen   { sheets: [Leinwand], fr: [Bild mit Lage], cell }
@@ -13,7 +13,7 @@ const boNew = () => ({ v: 1, clips: anAny() ? [{ n: spT('Bewegung'), a: 0, b: do
 function boCheck(s) {
   const D = boOpt(), o = { ...D }, q = s?.o || {}, num = (v, a, b, d) => typeof v === 'number' && isFinite(v) ? clamp(v, a, b) : d; for (const [k, S1] of [['z', BOZIEL], ['lay', BOLAY], ['was', { einzeln: 1, seite: 1, auswahl: 1 }], ['ort', { bleibt: 1, x: 1, xy: 1 }], ['piv', { fuss: 1, mitte: 1, ecke: 1 }]]) if (typeof q[k] === 'string' && Object.hasOwn(S1, q[k])) o[k] = q[k];
   o.k = num(q.k, 5, 1600, D.k); o.fps = Math.round(num(q.fps, 1, 60, D.fps)); o.gap = Math.round(num(q.gap, 0, 64, D.gap)); o.ex = Math.round(num(q.ex, 0, 8, D.ex)); o.max = [1024, 2048, 4096, 8192].includes(q.max) ? q.max : D.max; o.pot = !!q.pot; const d = doc.anim?.d || 5;
-  return { v: 1, clips: (Array.isArray(s?.clips) ? s.clips : []).slice(0, 60).map(c => { const a = +num(c?.a, 0, d, 0).toFixed(3); return { n: String(c?.n || 'Bewegung').slice(0, 60), a, b: +Math.max(a, num(c?.b, 0, d, d)).toFixed(3), l: !!c?.l, f: typeof c?.f === 'string' ? c.f : '' }; }), aus: (Array.isArray(s?.aus) ? s.aus : []).filter(i => typeof i === 'string'), o };
+  return { v: 1, clips: (Array.isArray(s?.clips) ? s.clips : []).slice(0, 60).map(c => { const a = +num(c?.a, 0, d, 0).toFixed(3); return { n: String(c?.n || 'Bewegung').slice(0, 60), a, b: +Math.max(a, num(c?.b, 0, d, d)).toFixed(3), l: !!c?.l, f: typeof c?.f === 'string' ? c.f : '' }; }), aus: (Array.isArray(s?.aus) ? s.aus : []).filter(i => typeof i === 'string'), o, ...(s?.s ? { s: skCheck(s.s) } : {}) };
 }
 /* Name, den jedes Spielprogramm versteht: nur Buchstaben ohne Zeichen, Ziffern und Unterstrich */
 const BOKYR = Object.fromEntries('а a б b в v г g д d ђ dj е e ж z з z и i ј j к k л l љ lj м m н n њ nj о o п p р r с s т t ћ c у u ф f х h ц c ч c џ dz ш s'.split(' ').reduce((r, c, i, L) => (i % 2 || r.push([c, L[i + 1]]), r), []));
