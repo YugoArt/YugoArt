@@ -87,11 +87,11 @@ let mtChain = Promise.resolve(); /* ein Export nach dem anderen, sonst verstelle
 const makeExport = o => { const p = mtChain.then(() => makeExport0(o)); mtChain = p.catch(() => { }); return p; };
 async function makeExport0(o) {
   const vec = ['svg', 'pdf', 'eps', 'ai', 'cdr'].includes(o.fmt); mtMode = o.fmt === 'dxf' ? null : { v: vec && o.mat !== 'img' ? 'vec' : 'img', k: vec ? Math.max(4, (o.dpi || 300) / 72) : Math.max(1, (o.dpi || 72) / 72) };
-  try { return await makeExport1(o); } finally { mtMode = null; for (const k of [...MTI.keys()]) if (/\|img/.test(k)) MTI.delete(k); mtStale(); redraw(); }
+  FLU.dxf = o.fmt === 'dxf'; MU.ex = ['svg', 'dxf', 'ai', 'cdr'].includes(o.fmt); try { return await makeExport1(o); } finally { FLU.dxf = MU.ex = false; mtMode = null; for (const k of [...MTI.keys()]) if (/\|img/.test(k)) MTI.delete(k); mtStale(); redraw(); }
 }
 async function makeExport1(o) {
   wetDry();
-  await exportFonts(); await nzReady(); await mtReady(); if (doc.icc) await loadProfile(doc.icc);
+  await exportFonts(); await nzReady(); await mtReady(); await fluReady(doc, anT(), FLPRE); if (doc.icc) await loadProfile(doc.icc);
   const areas = exportAreas(o); if (!areas.length) throw new Error('Es gibt nichts zu exportieren'); const base = fname(doc.name), bg = o.transparent && !['jpg'].includes(o.fmt) ? null : o.bg || '#ffffff', only = o.what === 'sel' ? o.sel : null;
   if (o.fmt === 'pdf' && o.pcs === 'cmyk') { const x = o.sep || !doc.icc ? '' : o.pstd ?? '', [blob] = await printDoc(areas, { fmt: 'pdf', cs: 'cmyk', dpi: o.dpi, bg: null, only, bleed: o.bleed, marks: o.marks, bars: o.bars, kop: o.kop, x, sep: o.sep }); return { name: base + (o.sep ? '-Farbauszuege' : '') + '.pdf', blob, info: o.sep ? 'Farbauszüge: ' + blob.inks.map(n => PROCDE[n] || n).join(', ') : ({ x4: 'PDF/X-4', x1: 'PDF/X-1a' }[x] || 'CMYK') + (blob.inks.length ? ' mit ' + blob.inks.join(', ') : '') }; }
   if (o.fmt === 'pdf') return { name: base + '.pdf', blob: await pdfDoc(areas, { dpi: o.dpi, bg: o.transparent ? null : o.bg, only }) };

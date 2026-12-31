@@ -293,7 +293,7 @@ function xf(it, m, sc) {
   if (it.ub) xf(it.ub.it, m, sc);
   if (it.plg) it.plg.src.forEach(c => xf(c, m, sc));
   if (it.mask && it.mask.lk !== false) { it.mask.m = mul(m, it.mask.m); if (it.mask.fth) it.mask.fth *= mScale(m); }
-  for (const a of it.attrs || []) { if (a.t === 'mesh') xfMesh(a, m); if (a.wp && m[0] * m[3] < m[1] * m[2]) a.wp.forEach(w => [w.l, w.r] = [w.r, w.l]); }
+  for (const a of it.attrs || []) { if (a.t === 'mesh') xfMesh(a, m); else if (a.t === 'fluid') xfFlu(a, m); else if (a.t === 'gen') muXf(a, m, sc); if (a.wp && m[0] * m[3] < m[1] * m[2]) a.wp.forEach(w => [w.l, w.r] = [w.r, w.l]); }
   if (it.type === 'path') it.subs = tfSubs(m, it.subs);
   else if (it.type === 'live') { it.items?.forEach(c => xf(c, m, sc)); xfLive(it, m); }
   else if (it.items) { it.items.forEach(c => xf(c, m, sc)); if (it.clip) xf(it.clip, m, sc); if (it.path) it.path = tfSubs(m, [it.path])[0]; }
@@ -332,7 +332,7 @@ function evenPts(a, b) {
   }); return [a, b];
 }
 function lerpAttr(a, b, t) {
-  if (!a || !b || a.k !== b.k) return clone(t < .5 ? a || b : b || a); const r = clone(t < .5 ? a : b); if (a.color && b.color) r.color = mix(a.color, b.color, t);
+  if (!a || !b || a.k !== b.k) return clone(t < .5 ? a || b : b || a); const r = clone(t < .5 ? a : b); if (a.color && b.color) r.color = mix(a.color, b.color, t); if (a.t === 'gen' && b.t === 'gen' && a.mu === b.mu) return { ...r, ...anRaw(a, b, t) };
   for (const k of ['alpha', 'width']) if (typeof a[k] === 'number' && typeof b[k] === 'number') r[k] = lerp(a[k], b[k], t);
   const st = (x, n) => x.stops || Array.from({ length: n }, (_, i) => ({ o: n > 1 ? i / (n - 1) : 0, c: x.color || '#000000', a: x.alpha ?? 1 }));
   if (a.stops || b.stops) { const n = (a.stops || b.stops).length, A = st(a, n), B = st(b, n); if (A.length === B.length) { Object.assign(r, clone(a.stops ? a : b)); r.stops = A.map((s, i) => ({ o: lerp(s.o, B[i].o, t), c: mix(s.c, B[i].c, t), a: lerp(s.a, B[i].a, t) })); if (a.g && b.g) r.g = a.g.map((v, i) => lerp(v, b.g[i], t)); } } return r;

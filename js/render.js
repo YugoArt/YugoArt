@@ -92,7 +92,7 @@ function fillHtml(a, subs, it, C) {
       const s = sym(a.sym); if (!s) return ''; const B = boundsAll(s.items); if (!B) return ''; const gap = (a.gap ?? 10) / 100, k = a.sc || 1, tw = B.w * (1 + gap), th = B.h * (1 + gap), M = mul(mT(b.x + b.w / 2, b.y + b.h / 2), mul(mR(a.ang || 0), mS(k, k))), Q = inv(M), cs = [[b.x, b.y], [b.x + b.w, b.y], [b.x, b.y + b.h], [b.x + b.w, b.y + b.h]].map(c => ap(Q, ...c)), x0 = Math.floor(Math.min(...cs.map(c => c.x)) / tw), x1 = Math.ceil(Math.max(...cs.map(c => c.x)) / tw), y0 = Math.floor(Math.min(...cs.map(c => c.y)) / th), y1 = Math.ceil(Math.max(...cs.map(c => c.y)) / th);
       let h = '', n = 0; const one = s.items.map(c => renderItem(c, { ...C, below: null }, null)).join(''); for (let y = y0; y <= y1 && n < 900; y++) for (let x = x0; x <= x1 && n < 900; x++, n++) { const o = a.brick && y & 1 ? tw / 2 : 0; h += `<g transform="translate(${n3(x * tw + o - B.x - B.w / 2)} ${n3(y * th - B.y - B.h / 2)})">${one}</g>`; } return clip(`<g transform="matrix(${M.map(v => +v.toFixed(5)).join(' ')})">${h}</g>`);
     }
-    case 'mesh': return paintMesh(a, b, clip);
+    case 'mesh': return paintMesh(a, b, clip); case 'fluid': return fluHtml(a, subs, b, clip); case 'gen': return muHtml(a, subs, it);
     case 'lens': {
       const amt = (a.amt ?? 50) / 100;
       if (a.lens === 'magnify') { const k = a.zoom || 2, cx = b.x + b.w / 2, cy = b.y + b.h / 2; return clip(`${C.iso ? '' : `<path d="${d}" fill="#fff"/>`}<g transform="translate(${n3(cx * (1 - k))} ${n3(cy * (1 - k))}) scale(${k})">${belowOf(C.below)}</g>`); }

@@ -19,7 +19,7 @@ const ANFIX = ['id', 'an', 'name', 'lock', 'hide'], anState = it => { const o = 
 const anNorm = it => { if (it.d3) { const p = anMid(it); return { ...it, asset: '', w: 0, h: 0, m: [...it.m.slice(0, 4), p.x, p.y], d3: { ...it.d3, bx: 0, z: 0 } }; } return it.items ? { ...it, items: it.items.map(anNorm) } : it; };
 const anJs = it => JSON.stringify(anNorm(it), (k, v) => k === 'id' || k === 'an' || k === 'name' || k === 'lock' || k === 'hide' || k === 'ub' ? undefined : typeof v === 'number' ? +v.toFixed(4) : v);
 const anOff = (it, t = anT()) => !!it.an && (it.an.i !== undefined && t < it.an.i - 1e-6 || it.an.o !== undefined && t > it.an.o + 1e-6);
-const anTop = () => doc.layers.flatMap(l => l.items), anAny = () => !!camOf() || toList().length > 0 || doc.layers.some(l => l.items.some(i => i.an));
+const anTop = () => doc.layers.flatMap(l => l.items), anAny = () => !!camOf() || toList().length > 0 || doc.layers.some(l => l.items.some(i => i.an)) || fluAny();
 
 /* ---------- Zwischen zwei Zuständen rechnen ---------- */
 /* Vergleichbare Punkte eines Objekts, daraus ergibt sich, wie es bewegt, gedreht und skaliert wurde */
@@ -55,7 +55,7 @@ const ANS = { s: 0, f: false }, anLeer = v => !v || Array.isArray(v) && !v.lengt
 const anBeide = (r, f) => { const U = r.ub; if (!U) return f(r); delete r.ub; r = f(r); return { ...r, ub: { ...U, it: f(U.it) } }; }, anOhne = s => { delete s.ub; s.items?.forEach?.(anOhne); if (s.clip) anOhne(s.clip); return s; };
 /* Zwei Listen nach ihrer Art zuordnen, ohne die Reihenfolge zu ändern */
 function anPaare(a, b, k) { const r = []; let i = 0, j = 0; while (i < a.length || j < b.length) { if (i < a.length && j < b.length && a[i][k] === b[j][k]) r.push([a[i++], b[j++]]); else if (j < b.length && (i >= a.length || b.slice(j).some(q => q[k] === a[i][k]))) r.push([null, b[j++]]); else r.push([a[i++], null]); } return r; }
-const ANGRAD = new Set(['linear', 'log', 'radial', 'cone', 'rect', 'contour']), ANZART = new Set(['solid', 'linear', 'log', 'radial', 'basic']);
+const ANGRAD = new Set(['linear', 'log', 'radial', 'cone', 'rect', 'contour']), ANZART = new Set(['solid', 'linear', 'log', 'radial', 'basic', 'fluid', 'gen']);
 /* Dieselbe Füllung oder Kontur, aber ganz durchsichtig. null: dafür gibt es keine Deckkraft */
 const anNull = q => !ANZART.has(q.t) ? null : q.stops ? { ...clone(q), on: true, stops: q.stops.map(s => ({ ...s, a: 0 })) } : { ...clone(q), on: true, alpha: 0 };
 const anStops = (a, n) => { const s = a.stops.map(q => ({ ...q })).sort((x, y) => x.o - y.o), O = n.map(q => q.o), r = [...s]; for (const o of O) if (!r.some(q => Math.abs(q.o - o) < 1e-4)) { const c = colAt(s, o); r.push({ ...s[0], o, c: c.c, a: c.a }); } return r.sort((x, y) => x.o - y.o); };
@@ -160,7 +160,7 @@ function anLook(s, o, n) { if (s.type !== n.type) return; for (const k of new Se
 function anShift(it, M) { ANM.seg = new WeakMap(); it.an.k.forEach(k => xf(k.s, M)); if (it.an.p) it.an.p.sub = tfSubs(M, [it.an.p.sub])[0]; }
 /* läuft bei jedem Arbeitsschritt vor dem Merken */
 function anCommit() {
-  anStop(true); let any = false; const rec = ANM.open && ANM.auto, t = anT(); for (const l of doc.layers) for (const it of l.items) { if (it.an) any = true; if (it.items && walkAn(it)) toast('Beim Gruppieren wird aus den Teilen ein einziges Objekt, ihre eigenen Bewegungen fallen weg'); } if (!any && !rec) return; if (any && !doc.anim) doc.anim = anDef();
+  anStop(true); let any = fluAny(); const rec = ANM.open && ANM.auto, t = anT(); for (const l of doc.layers) for (const it of l.items) { if (it.an) any = true; if (it.items && walkAn(it)) toast('Beim Gruppieren wird aus den Teilen ein einziges Objekt, ihre eigenen Bewegungen fallen weg'); } if (!any && !rec) return; if (any && !doc.anim) doc.anim = anDef();
   for (const it of anTop()) {
     const js = rec || it.an ? anJs(it) : '', b = ANM.base.get(it.id); if (it.an) {
       if (!it.an.k.length) it.an.k.push({ t, s: anState(it), e: 'io' });
@@ -180,7 +180,7 @@ function anFrame(t) { const P1 = ANM.play, D1 = doc; if (D1 !== P1.doc) return a
 function anImgs() { const N = Object.create(assets), plain = new Set(), no = new Set(); for (const it of anTop()) { const s = JSON.stringify(it); for (const m of s.matchAll(/"asset":"([^"]+)"/g)) (it.an && it.type === 'image' && !it.d3 && !it.adjl && !it.mask && !(it.fx || []).length && !(it.bm && it.bm !== 'normal') ? plain : no).add(m[1]); } const U = []; for (const id of plain) if (!no.has(id) && /^data:/.test(assets[id] || '') && assets[id].length > 2e4) try { const u = URL.createObjectURL(anBlob(assets[id])); U.push(u); N[id] = u; } catch { } return { N, U }; }
 const anBlob = u => { const i = u.indexOf(','), h = u.slice(5, i), b = /base64/.test(h) ? atob(u.slice(i + 1)) : decodeURIComponent(u.slice(i + 1)), a = new Uint8Array(b.length); for (let j = 0; j < a.length; j++) a[j] = b.charCodeAt(j); return new Blob([a], { type: h.split(';')[0] }); };
 async function anPlay(from) {
-  if (ANM.play) return anStop(); if (!anAny()) return toast('Noch bewegt sich nichts. Wähle ein Objekt und eine fertige Bewegung, oder stelle den Zeiger weiter und verschiebe das Objekt.'); if (anHas3() && !an3On()) try { toast('3D wird vorbereitet …'); await an3Load(); } catch (e) { return d3Fail(e); } if (ANM.play || !doc.anim) return; if (toList().length) try { toCx().resume?.(); } catch { } if (!toBereit()) { if (toList().some(x => !toRoh(x))) toast('Der Ton wird berechnet …'); await toLoad(); } if (ANM.play || !doc.anim) return;
+  if (ANM.play) return anStop(); if (!anAny()) return toast('Noch bewegt sich nichts. Wähle ein Objekt und eine fertige Bewegung, oder stelle den Zeiger weiter und verschiebe das Objekt.'); if (anHas3() && !an3On()) try { toast('3D wird vorbereitet …'); await an3Load(); } catch (e) { return d3Fail(e); } if (ANM.play || !doc.anim) return; if (!await fluPlay() || ANM.play || !doc.anim) return; if (toList().length) try { toCx().resume?.(); } catch { } if (!toBereit()) { if (toList().some(x => !toRoh(x))) toast('Der Ton wird berechnet …'); await toLoad(); } if (ANM.play || !doc.anim) return;
   settle(); let t0 = from ?? anT(); if (t0 >= doc.anim.d - 1e-3) t0 = 0; const { N, U } = anImgs(), L = []; await Promise.all(U.map(u => { const i = new Image(); i.src = u; return i.decode().catch(() => { }); })); for (const l of doc.layers) l.items.forEach((it, i) => { if (it.an) L.push([l.items, i, it]); }); const Q = ANM.play = { doc, L, as: N, U, k: Math.min(1.5, view.z * (devicePixelRatio || 1)), s: performance.now(), t0, t: t0, ov: true }; ov.style.visibility = 'hidden'; if (bmCv) bmHide(); anUi();
   const go = n => { if (ANM.play !== Q) return; let t = Q.t0 + Math.max(0, n - Q.s) / 1000; const d = doc.anim.d; if (t >= d) { if (!doc.anim.l) { Q.t = d; return anStop(); } Q.s = n; Q.t0 = 0; t = 0; toStart(Q, 0); } t = Math.floor(t * doc.anim.f + 1e-6) / doc.anim.f; if (t !== Q.last) { Q.last = Q.t = t; try { anFrame(t); } catch (e) { console.error(e); anStop(); return toast('Das Abspielen hat nicht geklappt'); } } Q.r = requestAnimationFrame(go); }; toStart(Q, t0); Q.r = requestAnimationFrame(go);
 }

@@ -31,7 +31,7 @@ const nodes = new Map(), tmp = document.createElementNS('http://www.w3.org/2000/
 /* Kacheln, Pinsel und Symbole ändern sich nur mit der Symbolliste */
 let symKey = '', symDoc = '', symN = 0;
 const symVer = () => { if (symDoc !== last) { symDoc = last; const k = JSON.stringify(doc.symbols); if (k !== symKey) { symKey = k; symN++; } } return symN; }, moving = /"type":"conn"|"lens":"magnify"/;
-const volatile = /"type":"(conn|sym)"|"t":"(tile|brush)"|"lens":"magnify"/;
+const volatile = /"type":"(conn|sym)"|"t":"(tile|brush)"|"mu":"motiv"|"lens":"magnify"/;
 let tick = 0, flowOf = '', flowOn = false;
 /* Gibt es Umfließen oder verkettete Rahmen? Dann hängen Texte von anderen Objekten ab */
 const flows = () => { if (flowOf !== last) { flowOf = last; flowOn = /"(wo|link|chain)":/.test(last); } return flowOn; };
@@ -43,7 +43,7 @@ function draw() {
   doc.layers.forEach((l, li) => {
     let g = gLay.children[li]; if (!g) gLay.append(g = document.createElementNS('http://www.w3.org/2000/svg', 'g')); g.style.display = l.vis ? '' : 'none'; g.style.pointerEvents = l.lock ? 'none' : ''; g.classList.toggle('noprint', !l.print); g.style.setProperty('--lc', l.color);
     l.items.forEach((it, i) => {
-      seen.add(it.id); const js = JSON.stringify(it), key = js + fontEpoch + (it.an && anOff(it) ? '~' : '') + (bxHas(js) ? '%' + bxKey(it) : '') + (volatile.test(js) && !moving.test(js) ? '@' + symVer() : '') + ((!it.adjl && moving.test(js)) || fl && js.includes('"type":"text"') ? '#' + tick : ''); let n = nodes.get(it.id);
+      seen.add(it.id); const js = JSON.stringify(it), key = js + fontEpoch + (it.an && anOff(it) ? '~' : '') + (bxHas(js) ? '%' + bxKey(it) : '') + (fluMov(js) ? '!' + fluQ(fluT()) + ',' + FLU.v : '') + (volatile.test(js) && !moving.test(js) ? '@' + symVer() : '') + ((!it.adjl && moving.test(js)) || fl && js.includes('"type":"text"') ? '#' + tick : ''); let n = nodes.get(it.id);
       /* Einstellungsebenen nur neu zeichnen, wenn sich darunter etwas geändert hat */ if (it.adjl) { const u = l.vis ? belowOf(below) : ''; if (n && n.under !== u) n.key = null; adjU = u; }
       if (!n || n.key !== key) { const h = renderItem(it, { below, paper: 1 }) || `<g data-id="${it.id}"></g>`; if (!n || n.html !== h) { tmp.innerHTML = h; let el = tmp.firstElementChild; if (ANM.play && n && anPatch(n.el, el)) el = n.el; else n?.el.replaceWith(el); n = { el, html: h }; nodes.set(it.id, n); } n.key = key; if (it.adjl) n.under = adjU; }
       if (useLens && l.vis) { below.push(n.html.replace(/ data-id="[^"]*"/g, '')); if (it.adjl) adjCol(it, below); } if (g.children[i] !== n.el) g.insertBefore(n.el, g.children[i] || null);
@@ -110,7 +110,7 @@ function select(ids, add) { ids = ids.filter(Boolean); if (add) { const s = new 
 function addItem(it, sel = true) { let l = layer(); if (!usable(l)) { const i = doc.layers.findIndex(usable); if (i < 0) { doc.layers.push(l = mkLayer(spT('Ebene') + ' ' + (doc.layers.length + 1), '#e23b2e')); ui.layer = doc.layers.length - 1; } else { ui.layer = i; l = doc.layers[i]; } } l.items.push(it); if (sel) { ui.sel = [it.id]; ui.psel.clear(); } return it; }
 function removeIds(ids) { for (const l of doc.layers) { const f = a => { for (let i = a.length - 1; i >= 0; i--) { if (ids.includes(a[i].id)) a.splice(i, 1); else if (a[i].type === 'group') { f(a[i].items); if (!a[i].items.length && !a[i].clip) a.splice(i, 1); } } }; f(l.items); } }
 const setObj = (it, o) => { for (const k of Object.keys(it)) delete it[k]; Object.assign(it, clone(o)); };
-const plainAttrs = L => clone(L).map(a => a.t === 'mesh' ? solid(a.n[0].c, a.alpha) : (profOf(a) === 'own' && delete a.wp, a)), curAttrs = () => plainAttrs(cur), openAttrs = () => { const a = plainAttrs(cur).filter(q => q.k === 'stroke'); return a.length ? a : [stroke('#1c1c1e', 1)]; };
+const plainAttrs = L => clone(L).map(a => a.t === 'mesh' ? solid(a.n[0].c, a.alpha) : a.t === 'fluid' || a.t === 'gen' ? { ...a, L: [1, 0, 0, 1] } : (profOf(a) === 'own' && delete a.wp, a)), curAttrs = () => plainAttrs(cur), openAttrs = () => { const a = plainAttrs(cur).filter(q => q.k === 'stroke'); return a.length ? a : [stroke('#1c1c1e', 1)]; };
 /* Transformation auf Originale anwenden */
 const grab = () => S().filter(i => !i.lock).map(i => ({ id: i.id, o: clone(i) }));
 const applyTo = (G, m, sc) => G.forEach(g => { const f = find(g.id); if (f) { setObj(f.it, g.o); xf(f.it, m, sc); } });

@@ -39,11 +39,11 @@ async function anSave(name, blob) { try { return await saveBlob(name, blob); } c
 function anDocAt(D1, t, k) { return { ...D1, layers: D1.layers.map(l => ({ ...l, items: l.items.map(it => { if (!it.an) return it; const p = anBake3(anIds(anPose(it, t), it), k); p.id = it.id; if (it.hide || anOff(it, t)) p.hide = true; return p; }) })) }; }
 /* Mit einem anderen Dokument zeichnen, immer ohne Pause dazwischen */
 function anWith(D2, f) { const keep = doc; doc = D2; FINDM.clear(); try { return f(); } finally { doc = keep; FINDM.clear(); } }
-async function anShots(D1, t, k, f) { const D2 = anWith(D1, () => anDocAt(D1, t, k)); let r = anWith(D2, f); for (let n = 0; n < 40 && (NZQ.size || MTQ.size); n++) { await Promise.all([...NZQ.values(), ...MTQ.values()]); r = anWith(D2, f); } return r; }
+async function anShots(D1, t, k, f0) { const f = () => { const a = FLU.t; FLU.t = t; try { return f0(); } finally { FLU.t = a; } }; const D2 = anWith(D1, () => anDocAt(D1, t, k)); await fluReady(D2, t, FLU.res); let r = anWith(D2, f); for (let n = 0; n < 40 && (NZQ.size || MTQ.size); n++) { await Promise.all([...NZQ.values(), ...MTQ.values()]); r = anWith(D2, f); } return r; }
 const anFilm = o => { const p = mtChain.then(() => anFilm0(o)); mtChain = p.catch(() => { }); return p; };
 async function anFilm0(o) {
   wetDry(); anStop(true); await exportFonts(); if (anHas3()) await an3Load(); const D1 = JSON.parse(ser()), A = { ...page() }, { d, f, l } = D1.anim, N = Math.max(1, Math.round(d * f)), z = anSize(A, o.h), k = z.w / A.w, name = fname(D1.name), bg = o.bg || (['mp4', 'webm'].includes(o.fmt) ? '#ffffff' : null);
-  mtMode = { v: 'img', k: 1 }; ladeAuf({ name: `${name}.${{ png: 'zip', lottie: 'json' }[o.fmt] || o.fmt}`, size: LDBIG + 1 }, null, 0, 1, 'Film wird gespeichert'); $('#ld_n').textContent = name;
+  FLU.res = fluRes(Math.min(z.w, z.h)); mtMode = { v: 'img', k: 1 }; ladeAuf({ name: `${name}.${{ png: 'zip', lottie: 'json' }[o.fmt] || o.fmt}`, size: LDBIG + 1 }, null, 0, 1, 'Film wird gespeichert'); $('#ld_n').textContent = name;
   try {
     const shot = async i => { const q = at(i), s = await anShots(D1, i / f, clamp(z.w / q.w, k, 8 * k), () => svgDoc(q, { ...artOpt, bg: bg && bxHas(last) ? bg : null, px: [z.w, z.h] })); return svgCanvas(s, z.w, z.h, bg); }, cam = camOf(D1), at = i => cam ? camRect(camAt(i / f, D1, A), A) : A, U = cam ? camUnion(D1, A, N, f) : A, kz = cam ? Math.max(...Array.from({ length: N }, (_, i) => z.w / at(i).w)) : k, artOpt = {}, step = i => lade('Bilder werden gerechnet', i / N * .98, `${i} / ${N}`);
     mtMode.k = clamp(kz, 1, Math.max(4, k)); if (o.fmt === 'svg') { const r = await anSvg(D1, A, U, cam ? at : null, N, f, d, l, k, bg, step); return { name: name + '.svg', blob: r, info: mbOf(r) }; }
@@ -61,7 +61,7 @@ async function anFilm0(o) {
 const mbOf = b => b.size < 1e5 ? Math.max(1, Math.round(b.size / 1024)) + ' KB' : ldMB(b.size);
 /* Bewegtes SVG: was stillsteht, kommt einmal hinein, jedes bewegte Objekt mit seinen Einzelbildern, die nacheinander sichtbar werden */
 async function anSvg(D1, A, U, cam, N, f, d, l, k, bg, step) {
-  const ids = [], S1 = new Map(), stat = new Set(D1.layers.flatMap(q => q.items).filter(i => !i.an && !moving.test(JSON.stringify(i)) && !i.adjl && !JSON.stringify(i).includes('"wo":')).map(i => i.id)), plain = h => { const m = new Map(); return h.replace(/(id="|url\(#|href="#)([\w-]+)/g, (a, p, i) => { if (!m.has(i)) m.set(i, m.size); return p + m.get(i); }); }; let mast = '';
+  const ids = [], S1 = new Map(), stat = new Set(D1.layers.flatMap(q => q.items).filter(i => !i.an && !moving.test(JSON.stringify(i)) && !fluMov(JSON.stringify(i)) && !i.adjl && !JSON.stringify(i).includes('"wo":')).map(i => i.id)), plain = h => { const m = new Map(); return h.replace(/(id="|url\(#|href="#)([\w-]+)/g, (a, p, i) => { if (!m.has(i)) m.set(i, m.size); return p + m.get(i); }); }; let mast = '';
   for (let i = 0; i < N; i++) {
     await step(i); const B = await anShots(D1, i / f, k, () => { const r = artHtml(U, { paper: !!bg }), M = new Map(); let ma = ''; r.forEach((h, j) => { const id = r.it[j]?.id; if (!id) { ma += h; return; } M.set(id, (M.get(id) || '') + h); }); return { M, ma }; }); if (!i) mast = B.ma;
     for (const l2 of D1.layers) for (const it of l2.items) { const h = B.M.get(it.id) || ''; let q = S1.get(it.id); if (!q) { S1.set(it.id, q = []); ids.push(it.id); } if (i && stat.has(it.id)) continue; const pl = h && plain(h), z = q[q.length - 1]; if (z && z.pl === pl) z.n++; else q.push({ h, pl, at: i, n: 1 }); }

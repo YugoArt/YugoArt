@@ -51,7 +51,7 @@ function loKs(M, at, c, O) {
 const LOKS = o => ({ o: o || { a: 0, k: 100 }, r: { a: 0, k: 0 }, p: { a: 0, k: [0, 0, 0] }, a: { a: 0, k: [0, 0, 0] }, s: { a: 0, k: [100, 100, 100] } });
 async function anLottie(D1, A, U, cam, z, N, f, k, bg, step) {
   const kr = cam ? k * Math.min(4, A.w / Math.min(...Array.from({ length: N }, (_, i) => cam(i).w))) : k;
-  const W = [k, 0, 0, k, -A.x * k, -A.y * k], assets2 = [], img = new Map(), T1 = new Map(), order = [], nBild = new Set(), plain = h => { const m = new Map(); return h.replace(/(id="|url\(#|href="#)([\w-]+)/g, (a, p, i) => { if (!m.has(i)) m.set(i, m.size); return p + m.get(i); }); }, wh = JSON.stringify(D1.layers), stat = new Set(D1.layers.flatMap(q => q.items).filter(i => !i.an && !moving.test(JSON.stringify(i)) && !i.adjl && !wh.includes('"wo":')).map(i => i.id)), cache = new Map();
+  const W = [k, 0, 0, k, -A.x * k, -A.y * k], assets2 = [], img = new Map(), T1 = new Map(), order = [], nBild = new Set(), plain = h => { const m = new Map(); return h.replace(/(id="|url\(#|href="#)([\w-]+)/g, (a, p, i) => { if (!m.has(i)) m.set(i, m.size); return p + m.get(i); }); }, wh = JSON.stringify(D1.layers), stat = new Set(D1.layers.flatMap(q => q.items).filter(i => !i.an && !moving.test(JSON.stringify(i)) && !fluMov(JSON.stringify(i)) && !i.adjl && !wh.includes('"wo":')).map(i => i.id)), cache = new Map();
   /* 1. Alle Bilder lesen */
   for (let i = 0; i < N; i++) {
     await step(i); const B = await anShots(D1, i / f, kr, () => { const r = artHtml(U, { paper: !!bg, sh: true }), n = new Map(); return r.map((h, j) => { const it = r.it[j], id = it?.id || '', c = n.get(id) || 0; n.set(id, c + 1); return { q: id + '/' + c, id, h, bb: r.bb[j], pts: it ? anPts(it) : null, nm: it ? ebName(it) : '' }; }); });
