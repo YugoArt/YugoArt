@@ -24,7 +24,7 @@ const anDef = () => ({ d: 5, f: 25, l: true, t: 0 }), anT = () => doc.anim?.t ||
 const ANFIX = ['id', 'an', 'name', 'lock', 'hide', 'ac'], anState = it => { const o = {}; for (const k in it) if (!ANFIX.includes(k)) o[k] = it[k]; return anOhne(clone(o)); };
 /* Kennungen der Teile zählen beim Vergleichen nicht */
 const anNorm = it => { if (it.d3) { const p = anMid(it); return { ...it, asset: '', w: 0, h: 0, m: [...it.m.slice(0, 4), p.x, p.y], d3: { ...it.d3, bx: 0, z: 0 } }; } return it.items ? { ...it, items: it.items.map(anNorm) } : it; };
-const anJs = it => JSON.stringify(anNorm(it), (k, v) => k === 'id' || k === 'an' || k === 'ac' || k === 'name' || k === 'lock' || k === 'hide' || k === 'ub' ? undefined : typeof v === 'number' ? +v.toFixed(4) : v);
+const anJs = it => JSON.stringify(anNorm(it), (k, v) => k === 'id' || k === 'an' || k === 'ac' || k === 'name' || k === 'lock' || k === 'hide' || k === 'ub' || k === 'vid' ? undefined : typeof v === 'number' ? +v.toFixed(4) : v);
 const anOff = (it, t = anT()) => !!it.an && (it.an.i !== undefined && t < it.an.i - 1e-6 || it.an.o !== undefined && t > it.an.o + 1e-6);
 const anTop = () => doc.layers.flatMap(l => l.items), anAny = () => !!camOf() || toList().length > 0 || doc.layers.some(l => l.items.some(i => i.an)) || fluAny();
 
@@ -149,7 +149,7 @@ function anBake3(it, k) { if (it.neu) { if (an3On()) try { an3Img(it, clamp(k * 
 function anIds(n, o) { if (o && n.items && o.items && n.items.length === o.items.length) n.items.forEach((c, i) => { c.id = o.items[i].id; anIds(c, o.items[i]); }); else n.items?.forEach(reid); if (n.clip) { if (o?.clip) n.clip.id = o.clip.id; else reid(n.clip); } return n; }
 function anApply(t, k = view.z * (devicePixelRatio || 1)) { for (const it of anTop()) if (it.an) { const p = anBake3(anIds(anPose(it, t), it), k), keep = {}; for (const f of ANFIX) if (f in it) keep[f] = it[f]; for (const f of Object.keys(it)) delete it[f]; Object.assign(it, p, keep); } FINDM.clear(); }
 function anSeek(t, live) {
-  if (!doc.anim) doc.anim = anDef(); anStop(true); t = clamp(anSnap(t), 0, doc.anim.d); if (anHas3() && !an3On()) an3Load().then(() => { if (doc.anim && !ANM.play) anSeek(anT()); }).catch(d3Fail); doc.anim.t = t; anApply(t); if (live) { anHead(); return redraw(); }
+  if (!doc.anim) doc.anim = anDef(); anStop(true); t = clamp(anSnap(t), 0, doc.anim.d); if (anHas3() && !an3On()) an3Load().then(() => { if (doc.anim && !ANM.play) anSeek(anT()); }).catch(d3Fail); doc.anim.t = t; anApply(t); viAlt(); if (live) { anHead(); return redraw(); }
   anSettle(); ANM.key = ANM.key && anFind(ANM.key.id)?.an?.k.some(k => Math.abs(k.t - t) < 1e-4) ? { id: ANM.key.id, t } : null; refresh();
 }
 /* Das Verschieben des Zeigers ist keine Änderung am Dokument */

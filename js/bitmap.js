@@ -8,6 +8,7 @@ let PX = null; /* Pixelauswahl { id, asset, w, h, a: Uint8Array, box, cv, d } */
 Object.assign(ui.opt, { bmS: 30, bmSoft: 40, bmOp: 100, bmCol: '#e23b2e', bmPen: 1, bmTol: 32, bmCont: true, bmEdge: 'aa', bmFth: 10, bmAmt: 50, bmExp: 30, bmRange: 'mid', bmAl: true, bmRTol: 60, bmETol: 50 });
 const cvs = (w, h, fast) => { const c = document.createElement('canvas'); c.width = Math.max(1, w); c.height = Math.max(1, h); c.g = c.getContext('2d', fast ? { willReadFrequently: true } : undefined); return c; };
 async function bmGet(it) {
+  if (it.vid) return viBm(it);
   const k = it.asset; if (BM.has(k)) return BM.get(k); if (bmLoad.has(k)) return bmLoad.get(k); const src = assets[k]; if (!src) return null;
   const p = (async () => { const im = new Image(); im.src = src; await im.decode(); let w = im.naturalWidth || Math.round(it.w / .75), h = im.naturalHeight || Math.round(it.h / .75); const f = Math.min(1, BMAX / Math.max(w, h)); w = Math.max(1, Math.round(w * f)); h = Math.max(1, Math.round(h * f)); const c = cvs(w, h, true); c.g.drawImage(im, 0, 0, w, h); const b = { c, opaque: /^data:image\/jpe?g/.test(src) || isOpaque(c) }; bmKeep(k, b); return b; })();
   bmLoad.set(k, p); try { return await p; } finally { bmLoad.delete(k); }
@@ -16,7 +17,7 @@ const isOpaque = c => { const d = c.g.getImageData(0, 0, c.width, c.height).data
 function bmKeep(k, b) { BM.delete(k); BM.set(k, b); while (BM.size > 3) BM.delete(BM.keys().next().value); }
 const bmTool = () => !!T[ui.tool].bm, imgOf = () => { const s = S(); return s.length === 1 && s[0].type === 'image' && !s[0].lock ? s[0] : null; };
 /* Bild vorab laden, damit der erste Strich sofort sitzt */
-const bmWarm = it => { if (it && !BM.has(it.asset)) void bmGet(it).catch(() => { }); };
+const bmWarm = it => { if (it && (it.vid || !BM.has(it.asset))) void bmGet(it).catch(() => { }); };
 const toPix = (it, c, p) => { const q = ap(inv(it.m), p.x, p.y); return { x: q.x * c.width / it.w, y: q.y * c.height / it.h }; };
 const pixM = (it, w, h) => mul(it.m, mS(it.w / w, it.h / h)), pixScale = (it, w) => mScale(it.m) * it.w / w;
 
@@ -29,18 +30,19 @@ function bmTrim() {
   for (let i = 0; i < BMLOG.length && n > 3e8; i++) { const k = BMLOG[i]; if (live.some(s => s.includes(k))) continue; n -= assets[k]?.length || 0; delete assets[k]; BMLOG.splice(i--, 1); for (const L of [past, future, ...DOCS.filter(t => t !== TAB).flatMap(t => [t.past, t.future])]) { const j = L.findLastIndex(s => s.includes(k)); if (j >= 0) L.splice(0, j + 1); } }
 }
 let bmLive = null, bmCv = null; /* laufender Strich { id, it, b, base, … } und die sichtbare Leinwand */
-function bmShow(it, c) { bmHide(); bmCv = c; c.id = 'bmcv'; stage.insertBefore(c, ov); bmCv.of = it.id; bmPlace(); const el = [...gLay.querySelectorAll(`[data-id="${it.id}"] image, image[data-id="${it.id}"]`)].find(n => !n.closest('mask')), k = mkOn(it), q = k && mul(inv(it.m), k.m); if (k && !k.fth && (k.den ?? 100) === 100 && [1, 0, 0, 1].every((v, i) => Math.abs(v - q[i]) < 1e-4)) { const x = c.width / it.w, y = c.height / it.h; c.style.maskImage = `url(${assets[k.a]})`; c.style.maskMode = 'luminance'; c.style.maskRepeat = 'no-repeat'; c.style.maskSize = `${k.w * x}px ${k.h * y}px`; c.style.maskPosition = `${q[4] * x}px ${q[5] * y}px`; } else c.style.maskImage = ''; if (el) { el.style.visibility = 'hidden'; bmCv.el = el; } }
-function bmPlace() { if (!bmCv) return; const it = find(bmCv.of)?.it; if (!it) return bmHide(); const m = mul([view.z, 0, 0, view.z, -view.x * view.z, -view.y * view.z], pixM(it, bmCv.width, bmCv.height)); bmCv.style.transform = `matrix(${m.join(',')})`; bmCv.style.opacity = it.op ?? 1; }
+function bmShow(it, c) { bmHide(); bmCv = c; c.id = 'bmcv'; rotEl.insertBefore(c, ov); bmCv.of = it.id; bmPlace(); const el = [...gLay.querySelectorAll(`[data-id="${it.id}"] image, image[data-id="${it.id}"]`)].find(n => !n.closest('mask')), k = mkOn(it), q = k && mul(inv(it.m), k.m); if (k && !k.fth && (k.den ?? 100) === 100 && [1, 0, 0, 1].every((v, i) => Math.abs(v - q[i]) < 1e-4)) { const x = c.width / it.w, y = c.height / it.h; c.style.maskImage = `url(${assets[k.a]})`; c.style.maskMode = 'luminance'; c.style.maskRepeat = 'no-repeat'; c.style.maskSize = `${k.w * x}px ${k.h * y}px`; c.style.maskPosition = `${q[4] * x}px ${q[5] * y}px`; } else c.style.maskImage = ''; if (el) { el.style.visibility = 'hidden'; bmCv.el = el; } }
+function bmPlace() { if (!bmCv) return; const it = find(bmCv.of)?.it; if (!it) return bmHide(); const m = mul([view.z, 0, 0, view.z, -view.x * view.z, -view.y * view.z], bmCv.mm ? mul(it.m, bmCv.mm) : pixM(it, bmCv.width, bmCv.height)); bmCv.style.transform = `matrix(${m.join(',')})`; bmCv.style.opacity = it.op ?? 1; }
 function bmHide() { if (!bmCv) return; bmCv.remove(); if (bmCv.el) bmCv.el.style.visibility = ''; bmCv = null; }
 /* Änderung übernehmen: Leinwand bleibt sichtbar, bis der Browser das neue Bild gezeichnet hat */
 function bmCommit(it, b, keepSel) {
+  knHalt(it, b); viAus(it);
   const old = it.asset, id = bmStore(b); BM.delete(old); it.asset = id; if (PX && PX.id === it.id) keepSel ? PX.asset = id : pxDrop(); commit(); bmTrim(); const c = bmCv; if (!c) return;
   const im = new Image(); im.src = assets[id]; const off = () => { if (bmCv === c && !bmLive) bmHide(); }; im.decode().then(() => requestAnimationFrame(() => requestAnimationFrame(off)), off);
 }
 function bmAbort() { const L = bmLive; bmLive = null; if (L) { L.b.c.g.globalCompositeOperation = 'copy'; L.b.c.g.drawImage(L.base, 0, 0); L.b.c.g.globalCompositeOperation = 'source-over'; if (L.it.leer) BM.delete(L.it.asset); } bmHide(); }
 
 /* ---------- Pixelauswahl ---------- */
-const antB = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); antB.id = 'ants'; antB.innerHTML = '<path class="w"/><path class="k"/>'; stage.append(antB);
+const antB = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); antB.id = 'ants'; antB.innerHTML = '<path class="w"/><path class="k"/>'; rotEl.append(antB);
 function pxDrop() { if (!PX) return; PX = null; antB.style.display = 'none'; }
 const pxFor = (it, c) => PX && PX.id === it.id && PX.asset === it.asset && PX.w === c.width && PX.h === c.height ? PX : null;
 function pxSet(it, c, a) {
@@ -122,7 +124,7 @@ function along(L, q, step, fn) { if (!L.last) { fn(q.x, q.y); L.last = q; L.rest
 const clipR = (c, x, y, w, h) => { const X = Math.max(0, Math.floor(x)), Y = Math.max(0, Math.floor(y)), x1 = Math.min(c.width, Math.ceil(x + w)), y1 = Math.min(c.height, Math.ceil(y + h)); return x1 > X && y1 > Y ? { x: X, y: Y, w: x1 - X, h: y1 - Y } : null; };
 /* Schicht des Strichs über das Ausgangsbild legen: malen, radieren oder stempeln */
 function layCompose(L, r) {
-  if (!r) return; const { c, base, lay } = L, g = c.g, t = L.tmp && L.tmp.width >= r.w && L.tmp.height >= r.h ? L.tmp : L.tmp = cvs(Math.min(c.width, r.w + 200), Math.min(c.height, r.h + 200)), q = t.g, all = [r.x, r.y, r.w, r.h];
+  if (!r) return; if (L.hs) return pkMisch(L, r); const { c, base, lay } = L, g = c.g, t = L.tmp && L.tmp.width >= r.w && L.tmp.height >= r.h ? L.tmp : L.tmp = cvs(Math.min(c.width, r.w + 200), Math.min(c.height, r.h + 200)), q = t.g, all = [r.x, r.y, r.w, r.h];
   q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, t.width, t.height); q.drawImage(lay, ...all, 0, 0, r.w, r.h); if (L.off) { q.globalCompositeOperation = 'source-in'; q.save(); q.beginPath(); q.rect(0, 0, r.w, r.h); q.clip(); q.drawImage(L.src || base, L.off.x - r.x, L.off.y - r.y); q.restore(); } if (L.sel) { q.globalCompositeOperation = 'destination-in'; q.drawImage(maskCv(L.sel), -r.x, -r.y); }
   g.save(); g.beginPath(); g.rect(...all); g.clip(); g.clearRect(...all); g.drawImage(base, 0, 0); g.globalAlpha = L.op; g.globalCompositeOperation = L.er ? 'destination-out' : 'source-over'; g.drawImage(t, 0, 0, r.w, r.h, r.x, r.y, r.w, r.h); g.restore();
 }
@@ -187,7 +189,7 @@ const BMCMD = {
 };
 /* Tasten, solange ein Bildwerkzeug aktiv ist. true = erledigt */
 function bmKey(k, e) {
-  if (!bmTool()) return false; const c = e.ctrlKey || e.metaKey;
+  if (!bmTool()) return false; if (magKey(k) || formKey(k) || fbKey(k)) return true; const c = e.ctrlKey || e.metaKey;
   if (c) { if (k === 'a') { e.preventDefault(); BMCMD.bmAll(); return true; } if (k === 'd' && PX) { e.preventDefault(); BMCMD.bmNone(); return true; } if (k === 'i' && e.shiftKey && PX) { e.preventDefault(); BMCMD.bmInv(); return true; } return false; }
   if (k === 'escape') { if (polyL) { polyL = null; redraw(); return true; } if (PX && !D) { BMCMD.bmNone(); return true; } return false; } if (k === 'enter' && polyL) { polyEnd(); return true; } if (k === 'backspace' && polyL) { polyL.pts.pop(); if (!polyL.pts.length) polyL = null; redraw(); return true; } if ((k === 'delete' || k === 'backspace') && pxNow()) { e.preventDefault(); BMCMD.bmDel(); return true; }
   if ((k === '+' || k === '-' || k === 'ü' || k === 'ö') && T[ui.tool].ring) { const q = ui.tool === 'b_pencil' ? 'bmPen' : 'bmS', up = k === '+' || k === 'ü'; ui.opt[q] = clamp(Math.round(ui.opt[q] * (up ? 1.2 : 1 / 1.2)) + (up ? 1 : -1) * (ui.opt[q] < 6 ? 1 : 0), 1, 600); refresh(); return true; } return false;

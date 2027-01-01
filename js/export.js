@@ -87,14 +87,14 @@ let mtChain = Promise.resolve(); /* ein Export nach dem anderen, sonst verstelle
 const makeExport = o => { const p = mtChain.then(() => makeExport0(o)); mtChain = p.catch(() => { }); return p; };
 async function makeExport0(o) {
   const vec = ['svg', 'pdf', 'eps', 'ai', 'cdr'].includes(o.fmt); mtMode = o.fmt === 'dxf' ? null : { v: vec && o.mat !== 'img' ? 'vec' : 'img', k: vec ? Math.max(4, (o.dpi || 300) / 72) : Math.max(1, (o.dpi || 72) / 72) };
-  FLU.dxf = o.fmt === 'dxf'; MU.ex = ['svg', 'dxf', 'ai', 'cdr'].includes(o.fmt); AHB = new WeakMap(); try { return await makeExport1(o); } finally { AHB = null; FLU.dxf = MU.ex = false; mtMode = null; for (const k of [...MTI.keys()]) if (/\|img/.test(k)) MTI.delete(k); mtStale(); redraw(); }
+  FLU.dxf = o.fmt === 'dxf'; MU.ex = ['svg', 'dxf', 'ai', 'cdr'].includes(o.fmt); const viZur = await viStill(); AHB = new WeakMap(); try { return await makeExport1(o); } finally { viZur(); AHB = null; FLU.dxf = MU.ex = false; mtMode = null; for (const k of [...MTI.keys()]) if (/\|img/.test(k)) MTI.delete(k); mtStale(); redraw(); }
 }
 async function makeExport1(o) {
   wetDry();
   await exportFonts(); await nzReady(); await mtReady(); await fluReady(doc, anT(), FLPRE); if (doc.icc) await loadProfile(doc.icc);
   const areas = exportAreas(o); if (!areas.length) throw new Error('Es gibt nichts zu exportieren'); const base = fname(doc.name), bg = o.transparent && !['jpg'].includes(o.fmt) ? null : o.bg || '#ffffff', only = o.what === 'sel' ? o.sel : null;
   if (o.fmt === 'pdf' && o.pcs === 'cmyk') { const x = o.sep || !doc.icc ? '' : o.pstd ?? '', [blob] = await printDoc(areas, { fmt: 'pdf', cs: 'cmyk', dpi: o.dpi, bg: null, only, bleed: o.bleed, marks: o.marks, bars: o.bars, kop: o.kop, x, sep: o.sep }); return { name: base + (o.sep ? '-Farbauszuege' : '') + '.pdf', blob, info: o.sep ? 'Farbauszüge: ' + blob.inks.map(n => PROCDE[n] || n).join(', ') : ({ x4: 'PDF/X-4', x1: 'PDF/X-1a' }[x] || 'CMYK') + (blob.inks.length ? ' mit ' + blob.inks.join(', ') : '') }; }
-  if (o.fmt === 'pdf') return { name: base + '.pdf', blob: await pdfDoc(areas, { dpi: o.dpi, bg: o.transparent ? null : o.bg, only }) };
+  if (o.fmt === 'pdf') { let b = await pdfDoc(areas, { dpi: o.dpi, bg: o.transparent ? null : o.bg, only }); const pw = o.pw || o.pwo; if (pw) b = await pdfSperr(b, o.pw, o.pwo, { druck: o.pwd, kopie: o.pwk, aendern: o.pwa }); return { name: base + '.pdf', blob: b, info: pw ? 'mit Passwort' : '' }; }
   if (o.fmt === 'gif' && o.anim) {
     const enc = gifenc.GIFEncoder(); let fr = []; const A = areas[0], S = rasterSize(A, o.dpi), L = doc.layers.filter(l => l.vis && l.print);
     if (o.anim === 'pages') fr = doc.pages.map(p => ({ a: { x: p.x, y: p.y, w: A.w, h: A.h } })); else if (o.anim === 'build') fr = L.map((l, i) => ({ a: A, layers: L.slice(0, i + 1).map(q => q.id) })); else fr = L.map(l => ({ a: A, layers: [l.id] }));
@@ -114,7 +114,7 @@ async function makeExport1(o) {
 let dl; const dlReady = (async () => { dl = window.claude?.use ? await window.claude.use('downloads') : null; })().catch(() => { });
 async function saveBlob(name, blob) {
   /* EPS, DXF und Photoshop dürfen aus der Online-Ansicht nicht direkt gespeichert werden, darum als ZIP */
-  if (window.claude?.use && /\.(eps|dxf|psd|stl|3mf|glb|js|jsx|md)$/.test(name)) { blob = zip([{ name, data: new Uint8Array(await blob.arrayBuffer()) }]); name = name.replace(/\.(\w+)$/, '-$1.zip'); }
+  if (window.claude?.use && /\.(eps|dxf|psd|stl|3mf|glb|js|jsx|md|ase|gpl)$/.test(name)) { blob = zip([{ name, data: new Uint8Array(await blob.arrayBuffer()) }]); name = name.replace(/\.(\w+)$/, '-$1.zip'); }
   if (window.claude?.use) { await Promise.race([dlReady, new Promise(r => setTimeout(r, 4000))]); if (!dl) throw new Error('Speichern ist in dieser Ansicht nicht möglich'); try { await dl.save({ filename: name, data: blob }); return true; } catch (e) { if (e.code === 'declined') return false; throw new Error({ rate_limited: 'Bitte kurz warten und noch einmal versuchen', too_large: 'Die Datei ist zu groß, bitte eine kleinere Auflösung wählen' }[e.code] || 'Speichern nicht möglich: ' + (e.message || e.code)); } }
   const a = document.createElement('a'); a.href = URL.createObjectURL(/\.ai$/.test(name) ? new Blob([blob], { type: 'application/octet-stream' }) : blob); /* sonst hängt mancher Browser .pdf oder .ps an */ a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30000); return true;
 }

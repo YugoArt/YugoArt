@@ -7,7 +7,7 @@ const inkv = (h, n) => { if (h === REGCOL) return 1; const q = inkOf(h), i = PRO
 const noInk = h => { if (h === REGCOL) return false; const q = inkOf(h); return !q.c.some(v => v > .05) && !Object.values(q.s).some(v => v > .0005); };
 const pureK = h => { if (h === REGCOL) return false; const q = inkOf(h); return q.c[3] > 99.4 && q.c[0] + q.c[1] + q.c[2] < 1 && !Object.keys(q.s).length; };
 const hexesIn = s => new Set((s.replace(/href="data:[^"]*"/g, '').match(/"(?:#[0-9a-f]{6}|@[^"]+:\d+)"/gi) || []).map(v => { const q = v.slice(1, -1); return q[0] === '@' ? q : q.toLowerCase(); }));
-function spotsIn(s) { const r = new Set(); if (doc.inks?.length) for (const h of hexesIn(s)) for (const n in inkOf(h).s) r.add(n); return (doc.inks || []).map(q => q.n).filter(n => r.has(n)); }
+function spotsIn(s) { const r = new Set(dxInks(s)); if (doc.inks?.length) for (const h of hexesIn(s)) for (const n in inkOf(h).s) r.add(n); return (doc.inks || []).map(q => q.n).filter(n => r.has(n)); }
 
 /* Diese Effekte und Mischmodi rechnen fest mit Bildschirmfarben: erst in RGB zeichnen, dann über das Farbprofil umwandeln */
 const RGBFX = /feColorMatrix|feDiffuse|feSpecular|feTurbulence|feBlend|feTile|feFunc[RGB]/, RGBMIX = /mix-blend-mode:(?:difference|exclusion|hue|saturation|color|luminosity|color-dodge|color-burn|plus-lighter)\b|data-bx=/;
@@ -21,7 +21,7 @@ async function rgbFxParts(parts, dpi) {
 /* Bild als Tinte: je Druckfarbe ein Kanal */
 const imgInk = new Map();
 async function imgPlate(href, names) {
-  const k = href.length + ':' + href.slice(-60) + (doc.icc || '') + names; let r = imgInk.get(k); if (r) return r; const I = await imgPixels(href), d = pixels(I.px, 'cmyk'), c = document.createElement('canvas'); c.width = I.w; c.height = I.h; const x = c.getContext('2d'), D = x.createImageData(I.w, I.h), ix = [0, 1, 2].map(i => PROC.indexOf(names[i] ?? names[0]));
+  const k = href.length + ':' + href.slice(-60) + (doc.icc || '') + names; let r = imgInk.get(k); if (r) return r; const dx = dxVon(href); if (dx) return dxPlate(dx, names); const I = await imgPixels(href), d = pixels(I.px, 'cmyk'), c = document.createElement('canvas'); c.width = I.w; c.height = I.h; const x = c.getContext('2d'), D = x.createImageData(I.w, I.h), ix = [0, 1, 2].map(i => PROC.indexOf(names[i] ?? names[0]));
   for (let i = 0, p = 0; i < I.w * I.h; i++, p += 4) { for (let j = 0; j < 3; j++) D.data[p + j] = ix[j] < 0 ? 255 : 255 - d[p + ix[j]]; D.data[p + 3] = I.px[p + 3]; } x.putImageData(D, 0, 0); r = c.toDataURL('image/png'); if (imgInk.size > 24) imgInk.clear(); imgInk.set(k, r); return r;
 }
 const COLAT = ['fill', 'stroke', 'stop-color', 'flood-color', 'lighting-color'];

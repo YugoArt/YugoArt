@@ -15,6 +15,15 @@ YugoArt ist ein kostenloses Zeichenprogramm für Vektoren, Bilder und 3D. Es lä
 
 - Zeichnen mit Zeichenstift, Formen, Pinseln und Text, mit Ebenen, Seiten, Symbolen, Überblendungen, Verläufen und Live-Effekten
 - Fotos bearbeiten, retuschieren und freistellen, malen, 3D-Körper formen
+- Farben umfärben mit Farbharmonien und Farbgruppen, Farben mischen auch in Lab, Duplex mit zwei bis vier Druckfarben
+- Wiederholungen (Kreis, Raster, Spiegel), die bearbeitbar bleiben, Verflechten, Hüllen, Tropfenpinsel, Kontur innen oder außen, Flächen interaktiv ausmalen
+- Textfunktionen: OpenType, variable Schriften, Glyphen, Listen, einzelne Buchstaben bewegen, senkrechter Text, Arabisch und Hebräisch
+- Fotos: schnell auswählen, perspektivisch zuschneiden, verformen, Panorama und Bildstapel, Licht und Farbe, Unschärfe, Himmel austauschen, Haut glätten, vergrößern
+- Fotos mit KI: alte Fotos einfärben, über den Rand erweitern, ein Motiv an die Umgebung anpassen, eine Zeichnung aus einem anderen Winkel zeigen (fremde Dienste, Konto nötig, die Ergebnisse können schwanken)
+- Kamera-RAW entwickeln, Bilder mit 16 und 32 Bit öffnen und entwickeln
+- Videos als Ebene einsetzen und mit der Animation speichern
+- Ebenen: nach Helligkeit mischen, Kompositionen, Kanäle, gedrehte Ansicht, Zählen und Notizen
+- Aktionen aufzeichnen und auf viele Dateien anwenden, Diagramme, Export für Bildschirme, CSS, verknüpfte Bilder, Protokoll, eigene Tastenkürzel, PDF mit Passwort
 - Fülloptionen wie in Fireworks: Web-Rastern, zwölf Verlaufsarten, 29 Bildmuster, 35 Texturen, harte oder weiche Kante, dazu eigene Bilder als Muster oder Textur
 - Pipette, Farbfelder und Ansicht direkt in der Werkzeugleiste: die Farbe der Nachbarn mit einem Klick übernehmen
 - Mustergenerator (Menü „Kreativ“): 26 einstellbare, nahtlose Muster und eigene Motive als Vektoren, auch als reine Linien für Laser und Plotter
@@ -59,6 +68,7 @@ Fertige Pinsel, Effekte, Filter und zwei KI-Anbindungen (Versuchsfassungen) gibt
 - `build.py`: baut `YugoArt.html` und `LIZENZEN.txt` (`python3 build.py`, braucht nur Python)
 - `quelle-libfreehand/`, `quelle-libcdr/`: geänderter Quelltext von libfreehand 0.1.2 und libcdr 0.1.7 (MPL 2.0) mit Liste der Änderungen und Bauanleitung. Das unveränderte librevenge 0.0.5 gibt es beim [Projekt libwpd](https://sourceforge.net/projects/libwpd/files/librevenge/).
 - `quelle-aac/`: Quelltext und Bauanleitung des Tonkodierers `lib/aac.js` (FFmpeg, LGPL 2.1, und @mediabunny/aac-encoder, MPL 2.0, beide unverändert)
+- `quelle-libraw/`: Bauanleitung und Quelltext-Hinweise zum RAW-Leser `lib/libraw.js` (LibRaw, LGPL 2.1)
 - `quelle-wasser/`: Quelltext und Bauanleitung des Rechenkerns in `lib/wasser.js`, eigene Entwicklung
 - `quelle-pdfjs/`, `quellen/`: Skripte, mit denen weitere Teile in `lib/` gebaut wurden
 

@@ -81,7 +81,7 @@ const holdInk = c => { if (c && SPX.has(c)) (doc.spots ||= {})[c] = SPX.get(c); 
 const inkText = h => { const q = inkOf(h), L = Object.entries(q.s).map(([n, t]) => n + (t < .9995 ? ' ' + Math.round(t * 100) + ' %' : '')); if (!L.length) return cmykText(h); if (q.c.some(v => v)) L.push(q.c.map((v, i) => v ? 'CMYK'[i] + Math.round(v) : '').filter(Boolean).join(' ')); return L.join(' + '); };
 /* Alle Hexwerte der Zeichnung, die dieses Rezept benutzen, neu bilden (Umbenennen, andere Farbe, zurück in CMYK) */
 function rebuildInk(n, d) {
-  const old = clone(doc.spots || {}), map = {}, i = (doc.inks || []).findIndex(q => q.n === n), was = doc.inks[i]; SPX.clear(); SMIX.clear(); if (d) doc.inks[i] = d; else doc.inks.splice(i, 1);
+  dxUmbenannt(n, d?.n); const old = clone(doc.spots || {}), map = {}, i = (doc.inks || []).findIndex(q => q.n === n), was = doc.inks[i]; SPX.clear(); SMIX.clear(); if (d) doc.inks[i] = d; else doc.inks.splice(i, 1);
   for (const h in old) { if (!(n in old[h].s)) continue; const r = clone(old[h]), t = r.s[n]; delete r.s[n]; delete doc.spots[h]; if (d) r.s[d.n] = t; else { const c = r.c || [0, 0, 0, 0]; r.c = c.map((v, k) => Math.min(100, v + was.c[k] * t)); } map[h] = regInk(r, null, true); }
   if (Object.keys(map).length) { const sp = doc.spots, cm = doc.cmyk; delete doc.spots; delete doc.cmyk; doc = JSON.parse(ser().replace(/#[0-9a-f]{6}\b/gi, h => map[h.toLowerCase()] || h)); if (sp) doc.spots = sp; if (cm) doc.cmyk = cm; } MIXC.clear();
 }

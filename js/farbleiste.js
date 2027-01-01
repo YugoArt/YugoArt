@@ -18,7 +18,7 @@ function pipAt(cx, cy) {
   const L = [...gLay.children], pe = L.map(g => g.style.pointerEvents), key = vp.classList.contains('key'); L.forEach(g => g.style.pointerEvents = ''); if (key) vp.classList.remove('key');
   try {
     for (const [dx, dy] of [[0, 0], [3, 0], [-3, 0], [0, 3], [0, -3]]) for (const n of document.elementsFromPoint(cx + dx, cy + dy)) {
-      if (!gLay.contains(n) && !gMast.contains(n)) continue; const r = stage.getBoundingClientRect(), id = n.closest('[data-id]')?.dataset.id, far = { p: toW(cx + dx - r.left, cy + dy - r.top), it: id && find(id)?.it }, s = getComputedStyle(n); if (+s.opacity === 0) continue;
+      if (!gLay.contains(n) && !gMast.contains(n)) continue; const r = stage.getBoundingClientRect(), id = n.closest('[data-id]')?.dataset.id, far = { p: toW(...vrEin(cx + dx - r.left, cy + dy - r.top)), it: id && find(id)?.it }, s = getComputedStyle(n); if (+s.opacity === 0) continue;
       if (!n.isPointInFill || last.includes('"adjl":')) return far; for (let e = n; e && e !== vp; e = e.parentNode) { const q = e === n ? s : getComputedStyle(e); if (+q.opacity < 1 || q.mixBlendMode !== 'normal' || q.filter !== 'none' || q.mask && !/^none/.test(q.mask) || e.hasAttribute('mask')) return far; }
       const m = n.getScreenCTM()?.inverse(); if (!m) return far; const q = art.createSVGPoint(); q.x = cx + dx; q.y = cy + dy; const l = q.matrixTransform(m), st = s.stroke !== 'none' && +s.strokeOpacity > 0 && n.isPointInStroke(l), c = pipHex(st ? s.stroke : s.fill); return c && +(st ? s.strokeOpacity : s.fillOpacity) === 1 ? { c } : far;
     }
@@ -58,14 +58,14 @@ const pipSwap = () => pipEach(A => {
 let pipBusy = false;
 async function pipTake(x, y, k, all) {
   if (pipBusy) return; pipBusy = true; const t = TAB, s0 = last; try {
-    if (all) { const r = stage.getBoundingClientRect(), h = hitTest({ sx: x - r.left, sy: y - r.top, p: toW(x - r.left, y - r.top) }, true), src = h?.attrs; if (!src?.length) return toast('Hier ist keine Farbe'); cur = clone(src); for (const o of pipOwn()) if (o.id !== h.id) o.attrs = clone(src); commit(); return toast('Füllung und Kontur übernommen'); }
+    if (all) { const r = stage.getBoundingClientRect(), q = vrEin(x - r.left, y - r.top), h = hitTest({ sx: q[0], sy: q[1], p: toW(...q) }, true), src = h?.attrs; if (!src?.length) return toast('Hier ist keine Farbe'); cur = clone(src); for (const o of pipOwn()) if (o.id !== h.id) o.attrs = clone(src); commit(); return toast('Füllung und Kontur übernommen'); }
     const c = await pipCol(x, y); if (TAB !== t || last !== s0) return; if (!c) return toast('Hier ist keine Farbe'); pipPut(k, c); if (!pipBm(k)) ui.opt.bmCol = c;
   } finally { pipBusy = false; }
 }
 Object.assign(T.dropper, {
   opts: 'dropper', tip: 'Klick auf die Zeichnung nimmt die Farbe von dort für das aktive Feld (Kontur oder Füllung) und gibt sie der Auswahl. Umschalt übernimmt Füllung und Kontur zusammen.',
-  down(e) { D = { pip: 1 }; this.at(e); }, drag(e) { this.at(e); }, move(e) { this.at(e); }, at(e) { const r = stage.getBoundingClientRect(); pipHover(e.sx + r.left, e.sy + r.top, touches.size > 0); },
-  up(e) { D = null; const r = stage.getBoundingClientRect(); pipOff(); void pipTake(e.sx + r.left, e.sy + r.top, ui.target, e.sh !== (ui.opt.pipW === 'all')).catch(fail); }, leave: pipOff
+  down(e) { D = { pip: 1 }; this.at(e); }, drag(e) { this.at(e); }, move(e) { this.at(e); }, at(e) { const r = stage.getBoundingClientRect(); pipHover(...vrAus(e.sx, e.sy, r.left, r.top), touches.size > 0); },
+  up(e) { D = null; const r = stage.getBoundingClientRect(); pipOff(); void pipTake(...vrAus(e.sx, e.sy, r.left, r.top), ui.target, e.sh !== (ui.opt.pipW === 'all')).catch(fail); }, leave: pipOff
 });
 stage.addEventListener('pointerleave', pipOff); stage.addEventListener('wheel', pipOff, { passive: true });
 /* ---------- Farbtafel ---------- */

@@ -151,7 +151,7 @@ function offsetSubs(subs, d, join = 'miter', rule) {
   o.AddPaths(ps, ClipperLib.JoinType[JT[join]], ClipperLib.EndType.etClosedPolygon); o.Execute(r, d * SC); return fromClip(r).map(p => refit(p));
 }
 function strokeOutline(subs, a) {
-  if (a.wp) return wideOutline(subs, a);
+  if (a.wp) return wideOutline(subs, a); if (a.lg && a.t === 'basic') return lgOutline(subs, a);
   const o = new ClipperLib.ClipperOffset(a.miter || 4, .02 * SC), r = new ClipperLib.Paths(), E = ClipperLib.EndType;
   for (const f of flat(subs)) o.AddPath(toClip([f])[0], ClipperLib.JoinType[JT[a.join || 'miter']], f.closed ? E.etClosedLine : a.cap === 'round' ? E.etOpenRound : a.cap === 'square' ? E.etOpenSquare : E.etOpenButt);
   o.Execute(r, a.width / 2 * SC); return fromClip(r).map(p => refit(p));
@@ -188,14 +188,14 @@ function pruneCmyk() { if (CMEM.size || SPX.size) { const s = JSON.stringify([do
 
 /* ---------- Schriften und Text ---------- */
 const FONTS = {};
-const FONTFILES = { 'Inter': 'RBI', 'Montserrat': 'RBI', 'Oswald': 'RB', 'Bebas Neue': 'R', 'Playfair Display': 'RBI', 'Lora': 'RBI', 'Bitter': 'RB', 'Abril Fatface': 'R', 'Courier Prime': 'RBI', 'Caveat': 'RB', 'Pacifico': 'R', 'Lobster': 'R' };
+const FONTFILES = { 'Inter': 'RBI', 'Montserrat': 'RBI', 'Oswald': 'RB', 'Bebas Neue': 'R', 'Playfair Display': 'RBI', 'Lora': 'RBI', 'Bitter': 'RB', 'Abril Fatface': 'R', 'Courier Prime': 'RBI', 'Caveat': 'RB', 'Pacifico': 'R', 'Lobster': 'R', 'IBM Plex Sans Var': 'RI', 'Noto Sans Arabic': 'RB', 'Noto Sans Hebrew': 'RB' };
 const FNAME = { R: 'Regular', B: 'Bold', I: 'Italic' };
 let fontEpoch = 0, onFont = () => { };
 for (const f in FONTFILES) { FONTS[f] = {}; for (const s of FONTFILES[f]) FONTS[f][FNAME[s]] = { url: `fonts/${f.replace(/ /g, '')}-${FNAME[s]}.ttf` }; }
 const pick = (fam, st) => { const F = FONTS[fam] || FONTS.Inter; return F[st] || F.Regular || Object.values(F)[0]; };
 function loadFont(fam, st) {
   const e = pick(fam, st); if (e.font) return Promise.resolve(e.font);
-  return e.p ||= (async () => { const u = window.FONTDATA?.[e.url], buf = u ? Uint8Array.from(atob(u), c => c.charCodeAt(0)).buffer : await (await fetch(e.url)).arrayBuffer(); e.font = opentype.parse(buf); fontEpoch++; onFont(); return e.font; })().catch(err => { console.error('Schrift', fam, st, err); e.p = null; });
+  return e.p ||= (async () => { const u = window.FONTDATA?.[e.url], buf = u ? Uint8Array.from(atob(u), c => c.charCodeAt(0)).buffer : await (await fetch(e.url)).arrayBuffer(); e.font = opentype.parse(buf); e.buf = buf; fontEpoch++; onFont(); return e.font; })().catch(err => { console.error('Schrift', fam, st, err); e.p = null; });
 }
 const kern = (f, a, b) => { try { return f.getKerningValue(a, b) || 0; } catch { return 0; } };
 const gcache = new WeakMap();

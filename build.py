@@ -6,7 +6,7 @@ h = h.replace('<link rel="stylesheet" href="style.css">', '<style>' + (R / 'styl
 fonts = {f'fonts/{p.name}': base64.b64encode(p.read_bytes()).decode() for p in sorted((R / 'fonts').glob('*.ttf'))}
 js = lambda m: '<script>' + (R / m[1]).read_text().replace('</script', '<\\/script') + '</script>'
 h = re.sub(r'<script src="([^"]+)"></script>', js, h)
-lib = {n: (R / f'lib/{n}.js').read_text() for n in ('libfreehand', 'libcdr', 'pdfjs', 'agpsd', 'u2netp', 'koerper3d', 'aac')}
+lib = {n: (R / f'lib/{n}.js').read_text() for n in ('libfreehand', 'libcdr', 'pdfjs', 'agpsd', 'u2netp', 'koerper3d', 'aac', 'harfbuzz', 'libraw')}
 lib['lizenzen'] = (R / 'lib/lizenzen.txt').read_text()
 name = re.search(r"name: '([^']+)'", (R / 'js/angaben.js').read_text())[1]
 icc = ''.join('<script>' + p.read_text() + '</script>' for p in sorted((R / 'lib').glob('icc_*.js')))

@@ -108,17 +108,18 @@ function shapeClick(it, id, e) {
 /* Anfasser des einen ausgewählten Objekts, in Dokumentkoordinaten */
 const isArrowLine = it => it.type === 'path' && it.al && it.subs.length === 1 && !it.subs[0].closed && it.subs[0].pts.length > 1;
 function shapeHandles() {
-  const s = S(); if (s.length !== 1 || s[0].lock) return []; const it = s[0];
+  const s = S(); if (s.length !== 1 || s[0].lock) return []; const it = s[0]; if (it.type === 'live') return repHandles(it);
   if (it.type === 'shape') { const b = bounds(it); if (!b || Math.max(b.w, b.h) * view.z < 24) return []; return SHH[it.kind](it).map(h => ({ ...h, ...ap(it.m, h.x, h.y), id: h.id, t: h.t })); }
   if (isArrowLine(it)) { const p = it.subs[0].pts, a = it.attrs.find(q => q.k === 'stroke') || {}; return [['p0', p[0], a.as], ['p1', p[p.length - 1], a.ae]].map(([id, q, k]) => ({ id, x: q.x, y: q.y, t: `Spitze: ${ARROW[k || '']} (Klick wechselt, Ziehen verschiebt)` })); } return [];
 }
 let shHot = null;
 const shapeHit = e => { let r = null, d = 8.5; for (const h of shapeHandles().reverse()) { const s = toS(h.x, h.y), l = Math.hypot(s.x - e.sx, s.y - e.sy); if (l < d - .5) { d = l; r = h; } } return r; };
-const shapeOverlay = () => { const drag = D?.k === 'sh'; if (D && !drag) return ''; return shapeHandles().map(h => { const s = toS(h.x, h.y), on = drag ? h.id === D.id : h.id === shHot; return `<path d="M${s.x} ${s.y - 6}L${s.x + 6} ${s.y}L${s.x} ${s.y + 6}L${s.x - 6} ${s.y}Z" class="shh${on ? ' on' : ''}"/>${on ? `<text x="${clamp(s.x + 12, 4, Math.max(4, sz.w - h.t.length * 6.6))}" y="${s.y - 12 < 14 ? s.y + 24 : s.y - 12}" class="sht">${esc(h.t)}</text>` : ''}`; }).join(''); };
+const shapeOverlay = () => { const drag = D?.k === 'sh'; if (D && !drag) return ''; return repLines() + shapeHandles().map(h => { const s = toS(h.x, h.y), on = drag ? h.id === D.id : h.id === shHot; return `<path d="M${s.x} ${s.y - 6}L${s.x + 6} ${s.y}L${s.x} ${s.y + 6}L${s.x - 6} ${s.y}Z" class="shh${on ? ' on' : ''}"/>${on ? `<text x="${clamp(s.x + 12, 4, Math.max(4, sz.w - h.t.length * 6.6))}" y="${s.y - 12 < 14 ? s.y + 24 : s.y - 12}" class="sht">${esc(h.t)}</text>` : ''}`; }).join(''); };
 function shapeDown(e) { const h = shapeHit(e); if (!h) return false; const it = S()[0]; D = { k: 'sh', id: h.id, o: clone(it), a: e.p, q0: it.m && ap(inv(it.m), e.p.x, e.p.y) }; if (e.alt && it.cuts && (h.id[0] === 'c' || h.id === 'a0' || h.id === 'a1')) D.split = 1; return true; }
 function shapeDrag(e) {
   if (!D.on && len(D.a, e.p) * view.z < 3) return; D.on = 1; const it = S()[0], o = D.o; if (!it) return; setObj(it, o);
   if (it.type === 'path') { const P0 = it.subs[0].pts, i = D.id === 'p0' ? 0 : P0.length - 1, r = P0[i ? i - 1 : 1]; let q = e.sh ? snap45(r, e.p) : e.s; P0[i].x = q.x; P0[i].y = q.y; hint = u2(len(P0[0], P0[P0.length - 1])); }
+  else if (it.type === 'live') repDrag(it, o, D.id, e);
   else { const q = ap(inv(o.m), e.p.x, e.p.y); SHD[it.kind](it, o, D.id, q, e, D); if (it.cuts) it.cuts = it.cuts.map(c => +c.toFixed(3)); hint = SHH[it.kind](it).find(h => h.id === D.id)?.t || ''; }
   redraw();
 }

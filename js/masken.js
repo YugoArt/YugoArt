@@ -67,7 +67,7 @@ Object.assign(T, {
 /* Rote Anzeige der verdeckten Stellen, bei jedem Neuzeichnen mitgeführt */
 function mkOverlay() {
   if (mkL && D?.k !== 'mk') { mkAbort(); redraw(); } const it = S().length === 1 ? S()[0] : null, k = it?.mask; if (!k || !mkTool() || !ui.opt.mkRed || k.off) { if (mkCv) mkCv.style.display = 'none'; return; }
-  const c = mkL ? mkL.c : MKC.get(k.a); if (!c) return mkWarm(it); if (!mkCv) { mkCv = cvs(8, 8); mkCv.id = 'mkcv'; stage.insertBefore(mkCv, ov); } const key = k.a + (mkL ? ':' + mkTick : '');
+  const c = mkL ? mkL.c : MKC.get(k.a); if (!c) return mkWarm(it); if (!mkCv) { mkCv = cvs(8, 8); mkCv.id = 'mkcv'; rotEl.insertBefore(mkCv, ov); } const key = k.a + (mkL ? ':' + mkTick : '');
   if (key !== mkCvKey) { mkCvKey = key; const z = Math.min(1, 700 / Math.max(c.width, c.height)); mkCv.width = Math.max(1, Math.round(c.width * z)); mkCv.height = Math.max(1, Math.round(c.height * z)); const g = mkCv.g; g.drawImage(c, 0, 0, mkCv.width, mkCv.height); const I = g.getImageData(0, 0, mkCv.width, mkCv.height), d = I.data; for (let i = 0; i < d.length; i += 4) { d[i + 3] = (255 - d[i]) * .55; d[i] = 230; d[i + 1] = 20; d[i + 2] = 40; } g.putImageData(I, 0, 0); }
   const m = mul([view.z, 0, 0, view.z, -view.x * view.z, -view.y * view.z], mul(k.m, mS(k.w / mkCv.width, k.h / mkCv.height))); mkCv.style.display = ''; mkCv.style.transform = `matrix(${m.join(',')})`;
 }

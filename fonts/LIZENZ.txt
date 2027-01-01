@@ -1,2 +1,2 @@
 Alle Schriften in diesem Ordner stehen unter der SIL Open Font License 1.1 (https://openfontlicense.org).
-Quelle: Google Fonts (Inter, Montserrat, Oswald, Bebas Neue, Playfair Display, Lora, Bitter, Abril Fatface, Courier Prime, Caveat, Pacifico, Lobster).
+Quelle: Google Fonts (Inter, Montserrat, Oswald, Bebas Neue, Playfair Display, Lora, Bitter, Abril Fatface, Courier Prime, Caveat, Pacifico, Lobster, Noto Sans Arabic, Noto Sans Hebrew) und IBM (IBM Plex Sans Variable).

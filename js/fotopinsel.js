@@ -80,7 +80,7 @@ function fpInput(d, n, done) { if (!d.fp) return false; const b = fpOf(ui.opt.fp
 const FPACT = { fpnew: () => { void fpNew().catch(fail); return 1; }, fpuse: id => { fpUse(id); return 1; }, fpreset: () => { delete ui.opt.fp[ui.opt.fpId]; return 1; }, fpdel: () => { const id = ui.opt.fpId, i = FPIN.findIndex(q => q.id === id); if (i >= 0) FPIN.splice(i, 1); if (doc.fpin) { doc.fpin = doc.fpin.filter(q => q.id !== id); if (!doc.fpin.length) delete doc.fpin; } ui.opt.fpId = FPBASE[0].id; void fpSave(); } };
 
 /* ---------- Ruhige Hand: der Strich zieht dem Zeiger weich nach ---------- */
-const CALM = { t: 0, on: false }, calmTool = t => ['pencil', 'paint', 'calli', 'b_brush', 'b_pencil', 'b_eraser', 'b_foto', 'mk_brush'].includes(t) || t.startsWith('m_'), CALMS = { 0: 'aus', 25: 'leicht', 50: 'mittel', 80: 'stark' };
+const CALM = { t: 0, on: false }, calmTool = t => ['pencil', 'blob', 'paint', 'calli', 'b_brush', 'b_pencil', 'b_eraser', 'b_foto', 'mk_brush'].includes(t) || t.startsWith('m_'), CALMS = { 0: 'aus', 25: 'leicht', 50: 'mittel', 80: 'stark' };
 const calmEv = (sx, sy, e) => { const p = toW(sx, sy); return { ...e, p, s: snap(p), sx, sy }; };
 function calmStart(e) { calmStop(); if (!(ui.opt.calm > 0) || !calmTool(ui.tool) || active !== T[ui.tool] || !D) return; Object.assign(CALM, { on: true, e, a: { x: e.sx, y: e.sy }, b: { x: e.sx, y: e.sy }, o: { x: e.sx, y: e.sy }, tau: 5 + ui.opt.calm * 1.5, t: performance.now() }); CALM.f = requestAnimationFrame(calmTick); }
 function calmStop() { cancelAnimationFrame(CALM.f); CALM.on = false; }

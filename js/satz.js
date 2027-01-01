@@ -2,8 +2,8 @@
 /* Textsatz: gemischte Formatierung, Absätze, Tabulatoren, Spalten, verkettete Rahmen, Umfließen, Silbentrennung.
    it.text ist der ganze Text. it.runs = [{n: Länge, …Abweichungen}] und it.paras = [{…Abweichungen} oder 0 je Absatz] sind nur da,
    wenn etwas von den Grundwerten des Objekts abweicht. Kopf einer Kette: it.chain = [ids], Folgerahmen: it.link = id des Kopfs. */
-const RUNKEYS = ['font', 'style', 'size', 'track', 'hs', 'shift', 'caps', 'color', 'ul', 'so', 'fhf', 'cs'], PARAKEYS = ['align', 'lead', 'ind', 'ml', 'mr', 'sb', 'sa', 'tabs', 'hy', 'ps'], FRAMEKEYS = ['w', 'h', 'area', 'cols', 'gut', 'path'];
-const TKEYS = ['text', 'runs', 'paras', 'off', ...RUNKEYS, ...PARAKEYS];
+const RUNKEYS = ['font', 'style', 'size', 'track', 'hs', 'shift', 'caps', 'color', 'ul', 'so', 'fhf', 'cs', 'sp', 'ot', 'vx', 'gid', 'tt'], PARAKEYS = ['align', 'lead', 'ind', 'ml', 'mr', 'sb', 'sa', 'tabs', 'hy', 'ps', 'li', 'lw', 'ls', 'dir'], FRAMEKEYS = ['w', 'h', 'area', 'cols', 'gut', 'path'];
+const TKEYS = ['vert', 'text', 'runs', 'paras', 'off', ...RUNKEYS, ...PARAKEYS];
 const LANGS = { '': 'aus', de: 'Deutsch', en: 'Englisch', fr: 'Französisch', it: 'Italienisch' };
 
 /* ---------- Formatierung lesen und ändern ---------- */
@@ -30,8 +30,8 @@ function spliceText(it, a, b, ins) {
 function newText(it, s) { const o = it.text; if (o === s) return; let a = 0, e = 0; while (a < o.length && a < s.length && o[a] === s[a]) a++; while (e < o.length - a && e < s.length - a && o[o.length - 1 - e] === s[s.length - 1 - e]) e++; spliceText(it, a, o.length - e, s.slice(a, s.length - e)); }
 /* alle Schriften eines Textobjekts */
 const fontsOf = it => [[it.font, it.style], ...(it.runs || []).filter(r => r.font || r.style).map(r => [r.font || it.font, r.style || it.style])];
-const loadFonts = it => Promise.all(fontsOf(it).map(([f, s]) => loadFont(f, s)));
-function scaleText(it, k) { it.size *= k; for (const o of [it, ...(it.runs || []), ...(it.paras || []).filter(Boolean)]) { if (o !== it && o.size) o.size *= k; for (const q of ['shift', 'ind', 'ml', 'mr', 'sb', 'sa']) if (o[q]) o[q] *= k; if (o.tabs) o.tabs = o.tabs.map(t => ({ ...t, p: t.p * k })); } for (const q of ['w', 'h', 'gut']) if (it[q]) it[q] *= k; }
+const loadFonts = it => Promise.all([...fontsOf(it).map(([f, s]) => loadFont(f, s)), feinLoad(it)]);
+function scaleText(it, k) { it.size *= k; for (const o of [it, ...(it.runs || []), ...(it.paras || []).filter(Boolean)]) { if (o !== it && o.size) o.size *= k; for (const q of ['shift', 'ind', 'ml', 'mr', 'sb', 'sa', 'lw']) if (o[q]) o[q] *= k; if (o.tabs) o.tabs = o.tabs.map(t => ({ ...t, p: t.p * k })); } for (const q of ['w', 'h', 'gut']) if (it[q]) it[q] *= k; }
 
 /* ---------- Silbentrennung nach Liang ---------- */
 const hyTrie = {}, hyMemo = new Map();
@@ -59,15 +59,17 @@ const DEFTAB = 36;
 /* Ergebnis in lokalen Koordinaten; Grundlinie der ersten Zeile bei y=0 (Punkttext).
    frames: Rahmen der Kette mit Hindernissen, der erste ist it selbst */
 function layoutText(it, frames = null) {
-  const styles = spansOf(it).map(s => ({ ...s, s: { font: it.font, style: it.style, size: it.size, track: it.track || 0, hs: it.hs || 100, shift: it.shift || 0, caps: it.caps, ul: it.ul, so: it.so, ...s.o } })), nil = () => ({ subs: [], parts: [], lines: [] });
-  let miss = false; for (const q of styles) { const e = pick(q.s.font, q.s.style); if (!e.font) { loadFont(q.s.font, q.s.style); miss = true; continue; } const f = q.s.f = e.font, k = q.s.k = q.s.size / f.unitsPerEm; q.s.asc = f.ascender * k; q.s.desc = -f.descender * k; q.s.x = (q.s.hs || 100) / 100; q.s.tr = (q.s.track || 0) / 1000 * q.s.size; }
+  if (it.vert && !it.path && !it._v) return layoutVert(it, frames);
+  const styles = spansOf(it).map(s => ({ ...s, s: { font: it.font, style: it.style, size: it.size, track: it.track || 0, hs: it.hs || 100, shift: it.shift || 0, caps: it.caps, ul: it.ul, so: it.so, sp: it.sp, ot: it.ot, vx: it.vx, gid: it.gid, tt: it.tt, ...s.o } })), nil = () => ({ subs: [], parts: [], lines: [] });
+  let miss = false; for (const q of styles) { const e = pick(q.s.font, q.s.style); if (!e.font) { loadFont(q.s.font, q.s.style); miss = true; continue; } const f = q.s.f = e.font; q.s.e = e; q.s.lh = q.s.size; if (q.s.sp) { q.s.shift = (q.s.shift || 0) + q.s.sp * q.s.size / 3; q.s.size *= .583; } const k = q.s.k = q.s.size / f.unitsPerEm; q.s.asc = f.ascender * k; q.s.desc = -f.descender * k; q.s.x = (q.s.hs || 100) / 100; q.s.tr = (q.s.track || 0) / 1000 * q.s.size; }
   const F = frames || [{ w: it.w, h: it.h, area: it.area, cols: it.cols, gut: it.gut, obs: [] }];
   if (miss) { const b = { x: 0, y: it.w ? 0 : -it.size, w: it.w || it.size * it.text.length * .5, h: it.h || it.size * 1.2 }; return { ...nil(), box: b, frames: F.map((f, i) => i ? { ...nil(), box: frameBox(f) } : { ...nil(), box: b }) }; }
   /* Zeichen */
   const G = [], txt = it.text; { let si = 0; for (let i = 0; i < txt.length;) { while (styles[si + 1] && i >= styles[si].b) si++; const s = styles[si].s, c = String.fromCodePoint(txt.codePointAt(i)); for (const ch of s.caps ? c.toUpperCase() : c) { const vis = ch !== '\n' && ch !== '\t' && ch !== '\u00ad', g = vis ? s.f.charToGlyph(ch) : null; G.push({ i, ch, s, g, adv: g ? g.advanceWidth * s.k * s.x : 0 }); } i += c.length; } }
-  const kn = (a, b) => a.g && b?.g && a.s === b.s ? kern(a.s.f, a.g, b.g) * a.s.k * a.s.x : 0, stAt = i => (styles.find(q => i < q.b) || styles[styles.length - 1]).s;
+  const bidi = feinsatz(it, G, txt, styles);
+  const kn = (a, b) => a.g && b?.g && a.s === b.s && !a.sh ? kern(a.s.f, a.g, b.g) * a.s.k * a.s.x : 0, stAt = i => (styles.find(q => i < q.b) || styles[styles.length - 1]).s;
   const res = F.map(nil), at = (fr, color) => { let p = res[fr].parts.find(q => q.color === color); if (!p) res[fr].parts.push(p = { color, subs: [], gs: [] }); return p; };
-  const draw = (fr, g, m) => { const k = g.s.size / 1000; const p = at(fr, g.s.color), S0 = tfSubs(mul(m, [k * g.s.x, 0, 0, k, 0, 0]), glyphSubs(g.s.f, g.g)); p.subs.push(...S0); p.gs.push([g.i ?? 1e6, S0.length]); };
+  const draw = (fr, g, m) => { const k = g.s.size / 1000; const p = at(fr, g.s.color); if (g.up) m = mul(m, upM(g)); if (g.s.tt) m = mul(m, ttM(g)); const S0 = g.sh ? (g.sh.length ? g.sh.flatMap(q => tfSubs(mul(m, [k * g.s.x, 0, 0, k, q.x, -q.y]), feinSubs(g.s, q.g))) : []) : tfSubs(mul(m, [k * g.s.x, 0, 0, k, 0, 0]), glyphSubs(g.s.f, g.g)); p.subs.push(...S0); p.gs.push([g.i ?? 1e6, S0.length]); };
   if (it.path) {
     const T = lut(it.path), L = G.filter(g => g.g || g.ch === '\n' || g.ch === '\t').map(g => g.g ? g : { ...g, g: g.s.f.charToGlyph(' '), adv: g.s.f.charToGlyph(' ').advanceWidth * g.s.k * g.s.x }); let W = 0; const X = L.map((g, i) => { const x = W; W += g.adv + kn(g, L[i + 1]) + g.s.tr; return x; }); if (L.length) W -= L[L.length - 1].s.tr;
     let st = (it.off || 0) / 100 * T.len; if (it.align === 'c') st += (T.len - W) / 2; if (it.align === 'r') st += T.len - W;
@@ -83,7 +85,7 @@ function layoutText(it, frames = null) {
   /* x-Lagen der Zeichen p bis e. off: Abstand des Zeilenanfangs vom Spaltenrand, wichtig für Tabulatoren. W: verfügbare Breite */
   const widthOf = (p, e) => { let x = 0; for (let j = p; j < e; j++) x += G[j].adv + (j + 1 < e ? kn(G[j], G[j + 1]) + G[j].s.tr : 0); return x; };
   const tabTo = (P, x, off, j, end) => { const t = (P.tabs || []).slice().sort((a, b) => a.p - b.p).find(q => q.p > off + x + .5); if (!t) { const last = P.tabs?.length ? Math.max(...P.tabs.map(q => q.p)) : 0; return { x: Math.max(last, Math.floor((off + x) / DEFTAB + 1.0001) * DEFTAB) - off }; } let e = j + 1; while (e < end && G[e].ch !== '\t') e++; let w = 0; if (t.t === 'r') w = widthOf(j + 1, e); if (t.t === 'c') w = widthOf(j + 1, e) / 2; if (t.t === 'd') { let d = j + 1; while (d < e && !/[.,]/.test(G[d].ch)) d++; while (d < e && G.slice(d + 1, e).some(g => /[.,]/.test(g.ch))) { d++; while (d < e && !/[.,]/.test(G[d].ch)) d++; } w = widthOf(j + 1, d); } return { x: Math.max(x, t.p - off - w), l: t.l }; };
-  const hyW = s => s.f.charToGlyph('-').advanceWidth * s.k * s.x;
+  const hyW = s => s.f.charToGlyph('-').advanceWidth * s.k * s.x, VIS = bidi ? (a, b) => visOrder(G, a, b) : null;
   function fit(P, p, end, W, off) {
     let x = 0, brk = -1; for (let j = p; j < end; j++) {
       const g = G[j]; if (g.ch === '\t') { const t = tabTo(P, x, off, j, end); if (t.x > W && j > p) return { e: j + 1 }; x = t.x; brk = j + 1; continue; }
@@ -96,34 +98,37 @@ function layoutText(it, frames = null) {
   }
   const wordW = j => { let a = j, b = j; while (a > 0 && !/\s/.test(G[a - 1].ch)) a--; while (b < G.length && !/\s/.test(G[b].ch)) b++; return widthOf(a, b); };
   function emit(P, c, p, end, x0, W, off, y, o) {
-    let e = end; if (!c.free || o.trim) while (e > p && G[e - 1].ch === ' ') e--; const X = [], lead = []; let x = 0, tab0 = p; for (let j = p; j < e; j++) { const g = G[j]; if (g.ch === '\t') { const t = tabTo(P, x, off, j, e); if (t.l) lead.push([x, t.x, t.l, g.s]); X.push(x); x = t.x; tab0 = j + 1; continue; } X.push(x); x += g.adv + (j + 1 < e ? kn(g, G[j + 1]) + g.s.tr : 0); }
-    let hx = 0; if (o.hy) { hx = x; x += hyW(G[e - 1].s); } let ex = 0, dx = 0; const al = P.align; if (al === 'c') dx = (W - x) / 2; else if (al === 'r') dx = W - x; else if (al === 'j' && !o.last && W) { let n = 0; for (let j = tab0; j < e; j++) if (G[j].ch === ' ') n++; if (n && W > x) ex = (W - x) / n; }
+    let e = end; if (!c.free || o.trim) while (e > p && G[e - 1].ch === ' ') e--; const X = [], lead = [], O = VIS ? VIS(p, e) : null, nr = e - p, J = k => O ? O[k] : p + k; let x = 0, tab0 = p;
+    for (let n = 0; n < nr; n++) { const j = J(n), g = G[j]; if (g.ch === '\t') { const t = tabTo(P, x, off, j, e); if (t.l) lead.push([x, t.x, t.l, g.s]); X[j - p] = x; x = t.x; tab0 = j + 1; continue; } X[j - p] = x; x += g.adv + (n + 1 < nr ? kn(g, G[J(n + 1)]) + g.s.tr : 0); }
+    let hx = 0; if (o.hy) { hx = x; x += hyW(G[e - 1].s); } let ex = 0, dx = 0; const al = P.align; if (al === 'c') dx = (W - x) / 2; else if (al === 'r' || al === 'j' && P.rt && o.last) dx = W - x; if (al === 'j' && !o.last && W) { let n = 0; for (let j = tab0; j < e; j++) if (G[j].ch === ' ') n++; if (n && W > x) ex = (W - x) / n; }
     const L = { y, x: x0 + dx, w: x, W, x0, fr: c.fr, a: p < G.length ? G[p].i : txt.length, gl: [], str: '', last: o.last, just: ex > 0 }, R = []; let add = 0;
-    for (let j = p; j < e; j++) { const g = G[j], gx = L.x + X[j - p] + add; if (g.g && g.ch !== ' ') draw(c.fr, g, mT(gx, y - g.s.shift)); const nx = j + 1 < e ? L.x + X[j + 1 - p] + add + (g.ch === ' ' && j >= tab0 ? ex : 0) : L.x + X[j - p] + g.adv + add; L.gl.push({ i: g.i, x: gx, r: nx, s: g.s, ch: g.ch }); if (g.ch === ' ' && j >= tab0) add += ex; if (g.ch !== '\u00ad') L.str += g.ch; if (g.s.ul || g.s.so) { const l = R[R.length - 1]; if (l && l.s === g.s && Math.abs(l.r - gx) < .01) l.r = nx; else R.push({ s: g.s, x: gx, r: nx }); } }
-    if (o.hy) { const s = G[e - 1].s, h = { s, i: G[e - 1].i, g: s.f.charToGlyph('-') }; draw(c.fr, h, mT(L.x + hx + add, y - s.shift)); L.str += '-'; L.hyx = L.x + hx + add; }
+    for (let n = 0; n < nr; n++) { const j = J(n), g = G[j], gx = L.x + X[j - p] + add; if (g.g && g.ch !== ' ') draw(c.fr, g, mT(gx, y - g.s.shift)); const nx = n + 1 < nr ? L.x + X[J(n + 1) - p] + add + (g.ch === ' ' && j >= tab0 ? ex : 0) : L.x + X[j - p] + g.adv + add; L.gl.push({ i: g.i, x: gx, r: nx, s: g.s, ch: g.ch, ...(g.lv & 1 ? { rt: 1 } : {}) }); if (g.ch === ' ' && j >= tab0) add += ex; if (!O && g.ch !== '\u00ad') L.str += g.ch; if (g.s.ul || g.s.so) { const l = R[R.length - 1]; if (l && l.s === g.s && Math.abs(l.r - gx) < .01) l.r = nx; else R.push({ s: g.s, x: gx, r: nx }); } }
+    if (O) { L.rt = P.rt; L.vis = L.gl; L.gl = L.gl.slice().sort((a, b) => a.i - b.i); L.str = L.gl.map(g => g.ch === '\u00ad' ? '' : g.ch).join(''); }
+    if (o.hy) { const s = G[e - 1].s, h = { s, i: G[e - 1].i, g: s.f.charToGlyph('-'), ...(s.vx ? { sh: feinText(s, '-').L } : {}) }; draw(c.fr, h, mT(L.x + hx + add, y - s.shift)); L.str += '-'; L.hyx = L.x + hx + add; }
     for (const [u, v, ch, s] of lead) { const g = s.f.charToGlyph(ch), w = g.advanceWidth * s.k * s.x * (ch === '.' ? 1.6 : 1); if (w > 0) for (let q = Math.ceil((L.x + u + w * .4) / w) * w; q + w <= L.x + v; q += w) draw(c.fr, { s, g }, mT(q, y - s.shift)); }
     for (const { s, x: u, r: v } of R) for (const [on, d] of [[s.ul, .11], [s.so, -.27]]) if (on) { const p = at(c.fr, s.color); p.gs.push([1e6, 1]); p.subs.push({ closed: true, pts: [P0(u, y - s.shift + s.size * d), P0(v, y - s.shift + s.size * d), P0(v, y - s.shift + s.size * (d + .055)), P0(u, y - s.shift + s.size * (d + .055))] }); }
     L.b = end < G.length ? G[end].i : txt.length; if (L.gl.length < end - p) L.tail = end; return L;
   }
   const P0 = (x, y) => P(x, y); let ci = 0, C = B[0], y = null, over = false, p = 0, pi = 0; const lines = [];
   out: for (;;) {
-    let end = p; while (end < G.length && G[end].ch !== '\n') end++; const PP = paraProps(it, pi), ld = PP.lead || 1.2; let first = true, gap = pi ? (paraProps(it, pi - 1).sa || 0) + (PP.sb || 0) : 0;
+    let end = p; while (end < G.length && G[end].ch !== '\n') end++; const PP = bidi || it.li || it.paras ? feinPara(it, pi, bidi) : paraProps(it, pi), ld = PP.lead || 1.2; let first = true, gap = pi ? (paraProps(it, pi - 1).sa || 0) + (PP.sb || 0) : 0;
     do {
-      const s0 = p < G.length ? G[p].s : stAt(txt.length - 1); let M = { asc: s0.asc, desc: s0.desc, size: s0.size }, done = null;
+      const s0 = p < G.length ? G[p].s : stAt(txt.length - 1); let M = { asc: s0.asc, desc: s0.desc, size: s0.lh }, done = null;
       for (let tries = 0; tries < 60000; tries++) {
-        const base = y === null ? C.free ? 0 : C.top + M.asc : y + M.size * ld + gap; if (!C.free && (C.polys ? base > C.bot : base + M.desc * .5 > C.bot)) { if (++ci >= B.length) { over = true; break out; } C = B[ci]; y = null; gap = 0; M = { asc: s0.asc, desc: s0.desc, size: s0.size }; continue; }
-        const ind = (PP.ml || 0) + (first ? PP.ind || 0 : 0), S = spans(C, base, M.asc, M.desc, C.polys && !C.obs.length ? it.size : M.size * 1.4); if (!S.length) { y = base - (M.size * ld) / 2; gap = 0; if (y < C.top) y = C.top; continue; }
-        const L = []; let q = p; for (let k = 0; k < S.length; k++) { const l = k === 0 ? ind + (C.free ? 0 : 0) : 0, r = k === S.length - 1 ? PP.mr || 0 : 0, a = S[k][0] + l, W = C.free ? 0 : Math.max(1, S[k][1] - r - a), f = C.free ? { e: end, last: true } : fit(PP, q, end, W, a - C.x0); /* neben einem Hindernis kein Wort zerreißen */ if (S.length > 1 && k < S.length - 1 && !f.last && f.e > q && !f.hy && !/[ \t\u2013-]/.test(G[f.e - 1].ch)) continue; if ((C.polys || C.obs.length) && !f.last && !f.hy && f.e > q && !/[ \t\u2013\u2014-]/.test(G[f.e - 1].ch) && wordW(f.e) < (C.x1 - C.x0) * .8) continue; L.push({ p: q, e: f.e, a, W, off: a - C.x0, hy: f.hy, last: f.last }); q = f.e; if (f.last) break; }
+        const base = y === null ? C.free ? 0 : C.top + M.asc : y + M.size * ld + gap; if (!C.free && (C.polys ? base > C.bot : base + M.desc * .5 > C.bot)) { if (++ci >= B.length) { over = true; break out; } C = B[ci]; y = null; gap = 0; M = { asc: s0.asc, desc: s0.desc, size: s0.lh }; continue; }
+        const mk = PP.li ? liWidth(PP, stAt(p < G.length ? G[p].i : txt.length)) : 0, ind0 = (PP.ml || 0) + mk + (first && !mk ? PP.ind || 0 : 0), ind = PP.rt ? PP.mr || 0 : ind0, outd = PP.rt ? ind0 : PP.mr || 0, S = spans(C, base, M.asc, M.desc, C.polys && !C.obs.length ? it.size : M.size * 1.4); if (!S.length) { y = base - (M.size * ld) / 2; gap = 0; if (y < C.top) y = C.top; continue; }
+        const L = []; let q = p; for (let k = 0; k < S.length; k++) { const l = k === 0 ? ind + (C.free ? 0 : 0) : 0, r = k === S.length - 1 ? outd : 0, a = S[k][0] + l, W = C.free ? 0 : Math.max(1, S[k][1] - r - a), f = C.free ? { e: end, last: true } : fit(PP, q, end, W, a - C.x0); /* neben einem Hindernis kein Wort zerreißen */ if (S.length > 1 && k < S.length - 1 && !f.last && f.e > q && !f.hy && !/[ \t\u2013-]/.test(G[f.e - 1].ch)) continue; if ((C.polys || C.obs.length) && !f.last && !f.hy && f.e > q && !/[ \t\u2013\u2014-]/.test(G[f.e - 1].ch) && wordW(f.e) < (C.x1 - C.x0) * .8) continue; L.push({ p: q, e: f.e, a, W, off: a - C.x0, hy: f.hy, last: f.last }); q = f.e; if (f.last) break; }
         if (!L.length) { y = base - M.size * ld / 2; gap = 0; continue; }
-        const N = { asc: 0, desc: 0, size: 0 }; for (const l of L) for (let j = l.p; j < l.e; j++) { const s = G[j].s; if (s.asc > N.asc) N.asc = s.asc; if (s.desc > N.desc) N.desc = s.desc; if (s.size > N.size) N.size = s.size; } if (!N.size) Object.assign(N, M); if (Math.abs(N.size - M.size) + Math.abs(N.asc - M.asc) > 1e-6 && tries % 4 < 3) { M = N; continue; } done = { L, base, M: N }; break;
+        const N = { asc: 0, desc: 0, size: 0 }; for (const l of L) for (let j = l.p; j < l.e; j++) { const s = G[j].s; if (s.asc > N.asc) N.asc = s.asc; if (s.desc > N.desc) N.desc = s.desc; if (s.lh > N.size) N.size = s.lh; } if (!N.size) Object.assign(N, M); if (Math.abs(N.size - M.size) + Math.abs(N.asc - M.asc) > 1e-6 && tries % 4 < 3) { M = N; continue; } done = { L, base, M: N }; break;
       }
       if (!done) { over = true; break out; }
-      for (const l of done.L) { const o = emit(PP, C, l.p, l.e, l.a, l.W, l.off, done.base, l); o.asc = done.M.asc; o.desc = done.M.desc; o.pi = pi; lines.push(o); p = l.e; } y = done.base; gap = 0; first = false;
+      if (first && PP.li) { const l = done.L[0], s = stAt(p < G.length ? G[p].i : txt.length); PP.mk = [s, liText(it, pi, PP.li), liWidth(PP, s)]; }
+      for (const l of done.L) { const o = emit(PP, C, l.p, l.e, l.a, l.W, l.off, done.base, l); o.asc = done.M.asc; o.desc = done.M.desc; o.pi = pi; if (PP.mk) { const [s, tx, w] = PP.mk, q = feinText(s, tx, PP.rt); PP.mk = null; let x = PP.rt ? o.x0 + (o.W ? o.W : o.w) + w - q.w : (o.W && o.x0) + (o.W ? 0 : o.x) - w; o.mk = x; draw(o.fr, { s, sh: q.L, adv: q.w, i: o.a }, mT(x, o.y - s.shift)); }  lines.push(o); p = l.e; } y = done.base; gap = 0; first = false;
     } while (p < end);
     if (p >= G.length) break; p++; pi++;
   }
   const rest = over ? (p < G.length ? G[p].i : txt.length) : txt.length;
-  F.forEach((f, fr) => { const R = res[fr], own = lines.filter(l => l.fr === fr); R.lines = own; R.subs = R.parts.flatMap(q => q.subs); let b = null; if (f.area) b = subsBounds(f.area); else if (f.w && f.h) b = { x: 0, y: 0, w: f.w, h: f.h }; else { for (const l of own) b = uni(b, { x: l.W ? 0 : l.x, y: l.y - l.asc, w: l.W ? f.w : l.w, h: l.asc + l.desc }); b ||= f.w ? { x: 0, y: 0, w: f.w, h: it.size * 1.2 } : { x: 0, y: -styles[0].s.asc, w: 1, h: it.size }; } R.box = b; });
+  F.forEach((f, fr) => { const R = res[fr], own = lines.filter(l => l.fr === fr); R.lines = own; R.subs = R.parts.flatMap(q => q.subs); let b = null; if (f.area) b = subsBounds(f.area); else if (f.w && f.h) b = { x: 0, y: 0, w: f.w, h: f.h }; else { for (const l of own) b = uni(b, { x: l.W ? 0 : Math.min(l.x, l.mk ?? l.x), y: l.y - l.asc, w: l.W ? f.w : l.w + l.x - Math.min(l.x, l.mk ?? l.x), h: l.asc + l.desc }); b ||= f.w ? { x: 0, y: 0, w: f.w, h: it.size * 1.2 } : { x: 0, y: -styles[0].s.asc, w: 1, h: it.size }; } R.box = b; });
   return { ...res[0], over, rest, frames: res, all: lines };
 }
 const colW = it => (it.w - (it.gut ?? 12) * (it.cols - 1)) / it.cols, frameBox = f => f.area ? subsBounds(f.area) : { x: 0, y: 0, w: f.w || 10, h: f.h || 20 };
@@ -150,9 +155,9 @@ function unlinkText(it) { const h = headOf(it); if (!h?.chain) return false; con
 
 /* ---------- Einfügemarke ---------- */
 const caretLine = (r, i) => { const L = r.all || r.lines; let k = L.findIndex((l, j) => i >= l.a && (i < l.b || i === l.b && (!L[j + 1] || L[j + 1].a > i || L[j + 1].pi !== l.pi))); return k < 0 ? L.length - 1 : k; };
-const caretX = (l, i) => { for (const g of l.gl) if (g.i >= i) return g.x; return l.gl.length ? l.gl[l.gl.length - 1].r : l.x; };
+const caretX = (l, i) => { for (const g of l.gl) if (g.i >= i) return g.rt ? g.r : g.x; const g = l.gl[l.gl.length - 1]; return g ? g.rt ? g.x : g.r : l.rt ? l.x + l.w : l.x; };
 /* Textstelle zu einem Punkt in lokalen Koordinaten des Rahmens */
-function textIndex(lines, p) { let b = null, bd = Infinity; for (const l of lines) { const dy = p.y < l.y - l.asc ? l.y - l.asc - p.y : p.y > l.y + l.desc ? p.y - l.y - l.desc : 0, dx = p.x < l.x ? l.x - p.x : p.x > l.x + l.w ? p.x - l.x - l.w : 0, d = dy * 4 + dx; if (d < bd) { bd = d; b = l; } } if (!b) return 0; for (const g of b.gl) if (p.x < (g.x + g.r) / 2) return g.i; const e = b.gl[b.gl.length - 1]; return e ? e.i + 1 : b.a; }
+function textIndex(lines, p) { if (lines[0]?.vm) p = ap(inv(lines[0].vm), p.x, p.y); let b = null, bd = Infinity; for (const l of lines) { const dy = p.y < l.y - l.asc ? l.y - l.asc - p.y : p.y > l.y + l.desc ? p.y - l.y - l.desc : 0, dx = p.x < l.x ? l.x - p.x : p.x > l.x + l.w ? p.x - l.x - l.w : 0, d = dy * 4 + dx; if (d < bd) { bd = d; b = l; } } if (!b) return 0; if (b.vis) { const V = b.vis; if (!V.length) return b.a; const g = V.find(g => p.x < g.r) || V[V.length - 1]; return (p.x < (g.x + g.r) / 2) === !g.rt ? g.i : g.i + 1; } for (const g of b.gl) if (p.x < (g.x + g.r) / 2) return g.i; const e = b.gl[b.gl.length - 1]; return e ? e.i + 1 : b.a; }
 
 /* ---------- Farbteile, Umwandeln, Ketten auflösen ---------- */
 /* Attribute eines Textteils: eigene Farbe ersetzt alle Füllungen */

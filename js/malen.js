@@ -179,7 +179,7 @@ function medRefresh() { const id = medOf(ui.tool); if (id !== medNow) { if (medN
 /* Pauspapier: das Foto scheint beim Klonen durch, wird aber nicht gedruckt */
 let trcEl = null;
 function medOverlay() {
-  const it = medOf(ui.tool) && ui.opt.pmTr && imgOf(), src = it?.cl && assets[it.cl.a]; if (!src) { if (trcEl) { trcEl.remove(); trcEl = null; } return; } if (trcEl?.k !== it.cl.a) { trcEl?.remove(); trcEl = new Image(); trcEl.k = it.cl.a; trcEl.id = 'trcv'; trcEl.draggable = false; trcEl.alt = ''; trcEl.onload = () => redraw(); trcEl.src = src; } if (trcEl.nextSibling !== ov) stage.insertBefore(trcEl, ov); const W = trcEl.naturalWidth, H = trcEl.naturalHeight; if (!W) return;
+  const it = medOf(ui.tool) && ui.opt.pmTr && imgOf(), src = it?.cl && assets[it.cl.a]; if (!src) { if (trcEl) { trcEl.remove(); trcEl = null; } return; } if (trcEl?.k !== it.cl.a) { trcEl?.remove(); trcEl = new Image(); trcEl.k = it.cl.a; trcEl.id = 'trcv'; trcEl.draggable = false; trcEl.alt = ''; trcEl.onload = () => redraw(); trcEl.src = src; } if (trcEl.nextSibling !== ov) rotEl.insertBefore(trcEl, ov); const W = trcEl.naturalWidth, H = trcEl.naturalHeight; if (!W) return;
   const R = it.cl.r, m = mul([view.z, 0, 0, view.z, -view.x * view.z, -view.y * view.z], mul(it.m, mul(mS(it.w / (R[2] * W), it.h / (R[3] * H)), mT(-R[0] * W, -R[1] * H)))); trcEl.style.transform = `matrix(${m.join(',')})`; trcEl.style.opacity = ui.opt.pmTrO / 100; trcEl.style.clipPath = `inset(${R[1] * H}px ${(1 - R[0] - R[2]) * W}px ${(1 - R[1] - R[3]) * H}px ${R[0] * W}px)`;
 }
 
