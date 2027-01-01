@@ -1,12 +1,12 @@
 'use strict';
 /* Skripte und Spiele: aus der Zeichnung wird eine einzige HTML5-Seite, in der ein JavaScript die Figuren steuert.
-   doc.spiel.s = { t: Skript, r: 1 oder 2 Schärfe der Bilder, id: Kennung für den Spielstand, snd: [{ a Eintrag in assets, n Name }] eigene Töne }. Jede Seite der Zeichnung ist eine Szene
+   doc.spiel.s = { t: Skript, r: 1 oder 2 Schärfe der Bilder, id: Kennung für den Spielstand, snd: [{ a Eintrag in assets, n Name }] eigene Töne, v: Verhalten zum Anklicken, siehe js/verhalten.js }. Jede Seite der Zeichnung ist eine Szene
    Drei Teile, jeder für sich:
      skGast   läuft im Worker: Befehle, Figuren, Bewegungen, Berührungen. Nur hier läuft das fremde Skript
      skSeite  läuft in der Seite des Spiels: zeichnet auf ein Canvas, reicht Tasten, Maus und Finger weiter
      skBau    läuft in YugoArt: Bilder aus js/bilderbogen.js holen und alles in eine Datei schreiben
    Das Skript erreicht weder die Seite noch das Netz (Worker und CSP). Hängt es, wird der Worker beendet */
-const skCheck = s => ({ t: typeof s?.t === 'string' ? s.t.slice(0, 300000) : '', r: s?.r === 1 ? 1 : 2, id: typeof s?.id === 'string' && /^[a-z0-9]{4,40}$/i.test(s.id) ? s.id : Math.random().toString(36).slice(2, 10) + Date.now().toString(36), snd: (Array.isArray(s?.snd) ? s.snd : []).filter(x => typeof x?.a === 'string' && typeof x.n === 'string').slice(0, 60).map(x => ({ a: x.a, n: x.n.slice(0, 80) })) });
+const skCheck = s => ({ t: typeof s?.t === 'string' ? s.t.slice(0, 300000) : '', r: s?.r === 1 ? 1 : 2, id: typeof s?.id === 'string' && /^[a-z0-9]{4,40}$/i.test(s.id) ? s.id : Math.random().toString(36).slice(2, 10) + Date.now().toString(36), v: skVerCheck(s?.v), snd: (Array.isArray(s?.snd) ? s.snd : []).filter(x => typeof x?.a === 'string' && typeof x.n === 'string').slice(0, 60).map(x => ({ a: x.a, n: x.n.slice(0, 80) })) });
 
 /* ---------- Im Worker ---------- */
 function skGast(skript, satz) {
@@ -24,8 +24,9 @@ function skGast(skript, satz) {
   const KEYS = {}; for (const [k, ...n] of [['rechts', 'right', 'arrowright'], ['links', 'left', 'arrowleft'], ['hoch', 'oben', 'up', 'arrowup'], ['runter', 'unten', 'down', 'arrowdown'], ['leer', 'leertaste', 'space', ' ', 'spacebar'], ['enter', 'eingabe', 'return'], ['escape', 'esc'], ['umschalt', 'shift'], ['strg', 'ctrl', 'control'], ['alt'], ['tab', 'tabulator'], ['rück', 'zurück', 'backspace'], ['entf', 'delete']]) for (const q of [k, ...n]) KEYS[q] = k;
   const key = n => { const s = String(n).toLowerCase(), k = KEYS[s] || KEYS[s.trim()] || ([...s].length === 1 ? s : ''); if (!k) throw err('taste', String(n)); if (!used.has(k)) { used.add(k); send({ t: 'tasten', l: [...used] }); } return k; };
 
+  let spaet = null;
   class Base {
-    constructor(name, x, y) { this.name = name; this.x = x; this.y = y; this.rotation = 0; this.scale = 1; this.flipped = false; this.alpha = 1; this.visible = true; this.parallax = 1; hide(this, { _dead: false, _click: [], _each: [], _jump: null, _go: null }); }
+    constructor(name, x, y) { this.name = name; this.x = x; this.y = y; this.rotation = 0; this.scale = 1; this.flipped = false; this.alpha = 1; this.visible = true; this.parallax = 1; hide(this, { _dead: false, _click: [], _each: [], _jump: null, _go: null, _vor: null }); }
     get airborne() { return !!this._jump; }
     get outside() { const b = this._aabb(), [w, h] = this._feld(); return !b || b[2] < 0 || b[3] < 0 || b[0] > w || b[1] > h; }
     get onScreen() { if (this._dead || !this.visible) return false; const b = this._aabb(this._sm()); return !!b && b[2] > 0 && b[3] > 0 && b[0] < K.w && b[1] < K.h; }
@@ -45,10 +46,35 @@ function skGast(skript, satz) {
       const S1 = this.parallax !== o.parallax, ma = S1 ? this._sm() : this._mat(), mb = S1 ? o._sm() : o._mat(), a = this._aabb(ma), b = o._aabb(mb); if (!a || !b) return false; const x0 = Math.max(a[0], b[0]), y0 = Math.max(a[1], b[1]), x1 = Math.min(a[2], b[2]), y1 = Math.min(a[3], b[3]), w = x1 - x0, h = y1 - y0; if (!(w > 0 && h > 0)) return false;
       const nx = Math.min(80, Math.ceil(w / 2)), ny = Math.min(80, Math.ceil(h / 2)), f = this._test(ma), g = o._test(mb); for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const x = x0 + (i + .5) / nx * w, y = y0 + (j + .5) / ny * h; if (f(x, y) && g(x, y)) return true; } return false;
     }
+    /* Dieselbe Prüfung an einer anderen Stelle, ohne die Figur zu bewegen */
+    _hit(w, x, y) { const X = this.x, Y = this.y; this.x = x; this.y = y; try { return this.touches(w); } finally { this.x = X; this.y = Y; } }
+    /* Bereich, in dem sich die beiden Umrisse wirklich überdecken */
+    _reg(w) { const a = this._aabb(), b = w._aabb(), x0 = Math.max(a[0], b[0]), y0 = Math.max(a[1], b[1]), W = Math.min(a[2], b[2]) - x0, H = Math.min(a[3], b[3]) - y0, nx = Math.max(1, Math.min(80, Math.ceil(W / 2))), ny = Math.max(1, Math.min(80, Math.ceil(H / 2))), f = this._test(), g = w._test(); let i0 = nx, i1 = -1, j0 = ny, j1 = -1; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const x = x0 + (i + .5) / nx * W, y = y0 + (j + .5) / ny * H; if (f(x, y) && g(x, y)) { i0 = Math.min(i0, i); i1 = Math.max(i1, i); j0 = Math.min(j0, j); j1 = Math.max(j1, j); } } return [(i1 - i0 + 1) / nx * W, (j1 - j0 + 1) / ny * H]; }
+    /* Oberkante der anderen Figur unter den Füßen, oder null */
+    _ober(w) { const b = w._aabb(), g = w._test(), r = this.width * .12; if (!b) return null; let o = null; for (const d of [-1, -.5, 0, .5, 1]) { const x = this.x + d * r; if (x <= b[0] || x >= b[2]) continue; const n = 60, H = b[3] - b[1]; for (let i = 0; i < n; i++) { const y = b[1] + (i + .01) / n * H; if (g(x, y)) { if (o === null || y < o) o = y; break; } } } return o; }
+    /* Nicht durch andere hindurch. War die Figur vorher frei, zählt, welche Richtung allein schon anstößt. Steckt sie schon drin, darf sie weg, aber nicht weiter hinein. Im Sprung landet sie mit den Füßen darauf und fällt herunter, wenn sie darüber hinausläuft */
+    blockedBy(o) {
+      /* Am Ende des Bildes noch einmal, denn andere Teile des Skripts können die Figur danach noch bewegt haben */
+      if (spaet) spaet.push([this, o]); if (!this._wand) hide(this, { _wand: new WeakMap(), _auf: null, _grund: 0, _fall: [.7, 120] }); const L1 = typeof o === 'string' ? sprites(o) : Array.isArray(o) ? o : [o], M = this._wand;
+      for (const w of L1) {
+        if (w === this || !(w instanceof Base) || w._dead || !w.visible || !this._box() || !w._box()) continue; let e = M.get(w); if (!e) M.set(w, e = { x: this.x, y: this.y, a: '' }); const j = this._jump;
+        if (j && this.y > e.y) { const t = this._ober(w); if (t !== null && e.y <= t + 1 && this.y >= t) { if (!this._auf) this._grund = this.y + j.u; this._auf = w; this._fall = [j.T, j.h]; this._jump = null; this.y = t; } }
+        if (!this.touches(w)) e.a = ''; else if (w !== this._auf || this._jump) {
+          const a = this._aabb(), b = w._aabb(), X = this.x, Y = this.y, dx = X - e.x, dy = Y - e.y; let sx, sy;
+          if (!this._hit(w, e.x, e.y)) { sx = this._hit(w, X, e.y); sy = this._hit(w, e.x, Y); if (!sx && !sy) sx = true; if (sy && this._jump) { sy = false; sx = true; } e.a = sx ? 'x' : 'y'; } else if (e.a) { sx = e.a === 'x'; sy = !sx; } else { sy = X > b[0] && X < b[2] || Math.min(Math.abs(Y - b[1]), Math.abs(b[3] - a[1])) <= Math.max(8, (a[3] - a[1]) * .06); if (!sy && dy) { const r = this._reg(w); sy = r[0] >= r[1]; } sx = !sy; }
+          if (sx && dx * ((b[0] + b[2]) / 2 - (a[0] + a[2]) / 2) > 0) this.x = e.x;
+          if (sy && !this._jump && dy * ((b[1] + b[3]) / 2 - (a[1] + a[3]) / 2) > 0) this.y = e.y;
+        }
+        e.x = this.x; e.y = this.y;
+      }
+      const w = this._auf; if (w && !this._jump && (w._dead || L1.includes(w))) { const h = this._grund - this.y; if (h < 1) this._auf = null; else if (!L1.some(q => { const t = q === this || q._dead || !q.visible ? null : this._ober(q); return t !== null && Math.abs(t - this.y) < 4; })) { const [T, H] = this._fall, D1 = Math.max(.1, T * Math.sqrt(h / Math.max(1, H))); this._jump = { t: D1 / 2, T: D1, h, u: h }; } } return this;
+    }
     distance(o) { return Math.hypot(num(o.x) - this.x, num(o.y) - this.y); }
     jump(h = 120, sec = .7) { if (this._jump) return false; this._jump = { t: 0, T: Math.max(.05, num(sec, .7)), h: num(h, 120), u: 0 }; return true; }
     moveTo(x, y, sec = 1) { if (this._go) this._go.ok(); return new Promise(ok => { this._go = { a: this.x, b: this.y, x: num(x, this.x), y: num(y, this.y), t: 0, T: Math.max(.001, num(sec, 1)), ok }; }); }
     keepOnStage() { const b = this._aabb(), [w, h] = this._feld(); if (!b) return this; if (b[2] - b[0] <= w) { if (b[0] < 0) this.x -= b[0]; else if (b[2] > w) this.x -= b[2] - w; } /* Im Sprung bleibt die Höhe, sonst landet die Figur zu tief */ if (!this._jump && b[3] - b[1] <= h) { if (b[1] < 0) this.y -= b[1]; else if (b[3] > h) this.y -= b[3] - h; } return this; }
+    /* Drehen um die Mitte des Bildes, nicht um die Füße */
+    turn(d = 0) { const b = this._box(), at = () => { const m = this._mat(), x = b[0] + b[2] / 2, y = b[1] + b[3] / 2; return [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]]; }; if (!b) { this.rotation += num(d); return this; } const p = at(); this.rotation = (num(this.rotation) + num(d)) % 360; const q = at(); this.x += p[0] - q[0]; this.y += p[1] - q[1]; return this; }
     toFront() { const i = L.indexOf(this); if (i >= 0) { L.splice(i, 1); L.push(this); } return this; }
     toBack() { const i = L.indexOf(this); if (i >= 0) { L.splice(i, 1); L.unshift(this); } return this; }
     remove() { this._dead = true; const i = L.indexOf(this); if (i >= 0) L.splice(i, 1); }
@@ -68,7 +94,7 @@ function skGast(skript, satz) {
     get frames() { return this._c.f.length; } get playing() { return this._run && !this._end; }
     get speed() { return this._sp; } set speed(v) { this._sp = Math.max(0, num(v, 1)); }
     play(name, o) {
-      if (name === undefined) { this._run = true; if (this._end) { this._end = false; this._t = 0; } return this._p || Promise.resolve(); } const k = norm(name), c = this._d.c.find(c => c.n.some(q => q && norm(q) === k)); if (!c) throw err('bewegung', String(name), this.name, this.clips.join(', '));
+      if (name === undefined) { this._run = true; if (this._end) { this._end = false; this._t = 0; } return this._p || Promise.resolve(); } const k = norm(name), c = this._d.c.find(c => c.n.some(q => q && norm(q) === k)); if (!c) { /* Gleich benannte Figuren teilen sich ein Verhalten. Kann es nur eine davon, bleiben die anderen, wie sie sind */ if (D.sz.some(z => z.figs.some(g => g.b === this._d.b && g !== this._d && g.c.some(c => c.n.some(q => q && norm(q) === k))))) return Promise.resolve(); throw err('bewegung', String(name), this.name, this.clips.join(', ')); }
       if (o && o.speed !== undefined) this.speed = o.speed; if (o && o.tempo !== undefined) this.speed = o.tempo; const lp = o && (o.loop ?? o.schleife); if (c === this._c && this._run && !this._end && this._p) return this._p; if (this._ok) this._ok(); this._c = c; this._loop = lp ?? c.l; this._t = 0; this._run = true; this._end = false; return this._p = new Promise(ok => { this._ok = ok; });
     }
     stop() { this._run = false; return this; }
@@ -81,7 +107,7 @@ function skGast(skript, satz) {
   /* Textfeld der Zeichnung. Unverändert erscheint sein Bild. Hat das Skript etwas geändert, wird es aus den Buchstabenformen neu gesetzt */
   class Feld extends Fig {
     constructor(d) { super(d); const t = D.txt[d.t]; hide(this, { _t0: t, _s: t.s, _z: t.z, _f: '', _q: null }); }
-    get content() { return this._s; } set content(v) { this._s = v === null || v === undefined ? '' : (typeof v === 'object' ? str(v) : String(v)).slice(0, 5000); this._q = null; }
+    get content() { return this._s; } set content(v) { v = v === null || v === undefined ? '' : (typeof v === 'object' ? str(v) : String(v)).slice(0, 5000); if (v === this._s) return; this._s = v; this._q = null; }
     get size() { return this._z; } set size(v) { this._z = Math.max(.1, Math.min(5000, num(v, this._z))); this._q = null; }
     get color() { return this._f || this._t0.c; } set color(v) { this._f = String(v ?? ''); }
     get _neu() { const t = this._t0; return t.f >= 0 && (this._s !== t.s || this._z !== t.z || !!this._f); }
@@ -102,7 +128,7 @@ function skGast(skript, satz) {
   }
   /* Deutsche Namen neben den englischen, mit und ohne Umlaut */
   const alias = (o, T) => { for (const [en, ...de] of T) for (const n of de) Object.defineProperty(o, n, typeof Object.getOwnPropertyDescriptor(o, en)?.value === 'function' ? { value: o[en], configurable: true, writable: true } : { get() { return this[en]; }, set(v) { this[en] = v; }, configurable: true }); };
-  alias(Base.prototype, [['airborne', 'inDerLuft'], ['outside', 'ausserhalb', 'außerhalb'], ['onScreen', 'zuSehen'], ['fixed', 'fest'], ['parallax', 'parallaxe'], ['width', 'breite'], ['height', 'hoehe', 'höhe'], ['rotation', 'drehung'], ['scale', 'groesse', 'größe'], ['flipped', 'gespiegelt'], ['alpha', 'deckkraft'], ['visible', 'sichtbar'], ['contains', 'enthaelt', 'enthält'], ['touches', 'beruehrt', 'berührt'], ['distance', 'abstand'], ['jump', 'springe'], ['moveTo', 'geheZu'], ['keepOnStage', 'bleibImBild'], ['toFront', 'nachVorn'], ['toBack', 'nachHinten'], ['remove', 'loesche', 'lösche'], ['onClick', 'beiKlick'], ['onFrame', 'jedesBild'], ['copy', 'kopie']]);
+  alias(Base.prototype, [['airborne', 'inDerLuft'], ['outside', 'ausserhalb', 'außerhalb'], ['onScreen', 'zuSehen'], ['fixed', 'fest'], ['parallax', 'parallaxe'], ['width', 'breite'], ['height', 'hoehe', 'höhe'], ['rotation', 'drehung'], ['scale', 'groesse', 'größe'], ['flipped', 'gespiegelt'], ['alpha', 'deckkraft'], ['visible', 'sichtbar'], ['contains', 'enthaelt', 'enthält'], ['touches', 'beruehrt', 'berührt'], ['distance', 'abstand'], ['blockedBy', 'nichtDurch'], ['jump', 'springe'], ['moveTo', 'geheZu'], ['keepOnStage', 'bleibImBild'], ['turn', 'drehe'], ['toFront', 'nachVorn'], ['toBack', 'nachHinten'], ['remove', 'loesche', 'lösche'], ['onClick', 'beiKlick'], ['onFrame', 'jedesBild'], ['copy', 'kopie']]);
   alias(Fig.prototype, [['clip', 'bewegung'], ['clips', 'bewegungen'], ['frame', 'bild'], ['frames', 'bilder'], ['playing', 'laeuft', 'läuft'], ['speed', 'tempo'], ['play', 'spiele'], ['stop', 'halt']]);
   for (const [q, L1] of [[Text.prototype, [['align', 'ausrichtung'], ['bold', 'fett']]], [Feld.prototype, []]]) alias(q, [['content', 'inhalt'], ['size', 'schriftgroesse', 'schriftgröße'], ['color', 'farbe'], ...L1]);
 
@@ -131,7 +157,7 @@ function skGast(skript, satz) {
 
 
   const is = (f, k) => f instanceof Fig && f._d.n.some(q => norm(q) === k);
-  const sprites = n => n === undefined ? L.filter(f => f instanceof Fig) : (known(n), L.filter(f => is(f, norm(n)))), known = n => { const k = norm(n); if (SZ.figs.some(d => d.n.some(q => norm(q) === k))) return; const o = D.sz.find(z => z.figs.some(d => d.n.some(q => norm(q) === k))); throw o ? err('andere', String(n), o.n, SZ.n) : err('figur', String(n), SZ.figs.map(d => d.n[0]).join(', ')); };
+  const sprites = n => n === undefined ? L.filter(f => f instanceof Fig) : (known(n), L.filter(f => is(f, norm(n)) || f instanceof Fig && f._d.b && norm(f._d.b) === norm(n))), known = n => { const k = norm(n); if (SZ.figs.some(d => d.n.some(q => norm(q) === k))) return; const o = D.sz.find(z => z.figs.some(d => d.n.some(q => norm(q) === k))); throw o ? err('andere', String(n), o.n, SZ.n) : err('figur', String(n), SZ.figs.map(d => d.n[0]).join(', ')); };
   const first = new Map(), sprite = n => { known(n); const k = norm(n); return L.find(f => is(f, k)) || first.get(SZ.figs.find(d => d.n.some(q => norm(q) === k))); };
   const field = n => { const f = sprite(n); if (!(f instanceof Feld)) throw err('feld', String(n), SZ.figs.filter(d => d.t !== undefined).map(d => d.n[0]).join(', ')); return f; };
   const stage = { color: '#fff' }; Object.defineProperties(stage, { width: { get: () => SZ.W, enumerable: true }, height: { get: () => SZ.H, enumerable: true }, volume: { get: () => laut, set: v => { laut = Math.max(0, Math.min(2, num(v, 1))); send({ t: 'ton', w: 'alle', v: laut }); }, enumerable: true } }); let laut = 1; alias(stage, [['width', 'breite'], ['height', 'hoehe', 'höhe'], ['color', 'farbe'], ['volume', 'lautstaerke', 'lautstärke']]);
@@ -156,8 +182,10 @@ function skGast(skript, satz) {
   /* Spielstand: ein gewöhnliches Objekt. Nach jedem Schritt wird verglichen, ob sich etwas geändert hat */
   let store = {}, stand = '{}', touched = false; const storage = new Proxy({}, { get: (t, k) => { touched = true; return store[k]; }, set: (t, k, v) => { touched = true; store[k] = v; return true; }, deleteProperty: (t, k) => { touched = true; delete store[k]; return true; }, has: (t, k) => k in store, ownKeys: () => Reflect.ownKeys(store), getOwnPropertyDescriptor: (t, k) => k in store ? { value: store[k], enumerable: true, configurable: true, writable: true } : undefined });
   const merke = () => { if (!touched) return; touched = false; let j; try { j = JSON.stringify(store); } catch (e) { return fail(err('stand')); } if (j === stand) return; if (j.length > 500000) return fail(err('gross')); stand = j; send({ t: 'stand', j }); };
+  /* Zahlen, die alle Seiten gemeinsam benutzen. Der Rekord ist der höchste Punktestand und bleibt gespeichert */
+  let punkte = 0; const values = { lives: 3, time: 0 }; Object.defineProperties(values, { score: { get: () => punkte, set: v => { punkte = num(v); if (punkte > num(store.rekord)) { store.rekord = punkte; touched = true; } }, enumerable: true }, best: { get: () => num(store.rekord), set: v => { store.rekord = num(v); touched = true; }, enumerable: true } }); alias(values, [['score', 'punkte'], ['lives', 'leben'], ['time', 'zeit'], ['best', 'rekord']]);
   const API = {
-    'sound ton': sound, 'scene szene': scene, 'onScene beiSzene': onScene, 'storage speicher': storage,
+    'sound ton': sound, 'scene szene': scene, 'onScene beiSzene': onScene, 'storage speicher': storage, 'values werte': values,
     'sprite figur': sprite, 'sprites figuren': sprites, 'text': field, 'camera kamera': camera, 'stage buehne bühne': stage, 'pointer maus': pointer, 'log zeige': log,
     'onFrame jedesBild': f => on('f', '', f), 'key taste': n => { const k = key(n); return down.has(k) || hit.has(k); }, 'onKey beiTaste': (n, f) => { if (typeof n === 'function') on('k', '', n); else on('k', key(n), f); }, 'onClick beiKlick': f => on('c', '', f),
     'after nach': (s, f) => task(s, f), 'every alle': (s, f) => task(s, f, true), 'wait warte': s => new Promise(ok => task(s, ok)), 'random zufall': (a = 1, b) => { if (b === undefined) { b = a; a = 0; } return Number.isInteger(a) && Number.isInteger(b) && !(a === 0 && b === 1) ? a + Math.floor(Math.random() * (b - a + 1)) : a + Math.random() * (b - a); },
@@ -167,7 +195,7 @@ function skGast(skript, satz) {
   try { S.console = { log, info: log, warn: log, error: log, debug: log }; } catch (e) { }
 
   const topAt = (x, y) => { for (let i = L.length - 1; i >= 0; i--) { const f = L[i]; if (!f._click.length || !f.visible || f._dead || !f._box()) continue; const t = f._test(f._sm()); for (const [a, b] of [[0, 0], [6, 0], [-6, 0], [0, 6], [0, -6]]) if (t(x + a, y + b)) return f; } return null; };
-  const step = () => { clock += STEP; const due = tasks.filter(q => q.at <= clock + 1e-9); for (const q of due) { if (!tasks.includes(q)) continue; if (q.rep) q.at += q.rep; else tasks = tasks.filter(z => z !== q); call(q.f); } run('f', '', clock); for (const f of [...L]) if (!f._dead) f._step(); kamSchritt(); };
+  const step = () => { spaet = []; clock += STEP; const due = tasks.filter(q => q.at <= clock + 1e-9); for (const q of due) { if (!tasks.includes(q)) continue; if (q.rep) q.at += q.rep; else tasks = tasks.filter(z => z !== q); call(q.f); } run('f', '', clock); for (const f of [...L]) if (!f._dead) f._step(); const W = spaet; spaet = null; for (const [f, o] of W) if (!f._dead) call(() => void f.blockedBy(o)); kamSchritt(); };
   const picture = () => { const l = []; for (const f of L) if (f.visible && num(f.alpha, 1) > 0) { const d = f._draw(); if (d) l.push(d); } return l; };
   const show = z => send({ t: 'bild', l: picture(), bg: String(stage.color), z, w: K.w, h: K.h });
   listen('message', ev => {
@@ -275,20 +303,29 @@ function skKlang(C, out, name, r, t) {
 /* Fertige Bilder bleiben gemerkt, solange sich an der Zeichnung nichts ändert. Dann startet „Spiel testen“ sofort */
 let skMem = null; const skMap = new Map();
 const skOpt = S => { const o = { ...S.o, was: 'einzeln', lay: 'eng', k: 100 * S.s.r, gap: 2, ex: 1, pot: false, max: 4096 }; return { ...S, o }; };
+/* Figuren einer Seite im Spiel. Eine bewegte Figur gehört nur auf die Seite, auf der sie gerade steht, auch wenn alte Schlüsselbilder anderswo liegen */
+const skFigs = (S, pg) => boFigs(S, [], pg).filter(f => { const it = f.its[0]; if (!it.an) return true; const b = visBounds(it) || bounds(it); return !b || hits(b, pg) || !doc.pages.some(p => hits(b, p)); });
+/* Zerrissene Figuren heilen: früher wanderte beim Verschieben nur ein Schlüsselbild mit, die übrigen blieben am alten Ort. Erkennbar daran, dass höchstens drei Schlüsselbilder weit weg vom geschlossenen Rest liegen. Alle kommen dorthin, wo die Figur gerade zu sehen ist. Antwort: Namen der geheilten Figuren */
+function skHeilen(S) {
+  const r = []; for (const it of doc.layers.flatMap(l => l.items)) {
+    if (!it.an || it.an.p || it.an.k.length < 4 || !boClips(S, it).length) continue; const b = bounds(it); if (!b) continue; const K = it.an.k, M = K.map(k => anMid(k.s)), nah = (p, q) => Math.abs(p.x - q.x) < b.w && Math.abs(p.y - q.y) < b.h, N = M.map(p => M.filter(q => nah(p, q)).length), kern = M[N.indexOf(Math.max(...N))], rest = M.map(p => nah(p, kern)), weg = rest.filter(q => !q).length; if (!weg || weg > 3 || weg > K.length * .4) continue;
+    const t = anT(), da = { x: b.x + b.w / 2, y: b.y + b.h / 2 }, jetzt = nah(da, kern), bei = t => M[K.reduce((a, k, i) => rest[i] && (a < 0 || Math.abs(k.t - t) < Math.abs(K[a].t - t)) ? i : a, -1)], n0 = bei(t), dx = jetzt ? 0 : da.x - n0.x, dy = jetzt ? 0 : da.y - n0.y;
+    K.forEach((k, i) => { const z = rest[i] ? null : bei(k.t); xf(k.s, z ? mT(z.x + dx - M[i].x, z.y + dy - M[i].y) : mT(dx, dy)); }); r.push(ebName(it));
+  } if (r.length) { ANM.seg = new WeakMap(); anApply(anT()); anRebase(); commit(); } return r;
+}
 /* Beschreibung aller Szenen und ihre Bilder. Jede Seite wird für sich gezeichnet und gepackt. null: abgebrochen */
 async function skDaten(S, say = () => true) {
   const Q = skOpt(S), D0 = JSON.parse(ser()); delete D0.spiel; if (D0.anim) { delete D0.anim.t; delete D0.anim.snd; } const key = JSON.stringify([D0, Q.clips, Q.aus, Q.o]); let D = skMem?.key === key ? skMem.D : null; if (!D) {
     const k = S.s.r, n = v => +(v / k).toFixed(3), fr = [], img = [], sz = [], txt = [], P0 = doc.pages, fps = Q.o.fps; for (const [pi, pg] of P0.entries()) {
-      const F = boFigs(Q, [], pg), gr = new Map(), da0 = new Set(F.map(f => f.id)), Qp = { ...Q, clips: Q.clips.filter(c => !c.f || da0.has(c.f) || !find(c.f)) }, R = await boRender(Qp, p => say((pi + p) / P0.length), skMap, { seite: pg, gross: gr }); if (!R) return null;
+      const F = skFigs(Q, pg).filter(f => !Q.aus.includes(f.id)), gr = new Map(), von = new Map(F.map(f => [f.id, f.its[0]])), hier = new Set(F.map(f => f.id)), Qp = { ...Q, aus: [...Q.aus, ...boFigs(Q, [], pg).map(f => f.id).filter(id => !hier.has(id))] }, R = await boRender(Qp, p => say((pi + p) / P0.length), skMap, { seite: pg, gross: gr }); if (!R) return null;
       const P1 = boPack(R, Q.o), s0 = img.length, at = new Map(), nr = f => { if (f.leer) return -1; const q = [f.s, f.x, f.y, f.w, f.h, f.ox - f.px, f.oy - f.py].join(); let i = at.get(q); if (i === undefined) { at.set(q, i = fr.length); fr.push({ s: f.s + s0, r: [f.x, f.y, f.w, f.h], b: [n(f.ox - f.px), n(f.oy - f.py), n(f.w), n(f.h)] }); } return i; };
-      const nam = new Map(F.map(f => [f.id, f.name])), figs = R.figs.map(f => { const C = Qp.clips.filter(c => !c.f || c.f === f.id || !da0.has(c.f)); return { n: [...new Set([nam.get(f.id), f.name])], x: n(f.x), y: n(f.y), c: P1.G.filter(g => g.f === f).map((g, i) => ({ n: g.one ? [''] : [...new Set([C[i]?.n || g.c.name, g.c.name])], l: !!g.c.loop, f: P1.fr.filter(q => q.g === g).map(nr) })) }; });
+      const nam = skNamen(F), figs = R.figs.map(f => { const C = boClips(Q, von.get(f.id)); return { ...nam.get(f.id), x: n(f.x), y: n(f.y), c: P1.G.filter(g => g.f === f).map((g, i) => ({ n: g.one ? [''] : [...new Set([C[i]?.n || g.c.name, g.c.name])], l: !!g.c.loop, f: P1.fr.filter(q => q.g === g).map(nr) })) }; });
       /* Was größer ist als ein Bogen, etwa der Boden einer langen Welt, kommt in Kacheln */
-      img.push(...P1.sheets.map(c => c.toDataURL('image/png'))); const ord = new Map(F.map((f, i) => [f.id, i])), nr1 = new Map(R.figs.map((f, i) => [figs[i], ord.get(f.id)])); for (const [id, b] of gr) { const X = b.x + b.pv[0], Y = b.y + b.pv[1], K1 = b.teile.map(t => { img.push(t.c.toDataURL('image/png')); return { s: img.length - 1, r: [0, 0, t.w, t.h], b: [n(t.x - X), n(t.y - Y), n(t.w), n(t.h)] }; }), g = { n: [...new Set([nam.get(id), boSlug(nam.get(id))])], x: n(b.ox + X), y: n(b.oy + Y), c: [{ n: [''], l: false, f: [fr.length] }] }; fr.push({ b: [n(b.x - X), n(b.y - Y), n(b.w), n(b.h)], k: K1 }); figs.push(g); nr1.set(g, ord.get(id)); } figs.sort((a, b) => nr1.get(a) - nr1.get(b));
+      img.push(...P1.sheets.map(c => c.toDataURL('image/png'))); const ord = new Map(F.map((f, i) => [f.id, i])), nr1 = new Map(R.figs.map((f, i) => [figs[i], ord.get(f.id)])); for (const [id, b] of gr) { const X = b.x + b.pv[0], Y = b.y + b.pv[1], K1 = b.teile.map(t => { img.push(t.c.toDataURL('image/png')); return { s: img.length - 1, r: [0, 0, t.w, t.h], b: [n(t.x - X), n(t.y - Y), n(t.w), n(t.h)] }; }), g = { ...nam.get(id), x: n(b.ox + X), y: n(b.oy + Y), c: [{ n: [''], l: false, f: [fr.length] }] }; fr.push({ b: [n(b.x - X), n(b.y - Y), n(b.w), n(b.h)], k: K1 }); figs.push(g); nr1.set(g, ord.get(id)); } figs.sort((a, b) => nr1.get(a) - nr1.get(b));
       for (const g of figs) { const it = F[nr1.get(g)].its; if (it.length === 1 && it[0].type === 'text') { g.t = txt.length; txt.push(skFeld(it[0], pg, g)); } }
-      /* gleiche Namen unterscheiden: der zweite „Baum“ heißt im Spiel „Baum_2“ */ const da = new Set(); for (const f of figs) { if (da.has(f.n[0].toLowerCase()) && f.n[1]) f.n.shift(); da.add(f.n[0].toLowerCase()); }
       sz.push({ n: pg.name || `Seite ${pi + 1}`, W: n(R.W), H: n(R.H), figs });
     } D = { fps, bg: '#ffffff', sz, fr, img, txt }; skMem = { key, D };
-  } return { ...D, ...await skSchrift(D.txt, S.s.t), id: S.s.id, ton: await skTon(S) };
+  } return { ...D, ...await skSchrift(D.txt, skCode(S).t), id: S.s.id, ton: await skTon(S) };
 }
 /* Textfeld fürs Spiel: Maße, Farben und Lage. m führt von den Koordinaten des Textes zum Bezugspunkt der Figur */
 function skFeld(it, pg, g) {
@@ -314,7 +351,7 @@ async function skSchrift(txt, code) {
 const skTonName = n => String(n).replace(TOAC, '').trim() || 'Ton', skTonAlle = S => { const da = new Set(), L = []; for (const x of [...S.s.snd.map(x => ({ ...x, eig: 1 })), ...toList()]) { const n = skTonName(x.n), k = n.toLowerCase(); if (!assets[x.a] || da.has(k)) continue; da.add(k); L.push({ n, x }); } return L; };
 /* Töne für das Spiel. Aus der Zeitleiste kommt nur mit, was im Skript vorkommt. Zugeschnittenes bleibt die Datei, Klang, Tempo und Verlauf werden vorher eingerechnet */
 async function skTon(S) {
-  const t = S.s.t.toLowerCase(), frei = /(?<![\p{L}\p{N}_$])(ton|sound)\s*\(\s*[^'"\s]/u.test(S.s.t), R = []; for (const { n, x } of skTonAlle(S)) {
+  const code = skCode(S).t, t = code.toLowerCase(), frei = /(?<![\p{L}\p{N}_$])(ton|sound)\s*\(\s*[^'"\s]/u.test(code), R = []; for (const { n, x } of skTonAlle(S)) {
     if (!x.eig && !frei && !t.includes(n.toLowerCase())) continue; let B; try { B = await toBuf(x.a); } catch { throw new Error(`Der Ton „${n}“ lässt sich nicht lesen`); } const r = { n: [...new Set([n, x.n])], u: assets[x.a], d: B.duration, o: 0, e: 0, v: 1 }; if (!x.eig) {
       const { a, b } = toSeg(x, B); if (toRoh(x) && !toLean(x.fx) && !toKurve(x.hk).length && !x.fi && !x.fo) { r.o = a; r.e = b; r.v = toVol(x); r.d = b - a; }
       else { await toFertig(x); const d = (b - a) / toTs(x), y = { ...clone(x), s: 0, l: false, mu: false }; const C = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(2, Math.max(1, Math.ceil(d * 44100)), 44100); toPlan(C, { anim: { d, snd: [y] } }, 0, 0); const E = await new Promise((ok, no) => { C.oncomplete = e => ok(e.renderedBuffer); const p = C.startRendering(); p?.catch?.(no); }); r.u = await readAs(skWav(E), 'DataURL'); r.d = d; }

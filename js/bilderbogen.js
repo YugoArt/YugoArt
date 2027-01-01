@@ -29,6 +29,12 @@ function boFigs(S, sel = ui.sel, p = page()) {
   const L = boItems(p), w = S.o.was; if (w === 'seite') return [{ id: '*', name: doc.name || 'Seite', its: L, all: true }]; if (w === 'auswahl') { const T1 = L.filter(i => sel.includes(i.id)); return T1.length ? [{ id: T1[0].id, name: T1.length === 1 ? ebName(T1[0]) : T1.find(i => i.name)?.name || ebName(T1[0]), its: T1 }] : []; }
   return L.map(it => ({ id: it.id, name: ebName(it), its: [it] }));
 }
+/* Benannte Bewegungen einer Figur: ihre eigenen und die für alle. Dazu kommt, was sie als Kopie mitbringt oder was ihr Namensvetter auf derselben Seite mit denselben Schlüsselbildern kann */
+const boZeiten = it => it.an.k.map(k => +k.t.toFixed(2)).join();
+function boClips(S, it) {
+  const L = S.clips.filter(c => !c.f || c.f === it.id), da = new Set(L.map(c => c.n.toLowerCase())), auf = f => { for (const c of S.clips) if (c.f && c.f !== it.id && !da.has(c.n.toLowerCase()) && f(c)) { da.add(c.n.toLowerCase()); L.push(c); } }; if (!it.an) return L; if (it.ac) auf(c => c.f === it.ac);
+  if (it.name) { const n = it.name.toLowerCase(), z = boZeiten(it); auf(c => { const o = find(c.f)?.it; return o?.an && (o.name || '').toLowerCase() === n && boZeiten(o) === z && doc.pages.some(p => onPage(o, p) && onPage(it, p)); }); } if (!L.length) auf(c => !find(c.f)); return L;
+}
 const boStill = it => { const j = JSON.stringify(it); return !it.an && !moving.test(j) && !fluMov(j) && !j.includes('"wo":'); }, boKb = () => doc.unit === 'pt' ? 1 : 4 / 3;
 /* Zeiten der Bilder einer Bewegung. Läuft sie im Kreis, fehlt das letzte Bild, weil es dem ersten gleicht */
 function boTimes(c, fps) { const n = Math.max(1, Math.round((c.b - c.a) * fps)); return Array.from({ length: c.l ? n : n + (c.b > c.a ? 1 : 0) }, (_, i) => c.a + (c.b - c.a) * i / n); }
@@ -38,7 +44,7 @@ function boTimes(c, fps) { const n = Math.max(1, Math.round((c.b - c.a) * fps));
 const boRender = (S, say = () => true, mem = new Map(), x = {}) => { const p = mtChain.then(() => boRender0(S, say, mem, x)); mtChain = p.catch(() => { }); return p; };
 async function boRender0(S, say, mem, x) {
   if (!say(0, 0, 1)) return null; await exportFonts(); if (anHas3()) await an3Load(); const o = S.o, A = { ...(x.seite || page()) }, aus = new Set(S.aus), D0 = JSON.parse(ser()); D0.anim ||= anDef(); const k = o.k / 100 * boKb(), F = boFigs(S, x.wahl, A).filter(f => f.all || !aus.has(f.id)).map(f => ({ ...f, name: x.namen?.get(f.id) ?? f.name })), un = boUniq(), plan = [], cam = camOf(D0), d = D0.anim.d;
-  const figs = F.map(f => { const name = un(boSlug(f.name)), still = f.its.every(boStill) && !(f.all && cam), uc = boUniq(), C = still ? [] : S.clips.filter(c => !c.f || c.f === f.id || !F.some(q => q.id === c.f)).map(c => ({ name: uc(boSlug(c.n, 'Bewegung')), loop: c.l, T: boTimes({ ...c, a: Math.min(c.a, d), b: Math.min(c.b, d) }, o.fps) })); const g = { id: f.id, name, its: f.its.map(i => i.id), all: f.all, clips: C.length ? C : [{ name: '', loop: false, T: [anT()] }] }; for (const c of g.clips) plan.push(...c.T.map((t, i) => ({ g, c, t, i }))); return g; });
+  const figs = F.map(f => { const name = un(boSlug(f.name)), still = f.its.every(boStill) && !(f.all && cam), uc = boUniq(), C = still ? [] : (f.all ? S.clips.filter(c => !c.f) : boClips(S, f.its[0])).map(c => ({ name: uc(boSlug(c.n, 'Bewegung')), loop: c.l, T: boTimes({ ...c, a: Math.min(c.a, d), b: Math.min(c.b, d) }, o.fps) })); const g = { id: f.id, name, its: f.its.map(i => i.id), all: f.all, clips: C.length ? C : [{ name: '', loop: false, T: [anT()] }] }; for (const c of g.clips) plan.push(...c.T.map((t, i) => ({ g, c, t, i }))); return g; });
   if (plan.length > BOMAX) throw new Error(`Das ergäbe ${plan.length} Bilder, höchstens ${BOMAX} gehen. Bitte weniger Bilder je Sekunde oder kürzere Bewegungen nehmen.`);
   const imgs = [], byKey = new Map(), src = new Map(D0.layers.flatMap(l => l.items).map(i => [i.id, i]));
   FLU.res = fluRes(Math.min(A.w, A.h) * k); FLU.vor = 0; mtMode = { v: 'img', k: Math.max(1, k) };
