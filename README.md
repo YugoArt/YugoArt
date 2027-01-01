@@ -27,6 +27,7 @@ YugoArt ist ein kostenloses Zeichenprogramm für Vektoren, Bilder und 3D. Es lä
 - Bilderbogen für Spiele: Figuren und ihre Bewegungen als gepackte PNG-Bögen mit Daten für Phaser, PixiJS, Godot, Unity, GameMaker und Webseiten
 - Skript und Spiel: Figuren mit JavaScript steuern (Tasten, Maus, Finger, Berührungen), dazu Töne und Musik, mehrere Seiten als Szenen, Textfelder, eine Kamera und ein gespeicherter Spielstand, im Fenster testen und als eine einzige HTML5-Datei speichern, die ohne Internet läuft; Skripte laufen abgeschottet und starten nie von selbst
 - Verhalten zum Anklicken: laufen, springen, einsammeln, Leben verlieren, feste Hindernisse, Spielfeld verbreitern und mehr ohne eigenes Skript zusammenstellen; YugoArt schreibt das JavaScript dazu und zeigt es auf Wunsch an
+- Hilfe beim Schreiben von Skripten: Vorschläge beim Tippen mit den Namen aus der Zeichnung, Fehler mit Zeilennummer schon beim Schreiben, eine Anleitung mit Beispielen zum Ausprobieren
 - Öffnen: FreeHand (3 bis MX), Illustrator, Photoshop, CorelDRAW, DXF, PDF
 - Photoshop-Dateien mit Mischmodi wie „Linear abwedeln“ und Ebeneneffekten (Relief, Schein, Schatten, Glanz). Änderst du den Text in einem Smart-Objekt, werden die Effekte neu gerechnet
 - Ladebalken mit aktuellem Schritt beim Öffnen großer Dateien
