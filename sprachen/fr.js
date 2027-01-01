@@ -4841,5 +4841,8 @@
 "S'exécute une fois quand on glisse dans cette direction. Avec { step: 40 }, recommence tous les 40 pixels.",
 "S'exécute lors d'un bref appui, mais pas lors d'un glissement.",
 "Vrai sur les appareils tactiles.",
-"Masque les boutons sur téléphone quand glisser et toucher suffisent."
+"Masque les boutons sur téléphone quand glisser et toucher suffisent.",
+"Jeux d’exemple …",
+"Exemple ouvert. Pour le lancer et le modifier : menu « Fichier », « Script et jeu … »",
+"L’exemple n’a pas pu être ouvert."
 ];

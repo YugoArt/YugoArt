@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beispiel-Spiele · YugoArt</title>
+<meta name="description" content="Sechs kleine Spiele, alle mit YugoArt gezeichnet. Du kannst sie am Computer und auf dem Handy spielen, oder die Zeichnung öffnen und dein eigenes Spiel daraus machen.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaed,#17181a);--pan:light-dark(#fff,#2a2c30);--ink:light-dark(#1b1d22,#eceef1);--mut:light-dark(#50555f,#a9aeb8);--ln:light-dark(#b9bdc6,#4a4e56);--ac:light-dark(#1f4fd1,#7da2ff);--on:light-dark(#fff,#10182c)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI Variable Text","SF Pro Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1120px;margin:auto;padding:24px 16px 48px}
+a{color:var(--ac)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:20px 0 10px;text-wrap:balance}
+.ein{max-width:62ch;margin:0 0 28px;color:var(--mut)}
+.ein span:not(:empty){display:block;margin-top:6px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+li{display:flex;flex-direction:column;background:var(--pan);border:1px solid var(--ln);border-radius:8px;overflow:hidden}
+.bild{display:block}
+img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+h2{font-size:19px;line-height:1.3;margin:14px 16px 4px}
+li p{margin:0 16px 16px;color:var(--mut);font-size:15px}
+.kn{display:flex;flex-wrap:wrap;gap:8px;margin:auto 16px 16px}
+.kn a{flex:1 1 auto;min-height:44px;display:flex;align-items:center;justify-content:center;padding:8px 14px;border:1px solid var(--ln);border-radius:6px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.kn .los{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.kn a:hover{border-color:var(--ink)}
+a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+section{max-width:68ch;margin-top:40px}
+section h2{font-size:22px;margin:0 0 8px}
+ol{margin:0;padding-left:22px}
+ol li{display:list-item;background:none;border:0;border-radius:0;overflow:visible;margin-bottom:8px}
+</style>
+</head>
+<body>
+<main>
+  <a href="../" data-t="zurueck">Zum Zeichenprogramm</a>
+  <h1 data-t="titel">Beispiel-Spiele</h1>
+  <p class="ein"><b style="font-weight:400" data-t="intro">Sechs kleine Spiele, alle mit YugoArt gezeichnet. Du kannst sie am Computer und auf dem Handy spielen, oder die Zeichnung öffnen und dein eigenes Spiel daraus machen.</b><span data-t="hinweis"></span></p>
+  <ul>
+    <li>
+      <a class="bild" href="igels-beerengarten.html" tabindex="-1" aria-hidden="true"><img src="igels-beerengarten.jpg" alt="" width="960" height="540"></a>
+      <h2 lang="de">Igels Beerengarten</h2>
+      <p data-t="igels-beerengarten">Bring alle Beeren ins Nest, höchstens drei auf einmal. Kommt ein Fuchs, roll dich ein.</p>
+      <div class="kn"><a class="los" href="igels-beerengarten.html" aria-label="Igels Beerengarten: Spielen" data-n="Igels Beerengarten" data-t="spielen">Spielen</a><a href="../?beispiel=igels-beerengarten" aria-label="Igels Beerengarten: In YugoArt öffnen" data-n="Igels Beerengarten" data-t="aendern">In YugoArt öffnen</a></div>
+    </li>
+    <li>
+      <a class="bild" href="wal-bruno.html" tabindex="-1" aria-hidden="true"><img src="wal-bruno.jpg" alt="" width="960" height="540"></a>
+      <h2 lang="de">Wal Bruno und die Blasen</h2>
+      <p data-t="wal-bruno">Puste Blasen nach oben. Drei gleiche platzen, und die Fische daneben sind frei.</p>
+      <div class="kn"><a class="los" href="wal-bruno.html" aria-label="Wal Bruno und die Blasen: Spielen" data-n="Wal Bruno und die Blasen" data-t="spielen">Spielen</a><a href="../?beispiel=wal-bruno" aria-label="Wal Bruno und die Blasen: In YugoArt öffnen" data-n="Wal Bruno und die Blasen" data-t="aendern">In YugoArt öffnen</a></div>
+    </li>
+    <li>
+      <a class="bild" href="obstkran.html" tabindex="-1" aria-hidden="true"><img src="obstkran.jpg" alt="" width="960" height="540"></a>
+      <h2 lang="de">Obstkran</h2>
+      <p data-t="obstkran">Staple Obstkisten zu vollen Reihen und erfüll jeden Tag die Bestellung für den Markt.</p>
+      <div class="kn"><a class="los" href="obstkran.html" aria-label="Obstkran: Spielen" data-n="Obstkran" data-t="spielen">Spielen</a><a href="../?beispiel=obstkran" aria-label="Obstkran: In YugoArt öffnen" data-n="Obstkran" data-t="aendern">In YugoArt öffnen</a></div>
+    </li>
+    <li>
+      <a class="bild" href="fuchs-und-igel.html" tabindex="-1" aria-hidden="true"><img src="fuchs-und-igel.jpg" alt="" width="960" height="540" loading="lazy"></a>
+      <h2 lang="de">Fuchs und Igel</h2>
+      <p data-t="fuchs-und-igel">Sammle Münzen und spring über den Igel. Ganz ohne eigenes Skript gebaut, nur mit Verhalten zum Anklicken.</p>
+      <div class="kn"><a class="los" href="fuchs-und-igel.html" aria-label="Fuchs und Igel: Spielen" data-n="Fuchs und Igel" data-t="spielen">Spielen</a><a href="../?beispiel=fuchs-und-igel" aria-label="Fuchs und Igel: In YugoArt öffnen" data-n="Fuchs und Igel" data-t="aendern">In YugoArt öffnen</a></div>
+    </li>
+    <li>
+      <a class="bild" href="fuchs-faengt-muenzen.html" tabindex="-1" aria-hidden="true"><img src="fuchs-faengt-muenzen.jpg" alt="" width="960" height="540" loading="lazy"></a>
+      <h2 lang="de">Fuchs fängt Münzen</h2>
+      <p data-t="fuchs-faengt-muenzen">Fang in 30 Sekunden so viele fallende Münzen wie möglich. Ein kurzes Skript, gut für den Anfang.</p>
+      <div class="kn"><a class="los" href="fuchs-faengt-muenzen.html" aria-label="Fuchs fängt Münzen: Spielen" data-n="Fuchs fängt Münzen" data-t="spielen">Spielen</a><a href="../?beispiel=fuchs-faengt-muenzen" aria-label="Fuchs fängt Münzen: In YugoArt öffnen" data-n="Fuchs fängt Münzen" data-t="aendern">In YugoArt öffnen</a></div>
+    </li>
+    <li>
+      <a class="bild" href="fuchs-im-weiten-wald.html" tabindex="-1" aria-hidden="true"><img src="fuchs-im-weiten-wald.jpg" alt="" width="960" height="540" loading="lazy"></a>
+      <h2 lang="de">Fuchs im weiten Wald</h2>
+      <p data-t="fuchs-im-weiten-wald">Lauf durch einen langen Wald. Die Kamera folgt dem Fuchs, Berge und Hügel ziehen langsamer vorbei.</p>
+      <div class="kn"><a class="los" href="fuchs-im-weiten-wald.html" aria-label="Fuchs im weiten Wald: Spielen" data-n="Fuchs im weiten Wald" data-t="spielen">Spielen</a><a href="../?beispiel=fuchs-im-weiten-wald" aria-label="Fuchs im weiten Wald: In YugoArt öffnen" data-n="Fuchs im weiten Wald" data-t="aendern">In YugoArt öffnen</a></div>
+    </li>
+  </ul>
+  <section>
+    <h2 data-t="wie">So änderst du ein Spiel</h2>
+    <ol><li data-t="w1">„In YugoArt öffnen“ antippen. Die Zeichnung kommt in einen neuen Reiter, deine eigenen Arbeiten bleiben, wie sie sind. Am Computer geht das Ändern am besten.</li><li data-t="w2">Figuren verschieben, umfärben oder neu zeichnen.</li><li data-t="w3">Im Menü „Datei“ auf „Skript und Spiel …“ gehen: dort startest du dein Spiel, änderst das Skript und speicherst alles als eine HTML-Datei.</li></ol>
+  </section>
+</main>
+<script>
+'use strict';
+/* Sprache wie im Zeichenprogramm: dort gewählt, sonst die des Browsers */
+const TXT = {"en": {"titel": "Example games", "intro": "Six small games, all drawn with YugoArt. Play them on a computer or a phone, or open the drawing and turn it into your own game.", "spielen": "Play", "aendern": "Open in YugoArt", "wie": "How to change a game", "w1": "Choose “Open in YugoArt”. The drawing opens in a new tab and your own work stays as it is. Editing works best on a computer.", "w2": "Move, recolour or redraw the figures.", "w3": "In the “File” menu choose “Script and game …”: there you start your game, change the script and save everything as one HTML file.", "zurueck": "To the drawing program", "hinweis": "The text inside the games is in German.", "fuchs-und-igel": "Collect coins and jump over the hedgehog. Built without writing any script, only with ready-made behaviours.", "fuchs-faengt-muenzen": "Catch as many falling coins as you can in 30 seconds. A short script, good for a start.", "fuchs-im-weiten-wald": "Run through a long forest. The camera follows the fox while mountains and hills drift by more slowly.", "igels-beerengarten": "Carry all the berries to the nest, three at most at a time. If a fox comes, curl up.", "wal-bruno": "Blow bubbles upwards. Three alike burst and free the fish next to them.", "obstkran": "Stack fruit crates into full rows and fill the market’s order every day."}, "fr": {"titel": "Jeux d’exemple", "intro": "Six petits jeux, tous dessinés avec YugoArt. Joue sur ordinateur ou sur téléphone, ou ouvre le dessin pour en faire ton propre jeu.", "spielen": "Jouer", "aendern": "Ouvrir dans YugoArt", "wie": "Comment modifier un jeu", "w1": "Choisis « Ouvrir dans YugoArt ». Le dessin s’ouvre dans un nouvel onglet et tes propres travaux restent intacts. Les modifications sont plus faciles sur ordinateur.", "w2": "Déplace, recolore ou redessine les personnages.", "w3": "Dans le menu « Fichier », choisis « Script et jeu … » : tu y lances ton jeu, modifies le script et enregistres le tout dans un seul fichier HTML.", "zurueck": "Vers le programme de dessin", "hinweis": "Les textes dans les jeux sont en allemand.", "fuchs-und-igel": "Ramasse les pièces et saute par-dessus le hérisson. Construit sans écrire de script, seulement avec des comportements prêts à l’emploi.", "fuchs-faengt-muenzen": "Attrape le plus de pièces possible en 30 secondes. Un script court, idéal pour débuter.", "fuchs-im-weiten-wald": "Cours à travers une longue forêt. La caméra suit le renard, montagnes et collines défilent plus lentement.", "igels-beerengarten": "Rapporte toutes les baies au nid, trois à la fois au plus. Si un renard arrive, roule-toi en boule.", "wal-bruno": "Souffle des bulles vers le haut. Trois bulles identiques éclatent et libèrent les poissons voisins.", "obstkran": "Empile les caisses de fruits en rangées complètes et prépare chaque jour la commande du marché."}, "it": {"titel": "Giochi di esempio", "intro": "Sei piccoli giochi, tutti disegnati con YugoArt. Gioca al computer o sul telefono, oppure apri il disegno e creane uno tuo.", "spielen": "Gioca", "aendern": "Apri in YugoArt", "wie": "Come modificare un gioco", "w1": "Scegli «Apri in YugoArt». Il disegno si apre in una nuova scheda e i tuoi lavori restano come sono. Per modificare è meglio il computer.", "w2": "Sposta, ricolora o ridisegna le figure.", "w3": "Nel menu «File» scegli «Script e gioco …»: lì avvii il gioco, modifichi lo script e salvi tutto in un unico file HTML.", "zurueck": "Al programma di disegno", "hinweis": "I testi nei giochi sono in tedesco.", "fuchs-und-igel": "Raccogli le monete e salta sopra il riccio. Costruito senza scrivere script, solo con comportamenti pronti.", "fuchs-faengt-muenzen": "Prendi più monete che puoi in 30 secondi. Uno script breve, adatto per cominciare.", "fuchs-im-weiten-wald": "Corri in un lungo bosco. La telecamera segue la volpe, monti e colline scorrono più lentamente.", "igels-beerengarten": "Porta tutte le bacche nel nido, al massimo tre alla volta. Se arriva una volpe, appallottolati.", "wal-bruno": "Soffia le bolle verso l’alto. Tre uguali scoppiano e liberano i pesci accanto.", "obstkran": "Impila le cassette di frutta in file complete ed evadi ogni giorno l’ordine del mercato."}, "sr": {"titel": "Primjeri igara", "intro": "Šest malih igara, sve nacrtane u YugoArtu. Igraj ih na računaru ili na telefonu, ili otvori crtež i napravi od njega svoju igru.", "spielen": "Igraj", "aendern": "Otvori u YugoArtu", "wie": "Kako da promijeniš igru", "w1": "Izaberi „Otvori u YugoArtu“. Crtež se otvara u novoj kartici, a tvoji radovi ostaju kakvi jesu. Mijenjanje je najlakše na računaru.", "w2": "Pomjeri, oboji ili ponovo nacrtaj figure.", "w3": "U meniju „Datoteka“ izaberi „Skripta i igra …“: tu pokrećeš svoju igru, mijenjaš skriptu i čuvaš sve kao jednu HTML datoteku.", "zurueck": "Na program za crtanje", "hinweis": "Tekst u igrama je na njemačkom.", "fuchs-und-igel": "Skupljaj novčiće i preskoči ježa. Napravljeno bez pisanja skripte, samo s gotovim ponašanjima.", "fuchs-faengt-muenzen": "Uhvati što više novčića za 30 sekundi. Kratka skripta, dobra za početak.", "fuchs-im-weiten-wald": "Trči kroz dugu šumu. Kamera prati lisicu, a planine i brda promiču sporije.", "igels-beerengarten": "Donesi sve bobice u gnijezdo, najviše tri odjednom. Ako naiđe lisica, sklupčaj se.", "wal-bruno": "Puši mjehuriće uvis. Tri ista pucaju i oslobađaju ribe pored njih.", "obstkran": "Slaži gajbe voća u pune redove i svaki dan ispuni narudžbu za pijacu."}};
+const KYR = { dž: 'џ', lj: 'љ', nj: 'њ', a: 'а', b: 'б', c: 'ц', č: 'ч', ć: 'ћ', d: 'д', đ: 'ђ', e: 'е', f: 'ф', g: 'г', h: 'х', i: 'и', j: 'ј', k: 'к', l: 'л', m: 'м', n: 'н', o: 'о', p: 'п', r: 'р', s: 'с', š: 'ш', t: 'т', u: 'у', v: 'в', z: 'з', ž: 'ж' };
+const kyr = s => s.replace(/YugoArt|HTML|dž|lj|nj|[a-zčćđšž]/gi, a => { const k = KYR[a.toLowerCase()]; return !k ? a : a[0] === a[0].toLowerCase() ? k : k.toUpperCase(); });
+let l = ''; try { l = localStorage.getItem('freihand-sprache') || ''; } catch { }
+if (!/^(de|en|fr|it|sr|sc)$/.test(l)) { l = 'de'; for (const q of navigator.languages || [navigator.language || 'de']) { const k = /^(sr|sh|bs|hr|cnr|me)\b/i.test(q) ? (/cyrl|^sr(-rs|-me|-ba)?$/i.test(q) ? 'sc' : 'sr') : q.slice(0, 2).toLowerCase(); if (/^(de|en|fr|it|sr|sc)$/.test(k)) { l = k; break; } } }
+if (l !== 'de') {
+  const T = TXT[l === 'sc' ? 'sr' : l], t = k => l === 'sc' ? kyr(T[k]) : T[k];
+  document.documentElement.lang = l === 'sc' ? 'sr-Cyrl' : l === 'sr' ? 'sr-Latn' : l; document.title = t('titel') + ' · YugoArt';
+  for (const e of document.querySelectorAll('[data-t]')) { e.textContent = t(e.dataset.t); if (e.dataset.n) e.setAttribute('aria-label', e.dataset.n + ': ' + e.textContent); }
+}
+</script>
+</body>
+</html>

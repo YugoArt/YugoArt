@@ -4841,5 +4841,8 @@
 "Pokreće se jednom kad neko prevuče prstom u tom smjeru. Uz { step: 40 } ponavlja se svakih 40 piksela.",
 "Pokreće se na kratak dodir, ali ne i pri prevlačenju.",
 "Tačno na uređajima kojima se upravlja prstom.",
-"Skriva dugmad na telefonu kad su prevlačenje i dodir dovoljni."
+"Skriva dugmad na telefonu kad su prevlačenje i dodir dovoljni.",
+"Primjeri igara …",
+"Primjer je otvoren. Pokretanje i mijenjanje: meni „Datoteka“, „Skripta i igra …“",
+"Primjer se nije mogao otvoriti."
 ];

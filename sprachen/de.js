@@ -4841,5 +4841,8 @@
 "Läuft einmal, wenn jemand in diese Richtung wischt. Mit { schritt: 40 } läuft es alle 40 Pixel wieder.",
 "Läuft bei kurzem Antippen, aber nicht beim Wischen.",
 "Stimmt auf Geräten, die man mit dem Finger bedient.",
-"Blendet die Knöpfe auf dem Handy aus, wenn Wischen und Tippen genügen."
+"Blendet die Knöpfe auf dem Handy aus, wenn Wischen und Tippen genügen.",
+"Beispiel-Spiele …",
+"Beispiel geöffnet. Starten und ändern: Menü „Datei“, „Skript und Spiel …“",
+"Das Beispiel ließ sich nicht öffnen."
 ];

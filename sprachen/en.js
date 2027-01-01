@@ -4841,5 +4841,8 @@
 "Runs once when someone swipes in this direction. With { step: 40 } it runs again every 40 pixels.",
 "Runs on a short tap, but not on a swipe.",
 "True on devices operated by touch.",
-"Hides the buttons on phones when swiping and tapping are enough."
+"Hides the buttons on phones when swiping and tapping are enough.",
+"Example games …",
+"Example opened. To start and change it: “File” menu, “Script and game …”",
+"The example could not be opened."
 ];

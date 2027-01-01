@@ -221,6 +221,7 @@ const ANG = {
   webspace: 'GitHub Pages, GitHub Inc., USA',         // Anbieter und Land
   aufbewahrung: 'GitHub nennt keine feste Dauer',     // wie lange der Anbieter Zugriffsdaten behält
   quelltext: 'https://github.com/YugoArt/YugoArt',        // Adresse des Quelltexts (auch von libcdr und libfreehand)
+  webseite: 'https://yugoart.github.io/YugoArt/',     // dort liegen auch die Beispiel-Spiele
   stand: '29.12.2026'
 };
 document.title = ANG.name + ' Zeichenprogramm' + (ANG.zusatz || ''); { const n = document.querySelector('#top strong'); if (n) n.textContent = ANG.name; }
@@ -5068,7 +5069,10 @@ document.title = ANG.name + ' Zeichenprogramm' + (ANG.zusatz || ''); { const n =
 "Läuft einmal, wenn jemand in diese Richtung wischt. Mit { schritt: 40 } läuft es alle 40 Pixel wieder.",
 "Läuft bei kurzem Antippen, aber nicht beim Wischen.",
 "Stimmt auf Geräten, die man mit dem Finger bedient.",
-"Blendet die Knöpfe auf dem Handy aus, wenn Wischen und Tippen genügen."
+"Blendet die Knöpfe auf dem Handy aus, wenn Wischen und Tippen genügen.",
+"Beispiel-Spiele …",
+"Beispiel geöffnet. Starten und ändern: Menü „Datei“, „Skript und Spiel …“",
+"Das Beispiel ließ sich nicht öffnen."
 ];
 </script><script>(window.SPRACHEN ||= {}).en = [
 "GitHub does not state a fixed period",
@@ -9913,7 +9917,10 @@ document.title = ANG.name + ' Zeichenprogramm' + (ANG.zusatz || ''); { const n =
 "Runs once when someone swipes in this direction. With { step: 40 } it runs again every 40 pixels.",
 "Runs on a short tap, but not on a swipe.",
 "True on devices operated by touch.",
-"Hides the buttons on phones when swiping and tapping are enough."
+"Hides the buttons on phones when swiping and tapping are enough.",
+"Example games …",
+"Example opened. To start and change it: “File” menu, “Script and game …”",
+"The example could not be opened."
 ];
 </script><script>(window.SPRACHEN ||= {}).fr = [
 "GitHub n'indique pas de durée fixe",
@@ -14758,7 +14765,10 @@ document.title = ANG.name + ' Zeichenprogramm' + (ANG.zusatz || ''); { const n =
 "S'exécute une fois quand on glisse dans cette direction. Avec { step: 40 }, recommence tous les 40 pixels.",
 "S'exécute lors d'un bref appui, mais pas lors d'un glissement.",
 "Vrai sur les appareils tactiles.",
-"Masque les boutons sur téléphone quand glisser et toucher suffisent."
+"Masque les boutons sur téléphone quand glisser et toucher suffisent.",
+"Jeux d’exemple …",
+"Exemple ouvert. Pour le lancer et le modifier : menu « Fichier », « Script et jeu … »",
+"L’exemple n’a pas pu être ouvert."
 ];
 </script><script>(window.SPRACHEN ||= {}).it = [
 "GitHub non indica una durata fissa",
@@ -19603,7 +19613,10 @@ document.title = ANG.name + ' Zeichenprogramm' + (ANG.zusatz || ''); { const n =
 "Parte una volta quando si scorre in questa direzione. Con { step: 40 } riparte ogni 40 pixel.",
 "Parte con un tocco breve, ma non quando si scorre.",
 "Vero sui dispositivi che si usano con il dito.",
-"Nasconde i pulsanti sul telefono quando bastano scorrere e toccare."
+"Nasconde i pulsanti sul telefono quando bastano scorrere e toccare.",
+"Giochi di esempio …",
+"Esempio aperto. Per avviarlo e modificarlo: menu «File», «Script e gioco …»",
+"Impossibile aprire l’esempio."
 ];
 </script><script>(window.SPRACHEN ||= {}).sr = [
 "GitHub ne navodi određeno trajanje",
@@ -24448,7 +24461,10 @@ document.title = ANG.name + ' Zeichenprogramm' + (ANG.zusatz || ''); { const n =
 "Pokreće se jednom kad neko prevuče prstom u tom smjeru. Uz { step: 40 } ponavlja se svakih 40 piksela.",
 "Pokreće se na kratak dodir, ali ne i pri prevlačenju.",
 "Tačno na uređajima kojima se upravlja prstom.",
-"Skriva dugmad na telefonu kad su prevlačenje i dodir dovoljni."
+"Skriva dugmad na telefonu kad su prevlačenje i dodir dovoljni.",
+"Primjeri igara …",
+"Primjer je otvoren. Pokretanje i mijenjanje: meni „Datoteka“, „Skripta i igra …“",
+"Primjer se nije mogao otvoriti."
 ];
 </script>
 <script>'use strict';
@@ -49583,7 +49599,7 @@ function setColor(c, live, own) { if (live) queueMicrotask(pipSync); if (c && T[
 const sep = '-';
 Object.assign(cmd, TEXTCMD, ZCMD);
 const MENUS = {
-  Datei: [['Neu …', '', () => cmd.newDoc()], ['Öffnen …', 'Strg O', () => cmd.openFile()], ['Importieren …', 'Strg I', () => cmd.importFile()], ['Schließen', '', () => closeDoc()], sep, ['Speichern (.json, zum Weiterarbeiten)', 'Strg S', () => cmd.save()], ['Für Illustrator speichern (.ai) …', '', () => exportDialog('ai')], ['Für Photoshop speichern (.psd) …', '', () => exportDialog('psd')], ['Als DXF speichern …', '', () => exportDialog('dxf')], ['Für CorelDRAW speichern …', '', () => exportDialog('cdr')], sep, ['Bilderbogen für Spiele …', '', () => void boAsk()], ['Skript und Spiel …', '', () => void skAsk()], ['Serienbilder aus Tabelle …', '', () => void seAsk()], sep, ['Exportieren …', 'Strg E', () => cmd.export()], ...['svg', 'pdf', 'png', 'jpg', 'gif'].map(f => ['Als ' + FORMATS[f] + ' exportieren …', '', () => exportDialog(f)]), sep, ['Druckvorschau und Prüfung …', '', () => printPreview()], ['Druck-PDF für die Druckerei …', '', () => pressDialog(false)], ['Farbauszüge …', '', () => pressDialog(true)], ['Drucken …', 'Strg P', () => printNow()], ['Als EPS exportieren …', '', () => exportDialog('eps')], sep, ['Dokument einrichten …', '', () => cmd.docProps()]],
+  Datei: [['Neu …', '', () => cmd.newDoc()], ['Öffnen …', 'Strg O', () => cmd.openFile()], ['Importieren …', 'Strg I', () => cmd.importFile()], ['Schließen', '', () => closeDoc()], sep, ['Speichern (.json, zum Weiterarbeiten)', 'Strg S', () => cmd.save()], ['Für Illustrator speichern (.ai) …', '', () => exportDialog('ai')], ['Für Photoshop speichern (.psd) …', '', () => exportDialog('psd')], ['Als DXF speichern …', '', () => exportDialog('dxf')], ['Für CorelDRAW speichern …', '', () => exportDialog('cdr')], sep, ['Bilderbogen für Spiele …', '', () => void boAsk()], ['Skript und Spiel …', '', () => void skAsk()], ['Beispiel-Spiele …', '', () => void window.open((window.LIBTEXT || location.protocol === 'file:' ? ANG.webseite : '') + 'spiele/', '_blank', 'noopener')], ['Serienbilder aus Tabelle …', '', () => void seAsk()], sep, ['Exportieren …', 'Strg E', () => cmd.export()], ...['svg', 'pdf', 'png', 'jpg', 'gif'].map(f => ['Als ' + FORMATS[f] + ' exportieren …', '', () => exportDialog(f)]), sep, ['Druckvorschau und Prüfung …', '', () => printPreview()], ['Druck-PDF für die Druckerei …', '', () => pressDialog(false)], ['Farbauszüge …', '', () => pressDialog(true)], ['Drucken …', 'Strg P', () => printNow()], ['Als EPS exportieren …', '', () => exportDialog('eps')], sep, ['Dokument einrichten …', '', () => cmd.docProps()]],
   Bearbeiten: [['Rückgängig', 'Strg Z', undo], ['Wiederholen', 'Strg ⇧ Z', redo], sep, ['Ausschneiden', 'Strg X', () => bmClip(true) || cmd.cut()], ['Kopieren', 'Strg C', () => bmClip() || cmd.copy()], ['Einfügen', 'Strg V', () => cmd.paste()], ['Duplizieren', 'Strg D', () => cmd.dupe()], ['Klonen (an gleicher Stelle)', 'Strg K', () => cmd.dupe(0)], ['Löschen', 'Entf', () => bmTool() && pxNow() ? BMCMD.bmDel() : cmd.del()], sep, ['In Form einfügen', 'Strg ⇧ V', () => cmd.pasteIn()], ['Inhalt herausnehmen', '', () => cmd.unclip()], sep, ['Alles auswählen', 'Strg A', () => cmd.all()], ['Nichts auswählen', 'Esc', () => cmd.none()], ['Auswahl umkehren', '', () => cmd.invert()], ['Gleiche Attribute auswählen', '', () => cmd.same()], sep, ['Suchen und Ersetzen …', 'Strg H', () => cmd.replace()]],
   Ansicht: [['Seite einpassen', 'Strg 0', () => fit(page())], ['Alles einpassen', 'Strg 1', () => fit([...doc.pages, ...doc.masters].reduce((b, p) => uni(b, p), null))], ['Auswahl einpassen', 'Strg 2', () => S().length && fit(boundsAll(S()), 80)], ['100 %', '', () => zoomAt(1)], sep, ['Vorschau / Umriss', 'Strg Y', () => { ui.mode = ui.mode === 'preview' ? 'key' : 'preview'; refresh(); }, () => ui.mode === 'key'], ['Lineale', 'Strg R', () => { ui.rulers = !ui.rulers; refresh(); }, () => ui.rulers], ['Raster zeigen', '', () => { doc.grid.show = !doc.grid.show; commit(); }, () => doc.grid.show], sep, ['Am Raster fangen', '', () => { ui.snap.grid = !ui.snap.grid; }, () => ui.snap.grid], ['An Hilfslinien fangen', '', () => { ui.snap.guide = !ui.snap.guide; }, () => ui.snap.guide], ['An Objekten fangen', '', () => { ui.snap.obj = !ui.snap.obj; }, () => ui.snap.obj], ['An Punkten fangen', '', () => { ui.snap.pt = !ui.snap.pt; }, () => ui.snap.pt], ['Hilfslinien löschen', '', () => { doc.guides = []; commit(); }], sep, ['Perspektivraster', '', () => { doc.persp.show = !doc.persp.show; commit(); }, () => doc.persp.show], ['Perspektivraster einrichten …', '', () => cmd.persp()]],
   'Ändern': [['Gruppieren', 'Strg G', () => cmd.group()], ['Gruppierung auflösen', 'Strg U', () => cmd.ungroup()], sep, ['Ganz nach vorn', 'Strg F', () => cmd.order('front')], ['Eins nach vorn', 'Strg ↑', () => cmd.order('fwd')], ['Eins nach hinten', 'Strg ↓', () => cmd.order('bwd')], ['Ganz nach hinten', 'Strg B', () => cmd.order('back')], sep, ['Transformieren …', 'Strg M', () => cmd.numbers()], ['Waagerecht spiegeln', '', () => cmd.flip('h')], ['Senkrecht spiegeln', '', () => cmd.flip('v')], ['90° drehen', '', () => cmd.rot(90)], ['Konturen mitskalieren', '', () => { ui.scaleStrokes = !ui.scaleStrokes; }, () => ui.scaleStrokes], sep, ['Sperren', 'Strg L', () => cmd.lock()], ['Alles entsperren', '', () => cmd.unlock()], ['Ausblenden', '', () => cmd.hide()], ['Alles einblenden', '', () => cmd.show()], sep, ['Auf linke Wand legen', '', () => cmd.plane('left')], ['Auf rechte Wand legen', '', () => cmd.plane('right')], ['Auf Boden legen', '', () => cmd.plane('floor')], sep, ['In Symbol umwandeln', 'F8', () => cmd.toSym()], ['Auf Ebenen verteilen', '', () => cmd.release()]],
@@ -49882,9 +49898,18 @@ function starter() {
   tx.items = [mk('text', { text: ANG.name, font: 'Lobster', style: 'Regular', size: 50, lead: 1.1, track: 0, align: 'c', hs: 100, m: mT(0, 0), path: { closed: false, pts: [P(52, 190, 0, 0, 90, -110), P(452, 152, -130, -110, 0, 0)] } }, [solid('#8c2f1f')])];
   loadDoc({ doc: d, assets: {} });
 }
+/* Adresse mit ?beispiel=name: ein Beispiel-Spiel aus dem Ordner spiele/ in einem neuen Reiter öffnen, nur vom eigenen Server */
+async function openSample() {
+  const n = new URLSearchParams(location.search).get('beispiel'); if (!n) return;
+  try { history.replaceState(null, '', location.pathname); } catch { }
+  try {
+    if (!/^[a-z0-9-]{1,40}$/.test(n)) throw new Error('Name'); const r = await fetch(`spiele/${n}.yugoart.json`); if (!r.ok) throw new Error(r.status);
+    const j = await r.json(); if (j.app !== 'freihand' || !j.doc?.layers) throw new Error('Inhalt'); loadDoc(j); toast('Beispiel geöffnet. Starten und ändern: Menü „Datei“, „Skript und Spiel …“');
+  } catch (e) { console.warn(e); toast('Das Beispiel ließ sich nicht öffnen.'); }
+}
 /* ---------- Start ---------- */
 onFont = redraw; paper.setup(document.createElement('canvas')); paper.settings.insertItems = false;
-$('#app').classList.toggle('dk', innerWidth >= 900); bootDocs();
+$('#app').classList.toggle('dk', innerWidth >= 900); bootDocs().then(openSample);
 </script>
 <script>/* Vollbild: das Programm füllt den Bildschirm ohne Browserleisten. Nur Zeichenfläche: Menü, Werkzeuge und Paletten weg, die Zeichnung bleibt an ihrem Platz */
 const vbRoot = document.documentElement, vbEl = () => document.fullscreenElement || document.webkitFullscreenElement || null, vbCan = () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled), vbSolo = () => $('#app').classList.contains('solo');

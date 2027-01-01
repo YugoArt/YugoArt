@@ -7,6 +7,7 @@ YugoArt ist ein kostenloses Zeichenprogramm für Vektoren, Bilder und 3D. Es lä
 ## Starten
 
 - **Im Browser:** <https://yugoart.github.io/YugoArt/>
+- **Beispiel-Spiele:** <https://yugoart.github.io/YugoArt/spiele/>, am Computer und auf dem Handy spielen oder in YugoArt öffnen und verändern
 - **Ohne Internet:** [YugoArt.html](YugoArt.html) herunterladen (Knopf „Download raw file“) und doppelklicken. Alles steckt in dieser einen Datei.
 - **Aus dem Quelltext:** den Ordner mit einem kleinen Webserver öffnen, zum Beispiel `python3 -m http.server`, dann `http://localhost:8000` aufrufen.
 

@@ -4841,5 +4841,8 @@
 "Parte una volta quando si scorre in questa direzione. Con { step: 40 } riparte ogni 40 pixel.",
 "Parte con un tocco breve, ma non quando si scorre.",
 "Vero sui dispositivi che si usano con il dito.",
-"Nasconde i pulsanti sul telefono quando bastano scorrere e toccare."
+"Nasconde i pulsanti sul telefono quando bastano scorrere e toccare.",
+"Giochi di esempio …",
+"Esempio aperto. Per avviarlo e modificarlo: menu «File», «Script e gioco …»",
+"Impossibile aprire l’esempio."
 ];
