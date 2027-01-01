@@ -75,7 +75,7 @@ const ovWrap = (a, h) => a.ovp && h ? `<g data-op="1">${h}</g>` : h;
 const paintFill = (a, subs, it, C) => ovWrap(a, foFill(a, subs, it, C)), paintStroke = (a, subs, it, C) => ovWrap(a, a.lg && a.t === 'basic' && !a.wp ? lgHtml(a, subs, it, C) : strokeHtml(a, subs, it, C));
 /* B0: Rahmen der eigentlichen Form, wenn für eine weiche Kante eine größere Fläche gefüllt wird */
 function fillHtml(a, subs, it, C, B0) {
-  if (!it.fo) subs = subs.filter(s => s.closed); /* offene Pfade bleiben wie in FreeHand ungefüllt */
+  if (!offenVoll(it)) subs = subs.filter(s => s.closed); /* offene Pfade bleiben wie in FreeHand ungefüllt */
   const d = toD(subs), rule = `fill-rule="${it.fr || 'evenodd'}"`, b = subsBounds(subs); if (!b || !d) return '';
   const B = B0 || b, g = a.g && [B.x + a.g[0] * B.w, B.y + a.g[1] * B.h, B.x + a.g[2] * B.w, B.y + a.g[3] * B.h];
   const clip = inner => { const i = nid(); return `<defs><clipPath id="${i}"><path d="${d}" clip-rule="${it.fr || 'evenodd'}"/></clipPath></defs><g clip-path="url(#${i})">${inner}</g>`; };

@@ -18,6 +18,6 @@ async function vbToggle() {
   MENUS.Ansicht.push(sep, ['Vollbild', 'F11', () => void vbToggle(), () => !!vbEl()], ['Nur Zeichenfläche', 'W', () => vbSetSolo(!vbSolo()), vbSolo]);
   addEventListener('keydown', e => {
     if (e.key === 'F11') { if (e.repeat || !vbCan() || !vbEl() && matchMedia('(display-mode: fullscreen)').matches) return; e.preventDefault(); e.stopPropagation(); return void vbToggle(); }
-    if (e.key.toLowerCase() !== 'w' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || typing(e)) return; e.preventDefault(); vbSetSolo(!vbSolo());
+    if (e.key.toLowerCase() !== 'w' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || typing(e) || R3 || LD?.on) return; e.preventDefault(); vbSetSolo(!vbSolo());
   }, true);
 }

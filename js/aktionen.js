@@ -16,7 +16,7 @@ function akSel(n) {
 }
 const akFind = s => { const [q, i] = s.split('|'); try { return document.querySelectorAll(q)[+i || 0] || null; } catch { return null; } };
 const akText = n => (SPA(n, 'title') || SPA(n, 'aria-label') || (n.labels?.[0] ? SPU(n.labels[0]) : '') || SPU(n) || n.tagName).replace(/\s+/g, ' ').trim().slice(0, 50);
-mpop.addEventListener('click', e => { if (!akOn()) return; const b = e.target.closest('button'), m = b && MENUS[mopen]?.[b.dataset.i]; if (!m || !m[0]) return; if (/^(Aktion|Stapel)/.test(m[0])) return; akPush({ t: 'menu', m: mopen, l: m[0] }); AK.fx = akFx(); }, true);
+mpop.addEventListener('click', e => { if (!akOn()) return; const b = e.target.closest('button'), m = b && MENUS[mopen]?.[b.dataset.i]; if (!m || !m[0]) return; if (/^(Aktion|Stapel)/.test(m[0])) return; const nr = MENUS[mopen].filter(q => q[0] === m[0]).indexOf(m); akPush({ t: 'menu', m: mopen, l: m[0], ...(nr > 0 ? { nr } : {}) }); AK.fx = akFx(); }, true);
 /* Zustand der Effekte vor einem Befehl, denn Gradationskurven und Ähnliches stehen nicht in Eingabefeldern */
 const akFx = () => { const o = {}; for (const i of S()) o[i.id] = JSON.stringify(i.fx || []); return o; };
 function akFelder() { return [...dlg.querySelectorAll('input,select,textarea')].filter(n => !['file', 'password'].includes(n.type) && !n.disabled).map(n => { const k = n.id ? '#' + CSS.escape(n.id) : n.dataset.k ? `[data-k="${n.dataset.k}"][type="${n.type}"]` : n.name ? `[name="${n.name}"]` : ''; return k && [k, n.type === 'checkbox' || n.type === 'radio' ? n.checked : n.value]; }).filter(Boolean); }
@@ -42,7 +42,7 @@ const akWart = async (f, ms) => { const t = performance.now(); while (!f()) { if
 const akSetz = (n, v) => { if (n.type === 'checkbox' || n.type === 'radio') { if (n.checked === v) return; n.checked = v; } else { if (n.value === String(v)) return; n.value = v; } n.dispatchEvent(new Event('input', { bubbles: true })); n.dispatchEvent(new Event('change', { bubbles: true })); };
 async function akSchritt(s, nach, f) {
   if (s.t === 'halt') { if (!await form('Aktion angehalten', [['x', esc(s.n || 'Weiter?'), 'note']], 'Weiter')) throw new Error('stopp'); return; }
-  if (s.t === 'menu') { const L = MENUS[s.m], m = L?.find(q => q !== sep && q[0] === s.l); if (!m) throw new Error(spT('Befehl nicht gefunden:') + ' ' + spT(s.l)); endText(); m[2](); refresh(); return; }
+  if (s.t === 'menu') { const L = MENUS[s.m], m = L?.filter(q => q !== sep && q[0] === s.l)[s.nr || 0]; if (!m) throw new Error(spT('Befehl nicht gefunden:') + ' ' + spT(s.l)); endText(); m[2](); refresh(); return; }
   if (s.t === 'dlg') { if (!await akWart(() => dlg.open, 15000)) throw new Error(spT('Fenster ist nicht aufgegangen:') + ' ' + spT(s.n)); for (const [k, v] of s.v) { const n = dlg.querySelector(k); if (n) akSetz(n, v); } if (s.z) { await akWart(() => !dlg.open, 36e5); return; } const b = () => dlg.querySelector('menu .pri'); await akWart(() => b() && !b().disabled, 60000); await ladePause(); b().click(); await akWart(() => !dlg.open, 60000); return; }
   if (s.t === 'klick' || s.t === 'feld') { const n = akFind(s.s); if (!n) throw new Error(spT('Knopf oder Feld nicht gefunden:') + ' ' + s.n); if (s.t === 'klick') n.click(); else akSetz(n, s.v); return; }
   if (s.t === 'taste') { document.body.dispatchEvent(new KeyboardEvent('keydown', { key: s.k, ctrlKey: !!s.c, shiftKey: !!s.s, altKey: !!s.a, bubbles: true, cancelable: true })); return; } if (s.t === 'wz') { if (T[s.w]) setTool(s.w); return; }

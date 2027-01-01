@@ -15,7 +15,7 @@ let past = [], future = [], last = '', saveT;
 const ser = () => anReal(() => JSON.stringify(doc));
 function commit() { simSync(); malSync(); viCommit(); anCommit(); fixChains(); pruneCmyk(); const n = ser(); if (n === last) return refresh(); past.push(last); if (past.length > 150) past.shift(); last = n; future = []; pkMerk(n); refresh(); autosave(); lsSoon(); }
 function restoreDoc(s) { doc = JSON.parse(s); last = s; ui.layer = clamp(ui.layer, 0, doc.layers.length - 1); ui.page = clamp(ui.page, 0, doc.pages.length - 1); ui.sel = ui.sel.filter(id => find(id)); ui.psel.clear(); anRebase(); refresh(); autosave(); }
-const undo = () => { anStop(true); T[ui.tool].cancel?.(); if (past.length) { future.push(last); restoreDoc(past.pop()); } };
+const undo = () => { anStop(true); if (ffLauf()) return ffWeg(); T[ui.tool].cancel?.(); if (past.length) { future.push(last); restoreDoc(past.pop()); } };
 const redo = () => { anStop(true); if (future.length) { past.push(last); restoreDoc(future.pop()); } };
 const revert = () => { doc = JSON.parse(last); };
 const packed = () => { const d = soPrune(JSON.parse(ser())), s = JSON.stringify(d); return { app: 'freihand', doc: d, assets: usedAssets(s) }; };

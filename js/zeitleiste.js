@@ -81,7 +81,7 @@ tl.addEventListener('change', e => {
 tl.addEventListener('keydown', e => { if (/^(INPUT|SELECT)$/.test(e.target.tagName)) { if (e.key === 'Enter') e.target.blur(); e.stopPropagation(); } });
 addEventListener('keydown', e => {
   if (dlg.open || LD?.on) return; const k = e.key.toLowerCase(); if (k === 'f9' && !typing(e)) { e.preventDefault(); e.stopImmediatePropagation(); return anToggle(); } if (ANM.play && !typing(e) && k !== 'enter' && !['shift', 'control', 'alt', 'meta', 'f11', 'w'].includes(k)) { anStop(); if (k === 'escape') { e.stopImmediatePropagation(); return; } }
-  if (!ANM.open || typing(e) || e.ctrlKey || e.metaKey) return; if (k === 'enter' && !T.pen.d && S()[0]?.type !== 'text' && !e.target.closest?.('button,select,#dock')) { e.preventDefault(); e.stopImmediatePropagation(); return void anPlay(); }
+  if (!ANM.open || typing(e) || e.ctrlKey || e.metaKey) return; if (k === 'enter' && !T.pen.d && !eingabeWartet() && S()[0]?.type !== 'text' && !e.target.closest?.('button,select,#dock')) { e.preventDefault(); e.stopImmediatePropagation(); return void anPlay(); }
   if ((k === 'delete' || k === 'backspace') && ANM.key && ANM.key.click) { e.preventDefault(); e.stopImmediatePropagation(); anDelKey(); }
 }, true);
 /* Wer beim Abspielen auf die Zeichenfläche drückt, hält an */

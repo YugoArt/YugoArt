@@ -5,14 +5,14 @@
 const soOf = it => { const s = it?.type === 'sym' && sym(it.sym); return s && s.so ? s : null; };
 const soSel = () => { const it = S().find(soOf); if (!it) toast('Bitte zuerst ein Smart-Objekt auswählen'); return it; };
 const soUses = (s, d = doc) => JSON.stringify(d.layers).split(`"sym":"${s.id}"`).length - 1;
-const soKeep = (it, m) => { const q = {}; for (const k of ['op', 'bm']) if (it[k] !== undefined) q[k] = it[k]; return { ...q, m }; };
+const soKeep = (it, m) => { const q = {}; for (const k of ['op', 'bm', 'bu']) if (it[k] !== undefined) q[k] = clone(it[k]); return { ...q, m }; };
 function soMake(name) {
   const s = need(1); if (!s) return null; if (s.length === 1 && soOf(s[0])) { toast('Das ist schon ein Smart-Objekt'); return null; } detachLive(s, true); const o = ordered(), b = boundsAll(o), id = uid(), one = o.length === 1 ? o[0] : null, c = dupAll(o).map(i => xf(i, mT(-b.x, -b.y))); let x = {};
-  if (one) { x = soKeep(one, mT(b.x, b.y)); c[0].op = 1; c[0].bm = 'normal'; } doc.symbols.push({ id, name: name || one?.name || spT('Smart-Objekt') + ' ' + (doc.symbols.filter(q => q.so).length + 1), items: c, so: 1 }); const it = mk('sym', { sym: id, m: mT(b.x, b.y) }, [], x); replaceWith(o, [it]); return it;
+  if (one) { x = soKeep(one, mT(b.x, b.y)); c[0].op = 1; c[0].bm = 'normal'; delete c[0].bu; } doc.symbols.push({ id, name: name || one?.name || spT('Smart-Objekt') + ' ' + (doc.symbols.filter(q => q.so).length + 1), items: c, so: 1 }); const it = mk('sym', { sym: id, m: mT(b.x, b.y) }, [], x); replaceWith(o, [it]); return it;
 }
 /* Texte aus .psd-Dateien, deren Schrift fehlt, zeigt das Smart-Objekt als Bild (it.tx = der Text dazu). Zum Bearbeiten kommt der Text an seine Stelle */
 function soText(d) {
-  const out = []; for (const l of d.layers) for (const { it } of [...walk(l.items)]) if (it.tx) { const { it: t, m } = it.tx, k = {}; for (const q of ['id', 'name', 'op', 'bm', 'fx', 'mask', 'hide', 'lock', 'lsb', 'lsm']) if (it[q] !== undefined) k[q] = it[q]; const n = xf(clone(t), mul(it.m, inv(m))); for (const q of Object.keys(it)) delete it[q]; Object.assign(it, n, k); if (n.fhfont) out.push(n.fhfont); } return [...new Set(out)];
+  const out = []; for (const l of d.layers) for (const { it } of [...walk(l.items)]) if (it.tx) { const { it: t, m } = it.tx, k = {}; for (const q of ['id', 'name', 'op', 'bm', ...EBK, 'fx', 'mask', 'hide', 'lock', 'lsb', 'lsm']) if (it[q] !== undefined) k[q] = it[q]; const n = xf(clone(t), mul(it.m, inv(m))); for (const q of Object.keys(it)) delete it[q]; Object.assign(it, n, k); if (n.fhfont) out.push(n.fhfont); } return [...new Set(out)];
 }
 /* Inhalt als eigenständiges Dokument */
 function soDoc(s) {

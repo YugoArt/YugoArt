@@ -80,10 +80,12 @@ function anList(a, b, u, key) {
 }
 /* Strichelung: gleich viele Zahlen lassen sich umrechnen */
 function anDash(a, b, u) { const f = s => (s.match(/[\d.]+/g) || []).map(Number), p = f(a), q = f(b); return p.length && p.length === q.length ? p.map((v, i) => n3(Math.max(0, lerp(v, q[i], u)))).join(' ') : anWahl(a, b); }
+/* Was gilt, wenn ein Schlüsselbild den Wert nicht hat */
+const ANDEF = { fo: 1, bs: [0, 0, 255, 0], bu: [0, 0, 255, 0] };
 function anRaw(a, b, u, key) {
-  if (a === b) return a; if (typeof a === 'number' && typeof b === 'number') { if (key === 's' && (a === 0 || a === 1) && (b === 0 || b === 1)) return u < .5 ? a : b; if (ANINT.has(key)) return anWahl(a, b); const v = lerp(a, b, u); if (key === 'op' || key === 'alpha' && a <= 1 && b <= 1 || key === 'o') return clamp(v, 0, 1); return a >= 0 && b >= 0 && !ANPOS.has(key) ? Math.max(0, v) : v; }
+  if (a === b) return a; if (typeof a === 'number' && typeof b === 'number') { if (key === 's' && (a === 0 || a === 1) && (b === 0 || b === 1)) return u < .5 ? a : b; if (ANINT.has(key)) return anWahl(a, b); const v = lerp(a, b, u); if (key === 'op' || key === 'fo' || key === 'alpha' && a <= 1 && b <= 1 || key === 'o') return clamp(v, 0, 1); return a >= 0 && b >= 0 && !ANPOS.has(key) ? Math.max(0, v) : v; }
   if (key === 'id') return a; if (anHex(a) && anHex(b)) return mix(a, b, clamp(u, 0, 1)); if (key === 'dash' && typeof a === 'string' && typeof b === 'string') return anDash(a, b, u); if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b)) return anWahl(a, b, key);
-  if (Array.isArray(a)) return anList(a, b, u, key); const r = {}; for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) { if (k === 'ub') continue; if (k === 'clip' && a[k] && b[k]) { r[k] = anMix(a[k], b[k], u); continue; } const v = k === 'op' && (a[k] ?? 1) === (b[k] ?? 1) ? a[k] ?? b[k] : k === 'attrs' || k === 'fx' ? anRaw(a[k] || [], b[k] || [], u, k) : k in a && k in b ? anRaw(a[k], b[k], u, k) : anWahl(a[k], b[k], k); if (v !== undefined) r[k] = v; } return r;
+  if (Array.isArray(a)) return anList(a, b, u, key); const r = {}; for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) { if (k === 'ub') continue; if (k === 'clip' && a[k] && b[k]) { r[k] = anMix(a[k], b[k], u); continue; } if (ANDEF[k] && typeof (a[k] ?? b[k]) === typeof ANDEF[k] && k in a !== k in b) { const q = anRaw(a[k] ?? ANDEF[k], b[k] ?? ANDEF[k], u, k); if (k !== 'fo' || q < .9995) r[k] = q; continue; } const v = k === 'op' && (a[k] ?? 1) === (b[k] ?? 1) ? a[k] ?? b[k] : k === 'attrs' || k === 'fx' ? anRaw(a[k] || [], b[k] || [], u, k) : k in a && k in b ? anRaw(a[k], b[k], u, k) : anWahl(a[k], b[k], k); if (v !== undefined) r[k] = v; } return r;
 }
 const clone2 = v => v === undefined || v === null || typeof v !== 'object' ? v : clone(v);
 /* Lage der 3D-Körper: Ort, Drehung, Größe getrennt */

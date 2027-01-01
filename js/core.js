@@ -307,15 +307,19 @@ function xf(it, m, sc) {
 }
 const symItems = it => { const s = sym(it.sym); return s ? s.items.filter(c => !c.hide).map(c => xf(clone(c), it.m, mScale(it.m))) : []; };
 /* In freien Pfad umwandeln */
+/* Deckkraft der Fläche und Mischen nach Helligkeit gehen beim Umbauen eines Objekts mit */
+const EBK = ['fo', 'bs', 'bu'], mitEb = (n, it) => { for (const k of EBK) if (it[k] !== undefined) n[k] = clone(it[k]); return n; };
+/* Gefüllte offene Pfade. Früher hieß das fo = 1, heute ist fo unter 1 die Deckkraft der Fläche */
+const offenVoll = it => !!it.offen || it.fo === 1 || it.fo === true;
 function bake(it) {
   if (it.type === 'path' || !isLeaf(it) || it.type === 'image') return it;
-  const subs = clone(geo(it)), keep = { id: it.id, type: 'path', name: it.name, subs, attrs: it.attrs, fx: it.fx, op: it.op, bm: it.bm }; if (it.mask) keep.mask = it.mask; if (it.an) keep.an = it.an; if (it.type === 'text') keep.fr = 'nonzero'; if (it.wo !== undefined) keep.wo = it.wo;
+  const subs = clone(geo(it)), keep = { id: it.id, type: 'path', name: it.name, subs, attrs: it.attrs, fx: it.fx, op: it.op, bm: it.bm }; if (it.mask) keep.mask = it.mask; if (it.an) keep.an = it.an; if (it.type === 'text') keep.fr = 'nonzero'; if (it.wo !== undefined) keep.wo = it.wo; mitEb(keep, it);
   for (const k of Object.keys(it)) delete it[k]; return Object.assign(it, keep);
 }
 const leaves = it => it.type === 'group' ? [...(it.clip ? [it.clip] : []), ...it.items.flatMap(leaves)] : [it];
 /* Gruppe/Symbol/Überblendung in einfache Objekte auflösen, damit Verzerrungen greifen */
 function solidify(it) {
-  if (it.type === 'sym' || it.type === 'blend' || it.type === 'live') { const items = it.type === 'sym' ? symItems(it) : it.type === 'live' ? liveItems(it) : expandBlend(it); const g = { id: it.id, type: 'group', items: dupAll(items), attrs: [], fx: it.fx || [], op: it.op, bm: it.bm }; if (it.mask) g.mask = it.mask; if (it.an) g.an = it.an; for (const k of Object.keys(it)) delete it[k]; Object.assign(it, g); }
+  if (it.type === 'sym' || it.type === 'blend' || it.type === 'live') { const items = it.type === 'sym' ? symItems(it) : it.type === 'live' ? liveItems(it) : expandBlend(it); const g = { id: it.id, type: 'group', items: dupAll(items), attrs: [], fx: it.fx || [], op: it.op, bm: it.bm }; if (it.mask) g.mask = it.mask; if (it.an) g.an = it.an; if (it.name) g.name = it.name; mitEb(g, it); for (const k of Object.keys(it)) delete it[k]; Object.assign(it, g); }
   if (it.type === 'group') { it.items.forEach(solidify); if (it.clip) solidify(it.clip); } else it.type === 'text' ? outline(it) : bake(it); return it;
 }
 function warpItem(it, f, k) { solidify(it); for (const l of leaves(it)) if (l.type === 'path') warpPath(l, f, k); return it; }
@@ -342,7 +346,7 @@ function lerpItem(a, b, t, raw) {
   if (!isLeaf(a) || !isLeaf(b) || a.type === 'image' || b.type === 'image') { const A = bounds(a), B = bounds(b), c = dup(t < .5 ? a : b), C = t < .5 ? A : B, w = lerp(A.w, B.w, t), h = lerp(A.h, B.h, t); xf(c, mul(mT(lerp(A.x, B.x, t), lerp(A.y, B.y, t)), mul(mS(w / (C.w || 1), h / (C.h || 1)), mT(-C.x, -C.y)))); return c; }
   const A0 = geo(a), B0 = geo(b), [p, q] = raw && A0.length === B0.length && A0.every((s, i) => s.pts.length === B0[i].pts.length) ? [A0, B0] : evenPts(A0, B0);
   const subs = p.map((s, i) => ({ closed: s.closed && q[i].closed, pts: s.pts.map((u, j) => { const v = q[i].pts[j]; return P(lerp(u.x, v.x, t), lerp(u.y, v.y, t), lerp(u.ix, v.ix, t), lerp(u.iy, v.iy, t), lerp(u.ox, v.ox, t), lerp(u.oy, v.oy, t), u.s); }) }));
-  const n = Math.max(a.attrs.length, b.attrs.length); return mkPath(subs, Array.from({ length: n }, (_, i) => lerpAttr(a.attrs[i], b.attrs[i], t)), { op: lerp(a.op, b.op, t), fx: clone(t < .5 ? a.fx : b.fx), fr: a.type === 'text' || b.type === 'text' ? 'nonzero' : undefined });
+  const n = Math.max(a.attrs.length, b.attrs.length); return mkPath(subs, Array.from({ length: n }, (_, i) => lerpAttr(a.attrs[i], b.attrs[i], t)), { ...mitEb({}, t < .5 ? a : b), ...((a.fo ?? 1) < 1 || (b.fo ?? 1) < 1 ? { fo: lerp(+(a.fo ?? 1), +(b.fo ?? 1), t) } : {}), ...(offenVoll(a) && offenVoll(b) ? { offen: 1 } : {}), op: lerp(a.op, b.op, t), fx: clone(t < .5 ? a.fx : b.fx), fr: a.type === 'text' || b.type === 'text' ? 'nonzero' : undefined });
 }
 const bcache = new Map();
 function expandBlend(it) {

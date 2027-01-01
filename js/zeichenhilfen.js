@@ -43,7 +43,7 @@ const simPanel = () => `<p class="note">${SIM.ids.filter(i => find(i)).length} Ã
 function simSync() {
   const M = simOn(); if (!M || D) return; let old = null; for (const l of JSON.parse(last).layers) for (const r of walk(l.items)) if (r.it.id === M.lead) old = r.it; const neu = find(M.lead).it, J = JSON.stringify; if (!old || J(old) === J(neu)) return;
   const b0 = bounds(old), b1 = bounds(neu); if (!b0 || !b1) return; const mid = b => [b.x + b.w / 2, b.y + b.h / 2], c0 = mid(b0), c1 = mid(b1);
-  for (const id of M.ids) { const t = find(id)?.it, b = t && bounds(t); if (!b || t.lock) continue; const s = Math.max(b.w, b.h) / (Math.max(b0.w, b0.h) || 1), c = mid(b), n = clone(neu); xf(n, mul(mT(c[0] + c1[0] - c0[0], c[1] + c1[1] - c0[1]), mul(mS(s, s), mT(-c1[0], -c1[1])))); if (n.items) reid(n); n.id = id; for (const k of ['attrs', 'fx', 'op', 'bm']) if (J(old[k]) === J(neu[k]) && t[k] !== undefined) n[k] = t[k]; for (const k of ['name', 'an', 'st']) { if (t[k] !== undefined) n[k] = t[k]; else delete n[k]; } setObj(t, n); }
+  for (const id of M.ids) { const t = find(id)?.it, b = t && bounds(t); if (!b || t.lock) continue; const s = Math.max(b.w, b.h) / (Math.max(b0.w, b0.h) || 1), c = mid(b), n = clone(neu); xf(n, mul(mT(c[0] + c1[0] - c0[0], c[1] + c1[1] - c0[1]), mul(mS(s, s), mT(-c1[0], -c1[1])))); if (n.items) reid(n); n.id = id; for (const k of ['attrs', 'fx', 'op', 'bm', ...EBK]) if (J(old[k]) === J(neu[k]) && t[k] !== undefined) n[k] = t[k]; for (const k of ['name', 'an', 'st']) { if (t[k] !== undefined) n[k] = t[k]; else delete n[k]; } setObj(t, n); }
 }
 
 /* ---------- Auswahl unter Namen ---------- */

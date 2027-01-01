@@ -93,7 +93,7 @@ function fluHtml(a, subs, b, clip) {
 const xfFlu = (a, m) => { const [p, q, r, s] = a.L || [1, 0, 0, 1], L = [m[0] * p + m[2] * q, m[1] * p + m[3] * q, m[0] * r + m[2] * s, m[1] * r + m[3] * s], k = Math.sqrt(Math.abs(L[0] * L[3] - L[1] * L[2])) || 1; a.L = L.map(v => +(v / k).toFixed(7)); };
 
 /* ---------- Fenster ---------- */
-const fluFillable = () => targets().filter(t => t.type !== 'image' && t.type !== 'conn' && t.attrs && (t.type === 'text' || t.fo || geo(t).some(s => s.closed))), fluOf = it => it?.attrs?.find(a => a.k === 'fill' && a.t === 'fluid');
+const fluFillable = () => targets().filter(t => t.type !== 'image' && t.type !== 'conn' && t.attrs && (t.type === 'text' || offenVoll(t) || geo(t).some(s => s.closed))), fluOf = it => it?.attrs?.find(a => a.k === 'fill' && a.t === 'fluid');
 const fluPage = () => { const p = page(); return doc.layers.filter(usable).flatMap(l => l.items).find(i => i.type === 'rect' && !i.lock && fluOf(i) && hits(bounds(i), p) && bounds(i).w >= p.w - 1 && bounds(i).h >= p.h - 1); };
 async function fluAsk(o = {}) {
   finishPen(); if (tedId) endText(); anStop(true); if (!FLUIDLIB.ok()) return toast('Dieser Browser oder diese Grafikkarte kann die fließenden Farben nicht berechnen (WebGL 2 fehlt)');
