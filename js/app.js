@@ -38,14 +38,14 @@ const flows = () => { if (flowOf !== last) { flowOf = last; flowOn = /"(wo|link|
 function draw() {
   tick++; vp.setAttribute('transform', `scale(${view.z}) translate(${-view.x} ${-view.y})`);
   const pg = [...doc.pages, ...doc.masters].map(p => `<rect x="${p.x + 3 / view.z}" y="${p.y + 3 / view.z}" width="${p.w}" height="${p.h}" class="psh"/><rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" class="pg" stroke-width="${1 / view.z}"/>`).join(''); if (gPages._h !== pg) gPages.innerHTML = gPages._h = pg;
-  const mh = doc.masters.length ? doc.pages.map(p => masterHtml(p)).join('') : ''; if (gMast._h !== mh) gMast.innerHTML = gMast._h = mh;
+  const mh = doc.masters.length ? doc.pages.map(p => masterHtml(p)).join('') : ''; if (gMast._h !== mh) gMast._h = mh, gMast.innerHTML = foBlob(mh);
   const fl = flows() || S().some(i => i.wo !== undefined); let adjU = ''; const below = [], useLens = last.includes('"lens":"magnify"') || S().some(i => JSON.stringify(i).includes('"magnify"')), seen = new Set();
   doc.layers.forEach((l, li) => {
     let g = gLay.children[li]; if (!g) gLay.append(g = document.createElementNS('http://www.w3.org/2000/svg', 'g')); g.style.display = l.vis ? '' : 'none'; g.style.pointerEvents = l.lock ? 'none' : ''; g.classList.toggle('noprint', !l.print); g.style.setProperty('--lc', l.color);
     l.items.forEach((it, i) => {
       seen.add(it.id); const js = JSON.stringify(it), key = js + fontEpoch + (it.an && anOff(it) ? '~' : '') + (bxHas(js) ? '%' + bxKey(it) : '') + (fluMov(js) ? '!' + fluQ(fluT()) + ',' + FLU.v : '') + (volatile.test(js) && !moving.test(js) ? '@' + symVer() : '') + ((!it.adjl && moving.test(js)) || fl && js.includes('"type":"text"') ? '#' + tick : ''); let n = nodes.get(it.id);
       /* Einstellungsebenen nur neu zeichnen, wenn sich darunter etwas geändert hat */ if (it.adjl) { const u = l.vis ? belowOf(below) : ''; if (n && n.under !== u) n.key = null; adjU = u; }
-      if (!n || n.key !== key) { const h = renderItem(it, { below, paper: 1 }) || `<g data-id="${it.id}"></g>`; if (!n || n.html !== h) { tmp.innerHTML = h; let el = tmp.firstElementChild; if (ANM.play && n && anPatch(n.el, el)) el = n.el; else n?.el.replaceWith(el); n = { el, html: h }; nodes.set(it.id, n); } n.key = key; if (it.adjl) n.under = adjU; }
+      if (!n || n.key !== key) { const h = renderItem(it, { below, paper: 1 }) || `<g data-id="${it.id}"></g>`; if (!n || n.html !== h) { tmp.innerHTML = foBlob(h); let el = tmp.firstElementChild; if (ANM.play && n && anPatch(n.el, el)) el = n.el; else n?.el.replaceWith(el); n = { el, html: h }; nodes.set(it.id, n); } n.key = key; if (it.adjl) n.under = adjU; }
       if (useLens && l.vis) { below.push(n.html.replace(/ data-id="[^"]*"/g, '')); if (it.adjl) adjCol(it, below); } if (g.children[i] !== n.el) g.insertBefore(n.el, g.children[i] || null);
     });
     while (g.children.length > l.items.length) g.lastChild.remove();

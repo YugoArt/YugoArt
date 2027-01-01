@@ -14,6 +14,8 @@ YugoArt ist ein kostenloses Zeichenprogramm für Vektoren, Bilder und 3D. Es lä
 
 - Zeichnen mit Zeichenstift, Formen, Pinseln und Text, mit Ebenen, Seiten, Symbolen, Überblendungen, Verläufen und Live-Effekten
 - Fotos bearbeiten, retuschieren und freistellen, malen, 3D-Körper formen
+- Fülloptionen wie in Fireworks: Web-Rastern, zwölf Verlaufsarten, 29 Bildmuster, 35 Texturen, harte oder weiche Kante, dazu eigene Bilder als Muster oder Textur
+- Pipette, Farbfelder und Ansicht direkt in der Werkzeugleiste: die Farbe der Nachbarn mit einem Klick übernehmen
 - Mustergenerator (Menü „Kreativ“): 26 einstellbare, nahtlose Muster und eigene Motive als Vektoren, auch als reine Linien für Laser und Plotter
 - Serienbilder aus Tabelle (Menü „Datei“): Karten, Namensschilder, Etiketten und Eintrittskarten aus einer Vorlage und einer Tabelle (Excel, ODS, CSV), mit Fotos, laufender Nummer, QR- und Strichcodes, auf Druckbögen mit Schnittmarken
 - Fließende Farben: mit der Maus Farben rühren und damit Formen, Text oder die Seite füllen, auf Wunsch fließen sie in der Animation weiter

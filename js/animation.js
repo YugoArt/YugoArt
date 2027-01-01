@@ -62,7 +62,7 @@ const ANS = { s: 0, f: false }, anLeer = v => !v || Array.isArray(v) && !v.lengt
 const anBeide = (r, f) => { const U = r.ub; if (!U) return f(r); delete r.ub; r = f(r); return { ...r, ub: { ...U, it: f(U.it) } }; }, anOhne = s => { delete s.ub; s.items?.forEach?.(anOhne); if (s.clip) anOhne(s.clip); return s; };
 /* Zwei Listen nach ihrer Art zuordnen, ohne die Reihenfolge zu ändern */
 function anPaare(a, b, k) { const r = []; let i = 0, j = 0; while (i < a.length || j < b.length) { if (i < a.length && j < b.length && a[i][k] === b[j][k]) r.push([a[i++], b[j++]]); else if (j < b.length && (i >= a.length || b.slice(j).some(q => q[k] === a[i][k]))) r.push([null, b[j++]]); else r.push([a[i++], null]); } return r; }
-const ANGRAD = new Set(['linear', 'log', 'radial', 'cone', 'rect', 'contour']), ANZART = new Set(['solid', 'linear', 'log', 'radial', 'basic', 'fluid', 'gen']);
+const ANGRAD = new Set(['linear', 'log', 'radial', 'cone', 'rect', 'contour', 'ell', 'star', 'bars', 'ripple', 'waves', 'satin', 'folds']), ANZART = new Set(['solid', 'linear', 'log', 'radial', 'basic', 'fluid', 'gen', 'dither', 'bild', 'ell', 'bars', 'ripple', 'waves', 'satin', 'folds']);
 /* Dieselbe Füllung oder Kontur, aber ganz durchsichtig. null: dafür gibt es keine Deckkraft */
 const anNull = q => !ANZART.has(q.t) ? null : q.stops ? { ...clone(q), on: true, stops: q.stops.map(s => ({ ...s, a: 0 })) } : { ...clone(q), on: true, alpha: 0 };
 const anStops = (a, n) => { const s = a.stops.map(q => ({ ...q })).sort((x, y) => x.o - y.o), O = n.map(q => q.o), r = [...s]; for (const o of O) if (!r.some(q => Math.abs(q.o - o) < 1e-4)) { const c = colAt(s, o); r.push({ ...s[0], o, c: c.c, a: c.a }); } return r.sort((x, y) => x.o - y.o); };

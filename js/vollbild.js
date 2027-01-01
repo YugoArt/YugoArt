@@ -2,7 +2,7 @@
 const vbRoot = document.documentElement, vbEl = () => document.fullscreenElement || document.webkitFullscreenElement || null, vbCan = () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled), vbSolo = () => $('#app').classList.contains('solo');
 function vbSetSolo(on) {
   if (on === vbSolo()) return; closeMenus(); const x0 = stage.getBoundingClientRect(); $('#app').classList.toggle('solo', on); $('#vbback').hidden = !on; const x1 = stage.getBoundingClientRect();
-  view.x += (x1.left - x0.left) / view.z; view.y += (x1.top - x0.top) / view.z; if (!on) spFit(); redraw();
+  view.x += (x1.left - x0.left) / view.z; view.y += (x1.top - x0.top) / view.z; if (!on) spFit(); pipShut(); pipSync(); redraw();
 }
 async function vbToggle() {
   if (vbEl()) return void await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
