@@ -62641,7 +62641,7 @@ async function pipView(n) { if (n === 1) { vbSetSolo(false); if (vbEl()) await v
 /* ---------- Anzeige ---------- */
 function pipSync() {
   if (!$('.pipb')) return; for (const k of ['stroke', 'fill']) { const a = pipA(k), i = $(`#tools [data-pip="pop:${k}"] i`), st = pipBm(k) ? 'background:' + ui.opt.bmCol : a ? chip(a) : ''; i.className = st ? '' : 'none'; if (i.dataset.s !== st) { i.dataset.s = st; i.style.cssText = st; } const b = $(`#tools [data-pip="act:${k}"]`), on = ui.target === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); $(`#tools [data-pip="pop:${k}"]`).setAttribute('aria-expanded', pipK === k); }
-  const v = vbSolo() ? 3 : vbEl() ? 2 : 1; for (const n of [1, 2, 3]) { const b = $(`#tools [data-pip=v${n}]`); b.classList.toggle('on', v === n); b.setAttribute('aria-pressed', v === n); }
+  const v = typeof vbSolo === 'undefined' ? 1 : vbSolo() ? 3 : vbEl() ? 2 : 1; for (const n of [1, 2, 3]) { const b = $(`#tools [data-pip=v${n}]`); b.classList.toggle('on', v === n); b.setAttribute('aria-pressed', v === n); }
 }
 for (const n of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(n, () => pipSync());
 $('#tools').addEventListener('click', e => {
