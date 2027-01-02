@@ -20,6 +20,7 @@ YugoArt ist ein kostenloses Zeichenprogramm für Vektoren, Bilder und 3D. Es lä
 - Textfunktionen: OpenType, variable Schriften, Glyphen, Listen, einzelne Buchstaben bewegen, senkrechter Text, Arabisch und Hebräisch
 - Fotos: schnell auswählen, perspektivisch zuschneiden, verformen, Panorama und Bildstapel, Licht und Farbe, Unschärfe, Himmel austauschen, Haut glätten, vergrößern
 - Fotos mit KI: alte Fotos einfärben, über den Rand erweitern, ein Motiv an die Umgebung anpassen, eine Zeichnung aus einem anderen Winkel zeigen (fremde Dienste, Konto nötig, die Ergebnisse können schwanken)
+- Bilder, Vektorzeichnungen, Vorlesen, Geräusche, Musik und Videos mit KI: Dienst und Modell wählst du selbst, der Preis steht vor dem Auftrag auf dem Knopf (fremde Dienste mit eigenem Konto, viele davon kosten Geld)
 - Kamera-RAW entwickeln, Bilder mit 16 und 32 Bit öffnen und entwickeln
 - Videos als Ebene einsetzen und mit der Animation speichern
 - Ebenen: nach Helligkeit mischen, Kompositionen, Kanäle, gedrehte Ansicht, Zählen und Notizen

@@ -31,7 +31,7 @@ async function kiCfBild(s, p, w, h, seed, job) {
 }
 async function kiPolBild(s, p, w, h, seed, job) {
   /* unter 1 MB im Auftrag selbst, dann legt Pollinations die Vorlage nicht als Datei ab */
-  const b = await kiJpg(s, 7e5), body = JSON.stringify({ model: KIFM, prompt: p, image: [{ image_url: await readAs(b, 'DataURL') }], size: `${w}x${h}`, seed, response_format: 'b64_json' });
+  const b = await kiJpg(s, 7e5), body = JSON.stringify({ model: job.pm || KIFM, prompt: p, image: [{ image_url: await readAs(b, 'DataURL') }], size: `${w}x${h}`, seed, response_format: 'b64_json' });
   for (let n = 0; ; n++) {
     job.say('Pollinations arbeitet am Bild …'); const r = await kiFetch(KIU.gen + '/v1/images/edits', { method: 'POST', body, signal: job.sig, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + KI.keys.poll } }, 'Pollinations'); let j = {}; try { j = await r.json(); } catch { }
     const x = j.data?.[0]?.b64_json; if (r.ok && x) return kiBlobCvs(await (await fetch('data:image/png;base64,' + x)).blob()); const e = j.error || {}, m = String(e.message || e || ''), c = String(e.code || '');
@@ -58,7 +58,7 @@ async function kiAsk(L, s, p, w, h, job, still) {
   }
   const frei = kiAny() ? ['cf', 'pol', 'hf'].filter(q => !kiQkey(q)) : []; throw new KiErr(why.join(' ') + (frei.length ? ` Mit einem kostenlosen Konto bei ${KIQN[frei[0]]} geht es dann automatisch weiter.` : kiAny() || !key ? ' Bitte später noch einmal versuchen.' : ''), key || frei.length ? 1 : 0);
 }
-async function kiEdAsk(s, p, eng, job, E) { E.by = ''; if (String(eng).startsWith('pl:')) return plAiEdit(eng, s, p, s.width, s.height, 1 + Math.floor(Math.random() * 1e6), job); const r = await kiAsk(kiChain(eng), s, p, s.width, s.height, job); E.by = r.by; return r.c; }
+async function kiEdAsk(s, p, eng, job, E) { E.by = ''; job.pm = eng === 'pol' && job.tab === 'edit' ? KI.pem : ''; if (String(eng).startsWith('pl:')) return plAiEdit(eng, s, p, s.width, s.height, 1 + Math.floor(Math.random() * 1e6), job); const r = await kiAsk(job.pm ? ['pol'] : kiChain(eng), s, p, s.width, s.height, job); E.by = r.by; return r.c; }
 
 /* ---------- Bild aus Text: Pollinations, sonst Cloudflare, der Gratis-Weg ohne Konto und Hugging Face ---------- */
 async function kiImage(o, job) {
