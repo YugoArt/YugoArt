@@ -50,7 +50,7 @@ tl.addEventListener('pointerdown', e => {
 });
 tl.addEventListener('pointermove', e => {
   const g = anDrag; if (!g || g.id !== e.pointerId) return; if (!g.mv && Math.abs(e.clientX - g.x) < 3) return; g.mv = true; const t = anTimeAt(e), d = doc.anim.d, pc = v => clamp(v / d, 0, 1) * 100 + '%'; if (g.k === 'seek') { g.to = t; if (!g.f) g.f = requestAnimationFrame(() => { g.f = 0; if (anDrag === g) anSeek(g.to, true); }); return; }
-  if (g.k === 'key') { g.to = anSnap(t); const row = $(`#tl [data-row="${g.it.id}"]`), b = row?.querySelectorAll('[data-tlk]')[g.it.an.k.indexOf(g.q)]; if (b) b.style.left = pc(g.to); } if (g.k === 'end') { g.to = anSnap(t); const b = $(`#tl [data-tlb="${g.it.id}"]`); if (b) b.style[g.w === 'i' ? 'left' : 'right'] = g.w === 'i' ? pc(g.to) : `calc(100% - ${pc(g.to)})`; }
+  if (g.k === 'key') { g.to = anSnap(toTaktNah(t)); const row = $(`#tl [data-row="${g.it.id}"]`), b = row?.querySelectorAll('[data-tlk]')[g.it.an.k.indexOf(g.q)]; if (b) b.style.left = pc(g.to); } if (g.k === 'end') { g.to = anSnap(t); const b = $(`#tl [data-tlb="${g.it.id}"]`); if (b) b.style[g.w === 'i' ? 'left' : 'right'] = g.w === 'i' ? pc(g.to) : `calc(100% - ${pc(g.to)})`; }
   if (g.k === 'bar') { g.to = anSnap(t - g.at); const r = $(`#tl [data-row="${g.it.id}"]`); r?.querySelectorAll('[data-tlk]').forEach((b, i) => { b.style.left = pc(g.it.an.k[i].t + g.to); }); r?.querySelectorAll('s').forEach(s => s.style.opacity = .2); } $('#tlt').textContent = nf(g.k === 'bar' ? g.to : g.to ?? t) + ' s';
 });
 function anUp(e) {

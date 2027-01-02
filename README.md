@@ -35,6 +35,8 @@ YugoArt ist ein kostenloses Zeichenprogramm für Vektoren, Bilder und 3D. Es lä
 - Animieren (Menü „Animation“ oder F9): Zeitleiste mit Schlüsselbildern, sanfte Übergänge für Form, Farbe, Verläufe und Effekte, Kamerafahrten, viele fertige Bewegungen für Buchstaben und alle anderen Objekte
 - Freie Tempokurve: den Übergang zwischen zwei Schlüsselbildern mit der Maus formen, mit weiteren Punkten, 15 fertigen und eigenen gemerkten Kurven
 - Ton zur Animation: zuschneiden, ein- und ausblenden, Lautstärkekurve, Klangeffekte
+- Tonstudio: Ton schneiden und bearbeiten, mit dem Mikrofon aufnehmen, 40 fertige Geräusche, Musik mit Notenblatt bauen oder erfinden lassen, als WAV, FLAC oder M4A speichern; die Bilder können sich nach dem Ton bewegen
+- Eigene Geräusche bauen: bis zu sechs Klangschichten, Tonhöhe, Lautstärke und Helligkeit mit der Maus zeichnen, würfeln oder mit dem Mund vormachen; alles bleibt bis zum Schließen des Programms in einer Liste zum Vergleichen und lässt sich als .json speichern und später weiter bearbeiten
 - Animation speichern als MP4, WebM, GIF, SVG, Lottie (.json), Einzelbilder und für 3D-Körper als GLB
 - Animation für After Effects ab CS4 speichern: ein Skript (.jsx) baut sie dort mit bearbeitbaren Ebenen, Formen, Texten, Bewegungen und Ton auf; Verläufe, Rauch, Wasser und 3D kommen als durchsichtige PNG-Bilder mit
 - Bilderbogen für Spiele: Figuren und ihre Bewegungen als gepackte PNG-Bögen mit Daten für Phaser, PixiJS, Godot, Unity, GameMaker und Webseiten
