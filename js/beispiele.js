@@ -18,6 +18,14 @@ const BSPG = [
     ['webseite', 'Interaktive Webseite', 'Ein kleines Café mit Schaltflächen und drei Seiten.'],
     ['kinderzeichnung', 'Kinderzeichnung tanzt', 'Gemalte Kinder tanzen zu Musik. Auf Seite 2 liegt ein Bild zum Ausprobieren.', 'film'],
     ['malen-nach-zahlen', 'Malen nach Zahlen', 'Eine Katze als Ausmalbild mit Farbliste, auf Seite 2 die Lösung.']] },
+  { k: 'staunen', n: 'Basteln und Staunen', w: 'Zum Ausdrucken, Ausschneiden und Hinsehen. In jeder Zeichnung steht, wie es geht.', L: [
+    ['lichtkasten', 'Lichtkasten', 'Ein Katzenfoto als fünf Papierlagen zum Ausschneiden.'],
+    ['wunderscheibe', 'Wunderscheibe', 'Ein hüpfender Ball, der sich auf einer Papierscheibe bewegt.', 'film'],
+    ['wachsende-formen', 'Wachsende Formen', 'Koralle, Giraffenfell in Buchstaben, Baum, Ranke und Rosette.'],
+    ['magisches-auge', 'Magisches Auge', 'Zwei Musterbilder. Siehst du, was darin versteckt ist?'],
+    ['brille', 'Bild für die 3D-Brille', 'Eine Katze, die aus dem Bild schaut, für die Brille in Rot und Türkis.'],
+    ['spiegelzylinder', 'Spiegelzylinder', 'Auf dem Papier verzerrt, in der glänzenden Dose richtig.'],
+    ['buchstabenbild', 'Bild aus Buchstaben', 'Ein Katzenbild, das nur aus einem kurzen Text besteht.']] },
   { k: 'film', n: 'Animation', w: 'Der Film läuft gleich los, mit der Eingabetaste hältst du ihn an. Bei Farben, Rauch und Wasser rechnet der Computer zuerst die Bilder.', nach: 'film', L: [
     ['kueste', 'Küste', 'Boote, Vögel, Sonne und Schrift bewegen sich. Gut für den Anfang.'],
     ['kamera-und-ton', 'Kamera und Ton', 'Die Kamera fährt mit, Buchstaben erscheinen einzeln, dazu läuft Musik.'],

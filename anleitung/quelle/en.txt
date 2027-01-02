@@ -503,6 +503,75 @@ With many cards, use the order for cutting together: you cut all sheets as one s
 - {Animation › Ton › Bewegung nach dem Ton …} :: Objects grow, bounce or glow with the volume.
 - {Animation › Ton › Übrige Töne leiser …} :: Lowers the music while someone is speaking.
 
+# basteln | Crafts and wonder
+Photos and drawings become things to cut out, spin and marvel at. The photo stays on your device.
+
+## lichtkasten | Try it: a light box from a photo
+!bild lichtkasten | Lit from behind, the paper layers glow in different shades
+{Kreativ › Basteln › Lichtkasten aus Foto …} turns a photo into several paper layers. Glued one behind the other and lit from behind, they form the picture again.
+1. Click a photo and open the window. With nothing selected, YugoArt asks for a file.
+2. Choose what is in front: what is near, what is dark, or both combined. For faces and animals, “What is dark” often works best.
+3. Set the number of layers and the detail. Less detail is easier to cut.
+4. Confirm. Each layer is on its own page, and {Datei › Exportieren …} makes the PDF.
+5. Cut out the gray areas. Tracing paper goes at the back, then a string of lights.
+Bridges hold loose parts in place. Without bridges, you attach these parts to the layer behind with adhesive pads. For lasers and plotters there are plain cutting lines.
+!bsp lichtkasten
+
+## wunderscheibe | Phenakistiscope and drum
+!bild wunderscheibe | The preview spins like the finished disc
+{Animation › Wunderscheibe zum Ausdrucken …} spreads an animation over a paper disc or over the strip of a drum with slits.
+1. Open a drawing with motion. Short movements that start over again look best.
+2. Choose disc or drum and the number of pictures.
+3. Save the PDF, print it at actual size and glue it to black cardboard.
+4. Cut out the black slits.
+Pin the disc to a pencil, hold the pictures toward a mirror and look through the slits from behind. With the drum, you look in from outside.
+You find the same command under {Kreativ › Basteln › Wunderscheibe …}.
+!bsp wunderscheibe
+
+## wachsen | Growing shapes
+!bild wachsen | Coral, animal coats, trees and spirographs grow in any shape
+{Kreativ › Basteln › Wachsende Formen …} grows corals, animal coats, trees, vines and spirograph patterns.
+- If you select a shape or text first, everything grows inside it.
+- “New random” shows a different result every time.
+- “Insert” puts an ordinary shape into the drawing, to recolor, print or cut out.
+- “Insert as animation” lets the shape grow on the timeline. {Animation › Film speichern (MP4, GIF, SVG …) …} turns it into a video.
+!bsp wachsende-formen
+
+## magauge | Magic eye
+!bild magauge | The pattern hides a word that you only see with the right gaze
+{Kreativ › Staunen › Magisches Auge …} hides a word, a selected shape or the subject of a photo in a pattern.
+1. Choose what to hide and a pattern. Your own picture works as a pattern too.
+2. Use the “Solution” view to check what should be visible.
+3. Confirm and print the picture about 26 cm wide.
+To see it, look through the picture into the distance until the two dots become three. Then wait calmly. Not everyone manages it, and that is normal.
+!bsp magisches-auge
+
+## brille | Picture for 3D glasses
+!bild brille | An ordinary photo becomes a 3D picture
+{Kreativ › Staunen › Bild für die 3D-Brille …} makes 3D pictures for cardboard glasses with two colored lenses.
+- One photo is enough. YugoArt detects what is near and what is far.
+- Two photos are the most accurate. Take two shots and move about 6 cm to the right in between.
+- The layers of a drawing and 3D objects work as well.
+Set which lenses your glasses have. Without glasses, the wiggle picture shows whether the depth is right.
+!bsp brille
+
+## zylinder | Mirror cylinder
+!bild zylinder | The shiny can above, the distorted sheet below
+{Kreativ › Staunen › Spiegelzylinder …} distorts a picture so that it only looks right in a shiny can.
+1. Measure the diameter of your can and enter it. A tube with mirror foil works too.
+2. Set where you look from. The preview shows what you will see in the mirror.
+3. Print the sheet at actual size and place the can on the circle.
+!bsp spiegelzylinder
+
+## buchstabenbild | Picture made of letters
+!bild buchstabenbild | The photo now consists of text only
+{Kreativ › Staunen › Bild aus Buchstaben …} builds a photo from your text, for example from names or a poem.
+1. Click a photo, open the window and write the text. It repeats by itself.
+2. Choose how the picture is made: dark becomes bolder, letters in the photo’s colors, or the text fills only the subject.
+3. More rows show more detail. Colors glow on a dark background.
+All letters are real shapes and stay sharp even on a poster.
+!bsp buchstabenbild
+
 # spiele | Building games
 
 ## verhalten | Try it: a game without programming

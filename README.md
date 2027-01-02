@@ -25,6 +25,9 @@ YugoArt ist ein kostenloses Zeichenprogramm für Vektoren, Bilder und 3D. Es lä
 - Tiefe im Foto: aus einem Foto eine Kamerafahrt, ein räumliches Foto oder ein bewegliches Bild für Webseiten machen und es mit eigenen Lampen neu beleuchten. Das Foto bleibt auf dem Gerät, für die genaue Erkennung werden einmal 42 MB geladen
 - Foto als Linienkunst: Fadenbild mit Nägeln, ein einziger Strich, Spirale, Wellen, Punkte und Schraffur, alles als Vektorlinien
 - Malen nach Zahlen (Menü „Kreativ“): aus einem Foto ein Ausmalbild mit Nummern, Farbliste und Lösung
+- Lichtkasten aus Foto (Menü „Kreativ › Basteln“): Papierlagen zum Ausschneiden, auch als Schnittlinien für Laser und Plotter
+- Wachsende Formen: Koralle, Tierfell, Bäume, Ranken und Spirograf, auch in Schrift und als Animation
+- Magisches Auge, Bild für die 3D-Brille, Spiegelzylinder und Bild aus Buchstaben (Menü „Kreativ › Staunen“)
 - Lebendige Pinsel (Federn, Fell, Funken, Nebel, Sternenstaub und weitere) und Farben, die sich wie Farbe aus der Tube mischen
 - Bilder, Vektorzeichnungen, Vorlesen, Geräusche, Musik und Videos mit KI: Dienst und Modell wählst du selbst, der Preis steht vor dem Auftrag auf dem Knopf (fremde Dienste mit eigenem Konto, viele davon kosten Geld)
 - Kamera-RAW entwickeln, Bilder mit 16 und 32 Bit öffnen und entwickeln
@@ -45,6 +48,7 @@ YugoArt ist ein kostenloses Zeichenprogramm für Vektoren, Bilder und 3D. Es lä
 - Knochen und Gelenke: Figuren an Hand oder Fuß ziehen, der Rest folgt, auch in der Animation; Nachbarbilder (Zwiebelhaut) und Bild für Bild zeichnen
 - Kinderzeichnung tanzt: eine fotografierte Figur wird vom Papier gelöst, bekommt von selbst Gelenke und tanzt zu neuer oder eigener Musik
 - Daumenkino: jede Animation als Bastelbogen mit nummerierten Karten, als PDF oder direkt gedruckt
+- Wunderscheibe: jede Animation als Papierscheibe oder Trommel mit Schlitzen zum Ausdrucken
 - Ton zur Animation: zuschneiden, ein- und ausblenden, Lautstärkekurve, Klangeffekte
 - Tonstudio: Ton schneiden und bearbeiten, mit dem Mikrofon aufnehmen, 40 fertige Geräusche, Musik mit Notenblatt bauen oder erfinden lassen, als WAV, FLAC oder M4A speichern; die Bilder können sich nach dem Ton bewegen
 - Eigene Geräusche bauen: bis zu sechs Klangschichten, Tonhöhe, Lautstärke und Helligkeit mit der Maus zeichnen, würfeln oder mit dem Mund vormachen; alles bleibt bis zum Schließen des Programms in einer Liste zum Vergleichen und lässt sich als .json speichern und später weiter bearbeiten

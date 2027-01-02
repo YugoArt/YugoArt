@@ -503,6 +503,75 @@ Sa {In den Film} zvuk ide na vremensku traku, sa {Ins Spiel} među zvukove igre.
 - {Animation › Ton › Bewegung nach dem Ton …} :: Objekti rastu, skaču ili svijetle zajedno s glasnoćom.
 - {Animation › Ton › Übrige Töne leiser …} :: Stišava muziku dok neko govori.
 
+# basteln | Ručni rad i čuda
+Od fotografija i crteža nastaju stvari za izrezivanje, okretanje i čuđenje. Fotografija pritom ostaje na tvom uređaju.
+
+## lichtkasten | Uradi i ti: svjetlosna kutija od fotografije
+!bild lichtkasten | Osvijetljeni otpozadi, slojevi papira svijetle različito jako
+{Kreativ › Basteln › Lichtkasten aus Foto …} od fotografije pravi više slojeva papira. Zalijepljeni jedan iza drugog i osvijetljeni otpozadi, ponovo daju sliku.
+1. Klikni na fotografiju i otvori prozor. Ako ništa nije izabrano, YugoArt pita za datoteku.
+2. Izaberi šta je naprijed: što je blizu, što je tamno ili oboje. Za lica i životinje često je najbolje „Što je tamno“.
+3. Podesi broj slojeva i detalje. Manje detalja lakše se reže.
+4. Potvrdi. Svaki sloj je na svojoj stranici, a PDF praviš sa {Datei › Exportieren …}.
+5. Izreži sive površine. Pozadi ide paus papir, a zatim lampice.
+Mostići drže odvojene dijelove. Bez mostića te dijelove lijepiš ljepljivim jastučićima na sloj iza. Za laser i ploter postoje čiste linije za rezanje.
+!bsp lichtkasten
+
+## wunderscheibe | Čarobni disk i bubanj
+!bild wunderscheibe | Pregled se okreće kao gotov disk
+{Animation › Wunderscheibe zum Ausdrucken …} raspoređuje animaciju na papirni disk ili na traku bubnja sa prorezima.
+1. Otvori crtež sa kretanjem. Najljepši su kratki pokreti koji počinju iz početka.
+2. Izaberi disk ili bubanj i broj slika.
+3. Sačuvaj PDF, odštampaj ga u stvarnoj veličini i zalijepi na crni karton.
+4. Izreži crne proreze.
+Disk pričvrstiš na olovku, slike okreneš prema ogledalu i gledaš otpozadi kroz proreze. Kod bubnja gledaš spolja.
+Ista naredba postoji i pod {Kreativ › Basteln › Wunderscheibe …}.
+!bsp wunderscheibe
+
+## wachsen | Oblici koji rastu
+!bild wachsen | Koral, krzno, drveće i spirograf rastu u svakom obliku
+{Kreativ › Basteln › Wachsende Formen …} pušta da rastu korali, životinjsko krzno, drveće, vitice i šare spirografa.
+- Ako prvo izabereš oblik ili tekst, sve raste u njemu.
+- „Nova slučajnost“ svaki put pokaže drugačiji rezultat.
+- „Umetni“ stavlja običan oblik u crtež, za bojenje, štampu ili izrezivanje.
+- „Umetni kao animaciju“ pušta da oblik raste na vremenskoj liniji. Sa {Animation › Film speichern (MP4, GIF, SVG …) …} od toga nastaje video.
+!bsp wachsende-formen
+
+## magauge | Magično oko
+!bild magauge | U šari je skrivena riječ koja se vidi samo uz pravi pogled
+{Kreativ › Staunen › Magisches Auge …} skriva riječ, izabrani oblik ili motiv sa fotografije u šaru.
+1. Izaberi šta se skriva i šaru. I tvoja slika može biti šara.
+2. U prikazu „Rješenje“ provjeri šta treba da se vidi.
+3. Potvrdi i odštampaj sliku široku oko 26 cm.
+Da bi vidio, gledaj kroz sliku u daljinu dok od dvije tačke ne nastanu tri. Zatim mirno sačekaj. Ne uspijeva svima i to je normalno.
+!bsp magisches-auge
+
+## brille | Slika za 3D naočale
+!bild brille | Od obične fotografije nastaje prostorna slika
+{Kreativ › Staunen › Bild für die 3D-Brille …} pravi prostorne slike za kartonske naočale sa dva obojena stakla.
+- Dovoljna je jedna fotografija. YugoArt prepoznaje šta je blizu, a šta daleko.
+- Sa dvije fotografije je najtačnije. Fotografiši dva puta i između se pomjeri oko 6 cm udesno.
+- I slojevi crteža i 3D tijela postaju prostorni.
+Podesi kakva stakla imaju tvoje naočale. Bez naočala slika koja se njiše pokazuje da li je dubina dobra.
+!bsp brille
+
+## zylinder | Cilindar sa ogledalom
+!bild zylinder | Gore sjajna konzerva, dolje iskrivljeni list
+{Kreativ › Staunen › Spiegelzylinder …} iskrivljuje sliku tako da tek u sjajnoj konzervi izgleda ispravno.
+1. Izmjeri prečnik svoje konzerve i upiši ga. Može i cijev sa ogledalnom folijom.
+2. Podesi odakle gledaš. Pregled pokazuje šta ćeš vidjeti u ogledalu.
+3. Odštampaj list u stvarnoj veličini i stavi konzervu na krug.
+!bsp spiegelzylinder
+
+## buchstabenbild | Slika od slova
+!bild buchstabenbild | Fotografija se sastoji još samo od teksta
+{Kreativ › Staunen › Bild aus Buchstaben …} slaže fotografiju od tvog teksta, na primjer od imena ili pjesme.
+1. Klikni na fotografiju, otvori prozor i napiši tekst. Sam se ponavlja.
+2. Izaberi kako nastaje slika: tamno postaje deblje, slova u bojama fotografije ili tekst ispunjava samo motiv.
+3. Više redova pokazuje više detalja. Na tamnoj pozadini boje svijetle.
+Sva slova su pravi oblici i ostaju oštra i na plakatu.
+!bsp buchstabenbild
+
 # spiele | Pravljenje igara
 
 ## verhalten | Uradi i ti: igra bez programiranja

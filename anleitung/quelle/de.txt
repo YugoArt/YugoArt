@@ -503,6 +503,75 @@ Mit {In den Film} kommt der Ton in die Zeitleiste, mit {Ins Spiel} zu den Tönen
 - {Animation › Ton › Bewegung nach dem Ton …} :: Objekte wachsen, hüpfen oder leuchten mit der Lautstärke.
 - {Animation › Ton › Übrige Töne leiser …} :: Senkt die Musik, solange jemand spricht.
 
+# basteln | Basteln und Staunen
+Aus Fotos und Zeichnungen werden Dinge zum Ausschneiden, Drehen und Staunen. Das Foto bleibt dabei auf deinem Gerät.
+
+## lichtkasten | Mitmachen: Lichtkasten aus einem Foto
+!bild lichtkasten | Mit Licht von hinten leuchten die Papierlagen verschieden hell
+{Kreativ › Basteln › Lichtkasten aus Foto …} macht aus einem Foto mehrere Papierlagen. Hintereinander geklebt und von hinten beleuchtet ergeben sie wieder das Bild.
+1. Klick auf ein Foto und öffne das Fenster. Ohne Auswahl fragt YugoArt nach einer Datei.
+2. Wähle, was vorn liegt: was nah ist, was dunkel ist oder beides zusammen. Für Gesichter und Tiere passt „Was dunkel ist“ oft am besten.
+3. Stell die Anzahl der Lagen und die Details ein. Wenige Details schneiden sich leichter.
+4. Bestätige. Jede Lage liegt auf einer eigenen Seite, das PDF machst du mit {Datei › Exportieren …}.
+5. Schneide die grauen Flächen aus. Hinten kommt Transparentpapier hin, dann eine Lichterkette.
+Stege halten lose Teile fest. Ohne Stege klebst du diese Teile mit Klebepads auf die Lage dahinter. Für Laser und Plotter gibt es reine Schnittlinien.
+!bsp lichtkasten
+
+## wunderscheibe | Wunderscheibe und Trommel
+!bild wunderscheibe | Die Vorschau dreht sich wie die fertige Scheibe
+{Animation › Wunderscheibe zum Ausdrucken …} verteilt eine Animation auf eine Papierscheibe oder auf den Streifen einer Trommel mit Schlitzen.
+1. Öffne eine Zeichnung mit Bewegung. Kurze Bewegungen, die wieder von vorn beginnen, wirken am schönsten.
+2. Wähle Scheibe oder Trommel und die Anzahl der Bilder.
+3. Speichere das PDF, drucke es in tatsächlicher Größe und klebe es auf schwarzen Karton.
+4. Schneide die schwarzen Schlitze aus.
+Die Scheibe steckst du auf einen Stift, hältst die Bilder zum Spiegel und schaust von hinten durch die Schlitze. Bei der Trommel schaust du von außen hinein.
+Denselben Befehl gibt es auch unter {Kreativ › Basteln › Wunderscheibe …}.
+!bsp wunderscheibe
+
+## wachsen | Wachsende Formen
+!bild wachsen | Koralle, Tierfell, Bäume und Spirograf wachsen in jeder Form
+{Kreativ › Basteln › Wachsende Formen …} lässt Korallen, Tierfell, Bäume, Ranken und Spirograf-Muster wachsen.
+- Wählst du vorher eine Form oder Schrift aus, wächst alles darin.
+- „Neuer Zufall“ zeigt jedes Mal ein anderes Ergebnis.
+- „Einsetzen“ legt eine gewöhnliche Form in die Zeichnung, zum Umfärben, Drucken oder Ausschneiden.
+- „Als Animation einsetzen“ lässt die Form in der Zeitleiste wachsen. Mit {Animation › Film speichern (MP4, GIF, SVG …) …} wird ein Video daraus.
+!bsp wachsende-formen
+
+## magauge | Magisches Auge
+!bild magauge | Im Muster ist ein Wort versteckt, das man nur mit dem richtigen Blick sieht
+{Kreativ › Staunen › Magisches Auge …} versteckt ein Wort, eine ausgewählte Form oder das Motiv eines Fotos in einem Muster.
+1. Wähle, was versteckt wird, und ein Muster. Auch ein eigenes Bild geht als Muster.
+2. Prüfe mit der Ansicht „Lösung“, was man sehen soll.
+3. Bestätige und drucke das Bild etwa 26 cm breit.
+Zum Sehen schaust du durch das Bild in die Ferne, bis aus den zwei Punkten drei werden. Dann wartest du ruhig. Nicht allen gelingt es, und das ist normal.
+!bsp magisches-auge
+
+## brille | Bild für die 3D-Brille
+!bild brille | Aus einem gewöhnlichen Foto wird ein räumliches Bild
+{Kreativ › Staunen › Bild für die 3D-Brille …} macht räumliche Bilder für die Pappbrille mit zwei farbigen Gläsern.
+- Ein Foto genügt. YugoArt erkennt, was nah und was fern ist.
+- Mit zwei Fotos wird es am genauesten. Fotografiere zweimal und geh dazwischen etwa 6 cm nach rechts.
+- Auch die Ebenen einer Zeichnung und 3D-Körper werden räumlich.
+Stell ein, welche Gläser deine Brille hat. Ohne Brille zeigt das Wackelbild, ob die Tiefe stimmt.
+!bsp brille
+
+## zylinder | Spiegelzylinder
+!bild zylinder | Oben die glänzende Dose, darunter das verzerrte Blatt
+{Kreativ › Staunen › Spiegelzylinder …} verzerrt ein Bild so, dass es erst in einer glänzenden Dose richtig aussieht.
+1. Miss den Durchmesser deiner Dose und trag ihn ein. Ein Rohr mit Spiegelfolie geht auch.
+2. Stell ein, von wo du schaust. Die Vorschau zeigt, was du im Spiegel sehen wirst.
+3. Drucke das Blatt in tatsächlicher Größe und stell die Dose auf den Kreis.
+!bsp spiegelzylinder
+
+## buchstabenbild | Bild aus Buchstaben
+!bild buchstabenbild | Das Foto besteht nur noch aus Text
+{Kreativ › Staunen › Bild aus Buchstaben …} setzt ein Foto aus deinem Text zusammen, zum Beispiel aus Namen oder einem Gedicht.
+1. Klick auf ein Foto, öffne das Fenster und schreib den Text. Er wiederholt sich von selbst.
+2. Wähle, wie das Bild entsteht: Dunkel wird dicker, Buchstaben in den Farben des Fotos, oder der Text füllt nur das Motiv.
+3. Mehr Zeilen zeigen mehr Einzelheiten. Auf dunklem Hintergrund leuchten die Farben.
+Alle Buchstaben sind echte Formen und bleiben auch auf einem Plakat scharf.
+!bsp buchstabenbild
+
 # spiele | Spiele bauen
 
 ## verhalten | Mitmachen: ein Spiel ohne Programmieren

@@ -503,6 +503,75 @@ Pour beaucoup de cartes, choisis l’ordre qui permet de couper ensemble : tu co
 - {Animation › Ton › Bewegung nach dem Ton …} :: Des objets grandissent, sautent ou brillent avec le volume.
 - {Animation › Ton › Übrige Töne leiser …} :: Baisse la musique tant que quelqu’un parle.
 
+# basteln | Bricolage et émerveillement
+Photos et dessins deviennent des objets à découper, à faire tourner et à admirer. La photo reste sur ton appareil.
+
+## lichtkasten | À toi : une boîte lumineuse à partir d’une photo
+!bild lichtkasten | Éclairées par-derrière, les couches de papier brillent plus ou moins
+{Kreativ › Basteln › Lichtkasten aus Foto …} transforme une photo en plusieurs couches de papier. Collées l’une derrière l’autre et éclairées par-derrière, elles redonnent l’image.
+1. Clique sur une photo et ouvre la fenêtre. Sans sélection, YugoArt demande un fichier.
+2. Choisis ce qui est devant : ce qui est proche, ce qui est sombre ou les deux. Pour les visages et les animaux, « Ce qui est sombre » convient souvent le mieux.
+3. Règle le nombre de couches et les détails. Moins de détails, c’est plus facile à découper.
+4. Confirme. Chaque couche est sur sa propre page, et {Datei › Exportieren …} en fait un PDF.
+5. Découpe les zones grises. Derrière, place du papier calque, puis une guirlande lumineuse.
+Des ponts maintiennent les pièces libres. Sans ponts, tu colles ces pièces sur la couche de derrière avec des pastilles adhésives. Pour laser et plotter, il y a de simples lignes de découpe.
+!bsp lichtkasten
+
+## wunderscheibe | Disque magique et tambour
+!bild wunderscheibe | L’aperçu tourne comme le disque terminé
+{Animation › Wunderscheibe zum Ausdrucken …} répartit une animation sur un disque en papier ou sur la bande d’un tambour à fentes.
+1. Ouvre un dessin animé. Les mouvements courts qui recommencent sont les plus beaux.
+2. Choisis disque ou tambour et le nombre d’images.
+3. Enregistre le PDF, imprime-le en taille réelle et colle-le sur du carton noir.
+4. Découpe les fentes noires.
+Fixe le disque sur un crayon, tourne les images vers un miroir et regarde par-derrière à travers les fentes. Avec le tambour, tu regardes de l’extérieur.
+La même commande se trouve aussi sous {Kreativ › Basteln › Wunderscheibe …}.
+!bsp wunderscheibe
+
+## wachsen | Formes qui poussent
+!bild wachsen | Corail, pelage, arbres et spirographe poussent dans toutes les formes
+{Kreativ › Basteln › Wachsende Formen …} fait pousser coraux, pelages, arbres, vrilles et motifs de spirographe.
+- Si tu sélectionnes d’abord une forme ou un texte, tout pousse dedans.
+- « Nouveau hasard » montre chaque fois un autre résultat.
+- « Insérer » place une forme ordinaire dans le dessin, à recolorer, imprimer ou découper.
+- « Insérer comme animation » fait pousser la forme dans la chronologie. {Animation › Film speichern (MP4, GIF, SVG …) …} en fait une vidéo.
+!bsp wachsende-formen
+
+## magauge | Œil magique
+!bild magauge | Le motif cache un mot que l’on ne voit qu’avec le bon regard
+{Kreativ › Staunen › Magisches Auge …} cache un mot, une forme sélectionnée ou le sujet d’une photo dans un motif.
+1. Choisis ce qui est caché et un motif. Une image à toi peut aussi servir de motif.
+2. Vérifie avec la vue « Solution » ce que l’on doit voir.
+3. Confirme et imprime l’image à environ 26 cm de large.
+Pour voir, regarde au loin à travers l’image jusqu’à ce que les deux points deviennent trois. Puis attends calmement. Tout le monde n’y arrive pas, et c’est normal.
+!bsp magisches-auge
+
+## brille | Image pour lunettes 3D
+!bild brille | Une photo ordinaire devient une image en relief
+{Kreativ › Staunen › Bild für die 3D-Brille …} fait des images en relief pour les lunettes en carton à deux verres colorés.
+- Une seule photo suffit. YugoArt reconnaît ce qui est proche et ce qui est loin.
+- Avec deux photos, c’est le plus précis. Prends deux photos en te décalant d’environ 6 cm vers la droite.
+- Les calques d’un dessin et les objets 3D passent aussi en relief.
+Indique les verres de tes lunettes. Sans lunettes, l’image animée montre si la profondeur est juste.
+!bsp brille
+
+## zylinder | Cylindre miroir
+!bild zylinder | En haut la boîte brillante, en bas la feuille déformée
+{Kreativ › Staunen › Spiegelzylinder …} déforme une image de sorte qu’elle n’est juste que dans une boîte brillante.
+1. Mesure le diamètre de ta boîte et saisis-le. Un tube avec du film miroir convient aussi.
+2. Règle d’où tu regardes. L’aperçu montre ce que tu verras dans le miroir.
+3. Imprime la feuille en taille réelle et pose la boîte sur le cercle.
+!bsp spiegelzylinder
+
+## buchstabenbild | Image en lettres
+!bild buchstabenbild | La photo n’est plus faite que de texte
+{Kreativ › Staunen › Bild aus Buchstaben …} compose une photo avec ton texte, par exemple des prénoms ou un poème.
+1. Clique sur une photo, ouvre la fenêtre et écris le texte. Il se répète tout seul.
+2. Choisis comment naît l’image : le sombre devient plus gras, lettres aux couleurs de la photo, ou texte seulement dans le sujet.
+3. Plus de lignes montrent plus de détails. Sur un fond sombre, les couleurs brillent.
+Toutes les lettres sont de vraies formes et restent nettes même sur une affiche.
+!bsp buchstabenbild
+
 # spiele | Créer des jeux
 
 ## verhalten | À toi : un jeu sans programmer
