@@ -70,7 +70,7 @@ function gkMap(kn, ids, we, u) {
   return (x, y) => { let s = 0; F(x, y, W); for (let i = 0; i < B.length; i++) s += W[i] = (1 / (W[i] * W[i] + ep[i])) ** ex; for (const r of R) { let c = 0; for (const i of r.k) c += W[i]; c /= s; if (c < 1e-5) continue; if (r.w) { const a = r.w * c, C = Math.cos(a), N = Math.sin(a), u = x - r.b.x, v = y - r.b.y; x = r.b.x + u * C - v * N; y = r.b.y + u * N + v * C; } x += r.dx * c; y += r.dy * c; } return { x, y }; };
 }
 /* Beim Ziehen und Abspielen werden Fotos gröber gerechnet */
-const gkGrob = () => ANM.play || D?.k === 'kn' || anDrag?.k === 'seek' || TIE.zieh ? 1 : 0, gkKey = js => /"kind":"(figur|tief)"/.test(js) ? 'q' + gkGrob() : '';
+const gkGrob = () => ANM.play || D?.k === 'kn' || anDrag?.k === 'seek' || TIE.zieh ? 1 : 0, gkKey = js => (/"kind":"(figur|tief)"/.test(js) ? 'q' + gkGrob() : '') + (KLB.leer && js.includes('"kind":"knopf"') ? 'k' : '');
 /* Dreiecke, die zwischen zwei Gliedern aufgerissen würden, fallen weg */
 function gkNetz(S0, P0, nx, ny, x0, y0, W, H) { const a = (S0.width + 2) / nx, b = (S0.height + 2) / ny, m = 3.2 * Math.max(a, b), Q = P0.map(p => ({ ...p })), n = nx + 1, weit = new Set(); for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const k = j * n + i, E = [k, k + 1, k + n + 1, k + n]; for (let e = 0; e < 4; e++) { const p = P0[E[e]], q = P0[E[(e + 1) % 4]]; if (Math.hypot(p.x - q.x, p.y - q.y) > m) { weit.add(k); break; } } } return netzMal(S0, Q, nx, ny, x0, y0, W, H, weit); }
 /* Foto verbiegen: Netz aus Dreiecken über dem Bild. Das Ergebnis ist ein eigenes Bild und wird gemerkt */
