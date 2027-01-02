@@ -8,6 +8,7 @@ YugoArt ist ein kostenloses Zeichenprogramm für Vektoren, Bilder und 3D. Es lä
 
 - **Im Browser:** <https://yugoart.github.io/YugoArt/>
 - **Beispiel-Spiele:** <https://yugoart.github.io/YugoArt/spiele/>, am Computer und auf dem Handy spielen oder in YugoArt öffnen und verändern
+- **Beispiele im Programm:** das Menü „Beispiele“ öffnet fertige Zeichnungen, Filme, Spiele, Töne und Plugins zum Ausprobieren
 - **Ohne Internet:** [YugoArt.html](YugoArt.html) herunterladen (Knopf „Download raw file“) und doppelklicken. Alles steckt in dieser einen Datei.
 - **Aus dem Quelltext:** den Ordner mit einem kleinen Webserver öffnen, zum Beispiel `python3 -m http.server`, dann `http://localhost:8000` aufrufen.
 
@@ -73,6 +74,7 @@ Fertige Pinsel, Effekte, Filter und zwei KI-Anbindungen (Versuchsfassungen) gibt
 - `sprachen/`: die Texte der Oberfläche, eine Datei je Sprache
 - `plugins/`: Anleitung und Beispiel für Plugins. Nach Änderungen dort `python3 plugins/einbetten.py` ausführen, dann neu bauen
 - `fertige-plugins/`: fertige Plugins zum Laden, mit Quelltext
+- `beispiele/`: Dateien und Vorschaubilder für das Menü „Beispiele“
 - `lib/`, `fonts/`: eingebaute Teile anderer Urheber
 - `build.py`: baut `YugoArt.html` und `LIZENZEN.txt` (`python3 build.py`, braucht nur Python)
 - `quelle-libfreehand/`, `quelle-libcdr/`: geänderter Quelltext von libfreehand 0.1.2 und libcdr 0.1.7 (MPL 2.0) mit Liste der Änderungen und Bauanleitung. Das unveränderte librevenge 0.0.5 gibt es beim [Projekt libwpd](https://sourceforge.net/projects/libwpd/files/librevenge/).
