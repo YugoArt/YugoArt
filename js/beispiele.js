@@ -70,4 +70,4 @@ function bspAsk(tab = bspTab) {
   $('#bsp .bspt').onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const i = BSPG.findIndex(g => g.k === bspTab), n = BSPG[(i + d + BSPG.length) % BSPG.length].k; show(n); $(`#bsp [data-bt=${n}]`).focus(); };
   show(tab);
 }
-const BSPMENU = [['Alle Beispiele mit Bildern …', '', () => bspAsk()], '-', ...BSPG.flatMap(g => [{ h: g.n, g: 1 }, ...g.L.map(e => [e[1], '', () => void bspAuf(g, e).catch(fail)]), ...(g.k === 'spiele' ? [{ strich: 1 }, ['Alle Spiele im Browser spielen …', '', bspSpiele]] : g.k === 'plugins' ? [{ strich: 1 }, ['Plugins verwalten …', '', () => void plManage()]] : []), { ende: 1 }])];
+const BSPMENU = [['Alle Beispiele mit Bildern …', '', () => bspAsk()], ['Anleitung mit Beispielen …', '', () => openManual()], '-', ...BSPG.flatMap(g => [{ h: g.n, g: 1 }, ...g.L.map(e => [e[1], '', () => void bspAuf(g, e).catch(fail)]), ...(g.k === 'spiele' ? [{ strich: 1 }, ['Alle Spiele im Browser spielen …', '', bspSpiele]] : g.k === 'plugins' ? [{ strich: 1 }, ['Plugins verwalten …', '', () => void plManage()]] : []), { ende: 1 }])];

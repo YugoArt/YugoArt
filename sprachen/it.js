@@ -6803,5 +6803,14 @@
 "Impossibile caricare l’esempio. Gli esempi si trovano sul sito di YugoArt, serve quindi Internet.",
 "Esempio aperto. Gli altri disegni restano nelle loro schede.",
 "Se apri un esempio nel file scaricato, arriva da questo sito. In quel caso vengono trattati gli stessi dati.",
-"Fiume"
+"Fiume",
+"Manuale con esempi …",
+"Apri il manuale con esempi e immagini",
+"Il giardino delle bacche del riccio",
+"La balena Bruno e le bolle",
+"La gru della frutta",
+"La volpe e il riccio",
+"La volpe prende le monete",
+"La volpe nel grande bosco",
+"Salva come gioco"
 ];

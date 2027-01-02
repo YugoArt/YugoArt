@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YugoArt: Anleitung · Manual · Guide · Guida · Uputstvo</title>
+<link rel="stylesheet" href="anleitung.css">
+<script>
+/* gleiche Regel wie im Programm: gemerkte Sprache, dann die des Browsers, sonst Englisch */
+(function () {
+  var s = ''; try { s = localStorage.getItem('freihand-sprache') || ''; } catch (e) { }
+  var L = ['de', 'en', 'fr', 'it', 'sr', 'sc'], N = navigator.languages || [navigator.language || 'en'];
+  for (var i = 0; L.indexOf(s) < 0 && i < N.length; i++) { var l = N[i].toLowerCase(); s = /^(sr|sh|bs|hr|cnr|me)\b/.test(l) ? (/cyrl|^sr(-rs|-me|-ba)?$/.test(l) ? 'sc' : 'sr') : l.slice(0, 2); }
+  location.replace((L.indexOf(s) < 0 ? 'en' : s) + '.html' + location.hash);
+})();
+</script>
+</head>
+<body class="wahl">
+<main><h1>YugoArt</h1><ul><li><a href="de.html">Deutsch</a></li><li><a href="en.html">English</a></li><li><a href="fr.html">Français</a></li><li><a href="it.html">Italiano</a></li><li><a href="sr.html">Srpskohrvatski (latinica)</a></li><li><a href="sc.html">Српскохрватски (ћирилица)</a></li></ul></main>
+</body>
+</html>

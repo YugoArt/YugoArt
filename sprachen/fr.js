@@ -6803,5 +6803,14 @@
 "L’exemple n’a pas pu être chargé. Les exemples se trouvent sur le site de YugoArt, il faut donc Internet.",
 "Exemple ouvert. Tes autres dessins restent dans leurs onglets.",
 "Si tu ouvres un exemple dans le fichier téléchargé, il vient de ce site. Les mêmes données sont alors traitées.",
-"Rivière"
+"Rivière",
+"Manuel avec exemples …",
+"Ouvrir le manuel avec exemples et images",
+"Le jardin aux baies du hérisson",
+"Bruno la baleine et les bulles",
+"La grue à fruits",
+"Le renard et le hérisson",
+"Le renard attrape des pièces",
+"Le renard dans la grande forêt",
+"Enregistrer comme jeu"
 ];

@@ -1,0 +1,659 @@
+= Manual
+== Everything YugoArt can do, explained step by step, with examples to try out.
+
+# start | First steps
+YugoArt is a free drawing program for vectors, images, 3D, animation and games. It runs in the browser, with no sign-up and no installation. Your drawings stay on your device.
+
+## oberflaeche | The interface
+!bild start | 1 Menus, 2 Tool settings, 3 Tools, 4 Tabs of the open drawings, 5 Canvas, 6 Panel for the selected object, 7 Panel for layers, pages and more, 8 Page, zoom and preview
+- Tools with a small triangle :: There are more behind them. Click the triangle or hold the mouse button down.
+- Hint for the tool :: It is in the bar at the top, together with the settings. You will find all the tools under [[ref-werkzeuge]].
+- Panels :: Drag their left edge to make them wider or narrower, and the bar between them to make them taller or shorter. A double-click restores the size.
+- Moving windows :: If a window covers the drawing, drag it aside by its title bar.
+- Language :: At the top right of the header or with {Xtras › Sprache …}. Your drawings do not change.
+- More space :: {Ansicht › Vollbild} (F11) fills the screen, {Ansicht › Nur Zeichenfläche} (W key) hides the menus and panels. Press W again to bring them back.
+
+## erste | Try it: your first drawing
+In five minutes you will make a small sign with text and a shadow.
+1. Choose {Datei › Neu …} and confirm the size.
+2. Press R for the rectangle and drag it out on the page.
+3. In the {Objekt} panel on the right, click {Füllung} and choose a color under {Farbe}.
+4. Press T, click the rectangle and type a word. You can change the font and size on the right.
+5. Press V for the pointer, drag a frame around both and center them under {Ausrichten}.
+6. Select only the rectangle and choose {Effekt › Stilisierungsfilter › Schlagschatten …}.
+7. Save with {Datei › Speichern (.json, zum Weiterarbeiten)}, and use {Exportieren} to turn it into an image or a PDF.
+!tipp Something went wrong? Ctrl + Z undoes every step, Ctrl + Shift + Z redoes it.
+
+## sichern | Saving and working with several drawings
+All open drawings are saved automatically in the browser and are back the next time you start. Do not rely on that alone: if you clear the browser data, they are gone too. Save important work as a file. It ends in .yugoart.json and contains everything, including images.
+- {Datei › Öffnen …} :: Opens each file in its own tab.
+- {Datei › Importieren …} :: Places a file in the open drawing. The same happens when you drag it onto the canvas.
+- {Datei › Schließen} :: Closes the tab. A star in the tab means it has not been saved as a file yet.
+- {Datei › Dokument einrichten …} :: Name, unit of measurement and grid spacing.
+- {Fenster › Nächstes Dokument} and {Fenster › Voriges Dokument} :: Switch between the tabs. You can also copy from one drawing and paste into another.
+
+## beispiele | Opening ready-made examples
+The {Beispiele} menu contains drawings, movies, games, sounds and plugins to try out. {Beispiele › Alle Beispiele mit Bildern …} shows them all at a glance. In this manual, the button below an example opens the same drawing in YugoArt. You can change everything, the original is kept.
+!bild beispiele | The overview of the examples
+!bsp kueste
+The first time you start, the same scene is already open, without movement. It is a good place to try out tools.
+
+# zeichnen | Drawing shapes and paths
+Everything you draw is a vector: it stays sharp at any size, and you can change it at any time.
+
+## grundformen | Basic shapes
+Drag out {Rechteck} (R), {Ellipse} (E), {Linie} (N), {Bogen} and {Polygon und Stern} (G) with the mouse. Shift keeps the proportions, Alt draws from the center. The {Formen} menu and the {Pfeil} group of the toolbar contain more shapes with yellow handles. Drag them to change corners, points or holes.
+- {Formen › Abgeflachtes Rechteck}, {Formen › Abgerundetes Rechteck}, {Formen › Schräges Rechteck} :: Rectangles with special corners. Click a handle to change the type of corner.
+- {Formen › Donut}, {Formen › Torte}, {Formen › Intelligentes Polygon} :: Rings, pie slices and polygons. Alt and dragging at the edge splits them into pieces.
+- {Formen › Stern}, {Formen › Spirale}, {Formen › L-Form} :: Change points, turns and thickness with the handles.
+- {Formen › Pfeil}, {Formen › Pfeil mit Knick}, {Formen › Pfeillinie} :: Arrows whose head and shaft stay editable.
+- {Formen › Messwerkzeug (Bemaßung)} :: Draws a dimension line. The number is recalculated when you scale it.
+- {Formen › Verbindungslinie} :: Connects two objects and stays attached when you move them.
+- {Formen › Rechteckiges Raster …}, {Formen › Polares Raster …}, {Formen › Blendenfleck …} :: Ready-made grids with exact sizes, and a light reflection like in a camera.
+
+## stifte | Drawing freely
+- {Zeichenstift} (P) :: Click to set corners, drag to set curves. Clicking the first point closes the shape.
+- {Bézigon} (B) :: Click point by point, the curves smooth themselves.
+- {Freihandstift} (Y) :: Draws like a pencil.
+- {Pinsel (Brush)}, {Kalligrafie (Calligraphic Pen)}, {Tropfenpinsel (Blob Brush)} :: Paint with the chosen brush, write as with a broad nib, or paint areas instead of lines. The brushes are in the {Pinsel} panel.
+- {Sprühdose} :: Scatters symbols from the {Symbole} panel.
+- {Ruhige Hand} :: It is in the bar at the top as soon as a pen is selected. The higher the value, the more softly the line follows, and shaking disappears.
+
+## punkte | Editing points
+With the {Punktauswahl} (A), click a shape and drag its points and handles. Alt on a point pulls out new handles, Alt on a line bends it. The {Breitenwerkzeug (Width)} makes an outline thicker in places.
+- {Pfad › Verbinden / schließen}, {Pfad › Trennen}, {Pfad › Pfad öffnen} :: Join two ends into one line, split the path at a point or open a closed shape.
+- {Pfad › Punkte › Punkte hinzufügen}, {Pfad › Punkte › Punkte: Ecke}, {Pfad › Punkte › Punkte: Kurve} :: Add more points or change their type.
+- {Pfad › Vereinfachen …} :: Fewer points with almost the same shape.
+- {Pfad › Richtung umkehren} :: Swaps start and end, which matters for arrowheads and text on a path.
+- {Pfad › Ecken bearbeiten …} :: Round or bevel corners.
+- {Pfad › Pfad versetzen …}, {Pfad › Interaktive Kontur …} :: A second line at a distance. The interactive contour stays adjustable afterwards.
+- {Pfad › In Pfade umwandeln}, {Pfad › Kontur in Fläche umwandeln} :: Turns text, shapes or strokes into ordinary paths.
+- {Pfad › Umriss um die Auswahl}, {Pfad › Überlappung entfernen} :: One common outline, for example for stickers, and clean paths without overlaps.
+- {Pfad › Überblenden}, {Pfad › Überblendung an Pfad binden} :: Blends one shape into another in steps, along a line if you like.
+
+## verrechnen | Try it: a moon from two circles
+!bild pfad | Union, punch, intersect and exclude
+1. With the {Ellipse}, hold down Shift and drag out a yellow circle.
+2. Place a second circle over it, slightly offset.
+3. Select both and choose {Pfad › Formen verrechnen › Stanzen (oben schneidet unten)}. What remains is the crescent moon.
+- {Pfad › Formen verrechnen › Vereinigen} :: Several shapes become one.
+- {Pfad › Formen verrechnen › Schnittmenge} :: Only the shared part remains.
+- {Pfad › Formen verrechnen › Schnittmenge ausschließen} :: The shared part disappears.
+- {Pfad › Formen verrechnen › Zuschneiden}, {Pfad › Formen verrechnen › Teilen} :: Crop to the topmost shape, or divide everything into its separate parts.
+{Formerstellung (Shape Builder)} is faster: select overlapping shapes and drag across the parts that belong together. With Alt they disappear. The {Messer} (K) cuts shapes apart, and the {Radiergummi} really erases areas.
+
+## nachzeichnen | Turning an image into vectors
+With {Nachzeichnen (Trace)} you drag a frame around an area or click an image. {Xtras › Nachzeichnen mit Optionen …} shows ready-made presets for photos, logos and line drawings, and a preview. The image is kept, and you can change the values later.
+
+# anordnen | Selecting and arranging
+
+## auswahl | Selecting
+Click an object with the {Zeiger} (V). Shift adds more, and a frame selects everything inside it. A double-click opens a group so that you can change individual parts. The {Lasso} (L) lets you draw freely around objects or points.
+- {Bearbeiten › Alles auswählen}, {Bearbeiten › Nichts auswählen}, {Bearbeiten › Auswahl umkehren} :: Everything, nothing or exactly the rest.
+- {Bearbeiten › Gleiche Attribute auswählen} :: Finds all objects with the same fill and stroke.
+- {Bearbeiten › Ähnliche Objekte gemeinsam bearbeiten} :: When you change one, the matching ones change with it.
+- {Bearbeiten › Auswahl speichern …} :: Remembers the selection under a name.
+- {Bearbeiten › Suchen und Ersetzen …} :: Replaces a text or a color in the whole drawing.
+
+## kopieren | Copy and paste
+{Bearbeiten › Ausschneiden}, {Bearbeiten › Kopieren}, {Bearbeiten › Einfügen} and {Bearbeiten › Löschen} work as usual. {Bearbeiten › Duplizieren} (Ctrl + D) creates an offset copy, {Bearbeiten › Klonen (an gleicher Stelle)} (Ctrl + K) one exactly on top. Alt and dragging with the pointer copies as well.
+- {Bearbeiten › In Form einfügen} :: Places what you copied inside the selected shape and crops it at the edge. {Bearbeiten › Inhalt herausnehmen} undoes this.
+
+## bewegen | Moving, rotating, reshaping
+The arrow keys move by 1 point, with Shift by 10. {Skalieren} (S), {Drehen} (Q), {Spiegeln} (M) and {Neigen} work around the point you click first. {Ändern › Transformieren …} takes exact numbers. For more freedom, use {Freiform} (F), {Perspektive}, {Fischauge}, {3D-Drehung}, {Biegen} and {Aufrauen}.
+- {Ändern › Spiegeln und Drehen › Waagerecht spiegeln}, {Ändern › Spiegeln und Drehen › Senkrecht spiegeln}, {Ändern › Spiegeln und Drehen › 90° drehen} :: With one click.
+- {Ändern › Konturen mitskalieren} :: When it is on, lines get thicker as you enlarge.
+- {Ändern › Hülle und Verflechten › Hülle aus oberster Form}, {Ändern › Hülle und Verflechten › Hülle aus Gitter …} :: Presses text or a drawing into a shape or bends it on a grid. The content stays editable.
+- {Ändern › Hülle und Verflechten › Verflechten} :: Lets objects pass over and under each other like the links of a chain.
+
+## ordnen | Groups, order, alignment
+{Ändern › Gruppieren} (Ctrl + G) holds objects together, {Ändern › Gruppierung auflösen} (Ctrl + U) separates them. Under {Ausrichten} in the right-hand panel you align objects with each other or with the page and distribute them evenly.
+- {Ändern › Reihenfolge › Ganz nach vorn}, {Ändern › Reihenfolge › Eins nach vorn}, {Ändern › Reihenfolge › Eins nach hinten}, {Ändern › Reihenfolge › Ganz nach hinten} :: Decides what is in front.
+- {Ändern › Sperren}, {Ändern › Alles entsperren} :: Locked objects can no longer be moved by accident.
+- {Ändern › Ausblenden}, {Ändern › Alles einblenden} :: Hides objects without deleting them.
+
+## wiederholen | Repeating
+{Ändern › Wiederholen und Verteilen › Wiederholen: im Kreis}, {Ändern › Wiederholen und Verteilen › Wiederholen: als Raster} and {Ändern › Wiederholen und Verteilen › Wiederholen: gespiegelt} multiply an object. When you change the original, all the copies change. {Ändern › Wiederholen und Verteilen › Objekte entlang eines Pfads} lines up objects along a line.
+
+## ebenen | Layers, pages and symbols
+The {Ebenen} panel shows all objects. Click to select, double-click to rename, drag to change the order. Each layer can be locked, hidden or left out of printing. {Ändern › Auf Ebenen verteilen} gives every object its own layer.
+- {Fenster › Palette „Seiten“} :: Several pages in one drawing, each with its own size and bleed. The {Seiten} tool (D) moves them, Alt copies them.
+- {Fenster › Palette „Symbole“} :: {Ändern › In Symbol umwandeln} (F8) turns an object into a master. When you change it, all the copies change.
+- {Fenster › Palette „Stile“} :: Remembers fill, stroke and effects and applies them with one click.
+- {Fenster › Palette „Kompositionen“} :: Keeps several designs in one file: what is visible, where it is and how it looks.
+
+## ansicht | View and guides
+The mouse wheel scrolls, Ctrl + mouse wheel zooms, and with the space bar held down you move the page. {Hand} (H) and {Lupe} (Z) do the same. Drag guides out of the rulers, and back there to delete them.
+- {Ansicht › Seite einpassen}, {Ansicht › Alles einpassen}, {Ansicht › Auswahl einpassen}, {Ansicht › 100 %} :: The right size with one click.
+- {Ansicht › Vorschau / Umriss} (Ctrl + Y) :: Shows only the lines. This helps you find hidden objects.
+- {Ansicht › Pixelvorschau} :: Shows how the drawing looks as an image with individual pixels.
+- {Ansicht › Lineale}, {Ansicht › Raster zeigen}, {Ansicht › Hilfslinien löschen} :: Aids for precise drawing.
+- {Ansicht › Fangen › Am Raster fangen}, {Ansicht › Fangen › An Hilfslinien fangen}, {Ansicht › Fangen › An Objekten fangen}, {Ansicht › Fangen › An Punkten fangen} :: What objects snap to while you drag.
+- {Ansicht › Ansicht drehen › Ansicht nach links drehen}, {Ansicht › Ansicht drehen › Ansicht nach rechts drehen}, {Ansicht › Ansicht drehen › Ansicht spiegeln}, {Ansicht › Ansicht drehen › Ansicht gerade stellen} :: Turns the sheet so that you can draw comfortably, not the drawing itself.
+- {Ansicht › Zählungen und Notizen zeigen} :: Use {Zählen} to number things in a picture and {Notiz} to attach comments. Neither is printed.
+
+## perspektive | Drawing in perspective
+{Ansicht › Perspektivraster} shows lines to the vanishing points, {Ansicht › Perspektivraster einrichten …} adjusts them. Draw a sign or window flat and place it in space with {Ändern › Auf Perspektive legen › Auf linke Wand legen}, {Ändern › Auf Perspektive legen › Auf rechte Wand legen} or {Ändern › Auf Perspektive legen › Auf Boden legen}.
+
+# farben | Colors, fills and strokes
+
+## fuellung | Fill and stroke
+Every object can have several fills and strokes. They are listed on the right under {Objekt}. {+ Füllung} and {+ Kontur} add more, the arrow changes the order, the dot hides them. For a stroke you set the width, corners, dashes, arrowheads and whether it runs inside, centered or outside.
+!bild fuellung | A gradient from yellow to purple, with its settings on the right
+- {Einfarbig} :: One color with opacity.
+- {Verlauf} :: Twelve types, from linear and radial to waves and satin. With the {Verlauf} tool (J) you drag the direction right inside the object.
+- {Muster} :: Image patterns, an image of your own or a pattern from the pattern generator.
+- {Web-Rastern} :: Two colors in a checkerboard, as in Fireworks back in the day.
+- {Kante} and {Textur} :: Hard, smooth or soft edges and 35 textures such as paper or wood. With {Eigene Textur …} you use an image of your own.
+
+## farbwahl | Choosing colors
+In the toolbar, under {Farben}, choose whether you are changing the stroke or the fill. Clicking the color box opens the swatches. In the {Farbe} tab on the right you mix in RGB, HSB, CMYK or Lab.
+- {Pipette} (I) :: Picks up a color from the drawing. Shift takes over fill and stroke together.
+- {Fenster › Palette „Farbfelder“} :: Your colors for this drawing, including spot colors for the print shop. {Xtras › Farben ändern › Alle Farben in die Farbfelder} collects all the colors in use.
+- {Xtras › Farben ändern › Farbbibliothek …} :: Ready-made color collections.
+- {Xtras › Farben ändern › Farben umfärben …} :: Changes all the colors of a drawing at once, also by color harmonies. Good for several versions of a design.
+- {Xtras › Farben ändern › Farben anpassen …}, {Xtras › Farben ändern › In Graustufen}, {Xtras › Farben ändern › Farben umkehren}, {Xtras › Farben ändern › Zufallsfarben} :: Quick changes for the whole selection.
+!bild umfaerben | Recoloring a drawing
+
+## flaechen | Coloring areas
+- {Farbeimer} (U) :: Click inside an enclosed area and it is filled. If the color leaks through a gap, a higher value for {Lücken schließen} helps.
+- {Ändern › Flächen ausmalen › Interaktiv malen} :: Colors the areas between lines. The color stays when you move the lines later. {Ändern › Flächen ausmalen › Auswahl zu den Malflächen hinzufügen} adds new lines.
+- {Xtras › Verlaufsgitter anlegen …} :: Places color points in a shape that blend softly into each other. Good for fruit, faces and fabric. The {Verlaufsgitter (Mesh)} tool adds more points.
+
+# text | Text
+
+## textsetzen | Setting text
+With {Text} (T), click for a single line or drag out a frame for longer text. A double-click opens existing text. If you highlight a part, font, size and color apply only there. Font, spacing, columns and indents are on the right under {Objekt}.
+- {Text › Fett}, {Text › Kursiv}, {Text › Unterstrichen}, {Text › Durchgestrichen} :: For the whole text or what is highlighted.
+- {Text › Zeichen › Hochgestellt}, {Text › Zeichen › Tiefgestellt}, {Text › Zeichen › GROSSBUCHSTABEN}, {Text › Zeichen › kleinbuchstaben}, {Text › Zeichen › Wortanfänge Groß} :: Change upper and lower case without retyping.
+- {Text › Zeichen › Glyphen …} :: All the characters of a font, including decorative letters and special characters.
+- {Text › Zeichen › Einzelne Buchstaben bewegen} :: Move, rotate and enlarge letters. The text stays editable.
+- {Text › Absatz › Aufzählung}, {Text › Absatz › Nummerierung}, {Text › Absatz › Tabulatoren …} :: Lists and columns with fixed positions.
+- {Text › Absatz › Senkrechter Text}, {Text › Absatz › Von rechts nach links schreiben} :: For East Asian scripts and for Arabic or Hebrew.
+
+## textpfad | Try it: text on a curve
+!bild textpfad | Text along a line, text inside a shape
+1. Drag a curved line with the {Zeichenstift}.
+2. Type a text and select both.
+3. Choose {Text › An Pfad binden}. The text follows the line, even if you change the line later.
+{Text › In Form fließen lassen} fills a shape with text, {Text › Von Pfad oder Form lösen} undoes either of them.
+
+## textrahmen | Long texts and styles
+There is a small box next to the bottom right corner of a text frame. Drag from there to an empty spot or to another frame, and the text continues there. If the box is red, not everything fits.
+- {Text › Textrahmen › Rahmen verketten}, {Text › Textrahmen › Verkettung lösen}, {Text › Textrahmen › Rahmen an Text anpassen} :: The same through the menu, and the right height.
+- {Text › Textrahmen › Objekt umfließen …} :: The text flows around an image or a shape.
+- {Text › Formate › Absatz- und Zeichenformate}, {Text › Formate › Neues Absatzformat …}, {Text › Formate › Neues Zeichenformat …} :: Save a look under a name. When you change the style, all texts that use it change.
+- {Text › Silbentrennung und Rechtschreibung › Silbentrennung …}, {Text › Silbentrennung und Rechtschreibung › Bedingter Trennstrich}, {Text › Silbentrennung und Rechtschreibung › Rechtschreibung beim Tippen prüfen} :: Hyphenation and checking. Spelling is checked by your browser.
+
+## schriften | Fonts
+YugoArt comes with its own fonts. {Text › Schriften › Eigene Schrift laden (TTF, OTF, WOFF) …} loads yours, {Text › Schriften › Installierte Schriften …} gets the ones on your computer if the browser allows it (Chrome and Edge). {Text › Schriften › Schrift erkennen und bearbeitbar machen …} looks for the typeface that matches lettering in an image and sets real text again. You type in what it says yourself. {Text › In Pfade umwandeln} turns text into shapes, and after that it can no longer be edited as text.
+
+# effekte | Effects, gold, patterns and flowing colors
+
+## live | Effects that stay editable
+Effects lie on top of the object, and the shape underneath is kept. In the {Objekt} panel you can change, hide or remove each effect later. {Effekt › Letzten Effekt anwenden} repeats the last one, {Effekt › Effekte in Pfade umwandeln} turns it into ordinary paths.
+- {Effekt › 3D › Extrudieren …}, {Effekt › 3D › Kreiseln …}, {Effekt › 3D › Drehen …} :: Depth for flat shapes. Real solids are under [[3d]].
+- {Effekt › In Form umwandeln › Rechteck …}, {Effekt › In Form umwandeln › Abgerundetes Rechteck …}, {Effekt › In Form umwandeln › Ellipse …} :: A shape that adapts to its content, for example a button behind a text.
+- {Effekt › Pfad und Pathfinder › Pfad verschieben …}, {Effekt › Pfad und Pathfinder › Pathfinder …}, {Effekt › Pfad und Pathfinder › Schnittmarken …} :: Offset, combine and marks for cutting, all editable.
+- {Effekt › Verkrümmungsfilter › Verkrümmen (15 Stile) …}, {Effekt › Verkrümmungsfilter › Hülle …} :: Arc, flag, wave, fish and more. Good for lettering.
+- {Effekt › Verzerrungs- und Transformationsfilter › Aufrauen …}, {Effekt › Verzerrungs- und Transformationsfilter › Zickzack …}, {Effekt › Verzerrungs- und Transformationsfilter › Wirbel …}, {Effekt › Verzerrungs- und Transformationsfilter › Zusammenziehen und aufblasen …}, {Effekt › Verzerrungs- und Transformationsfilter › Tweak …} :: Changes the outline, from slightly shaky to a blossom.
+- {Effekt › Verzerrungs- und Transformationsfilter › Frei verzerren …}, {Effekt › Verzerrungs- und Transformationsfilter › Transformieren …}, {Effekt › Verzerrungs- und Transformationsfilter › Duett (Drehkopien) …} :: Pull at four corners, offset copies and rotated copies.
+- {Effekt › Stilisierungsfilter › Schlagschatten …}, {Effekt › Stilisierungsfilter › Schatten innen …}, {Effekt › Stilisierungsfilter › Schein nach außen …}, {Effekt › Stilisierungsfilter › Schein nach innen …}, {Effekt › Stilisierungsfilter › Relief …} :: Light and shadow.
+- {Effekt › Stilisierungsfilter › Ecken abrunden …}, {Effekt › Stilisierungsfilter › Weiche Kante …}, {Effekt › Stilisierungsfilter › Verlaufstransparenz …} :: Soft corners, soft edges and gradual fading.
+- {Effekt › Stilisierungsfilter › Scribble …}, {Effekt › Stilisierungsfilter › Skizze …} :: Looks as if scribbled by hand.
+- {Effekt › Weich- und Scharfzeichnen › Gaußscher Weichzeichner …}, {Effekt › Weich- und Scharfzeichnen › Bewegungsunschärfe …}, {Effekt › Weich- und Scharfzeichnen › Radialer Weichzeichner …}, {Effekt › Weich- und Scharfzeichnen › Unscharf maskieren …} :: Blur and sharpness for shapes, text and images.
+- {Effekt › Vergröberung und Struktur › Mosaikeffekt …}, {Effekt › Vergröberung und Struktur › Punktraster …}, {Effekt › Vergröberung und Struktur › Körnung …}, {Effekt › Vergröberung und Struktur › Mit Struktur versehen …}, {Effekt › Vergröberung und Struktur › Glas (Kanten verlaufen) …} :: Halftone, grain and surfaces.
+- {Effekt › Vergröberung und Struktur › Tontrennung …}, {Effekt › Vergröberung und Struktur › Leuchtende Konturen …}, {Effekt › Vergröberung und Struktur › Breiter oder schmaler (Pixel) …} :: Fewer colors, glowing lines and thicker or thinner shapes.
+
+## gold | Try it: golden lettering
+!bild material | A word in gold, next to the other materials
+1. Type a short word in a bold font.
+2. Choose {Kreativ › Material und Look › Alle Materialien ansehen …} and click {Gold}.
+3. Set the light and depth and confirm.
+The text stays text. Under {Objekt}, {Ändern …} takes you back to the sliders. There are 26 materials, and the most popular ones are right in the menu: {Kreativ › Material und Look › Gold …}, {Kreativ › Material und Look › Goldfolie …}, {Kreativ › Material und Look › Chrom …}, {Kreativ › Material und Look › Folienballon …}, {Kreativ › Material und Look › Holografisch …}, {Kreativ › Material und Look › Glitzer …}, {Kreativ › Material und Look › Eis …}, {Kreativ › Material und Look › Feuer …}, {Kreativ › Material und Look › Glitch (Bildstörung) …}.
+!bsp looks
+
+## kreativ | Neon, frames and quick ideas
+- {Kreativ › Neon …} :: Neon tubes from text, shapes or images, in front of a brick wall if you like.
+- {Kreativ › Automatische Vektormaske …} :: Fades an object out softly, with ready-made shapes.
+- {Kreativ › Bilderrahmen hinzufügen …} :: A frame around the selection, for example made of wood.
+- {Kreativ › Drehen und Ausblenden …} :: Copies that rotate and fade.
+- {Kreativ › Pfeilspitzen hinzufügen …}, {Kreativ › Schatten hinzufügen …} :: Arrows on lines and shadows with ready-made presets.
+- {Kreativ › In Graustufen umwandeln}, {Kreativ › In Sepia umwandeln} :: Gray or brown as in old photos.
+- {Xtras › Fraktalisieren …} :: Breaks edges down further and further, good for snowflakes and coastlines.
+
+## muster | Pattern generator
+!bild muster | The pattern generator with a honeycomb
+1. Select a shape or a text and open {Kreativ › Muster › Mustergenerator …}.
+2. Click a pattern, from stripes and paving to ornaments.
+3. Change the size, angle and colors. {Farben würfeln} makes suggestions.
+{Kreativ › Muster › Muster in Pfade umwandeln} turns it into individual shapes, also as plain lines for the laser. {Kreativ › Muster › Kachel speichern …} saves a piece that repeats seamlessly, for example for fabric printing.
+!bsp muster
+
+## fliessen | Flowing colors, smoke and water
+!bild fliessen | Stirring colors with the mouse
+Select a shape, a text or nothing. With no selection, the whole page is filled.
+- {Kreativ › Fließende Farben › Farben rühren und füllen …} :: Drag through the colors with the mouse button down, stop and apply.
+- {Kreativ › Fließende Farben › Rauch, Nebel, Wolken, Regen …} :: Plus snow, steam and fire, with direction, speed and amount.
+- {Kreativ › Fließende Farben › Fließendes Wasser …} :: Pours, splashes and fills shapes like a glass. It bounces off the drawing.
+With {In der Animation weiterfließen} everything keeps moving in the movie. You will find the same windows in the {Animation} menu and under {Effekt}.
+!bsp fliessende-farben
+!bsp wasser
+
+## linienkunst | Photo as line art
+!bild linienkunst | A photo as string art, in a single stroke, as a spiral and more
+{Kreativ › Linienkunst › Foto als Linienkunst …} turns a photo into string art with nails, a single stroke, a spiral, waves, dots or hatching. All of them are vector lines, suitable for plotters and lasers. {Kreativ › Linienkunst › Fadenanleitung speichern …} writes down the order in which to wind the thread around the nails if you want to build the picture for real.
+!bsp linienkunst
+
+# fotos | Editing photos
+Drag a photo onto the canvas or choose {Datei › Importieren …}. The tools are in the {Bild} group. {Bild › In Bild umwandeln …} turns drawings into an image.
+
+## freistellen | Try it: cutting out a subject
+!bild freistellen | The original on the left, the cut-out subject on the right
+1. Select the photo and choose {Bild › Freistellen › Motiv freistellen …}. YugoArt recognizes people, animals and objects on its own.
+2. If there is hair or fur, enlarge the edge area.
+3. Confirm. A mask hides the background, the photo itself stays complete.
+4. Paint with the {Kanten-Pinsel} over edges that are not clean yet.
+Everything is calculated on your device. {Bild › Freistellen › Motivauswahl (Rahmen ziehen)} searches only inside a frame, {Bild › Freistellen › Kante der Auswahl verfeinern …} improves any selection.
+
+## pixelauswahl | Selecting parts of an image
+With {Auswahlrechteck}, {Auswahlellipse}, {Bild-Lasso}, {Magnetisches Lasso}, {Schnellauswahl} and {Zauberstab} you select pixels. Shift adds, Alt removes. After that, brushes and filters only work there.
+- {Bild › Auswahl › Alles im Bild auswählen}, {Bild › Auswahl › Pixelauswahl aufheben}, {Bild › Auswahl › Pixelauswahl umkehren} :: Everything, nothing or the opposite.
+- {Bild › Auswahl › Ähnliche Farben dazunehmen}, {Bild › Auswahl › Farbbereich …}, {Bild › Auswahl › Scharfe Bereiche …} :: Select by color or sharpness.
+- {Bild › Auswahl › Auswahl malen (Maskierungsmodus)} :: Paint the selection with a brush.
+- {Bild › Auswahl › Weiche Kante …}, {Bild › Auswahl › Auswahl vergrößern …} :: Soften or move the edges.
+- {Bild › Auswahl › Pixelauswahl speichern …}, {Bild › Auswahl › Pixelauswahl laden …} :: Keep it for later.
+- {Bild › Ausgewählte Pixel › Ausgewählte Pixel löschen}, {Bild › Ausgewählte Pixel › Ausgewählte Pixel füllen} :: Delete or fill with color.
+- {Bild › Ausgewählte Pixel › Als neues Bild kopieren}, {Bild › Ausgewählte Pixel › Als neues Bild ausschneiden}, {Bild › Ausgewählte Pixel › Bild auf Auswahl zuschneiden} :: Lift out a piece or crop away everything else.
+- {Bild › Ausgewählte Pixel › Auswahl in Pfad umwandeln} :: Turns the selection into a vector shape.
+
+## retusche | Retouching
+- {Bild › Retusche › Reparatur-Pinsel mit Quelle} :: Alt + click on a clean spot, then paint over the flaw. Color and light adapt.
+- {Bild › Retusche › Staub und Kratzer entfernen …} :: Cleans a scanned picture in one go.
+- {Stempel}, {Rote Augen entfernen}, {Farbe ersetzen}, {Wischfinger} :: Copying, red eyes, recoloring and smudging.
+- {Weichzeichner}, {Scharfzeichner}, {Abwedler}, {Nachbelichter}, {Schwamm} :: Make spots softer, sharper, lighter, darker or more colorful.
+- {Filter › Foto bearbeiten (rechnet in den Pixeln) › Haut glätten …} :: Smooths skin, while eyes and hair stay sharp.
+
+## verformen | Cropping and reshaping
+- {Bild › Zuschneiden und Verformen › Zuschneiden und geraderichten} :: Drag the frame, rotate from outside, confirm with Enter.
+- {Bild › Zuschneiden und Verformen › Perspektivisch zuschneiden} :: Click the four corners of a book or sign, and it is straightened.
+- {Bild › Zuschneiden und Verformen › Formgitter} :: Set pins and bend an arm or a tail.
+- {Bild › Zuschneiden und Verformen › Gitter verkrümmen} :: Pull at the points of a grid.
+- {Bild › Zuschneiden und Verformen › Fluchtpunkt} :: Clone and insert images in the perspective of a wall.
+- {Bild › Zuschneiden und Verformen › Objektivkorrektur …} :: Fixes curved lines and dark corners.
+- {Filter › Foto bearbeiten (rechnet in den Pixeln) › Verflüssigen (Pinsel)} :: Push, twirl, bloat and bring it back again.
+- {Bild › Foto vergrößern …} :: Enlarges on your device or with AI.
+
+## mehrere | Combining several photos
+Select the photos together.
+- {Bild › Mehrere Fotos verbinden › Panorama aus mehreren Fotos …} :: Stitches overlapping shots together.
+- {Bild › Mehrere Fotos verbinden › Belichtungen zusammenfügen (HDR) …} :: Turns light and dark shots into one balanced photo.
+- {Bild › Mehrere Fotos verbinden › Schärfe stapeln …} :: Takes the sharp part of every shot.
+- {Bild › Mehrere Fotos verbinden › Ebenen automatisch ausrichten …} :: Lines up shots of the same subject.
+
+## tiefe | Photo with depth
+!bild tiefe | Lighting a photo in a new way
+YugoArt estimates what is in front and what is behind in the photo. The first time, 42 MB are loaded for the precise detection, and the photo stays on your device.
+- {Bild › Foto mit Tiefe › Foto neu beleuchten …} :: Place your own lamps in the picture and move them with the mouse.
+- {Bild › Foto mit Tiefe › Kamerafahrt durch das Foto …} :: A short movie in which foreground and background move differently.
+- {Bild › Foto mit Tiefe › Räumliches Foto …}, {Bild › Foto mit Tiefe › Räumliches Foto fürs Web speichern …} :: A photo that moves with the mouse.
+- {Bild › Foto mit Tiefe › Tiefenkarte als Bild} :: The gray image of the distances, for further use.
+!bsp foto-mit-tiefe
+
+## raw | RAW, high color depth and duotone
+- {Bild › RAW und hohe Farbtiefe › RAW-Foto entwickeln …} :: Opens files straight from the camera and adjusts white balance, light and sharpness.
+- {Bild › RAW und hohe Farbtiefe › Hohe Farbtiefe entwickeln (16 und 32 Bit) …}, {Bild › RAW und hohe Farbtiefe › In 16 oder 32 Bit speichern …} :: For TIFF, PNG, HDR and EXR with finer gradations. Brushes and filters work with 8 bits.
+- {Bild › Duplex und Lab › Duplex …} :: A gray image in two to four printing inks.
+- {Bild › Duplex und Lab › Lab-Farben …}, {Bild › Duplex und Lab › In Lab-Kanäle teilen}, {Bild › Duplex und Lab › Lab-Kanäle verbinden} :: Edit lightness and color separately.
+- {Fenster › Palette „Kanäle“} :: View and paint red, green and blue individually.
+
+# masken | Adjustments, masks and smart objects
+
+## korrekturen | Correcting light and color
+!bild korrektur | Curves with preview
+Adjustments do not change the image, they lie on top of it and stay editable. From the {Korrekturen für die Auswahl} section they affect one object, as an {Einstellungsebene: wirkt auf alles darunter} the whole drawing below them. All of them are in the {Korrekturen} panel.
+- {Filter › Korrekturen für die Auswahl › Tonwertkorrektur …}, {Filter › Korrekturen für die Auswahl › Gradationskurven …} :: Set dark, middle and light tones precisely.
+- {Filter › Korrekturen für die Auswahl › Helligkeit und Kontrast …}, {Filter › Korrekturen für die Auswahl › Belichtung …}, {Filter › Korrekturen für die Auswahl › Tiefen und Lichter …} :: Simply lighter, darker or more balanced.
+- {Filter › Korrekturen für die Auswahl › Farbton und Sättigung …}, {Filter › Korrekturen für die Auswahl › Dynamik …}, {Filter › Korrekturen für die Auswahl › Farbbalance …}, {Filter › Korrekturen für die Auswahl › Selektive Farbkorrektur …} :: Shift, strengthen or change colors one by one. Vibrance is gentle on skin tones.
+- {Filter › Korrekturen für die Auswahl › Schwarzweiß …}, {Filter › Korrekturen für die Auswahl › Fotofilter …}, {Filter › Korrekturen für die Auswahl › Farblook (Color Lookup) …}, {Filter › Korrekturen für die Auswahl › Verlaufsumsetzung …} :: Black and white with a slider for each color, a warm or cool mood, 16 ready-made looks.
+- {Filter › Korrekturen für die Auswahl › Kanalmixer …}, {Filter › Korrekturen für die Auswahl › Tontrennung …}, {Filter › Korrekturen für die Auswahl › Schwellenwert …}, {Filter › Korrekturen für die Auswahl › Umkehren (Negativ) …} :: Mix channels, few color levels, pure black and white or negative.
+
+## fotofilter | Filters for photos
+Filters from {Foto bearbeiten (rechnet in den Pixeln)} and {Verzerren (rechnet in den Pixeln)} change the image itself. Ctrl + Z takes you back. The others stay editable.
+- {Filter › Foto bearbeiten (rechnet in den Pixeln) › Rauschen reduzieren …}, {Filter › Foto bearbeiten (rechnet in den Pixeln) › Klarheit und Dunst …} :: Improve grainy or flat photos.
+- {Filter › Foto bearbeiten (rechnet in den Pixeln) › Tiefenschärfe …}, {Filter › Foto bearbeiten (rechnet in den Pixeln) › Feld- und Pfad-Weichzeichnung} :: Blur the background or suggest movement.
+- {Filter › Foto bearbeiten (rechnet in den Pixeln) › Himmel austauschen …} :: Finds the sky on its own and puts in another one.
+- {Filter › Foto bearbeiten (rechnet in den Pixeln) › Gleiche Farbe …}, {Filter › Foto bearbeiten (rechnet in den Pixeln) › Farbtabelle (.cube) anwenden …} :: Take over the color mood of another photo or a color table.
+- {Filter › Foto bearbeiten (rechnet in den Pixeln) › Beleuchtung …}, {Filter › Foto bearbeiten (rechnet in den Pixeln) › Eigener Filter …} :: Place spotlights or calculate with your own numbers.
+- {Filter › Verzerren (rechnet in den Pixeln) › Strudel …}, {Filter › Verzerren (rechnet in den Pixeln) › Wellen …}, {Filter › Verzerren (rechnet in den Pixeln) › Kräuseln …}, {Filter › Verzerren (rechnet in den Pixeln) › Wasserringe …}, {Filter › Verzerren (rechnet in den Pixeln) › Wölben und Einziehen …}, {Filter › Verzerren (rechnet in den Pixeln) › Polarkoordinaten …}, {Filter › Verzerren (rechnet in den Pixeln) › Versetzen …} :: Bends the whole image or the pixel selection.
+- {Filter › Weich- und Scharfzeichnen › Hochpass …}, {Filter › Licht und Farbe › Weiches Licht …}, {Filter › Licht und Farbe › Vignette …}, {Filter › Licht und Farbe › Farbränder verschieben …} :: Sharpening, a soft glow, dark corners and color fringes.
+- {Filter › Stilisieren › Relieffilter …}, {Filter › Stilisieren › Konturen finden …} :: As if embossed or drawn.
+
+## maske | Masks
+A mask hides parts of an object without deleting anything. White shows, black hides.
+- {Maske › Maske anlegen › Maske malen} :: Hide and bring back with the brush. Alt or X switches.
+- {Maske › Maske anlegen › Verlaufsmaske ziehen} :: Fade out gradually.
+- {Maske › Maske anlegen › Aus der Pixelauswahl}, {Maske › Maske anlegen › Aus dem obersten Objekt …} :: The selection or shape becomes the mask.
+- {Maske › Maske anlegen › Leere Maske, alles sichtbar}, {Maske › Maske anlegen › Leere Maske, alles verdeckt}, {Maske › Maske anlegen › Scharf in Form einfügen} :: Start empty, or crop sharply to a shape.
+- {Maske › Maske ändern › Kanten-Pinsel für Haare}, {Maske › Maske ändern › Randfarben säubern} :: Improve hair and color fringes after cutting out.
+- {Maske › Maske ändern › Umkehren}, {Maske › Maske ändern › Ein- oder ausschalten}, {Maske › Maske ändern › Verdeckte Stellen rot zeigen} :: Check and compare.
+- {Maske › Maske ändern › Maske kopieren}, {Maske › Maske ändern › Maske einfügen}, {Maske › Maske ändern › Fest einrechnen}, {Maske › Maske ändern › Maske löschen} :: Transfer, apply permanently or remove.
+
+## smart | Smart objects
+A smart object protects its original. You can shrink and enlarge it again as often as you like without losing quality.
+- {Smart › In Smart-Objekt umwandeln}, {Smart › Datei als Smart-Objekt einsetzen …} :: From the selection or from a file.
+- {Smart › Inhalt öffnen und bearbeiten} :: Opens the content in its own tab. {Übernehmen} updates all the copies.
+- {Smart › Inhalt durch eine Datei ersetzen …}, {Smart › Inhalt durch die übrige Auswahl ersetzen} :: Position, size, mask and filters are kept. Good for templates.
+- {Smart › Eigenständige Kopie}, {Smart › Originalgröße wiederherstellen}, {Smart › Inhalt als Datei sichern …}, {Smart › In normale Objekte zurückwandeln} :: Separate, reset, extract or dissolve.
+
+# malen | Painting as on paper
+
+## malmittel | Paints, pencils and living brushes
+!bild pinsel | From the top: feathers, fur and grass, orbit, current, sparks, stardust and mist
+The {Malen} group contains oil, watercolor, chalk, pencils and living brushes, each with more behind the triangle. You paint into an image. If there is none, a new one is created.
+1. Open {Malen › Palette „Malen“ mit Papier und Farbmischer} and choose a paper.
+2. Take {Ölfarbe} or {Nasses Aquarell}, for example, and paint.
+3. Mix two colors in the mixer and pick up the tone with Alt + click.
+- {Malen › Farben mischen wie echte Farbe} :: Blue and yellow make green, just like paint from the tube. {Malen › Zwei Farben mischen …} shows all the steps in between.
+- {Malen › Ruhige Hand: aus}, {Malen › Ruhige Hand: leicht}, {Malen › Ruhige Hand: mittel}, {Malen › Ruhige Hand: stark} :: Evens out shaking.
+- {Malen › Ohne Spiegeln malen}, {Malen › Spiegeln: links und rechts}, {Malen › Spiegeln: oben und unten}, {Malen › Spiegeln: vierfach} :: Every stroke appears mirrored.
+- {Malen › Kaleidoskop, 6 Teile}, {Malen › Kaleidoskop, 8 Teile}, {Malen › Kaleidoskop, 12 Teile} :: Stars and mandalas with a single stroke.
+!bsp pinsel
+
+## fotomalen | Painting with a photo
+- {Malen › Foto automatisch malen …} :: Turns a photo into a painting.
+- {Malen › Foto als Gemälde klonen …} :: You paint yourself, the colors come from the photo. {Malen › Farben vom Foto nehmen} and {Malen › Foto als Pauspapier zeigen} switch the aids on and off.
+- {Malen › Pinsel aus Foto …}, {Malen › Fotopinsel} :: Paints with rust, rock or fabric from a photo, or stamps a motif.
+- {Malen › Papierstruktur auf das Bild legen …} :: Gives the finished picture a surface.
+
+# mockup | Printing artwork onto a photo
+
+## tshirt | Try it: a logo on a T-shirt
+!bild mockup | The artwork takes on the folds and the light
+1. Draw some artwork or type a word and keep it selected.
+2. Choose {Mockup › Übungsfotos zum Ausprobieren › T-Shirt}. Your artwork is already on the fabric.
+3. Drag the corners into the right position. {Mockup › Motiv auf ein Foto drucken › Verformen} brings the handles back.
+It works the same way with your own photo: select the photo and the artwork together and choose {Mockup › Motiv auf ein Foto drucken › Motiv auf Foto legen}.
+- {Mockup › Motiv auf ein Foto drucken › An Wölbungen anschmiegen} :: More handles for folds and round surfaces. For cups and bottles, the {Rundung} slider helps.
+- {Mockup › Motiv auf ein Foto drucken › Motiv bearbeiten}, {Mockup › Motiv auf ein Foto drucken › Motiv ersetzen …}, {Mockup › Motiv auf ein Foto drucken › Weiteres Motiv …} :: Change only the artwork, everything else stays.
+- {Mockup › Motiv auf ein Foto drucken › Vom Foto lösen} :: Separates the artwork and the photo again.
+- {Mockup › Übungsfotos zum Ausprobieren › Stoff mit Falten}, {Mockup › Übungsfotos zum Ausprobieren › Tasse}, {Mockup › Übungsfotos zum Ausprobieren › Karte auf dem Tisch} :: More photos to practice on.
+
+# 3d | 3D solids
+
+## koerper | Inserting and combining solids
+In the {3D} menu under {Einsetzen}, choose one of 21 solids, such as {3D › Einsetzen › Würfel}, {3D › Einsetzen › Kugel}, {3D › Einsetzen › Zahnrad} or {3D › Einsetzen › 3D-Text}. On the page you rotate it with {3D › 3D-Körper drehen}.
+1. Insert a cube and a sphere and place them on top of each other.
+2. Select both.
+3. Choose {3D › Körper rechnen › Stanzen (obere schneiden unteren)}. The sphere cuts a hollow into the cube.
+- {3D › Körper rechnen › Vereinigen}, {3D › Körper rechnen › Teilen}, {3D › Körper rechnen › Schnittmenge} :: Like with vectors, only in space.
+- {3D › Körper rechnen › Halbieren, vierteln, in Scheiben …} :: Cuts a solid into equal parts.
+- {3D › Körper rechnen › Auflösen}, {3D › Körper rechnen › Zu einer Szene zusammenlegen} :: Bring back the original solids, or place several together in one space.
+- {3D › Aus Vektorform oder Text › In die Tiefe ziehen}, {3D › Aus Vektorform oder Text › Um die linke Kante drehen} :: A flat shape becomes a block or a vase.
+- {3D › Aus Vektorform oder Text › Entlang einer Linie ziehen (Rohr, Kabel, Rahmen)} :: The line becomes a tube. Add a small closed shape and it becomes the cross-section.
+!bsp koerper-3d
+
+## raum | The 3D space
+!bild raum | The 3D space with dimensions, material and light
+A double-click on a solid or {3D › 3D-Raum öffnen …} takes you into the space. Dragging next to the solids turns the stage, and clicking X, Y or Z shows exactly that side. On the right are dimensions, material, light, deforming, duplicating and {Foto auflegen}.
+- Points, edges, faces :: At the top left or with P, K and L. Click one and drag the colored handle. With {Herausziehen} (D), {Nach innen} (I) and {Abschrägen} (A) the shape keeps growing.
+- {3D › Kneten (mit dem Pinsel formen) …} :: Shapes the surface like clay. Shift smooths, Ctrl reverses.
+- {3D › Linie im 3D-Raum zeichnen …} :: A tube through space, point by point.
+- {Links und rechts} :: Every change happens on both sides, good for faces and animals.
+
+## modelle | Finding, opening and saving models
+- {3D › Fertiges Modell suchen …} :: Around 14,000 free models, no account needed. {3D › Quellen der Modelle …} shows who you must credit as the author.
+- {3D › Modell in Teile zerlegen …} :: Separates a dog, for example, into head, body, legs and tail.
+- {3D › 3D-Datei öffnen …} :: STL, 3MF, OBJ, GLB, glTF and FBX, also inside a ZIP file.
+- {3D › Als 3D-Datei speichern …} :: STL and 3MF for the 3D printer, OBJ and GLB for other programs.
+- {3D › Drehanimation als GIF …} :: The solid makes one full turn.
+!tipp On the page and in a PDF, a solid is an image, not a vector. The 3D space needs graphics with WebGL, which almost every browser has.
+
+# animation | Animation
+
+## zeitleiste | Try it: your first movement
+!bild zeitleiste | The timeline with keyframes
+1. Open the timeline with {Animation › Zeitleiste} (F9).
+2. Draw a circle at the left edge, keep it selected and choose {Animation › Schlüsselbild setzen}.
+3. Click 2 seconds in the timeline and drag the circle to the right. The second keyframe is created on its own.
+4. Press Enter. {Animation › Abspielen / Anhalten} does the same.
+Not only the position changes smoothly, but also size, color, shape, gradient and effects. {Animation › Bewegung entfernen} removes it all again.
+!bsp kueste
+
+## fertige | Ready-made movements and letters
+- {Animation › Effekt wählen …} :: Fly in, bounce, pulse and more, with a preview.
+- {Animation › An einer Linie entlang …} :: An object follows a line you have drawn.
+- {Animation › Buchstaben, Teile, Objekte einzeln …} :: Letters, parts of a group or several objects appear one after another.
+- {Animation › Kamera} :: Travels across the page and zooms. It has keyframes too.
+- {Animation › Farben, Rauch und Wasser › Farben fließen lassen …}, {Animation › Farben, Rauch und Wasser › Rauch, Nebel, Wolken, Regen …}, {Animation › Farben, Rauch und Wasser › Fließendes Wasser …} :: See [[fliessen]].
+!bsp kamera-und-ton
+
+## tempo | Speed curve
+!bild tempokurve | Steep is fast, flat is slow
+Click a keyframe and then {Animation › Tempokurve …}. Drag the round handles, double-click to add more points or take a ready-made curve. {Übergang abspielen} repeats only this section while you keep dragging.
+!bsp tempokurve
+
+## knochen | Characters with bones and joints
+!bild knochen | A character with a skeleton
+1. Select a drawn character or a cut-out photo.
+2. Choose {Animation › Fertiges Gerüst einsetzen …} or set joints yourself with {Animation › Knochen und Gelenke}.
+3. Drag the joints to the right places.
+4. Open the timeline and pull a hand or a foot. The rest follows, and every new time gets a keyframe.
+Shift + click pins a joint, for example a foot on the ground.
+!bsp knochen
+
+## bildfuerbild | Frame by frame and video
+- {Animation › Nachbarbilder › Nachbarbilder zeigen}, {Animation › Nachbarbilder › Nachbarbilder einstellen …} :: The previous and the next frame show through.
+- {Animation › Nachbarbilder › Bild für Bild zeichnen} :: Cartoons as on paper, every frame drawn anew.
+- {Animation › Video › Video einfügen …}, {Animation › Video › Video einstellen …} :: A video as a layer, up to 100 MB. You can draw and write on top of it.
+- {Animation › Video › Standbild aus dem Video}, {Animation › Video › Einzelbilder aus dem Video …} :: Extract images.
+
+## film | Saving a movie
+!bild film | Formats for the finished movie
+{Animation › Film speichern (MP4, GIF, SVG …) …} writes MP4, WebM, GIF, SVG or individual PNG images. Use MP4 for phones and social media, GIF for short loops, SVG for websites. Only MP4 and WebM have sound.
+- {Animation › Für andere Programme speichern › Lottie speichern (.json) …} :: For apps and websites.
+- {Animation › Für andere Programme speichern › Für After Effects speichern (.jsx) …} :: A script rebuilds the animation in After Effects, from CS4 on.
+- {Animation › Für andere Programme speichern › 3D-Körper mit Bewegung speichern (.glb)} :: For games and 3D programs.
+- {Animation › Nur Bewegungen › Nur Bewegungen speichern (.json)}, {Animation › Nur Bewegungen › Bewegungen laden (.json) …} :: Transfer the same movement to another drawing.
+
+# ton | Sound and music
+
+## tonstudio | The sound studio
+!bild tonstudio | Building a piece: instruments, bars and notes
+{Animation › Ton › Tonstudio …} has four sections.
+- {Bearbeiten} :: Cut, louder and quieter, remove noise, reverb, tempo and pitch. Highlight a part, otherwise everything affects the whole sound.
+- {Eigenes Geräusch} :: Up to six layers of sound. Draw the pitch and volume with the mouse, or make the sound with your mouth.
+- {Fertige Geräusche} :: 40 sounds such as jump, coin, rain and wind, all adjustable.
+- {Musik bauen} :: Choose a style and instruments, set notes or have a piece invented for you.
+{In den Film} puts the sound into the timeline, {Ins Spiel} adds it to the sounds of the game. As files there are WAV, FLAC and M4A, and as .json everything stays editable.
+!bsp tonstudio
+
+## tonfilm | Sound in the animation
+- {Animation › Ton › Ton hinzufügen …}, {Animation › Ton › Ton aufnehmen (Mikrofon) …} :: A file or your own voice.
+- {Animation › Ton › Eigenes Geräusch bauen …}, {Animation › Ton › Fertige Geräusche …}, {Animation › Ton › Musik bauen …} :: Takes you straight to the right section of the sound studio.
+- {Animation › Ton › Ton bearbeiten …}, {Animation › Ton › Ton ab dem Zeiger ausblenden}, {Animation › Ton › Ton am Zeiger teilen} :: Trimming and transitions.
+- {Animation › Ton › Takt erkennen}, {Animation › Ton › Zum nächsten Taktschlag} :: Sets markers on the beats so that movements match them.
+- {Animation › Ton › Bewegung nach dem Ton …} :: Objects grow, bounce or glow with the volume.
+- {Animation › Ton › Übrige Töne leiser …} :: Lowers the music while someone is speaking.
+
+# spiele | Building games
+
+## verhalten | Try it: a game without programming
+!bild spiel | The window for scripts and games
+1. Draw a character, a floor and a few coins. Give each object a name in the {Ebenen} panel.
+2. Open {Animation › Spiele › Skript und Spiel …}. The same command is in the {Datei} menu.
+3. Under {Verhalten}, click the character and choose {Mit Tasten laufen} and {Springen}.
+4. Give the coins {Eingesammelt werden} and the floor {Fest wie eine Wand}.
+5. Press {Spiel testen}.
+6. {Als Spiel speichern} writes a single HTML file. It runs without internet on computers, phones and tablets.
+Objects with the same name count as a group, and a behavior then applies to all of them. Each page of the drawing is a scene, for example the title screen, the game and the ending.
+!bsp fuchs-und-igel
+
+## skript | With JavaScript
+If you want more, write it yourself. As you type, YugoArt suggests commands and the names from your drawing, and shows errors with the line number. This script makes a character run and jump:
+!code spiel
+Movements such as “run” are drawn in the timeline. All the commands are under [[ref-spiel]]. Scripts run in isolation and never start by themselves, not even from other people’s drawings.
+!bsp fuchs-faengt-muenzen
+
+## spielbeispiele | Looking at finished games
+You can play, open and rebuild these games. If you move a hedge in the berry garden, the maze changes. {Beispiele › Spiele › Alle Spiele im Browser spielen …} shows all six.
+!bsp igels-beerengarten
+!bsp wal-bruno
+!bsp obstkran
+
+## bogen | Sprite sheet for other programs
+{Animation › Spiele › Bilderbogen für Spiele …} draws your characters frame by frame and packs them onto one sheet, together with a file of the positions. It works with Phaser, PixiJS, Godot, Unity, GameMaker and websites.
+!bild bogen | Characters and their movements on one sheet
+
+# web | Websites and buttons
+
+## schalter | Try it: a clickable page
+!bild web | A small website with buttons
+1. Create two pages and give them names in the {Seiten} panel, such as Home and Contact.
+2. Choose {Kreativ › Web und Schaltflächen › Schaltfläche einsetzen …} and type both names with a comma in between. Each button then leads to the page with the same name.
+3. Choose {Kreativ › Web und Schaltflächen › Entwurf ausprobieren …} and click your way through.
+4. {Kreativ › Web und Schaltflächen › Als Webseite speichern …} turns it into a finished HTML file.
+- {Kreativ › Web und Schaltflächen › In Schaltfläche umwandeln} :: Any drawing can become a button. Under {Objekt} you design {Normal}, {Maus darüber} and {Gedrückt}.
+- {Kreativ › Web und Schaltflächen › Link …}, {Kreativ › Web und Schaltflächen › Klickbereich auf die Auswahl legen …} :: Make objects or parts of an image clickable.
+- {Kreativ › Web und Schaltflächen › Slice auf die Auswahl legen}, {Kreativ › Web und Schaltflächen › Slices aus den Hilfslinien}, {Kreativ › Web und Schaltflächen › Slices speichern …} :: Divide the design into individual images.
+- {Ändern › Mitwachsender Rahmen …} :: Arranges content side by side or one below the other, and adapts when text gets longer.
+!bsp webseite
+
+# laser | Laser, plotter and measuring
+
+## schachtel | Try it: a wooden box
+!bild laser | Enter the dimensions, and the preview shows the parts
+1. Measure the exact thickness of your material.
+2. Insert {Xtras › Laser und Plotter › Probestück für den Schnittspalt} and cut it. This shows you how much the beam burns away.
+3. Open {Xtras › Laser und Plotter › Schachtel mit Zinken …} and enter the dimensions, thickness and kerf.
+4. Check everything with {Xtras › Laser und Plotter › Laser-Check …}. Red means double, orange a gap, purple open. One button fixes it.
+5. Save with {Datei › Für andere Programme speichern › Als DXF speichern …} or as SVG.
+- {Xtras › Laser und Plotter › Teile verschachteln …} :: Places parts on the sheet to save space.
+- {Xtras › Laser und Plotter › Schnittspalt ausgleichen …} :: Makes parts larger by the width of the beam so that they fit.
+- {Xtras › Fläche und Umfang messen …} :: Area, perimeter and length of the selection.
+!bsp laser
+!tipp Always cut a test piece first. These functions have not been tested on a real laser yet.
+
+# serien | Series, charts and codes
+
+## serie | Try it: name badges from a table
+!bild serie | Template, table and preview
+1. Draw a badge in the size you want.
+2. Open {Datei › Spiele und Serien › Serienbilder aus Tabelle …} and load an Excel, ODS or CSV file, or type in the names.
+3. Click a column name, and the placeholder is added to the badge.
+4. Choose the paper or ready-made labels and create the cards.
+YugoArt finds photos by their file name in the table. There are also serial numbers, QR codes and crop marks. The table and photos stay on your device.
+!bsp serie-schild
+!bsp serie-ticket
+!bsp serie-adresse
+
+## diagramm | Charts and codes
+- {Xtras › Diagramm …} :: Columns, bars, lines, pies and more from a small table. The numbers stay editable.
+- {Xtras › QR-Code oder Strichcode …} :: For web addresses, texts or article numbers, as sharp vectors.
+!bild diagramm | A chart from a small table
+
+# ki | Images, sound and 3D with AI
+
+## kidienste | What AI can do
+!bild ki | The AI window
+The AI runs on outside services on the internet. So do not send confidential images. Nothing starts by itself, and anything that costs money shows the price on the button first. YugoArt itself never costs anything.
+- {KI › Bild erzeugen › Bild aus Text …} :: Works without an account, with a waiting time and a small logo of the service.
+- {KI › Bild ändern › Im Bild ändern oder entfernen …}, {KI › Bild ändern › Gegenstand entfernen …}, {KI › Bild ändern › Hintergrund entfernen oder ersetzen …} :: Paint over a spot and describe what should be there.
+- {KI › Bild ändern › Bild über den Rand erweitern …}, {KI › Bild ändern › Foto vergrößern …}, {KI › Bild ändern › Altes Foto einfärben …} :: Extend, sharpen and color photos.
+- {KI › Bild ändern › Motiv an die Umgebung anpassen …}, {KI › Bild ändern › Zeichnung aus anderem Winkel …} :: Match the light or show a character from the side.
+- {KI › Vektorzeichnung › Vektorzeichnung aus Bild …}, {KI › Vektorzeichnung › Vektorzeichnung aus Text …} :: Produces editable paths.
+- {KI › 3D › 3D-Körper aus Bild …}, {KI › 3D › 3D-Körper aus Text …}, {KI › 3D › 3D-Objekt mit KI bemalen …}, {KI › 3D › Fertiges 3D-Modell suchen …} :: Solids for the 3D space. The search works without AI.
+- {KI › Ton › Text vorlesen lassen …}, {KI › Ton › Geräusch erzeugen …}, {KI › Ton › Musik erzeugen …}, {KI › Video erzeugen …} :: With your own account at Pollinations.
+- {KI › Bild erzeugen › Bild mit Recraft (kostet) …}, {KI › Bild erzeugen › Eigenen Stil anlegen (Recraft) …}, {KI › Vektorzeichnung › Vektorzeichnung mit Recraft (kostet) …} :: Particularly clean results, costs money at Recraft.
+
+## konto | Setting up an account
+1. Open {KI › Konto und Zugangsschlüssel …}.
+2. Follow the link to the service, create a free account there and generate a key.
+3. Paste the key and save.
+The key is like a password, so do not share it. It stays in your browser and is never included in a drawing. When a free allowance is used up, the next free service you have entered takes over, or you continue the next day.
+!tipp AI results are different every time. Try again with a more precise description.
+
+# dateien | Opening, exporting and printing
+
+## oeffnen | Files from other programs
+| Program | What works | Good to know
+| FreeHand 3 to MX | open | Missing fonts are replaced.
+| Illustrator (.ai) | open and save | Layers, paths, text, gradients and images.
+| Photoshop (.psd, .psb) | open, and save as .psd | With layers, masks, text and effects. After opening, you see what has been simplified.
+| CorelDRAW (.cdr) | open | For CorelDRAW, an .ai file is saved, which it can open.
+| DXF, PDF, SVG | open and save | DXF only knows lines and areas.
+| PNG, JPEG, GIF, WebP, TIFF, RAW | open | Images are reduced to 5000 pixels at most.
+| STL, 3MF, OBJ, GLB, FBX | open and save | FBX can only be opened. See [[modelle]].
+| Excel, ODS, CSV | open | Leads to the image series.
+If a font is missing, load it with {Text › Schriften › Eigene Schrift laden (TTF, OTF, WOFF) …} and the original look appears.
+
+## export | Exporting
+!bild export | All formats in one window
+{Datei › Exportieren …} (Ctrl + E) shows all the formats with a preview and the file size. You choose the page, the selection or {Ausgabebereich}, plus resolution and transparent background.
+- {Datei › Schnell exportieren › Als PNG exportieren …}, {Datei › Schnell exportieren › Als JPEG exportieren …} :: PNG for drawings and transparency, JPEG for photos.
+- {Datei › Schnell exportieren › Als SVG exportieren …}, {Datei › Schnell exportieren › Als PDF exportieren …}, {Datei › Für andere Programme speichern › Als EPS exportieren …} :: Vectors that always stay sharp. PDF can also have a password.
+- {Datei › Schnell exportieren › Als GIF exportieren …} :: Small images with few colors.
+- {Datei › Schnell exportieren › Für Bildschirme exportieren …} :: Many objects and sizes at once.
+- {Datei › Schnell exportieren › CSS der Auswahl …} :: Colors, corners and shadows as code for websites.
+- {Datei › Für andere Programme speichern › Für Illustrator speichern (.ai) …}, {Datei › Für andere Programme speichern › Für Photoshop speichern (.psd) …}, {Datei › Für andere Programme speichern › Für CorelDRAW speichern …} :: For further work in other programs, in RGB or CMYK.
+
+## verknuepft | Linked images
+{Datei › Verknüpfte Bilder und Verpacken › Bild verknüpft platzieren …} remembers the file. If you change it in another program, {Datei › Verknüpfte Bilder und Verpacken › Verknüpfte Bilder …} gets the new version. {Datei › Verknüpfte Bilder und Verpacken › Verpacken …} puts the drawing, images and fonts into a ZIP file.
+
+## druck | Printing and print shops
+!bild druck | Print preview with checks and individual inks
+1. Set the bleed under {Seiten}, usually 3 mm.
+2. Open {Datei › Druckerei › Druckvorschau und Prüfung …}. It tells you what could cause trouble, for example images that are too coarse.
+3. Choose {Datei › Druckerei › Druck-PDF für die Druckerei …}. The default is PDF/X-4 with ISO Coated v2 300 %. Ask the print shop whether that is right.
+- {Datei › Drucken …} :: Prints directly on your printer.
+- {Datei › Druckerei › Farbauszüge …} :: One page per ink.
+- Spot colors and overprinting :: You create spot colors in the swatches, and {Überdrucken} is available for every fill and stroke.
+
+# arbeiten | Working faster and extending
+
+## aktionen | Actions, history and keyboard shortcuts
+- {Xtras › Aktionen › Aktion aufnehmen …}, {Xtras › Aktionen › Aktionen (Palette)} :: Records steps and plays them back at the press of a button.
+- {Xtras › Aktionen › Stapelverarbeitung …} :: Applies an action to many files, for example to shrink a hundred photos.
+- {Xtras › Protokoll (Palette)} :: Shows all steps. A click jumps back, and the {Protokollpinsel} paints an earlier state back only where you want it.
+- {Xtras › Tastenkürzel …} :: Your own keys for tools and commands.
+- {Xtras › Hilfe und Tastenkürzel} :: The short help inside the program.
+
+## plugins | Plugins
+!bild plugins | Managing plugins
+Plugins bring new brushes, effects and filters. {Plugins › Plugin-Datei laden …} shows what the plugin is allowed to do before loading it. {Plugins › Plugins verwalten …} switches them off or removes them. They run in isolation and only see what you apply them to. {Plugins › Selbst ein Plugin bauen …} explains how to write your own.
+!bsp plugin-pinsel
+!bsp plugin-effekte
+!bsp plugin-filter
+
+# hilfe | Questions and problems
+
+## fragen | Frequently asked questions
+- My drawing is gone :: YugoArt saves in the browser. Open the same address in the same browser. In a private window and after clearing the browser data the saved copy is gone, and then only the saved file helps.
+- Does it work without internet? :: Yes. Download YugoArt.html and open it with a double-click. Only AI, the model search, the examples and the precise depth detection need the internet.
+- Can I work on my phone? :: Viewing and small changes work, but a computer or tablet is more comfortable for drawing. Finished games run on a phone.
+- A tool does nothing :: Read the hint in the bar at the top. Often something has to be selected first. Image tools need an image, so choose {Bild › In Bild umwandeln …}.
+- I cannot click an object :: It is locked or lies on a locked layer. {Ändern › Alles entsperren} helps.
+- Everything is slow :: Very large images, many effects and glitter take time. Hide layers or work in {Ansicht › Vorschau / Umriss}.
+- The colors look different in print :: A screen shows more colors than printing ink can. Check with {Datei › Druckerei › Druckvorschau und Prüfung …}.
+- The movie has no sound :: Only MP4 and WebM have sound, GIF does not.
+- May I sell my work? :: What you draw belongs to you. For models, fonts and AI services from others, their terms apply.
+
+## kontakt | Privacy and contact
+Your drawings do not leave your device unless you send something to an AI service. Details are under {Xtras › Datenschutz}, licenses and contact under {Xtras › Über und Lizenzen}.
+
+# ref | Reference
+
+## ref-werkzeuge | All tools
+!auto werkzeuge
+
+## ref-befehle | All menu commands
+Click a command to go to the place that explains it.
+!auto befehle
+
+## ref-tasten | All keyboard shortcuts
+On a Mac, use Cmd instead of Ctrl.
+!auto tasten
+
+## ref-spiel | Commands for games
+All commands work in German and in English.
+!auto spiel

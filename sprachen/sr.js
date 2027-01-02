@@ -6803,5 +6803,14 @@
 "Primjer se nije mogao učitati. Primjeri su na web stranici YugoArt, zato je potreban internet.",
 "Primjer je otvoren. Tvoji drugi crteži ostaju u svojim karticama.",
 "Ako u preuzetoj datoteci otvoriš primjer, on dolazi s ove web stranice. Pritom nastaju isti podaci.",
-"Rijeka"
+"Rijeka",
+"Uputstvo s primjerima …",
+"Otvori uputstvo s primjerima i slikama",
+"Ježev vrt s bobicama",
+"Kit Bruno i mjehurići",
+"Kran za voće",
+"Lisica i jež",
+"Lisica hvata novčiće",
+"Lisica u velikoj šumi",
+"Sačuvaj kao igru"
 ];

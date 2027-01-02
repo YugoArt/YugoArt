@@ -1,0 +1,659 @@
+= Manuale
+== Tutto ciò che YugoArt sa fare, spiegato passo dopo passo, con esempi da provare.
+
+# start | Primi passi
+YugoArt è un programma di disegno gratuito per vettori, immagini, 3D, animazione e giochi. Funziona nel browser, senza registrazione e senza installazione. I tuoi disegni restano sul tuo dispositivo.
+
+## oberflaeche | L’interfaccia
+!bild start | 1 Menu, 2 Impostazioni dello strumento, 3 Strumenti, 4 Schede dei disegni aperti, 5 Area di disegno, 6 Palette dell’oggetto selezionato, 7 Palette di livelli, pagine e altro, 8 Pagina, zoom e anteprima
+- Strumenti con un piccolo triangolo :: Dietro ce ne sono altri. Fai clic sul triangolo o tieni premuto il pulsante del mouse.
+- Suggerimento sullo strumento :: Si trova nella barra in alto, insieme alle impostazioni. Tutti gli strumenti sono in [[ref-werkzeuge]].
+- Palette :: Trascina il bordo sinistro per allargarle o restringerle, e la barra tra di esse per cambiarne l’altezza. Un doppio clic ripristina la dimensione.
+- Spostare le finestre :: Se una finestra copre il disegno, trascinala di lato per la barra del titolo.
+- Lingua :: In alto a destra nell’intestazione o con {Xtras › Sprache …}. I tuoi disegni non cambiano.
+- Più spazio :: {Ansicht › Vollbild} (F11) riempie lo schermo, {Ansicht › Nur Zeichenfläche} (tasto W) nasconde menu e palette. Premi di nuovo W per farli tornare.
+
+## erste | Prova tu: il primo disegno
+In cinque minuti crei un piccolo cartello con testo e ombra.
+1. Scegli {Datei › Neu …} e conferma la dimensione.
+2. Premi R per il rettangolo e traccialo sulla pagina.
+3. A destra, nella palette {Objekt}, fai clic su {Füllung} e scegli un colore in {Farbe}.
+4. Premi T, fai clic sul rettangolo e scrivi una parola. Font e dimensione si cambiano a destra.
+5. Premi V per il puntatore, traccia un riquadro intorno a entrambi e centrali in {Ausrichten}.
+6. Seleziona solo il rettangolo e scegli {Effekt › Stilisierungsfilter › Schlagschatten …}.
+7. Salva con {Datei › Speichern (.json, zum Weiterarbeiten)}, e con {Exportieren} ne fai un’immagine o un PDF.
+!tipp Qualcosa è andato storto? Ctrl + Z annulla ogni passo, Ctrl + Maiusc + Z lo ripristina.
+
+## sichern | Salvare e lavorare con più disegni
+Tutti i disegni aperti vengono salvati automaticamente nel browser e ricompaiono al prossimo avvio. Non affidarti solo a questo: se cancelli i dati del browser, spariscono anche loro. Salva le cose importanti in un file. Termina con .yugoart.json e contiene tutto, anche le immagini.
+- {Datei › Öffnen …} :: Apre ogni file in una scheda propria.
+- {Datei › Importieren …} :: Inserisce un file nel disegno aperto. Succede lo stesso quando lo trascini sull’area di disegno.
+- {Datei › Schließen} :: Chiude la scheda. Una stella nella scheda significa: non ancora salvato come file.
+- {Datei › Dokument einrichten …} :: Nome, unità di misura e passo della griglia.
+- {Fenster › Nächstes Dokument} e {Fenster › Voriges Dokument} :: Passano da una scheda all’altra. Puoi anche copiare da un disegno e incollare in un altro.
+
+## beispiele | Aprire esempi pronti
+Il menu {Beispiele} contiene disegni, filmati, giochi, suoni e plugin da provare. {Beispiele › Alle Beispiele mit Bildern …} li mostra tutti in un colpo d’occhio. In questo manuale il pulsante sotto un esempio apre lo stesso disegno in YugoArt. Puoi cambiare tutto, l’originale resta intatto.
+!bild beispiele | La panoramica degli esempi
+!bsp kueste
+Al primo avvio la stessa scena è già aperta, senza movimento. È adatta per provare gli strumenti.
+
+# zeichnen | Disegnare forme e tracciati
+Tutto ciò che disegni è un vettore: resta nitido a ogni dimensione e puoi modificarlo in qualsiasi momento.
+
+## grundformen | Forme di base
+Traccia {Rechteck} (R), {Ellipse} (E), {Linie} (N), {Bogen} e {Polygon und Stern} (G) con il mouse. Maiusc mantiene le proporzioni, Alt disegna dal centro. Nel menu {Formen} e nel gruppo {Pfeil} della barra degli strumenti trovi altre forme con maniglie gialle. Trascinale per cambiare angoli, punte o fori.
+- {Formen › Abgeflachtes Rechteck}, {Formen › Abgerundetes Rechteck}, {Formen › Schräges Rechteck} :: Rettangoli con angoli speciali. Un clic su una maniglia cambia il tipo di angolo.
+- {Formen › Donut}, {Formen › Torte}, {Formen › Intelligentes Polygon} :: Anelli, fette di torta e poligoni. Alt e trascinare sul bordo li divide in pezzi.
+- {Formen › Stern}, {Formen › Spirale}, {Formen › L-Form} :: Punte, spire e spessore si cambiano con le maniglie.
+- {Formen › Pfeil}, {Formen › Pfeil mit Knick}, {Formen › Pfeillinie} :: Frecce con punta e asta sempre modificabili.
+- {Formen › Messwerkzeug (Bemaßung)} :: Disegna una linea di quota. Il numero si ricalcola quando cambi la scala.
+- {Formen › Verbindungslinie} :: Collega due oggetti e resta attaccato quando li sposti.
+- {Formen › Rechteckiges Raster …}, {Formen › Polares Raster …}, {Formen › Blendenfleck …} :: Griglie pronte con misure e un riflesso di luce come in una fotocamera.
+
+## stifte | Disegnare a mano libera
+- {Zeichenstift} (P) :: Un clic mette angoli, trascinare mette curve. Un clic sul primo punto chiude la forma.
+- {Bézigon} (B) :: Fai clic punto per punto, le curve si levigano da sole.
+- {Freihandstift} (Y) :: Disegna come una matita.
+- {Pinsel (Brush)}, {Kalligrafie (Calligraphic Pen)}, {Tropfenpinsel (Blob Brush)} :: Dipingere con il pennello scelto, scrivere come con un pennino largo o dipingere superfici invece di linee. I pennelli sono nella palette {Pinsel}.
+- {Sprühdose} :: Distribuisce simboli dalla palette {Symbole}.
+- {Ruhige Hand} :: Si trova nella barra in alto appena è scelta una penna. Più alto è il valore, più dolcemente il tratto ti segue, e il tremolio sparisce.
+
+## punkte | Modificare i punti
+Con lo strumento {Punktauswahl} (A) fai clic su una forma e trascini punti e maniglie. Alt su un punto estrae nuove maniglie, Alt su una linea la piega. Lo strumento {Breitenwerkzeug (Width)} ispessisce un contorno in alcuni punti.
+- {Pfad › Verbinden / schließen}, {Pfad › Trennen}, {Pfad › Pfad öffnen} :: Unire due estremità in una linea, separare in un punto o aprire una forma chiusa.
+- {Pfad › Punkte › Punkte hinzufügen}, {Pfad › Punkte › Punkte: Ecke}, {Pfad › Punkte › Punkte: Kurve} :: Aggiungere punti o cambiarne il tipo.
+- {Pfad › Vereinfachen …} :: Meno punti con quasi la stessa forma.
+- {Pfad › Richtung umkehren} :: Scambia inizio e fine, importante per le punte di freccia e per il testo su un tracciato.
+- {Pfad › Ecken bearbeiten …} :: Arrotondare o smussare gli angoli.
+- {Pfad › Pfad versetzen …}, {Pfad › Interaktive Kontur …} :: Una seconda linea a distanza. Il contorno interattivo resta regolabile anche dopo.
+- {Pfad › In Pfade umwandeln}, {Pfad › Kontur in Fläche umwandeln} :: Trasforma testo, forme o tratti in normali tracciati.
+- {Pfad › Umriss um die Auswahl}, {Pfad › Überlappung entfernen} :: Un contorno comune, per esempio per adesivi, e tracciati puliti senza sovrapposizioni.
+- {Pfad › Überblenden}, {Pfad › Überblendung an Pfad binden} :: Fa passare una forma in un’altra a gradi, se vuoi lungo una linea.
+
+## verrechnen | Prova tu: una luna da due cerchi
+!bild pfad | Unione, sottrazione, intersezione ed esclusione
+1. Con lo strumento {Ellipse} e Maiusc premuto traccia un cerchio giallo.
+2. Mettici sopra un secondo cerchio, un po’ spostato.
+3. Seleziona entrambi e scegli {Pfad › Formen verrechnen › Stanzen (oben schneidet unten)}. Resta la falce di luna.
+- {Pfad › Formen verrechnen › Vereinigen} :: Più forme diventano una sola.
+- {Pfad › Formen verrechnen › Schnittmenge} :: Resta solo la parte comune.
+- {Pfad › Formen verrechnen › Schnittmenge ausschließen} :: La parte comune sparisce.
+- {Pfad › Formen verrechnen › Zuschneiden}, {Pfad › Formen verrechnen › Teilen} :: Ritagliare sulla forma più in alto o dividere tutto in singole parti.
+Con {Formerstellung (Shape Builder)} si fa prima: seleziona le forme sovrapposte e trascina sulle parti che vanno insieme. Con Alt spariscono. Lo strumento {Messer} (K) taglia, lo strumento {Radiergummi} cancella davvero le superfici.
+
+## nachzeichnen | Trasformare un’immagine in vettori
+Con {Nachzeichnen (Trace)} tracci un riquadro intorno a una zona o fai clic su un’immagine. {Xtras › Nachzeichnen mit Optionen …} offre impostazioni pronte per foto, loghi e disegni al tratto, con anteprima. L’immagine resta intatta e puoi cambiare i valori più tardi.
+
+# anordnen | Selezionare e disporre
+
+## auswahl | Selezionare
+Con lo strumento {Zeiger} (V) fai clic su un oggetto. Maiusc ne aggiunge altri, un riquadro seleziona tutto ciò che contiene. Un doppio clic apre un gruppo per modificarne le singole parti. Lo strumento {Lasso} (L) contorna liberamente oggetti o punti.
+- {Bearbeiten › Alles auswählen}, {Bearbeiten › Nichts auswählen}, {Bearbeiten › Auswahl umkehren} :: Tutto, niente o proprio il resto.
+- {Bearbeiten › Gleiche Attribute auswählen} :: Trova tutti gli oggetti con lo stesso riempimento e contorno.
+- {Bearbeiten › Ähnliche Objekte gemeinsam bearbeiten} :: Se ne cambi uno, cambiano anche quelli uguali.
+- {Bearbeiten › Auswahl speichern …} :: Ricorda la selezione con un nome.
+- {Bearbeiten › Suchen und Ersetzen …} :: Sostituisce un testo o un colore in tutto il disegno.
+
+## kopieren | Copiare e incollare
+{Bearbeiten › Ausschneiden}, {Bearbeiten › Kopieren}, {Bearbeiten › Einfügen} e {Bearbeiten › Löschen} funzionano come sempre. {Bearbeiten › Duplizieren} (Ctrl + D) crea una copia spostata, {Bearbeiten › Klonen (an gleicher Stelle)} (Ctrl + K) una esattamente sopra. Anche Alt e trascinare con il puntatore crea una copia.
+- {Bearbeiten › In Form einfügen} :: Mette ciò che hai copiato nella forma selezionata, quello che esce viene tagliato. {Bearbeiten › Inhalt herausnehmen} lo annulla.
+
+## bewegen | Spostare, ruotare, deformare
+I tasti freccia spostano di 1 punto, con Maiusc di 10. {Skalieren} (S), {Drehen} (Q), {Spiegeln} (M) e {Neigen} agiscono intorno al punto su cui fai clic per primo. {Ändern › Transformieren …} accetta numeri precisi. Per più libertà usa {Freiform} (F), {Perspektive}, {Fischauge}, {3D-Drehung}, {Biegen} e {Aufrauen}.
+- {Ändern › Spiegeln und Drehen › Waagerecht spiegeln}, {Ändern › Spiegeln und Drehen › Senkrecht spiegeln}, {Ändern › Spiegeln und Drehen › 90° drehen} :: Con un clic.
+- {Ändern › Konturen mitskalieren} :: Se è attivo, le linee diventano più spesse quando ingrandisci.
+- {Ändern › Hülle und Verflechten › Hülle aus oberster Form}, {Ändern › Hülle und Verflechten › Hülle aus Gitter …} :: Comprime testo o disegni in una forma o li piega su una griglia. Il contenuto resta modificabile.
+- {Ändern › Hülle und Verflechten › Verflechten} :: Fa passare gli oggetti sopra e sotto l’altro, come gli anelli di una catena.
+
+## ordnen | Gruppi, ordine, allineamento
+{Ändern › Gruppieren} (Ctrl + G) tiene insieme gli oggetti, {Ändern › Gruppierung auflösen} (Ctrl + U) li separa. In {Ausrichten}, nella palette di destra, allinei gli oggetti tra loro o alla pagina e li distribuisci in modo uniforme.
+- {Ändern › Reihenfolge › Ganz nach vorn}, {Ändern › Reihenfolge › Eins nach vorn}, {Ändern › Reihenfolge › Eins nach hinten}, {Ändern › Reihenfolge › Ganz nach hinten} :: Decide che cosa sta davanti.
+- {Ändern › Sperren}, {Ändern › Alles entsperren} :: Ciò che è bloccato non si sposta più per errore.
+- {Ändern › Ausblenden}, {Ändern › Alles einblenden} :: Nasconde oggetti senza eliminarli.
+
+## wiederholen | Ripetere
+{Ändern › Wiederholen und Verteilen › Wiederholen: im Kreis}, {Ändern › Wiederholen und Verteilen › Wiederholen: als Raster} e {Ändern › Wiederholen und Verteilen › Wiederholen: gespiegelt} moltiplicano un oggetto. Se cambi l’originale, cambiano tutte le copie. {Ändern › Wiederholen und Verteilen › Objekte entlang eines Pfads} dispone gli oggetti lungo una linea.
+
+## ebenen | Livelli, pagine e simboli
+La palette {Ebenen} mostra tutti gli oggetti. Un clic seleziona, un doppio clic rinomina, trascinare cambia l’ordine. Ogni livello si può bloccare, nascondere o escludere dalla stampa. {Ändern › Auf Ebenen verteilen} dà a ogni oggetto un livello proprio.
+- {Fenster › Palette „Seiten“} :: Più pagine in un disegno, ognuna con la propria dimensione e la propria abbondanza. Lo strumento {Seiten} (D) le sposta, Alt le copia.
+- {Fenster › Palette „Symbole“} :: {Ändern › In Symbol umwandeln} (F8) fa di un oggetto un modello. Se lo cambi, cambiano tutte le copie.
+- {Fenster › Palette „Stile“} :: Ricorda riempimento, contorno ed effetti e li applica con un clic.
+- {Fenster › Palette „Kompositionen“} :: Conserva più versioni in un solo file: che cosa è visibile, dove si trova e che aspetto ha.
+
+## ansicht | Vista e guide
+La rotellina del mouse scorre, Ctrl + rotellina ingrandisce, e con la barra spaziatrice premuta sposti la pagina. {Hand} (H) e {Lupe} (Z) fanno lo stesso. Trascina le guide dai righelli e riportale lì per eliminarle.
+- {Ansicht › Seite einpassen}, {Ansicht › Alles einpassen}, {Ansicht › Auswahl einpassen}, {Ansicht › 100 %} :: La dimensione giusta con un clic.
+- {Ansicht › Vorschau / Umriss} (Ctrl + Y) :: Mostra solo le linee. Così trovi gli oggetti nascosti.
+- {Ansicht › Pixelvorschau} :: Mostra come appare il disegno come immagine con singoli pixel.
+- {Ansicht › Lineale}, {Ansicht › Raster zeigen}, {Ansicht › Hilfslinien löschen} :: Aiuti per disegnare con precisione.
+- {Ansicht › Fangen › Am Raster fangen}, {Ansicht › Fangen › An Hilfslinien fangen}, {Ansicht › Fangen › An Objekten fangen}, {Ansicht › Fangen › An Punkten fangen} :: A che cosa si agganciano gli oggetti quando li trascini.
+- {Ansicht › Ansicht drehen › Ansicht nach links drehen}, {Ansicht › Ansicht drehen › Ansicht nach rechts drehen}, {Ansicht › Ansicht drehen › Ansicht spiegeln}, {Ansicht › Ansicht drehen › Ansicht gerade stellen} :: Ruota il foglio per disegnare comodamente, non il disegno.
+- {Ansicht › Zählungen und Notizen zeigen} :: Con {Zählen} numeri le cose in un’immagine, con {Notiz} aggiungi note. Nessuna delle due cose viene stampata.
+
+## perspektive | Disegnare in prospettiva
+{Ansicht › Perspektivraster} mostra linee verso i punti di fuga, {Ansicht › Perspektivraster einrichten …} li regola. Disegna un cartello o una finestra in piano e mettilo nello spazio con {Ändern › Auf Perspektive legen › Auf linke Wand legen}, {Ändern › Auf Perspektive legen › Auf rechte Wand legen} o {Ändern › Auf Perspektive legen › Auf Boden legen}.
+
+# farben | Colori, riempimenti e contorni
+
+## fuellung | Riempimento e contorno
+Ogni oggetto può avere più riempimenti e contorni. Si trovano a destra in {Objekt}. Con {+ Füllung} e {+ Kontur} ne aggiungi altri, la freccia cambia l’ordine, il punto li nasconde. Per un contorno regoli spessore, angoli, tratteggio, punte di freccia e la posizione all’interno, al centro o all’esterno.
+!bild fuellung | Una sfumatura dal giallo al viola, con le sue impostazioni a destra
+- {Einfarbig} :: Un colore con opacità.
+- {Verlauf} :: Dodici tipi, da lineare e radiale a onde e raso. Con lo strumento {Verlauf} (J) tracci la direzione direttamente nell’oggetto.
+- {Muster} :: Motivi d’immagine, un’immagine tua o un motivo del generatore di motivi.
+- {Web-Rastern} :: Due colori a scacchiera, come una volta in Fireworks.
+- {Kante} e {Textur} :: Bordi netti, lisci o morbidi e 35 superfici come carta o legno. Con {Eigene Textur …} usi un’immagine tua.
+
+## farbwahl | Scegliere i colori
+Nella barra degli strumenti, in {Farben}, scegli se cambiare il contorno o il riempimento. Un clic sul campo colore apre la tavolozza. Nella scheda {Farbe} a destra mescoli in RGB, HSB, CMYK o Lab.
+- {Pipette} (I) :: Prende un colore dal disegno. Maiusc prende insieme riempimento e contorno.
+- {Fenster › Palette „Farbfelder“} :: I tuoi colori per questo disegno, anche tinte piatte per la tipografia. {Xtras › Farben ändern › Alle Farben in die Farbfelder} raccoglie tutti quelli usati.
+- {Xtras › Farben ändern › Farbbibliothek …} :: Raccolte di colori pronte.
+- {Xtras › Farben ändern › Farben umfärben …} :: Cambia tutti i colori di un disegno in una volta, anche secondo armonie di colore. Utile per più versioni di un progetto.
+- {Xtras › Farben ändern › Farben anpassen …}, {Xtras › Farben ändern › In Graustufen}, {Xtras › Farben ändern › Farben umkehren}, {Xtras › Farben ändern › Zufallsfarben} :: Modifiche rapide per tutta la selezione.
+!bild umfaerben | Ricolorare un disegno
+
+## flaechen | Colorare le superfici
+- {Farbeimer} (U) :: Fai clic in una superficie chiusa e si riempie. Se il colore esce da un’apertura, aiuta un valore più alto per {Lücken schließen}.
+- {Ändern › Flächen ausmalen › Interaktiv malen} :: Colora le superfici tra le linee. Il colore resta anche se sposti le linee più tardi. Con {Ändern › Flächen ausmalen › Auswahl zu den Malflächen hinzufügen} si aggiungono nuove linee.
+- {Xtras › Verlaufsgitter anlegen …} :: Mette in una forma punti di colore che sfumano dolcemente l’uno nell’altro. Ottimo per frutta, volti e stoffa. Lo strumento {Verlaufsgitter (Mesh)} aggiunge altri punti.
+
+# text | Testo
+
+## textsetzen | Inserire testo
+Con lo strumento {Text} (T) fai clic per una sola riga o tracci un riquadro per un testo più lungo. Un doppio clic apre un testo esistente. Se ne selezioni una parte, font, dimensione e colore valgono solo lì. Font, spaziature, colonne e rientri sono a destra in {Objekt}.
+- {Text › Fett}, {Text › Kursiv}, {Text › Unterstrichen}, {Text › Durchgestrichen} :: Per tutto il testo o per la parte selezionata.
+- {Text › Zeichen › Hochgestellt}, {Text › Zeichen › Tiefgestellt}, {Text › Zeichen › GROSSBUCHSTABEN}, {Text › Zeichen › kleinbuchstaben}, {Text › Zeichen › Wortanfänge Groß} :: Cambiare maiuscole e minuscole senza riscrivere.
+- {Text › Zeichen › Glyphen …} :: Tutti i caratteri di un font, anche lettere ornamentali e caratteri speciali.
+- {Text › Zeichen › Einzelne Buchstaben bewegen} :: Spostare, ruotare e ingrandire le lettere. Il testo resta modificabile.
+- {Text › Absatz › Aufzählung}, {Text › Absatz › Nummerierung}, {Text › Absatz › Tabulatoren …} :: Elenchi e colonne con posizioni fisse.
+- {Text › Absatz › Senkrechter Text}, {Text › Absatz › Von rechts nach links schreiben} :: Per le scritture dell’Asia orientale e per l’arabo o l’ebraico.
+
+## textpfad | Prova tu: testo ad arco
+!bild textpfad | Testo su una linea, testo in una forma
+1. Traccia una linea curva con lo strumento {Zeichenstift}.
+2. Scrivi un testo e seleziona entrambi.
+3. Scegli {Text › An Pfad binden}. Il testo segue la linea, anche se la modifichi più tardi.
+{Text › In Form fließen lassen} riempie una forma di testo, {Text › Von Pfad oder Form lösen} annulla entrambi.
+
+## textrahmen | Testi lunghi e stili
+Accanto all’angolo in basso a destra di un riquadro di testo c’è un quadratino. Trascina da lì verso un punto vuoto o un altro riquadro, e il testo continua lì. Se il quadratino è rosso, non ci sta tutto.
+- {Text › Textrahmen › Rahmen verketten}, {Text › Textrahmen › Verkettung lösen}, {Text › Textrahmen › Rahmen an Text anpassen} :: Lo stesso dal menu, e l’altezza adatta.
+- {Text › Textrahmen › Objekt umfließen …} :: Il testo scorre intorno a un’immagine o a una forma.
+- {Text › Formate › Absatz- und Zeichenformate}, {Text › Formate › Neues Absatzformat …}, {Text › Formate › Neues Zeichenformat …} :: Ricordare un aspetto con un nome. Se cambi lo stile, cambiano tutti i testi che lo usano.
+- {Text › Silbentrennung und Rechtschreibung › Silbentrennung …}, {Text › Silbentrennung und Rechtschreibung › Bedingter Trennstrich}, {Text › Silbentrennung und Rechtschreibung › Rechtschreibung beim Tippen prüfen} :: Sillabazione e controllo. L’ortografia la controlla il tuo browser.
+
+## schriften | Font
+YugoArt ha i suoi font. {Text › Schriften › Eigene Schrift laden (TTF, OTF, WOFF) …} carica i tuoi, {Text › Schriften › Installierte Schriften …} prende quelli del computer, se il browser lo permette (Chrome ed Edge). {Text › Schriften › Schrift erkennen und bearbeitbar machen …} cerca il font adatto a una scritta in un’immagine e rimette testo vero. Che cosa c’è scritto lo digiti tu. {Text › In Pfade umwandeln} trasforma il testo in forme, dopo non si può più modificare come testo.
+
+# effekte | Effetti, oro, motivi e colori fluidi
+
+## live | Effetti che restano modificabili
+Gli effetti stanno sopra l’oggetto, la forma sotto resta intatta. Nella palette {Objekt} puoi modificare, nascondere o rimuovere ogni effetto più tardi. {Effekt › Letzten Effekt anwenden} ripete l’ultimo, {Effekt › Effekte in Pfade umwandeln} ne fa normali tracciati.
+- {Effekt › 3D › Extrudieren …}, {Effekt › 3D › Kreiseln …}, {Effekt › 3D › Drehen …} :: Profondità per forme piatte. I veri solidi sono in [[3d]].
+- {Effekt › In Form umwandeln › Rechteck …}, {Effekt › In Form umwandeln › Abgerundetes Rechteck …}, {Effekt › In Form umwandeln › Ellipse …} :: Una forma che si adatta al contenuto, per esempio un pulsante dietro un testo.
+- {Effekt › Pfad und Pathfinder › Pfad verschieben …}, {Effekt › Pfad und Pathfinder › Pathfinder …}, {Effekt › Pfad und Pathfinder › Schnittmarken …} :: Spostare, combinare e segni per il taglio, tutto modificabile.
+- {Effekt › Verkrümmungsfilter › Verkrümmen (15 Stile) …}, {Effekt › Verkrümmungsfilter › Hülle …} :: Arco, bandiera, onda, pesce e altro. Ottimo per le scritte.
+- {Effekt › Verzerrungs- und Transformationsfilter › Aufrauen …}, {Effekt › Verzerrungs- und Transformationsfilter › Zickzack …}, {Effekt › Verzerrungs- und Transformationsfilter › Wirbel …}, {Effekt › Verzerrungs- und Transformationsfilter › Zusammenziehen und aufblasen …}, {Effekt › Verzerrungs- und Transformationsfilter › Tweak …} :: Cambia il contorno, da un leggero tremolio fino al fiore.
+- {Effekt › Verzerrungs- und Transformationsfilter › Frei verzerren …}, {Effekt › Verzerrungs- und Transformationsfilter › Transformieren …}, {Effekt › Verzerrungs- und Transformationsfilter › Duett (Drehkopien) …} :: Tirare quattro angoli, copie spostate e copie ruotate.
+- {Effekt › Stilisierungsfilter › Schlagschatten …}, {Effekt › Stilisierungsfilter › Schatten innen …}, {Effekt › Stilisierungsfilter › Schein nach außen …}, {Effekt › Stilisierungsfilter › Schein nach innen …}, {Effekt › Stilisierungsfilter › Relief …} :: Luce e ombra.
+- {Effekt › Stilisierungsfilter › Ecken abrunden …}, {Effekt › Stilisierungsfilter › Weiche Kante …}, {Effekt › Stilisierungsfilter › Verlaufstransparenz …} :: Angoli morbidi, bordi morbidi e dissolvenza graduale.
+- {Effekt › Stilisierungsfilter › Scribble …}, {Effekt › Stilisierungsfilter › Skizze …} :: Sembra scarabocchiato a mano.
+- {Effekt › Weich- und Scharfzeichnen › Gaußscher Weichzeichner …}, {Effekt › Weich- und Scharfzeichnen › Bewegungsunschärfe …}, {Effekt › Weich- und Scharfzeichnen › Radialer Weichzeichner …}, {Effekt › Weich- und Scharfzeichnen › Unscharf maskieren …} :: Sfocatura e nitidezza per forme, testo e immagini.
+- {Effekt › Vergröberung und Struktur › Mosaikeffekt …}, {Effekt › Vergröberung und Struktur › Punktraster …}, {Effekt › Vergröberung und Struktur › Körnung …}, {Effekt › Vergröberung und Struktur › Mit Struktur versehen …}, {Effekt › Vergröberung und Struktur › Glas (Kanten verlaufen) …} :: Retino, grana e superfici.
+- {Effekt › Vergröberung und Struktur › Tontrennung …}, {Effekt › Vergröberung und Struktur › Leuchtende Konturen …}, {Effekt › Vergröberung und Struktur › Breiter oder schmaler (Pixel) …} :: Meno colori, linee luminose e forme più spesse o più sottili.
+
+## gold | Prova tu: scritta dorata
+!bild material | Una parola in oro, accanto agli altri materiali
+1. Scrivi una parola breve con un font robusto.
+2. Scegli {Kreativ › Material und Look › Alle Materialien ansehen …} e fai clic su {Gold}.
+3. Regola luce e profondità e conferma.
+Il testo resta testo. In {Objekt}, con {Ändern …} torni ai cursori. Ci sono 26 materiali, i più amati sono direttamente nel menu: {Kreativ › Material und Look › Gold …}, {Kreativ › Material und Look › Goldfolie …}, {Kreativ › Material und Look › Chrom …}, {Kreativ › Material und Look › Folienballon …}, {Kreativ › Material und Look › Holografisch …}, {Kreativ › Material und Look › Glitzer …}, {Kreativ › Material und Look › Eis …}, {Kreativ › Material und Look › Feuer …}, {Kreativ › Material und Look › Glitch (Bildstörung) …}.
+!bsp looks
+
+## kreativ | Neon, cornici e idee veloci
+- {Kreativ › Neon …} :: Tubi luminosi da testo, forme o immagini, se vuoi davanti a un muro di mattoni.
+- {Kreativ › Automatische Vektormaske …} :: Fa svanire dolcemente un oggetto, con forme pronte.
+- {Kreativ › Bilderrahmen hinzufügen …} :: Una cornice intorno alla selezione, per esempio di legno.
+- {Kreativ › Drehen und Ausblenden …} :: Copie che ruotano e sbiadiscono.
+- {Kreativ › Pfeilspitzen hinzufügen …}, {Kreativ › Schatten hinzufügen …} :: Frecce sulle linee e ombre con impostazioni pronte.
+- {Kreativ › In Graustufen umwandeln}, {Kreativ › In Sepia umwandeln} :: Grigio o marrone come nelle vecchie foto.
+- {Xtras › Fraktalisieren …} :: Spezza i bordi sempre di più, ottimo per fiocchi di neve e coste.
+
+## muster | Generatore di motivi
+!bild muster | Il generatore di motivi con le celle d’ape
+1. Seleziona una forma o un testo e apri {Kreativ › Muster › Mustergenerator …}.
+2. Fai clic su un motivo, dalle strisce al selciato fino agli ornamenti.
+3. Cambia dimensione, angolo e colori. {Farben würfeln} fa delle proposte.
+{Kreativ › Muster › Muster in Pfade umwandeln} ne fa singole forme, anche come sole linee per il laser. {Kreativ › Muster › Kachel speichern …} salva un pezzo che si ripete senza giunture, per esempio per stampare stoffa.
+!bsp muster
+
+## fliessen | Colori fluidi, fumo e acqua
+!bild fliessen | Mescolare i colori con il mouse
+Seleziona una forma, un testo o niente. Senza selezione si riempie tutta la pagina.
+- {Kreativ › Fließende Farben › Farben rühren und füllen …} :: Passa tra i colori con il pulsante del mouse premuto, fermati e applica.
+- {Kreativ › Fließende Farben › Rauch, Nebel, Wolken, Regen …} :: Anche neve, vapore e fuoco, con direzione, velocità e quantità.
+- {Kreativ › Fließende Farben › Fließendes Wasser …} :: Versa, spruzza e riempie le forme come un bicchiere. L’acqua rimbalza sul disegno.
+Con {In der Animation weiterfließen} tutto continua a muoversi nel filmato. Trovi le stesse finestre nel menu {Animation} e in {Effekt}.
+!bsp fliessende-farben
+!bsp wasser
+
+## linienkunst | Una foto come arte di linee
+!bild linienkunst | Una foto come quadro di fili, in un solo tratto, a spirale e altro
+{Kreativ › Linienkunst › Foto als Linienkunst …} fa di una foto un quadro di fili con chiodi, un solo tratto, una spirale, onde, punti o tratteggio. Sono tutte linee vettoriali, adatte a plotter e laser. {Kreativ › Linienkunst › Fadenanleitung speichern …} scrive in quale ordine avvolgere il filo intorno ai chiodi, se vuoi costruire davvero il quadro.
+!bsp linienkunst
+
+# fotos | Modificare le foto
+Trascina una foto sull’area di disegno o scegli {Datei › Importieren …}. Gli strumenti sono nel gruppo {Bild}. Con {Bild › In Bild umwandeln …} trasformi i disegni in un’immagine.
+
+## freistellen | Prova tu: scontornare un soggetto
+!bild freistellen | A sinistra l’originale, a destra il soggetto scontornato
+1. Seleziona la foto e scegli {Bild › Freistellen › Motiv freistellen …}. YugoArt riconosce da solo persone, animali e oggetti.
+2. Se ci sono capelli o pelo, allarga la zona del bordo.
+3. Conferma. Una maschera copre lo sfondo, la foto resta intera.
+4. Passa con lo strumento {Kanten-Pinsel} sui bordi non ancora puliti.
+Tutto viene calcolato sul tuo dispositivo. {Bild › Freistellen › Motivauswahl (Rahmen ziehen)} cerca solo in un riquadro, {Bild › Freistellen › Kante der Auswahl verfeinern …} migliora qualsiasi selezione.
+
+## pixelauswahl | Selezionare parti di un’immagine
+Con {Auswahlrechteck}, {Auswahlellipse}, {Bild-Lasso}, {Magnetisches Lasso}, {Schnellauswahl} e {Zauberstab} selezioni i pixel. Maiusc aggiunge, Alt toglie. Dopo, pennelli e filtri agiscono solo lì.
+- {Bild › Auswahl › Alles im Bild auswählen}, {Bild › Auswahl › Pixelauswahl aufheben}, {Bild › Auswahl › Pixelauswahl umkehren} :: Tutto, niente o il contrario.
+- {Bild › Auswahl › Ähnliche Farben dazunehmen}, {Bild › Auswahl › Farbbereich …}, {Bild › Auswahl › Scharfe Bereiche …} :: Selezionare per colore o nitidezza.
+- {Bild › Auswahl › Auswahl malen (Maskierungsmodus)} :: Dipingere la selezione con il pennello.
+- {Bild › Auswahl › Weiche Kante …}, {Bild › Auswahl › Auswahl vergrößern …} :: Ammorbidire o spostare i bordi.
+- {Bild › Auswahl › Pixelauswahl speichern …}, {Bild › Auswahl › Pixelauswahl laden …} :: Conservare per dopo.
+- {Bild › Ausgewählte Pixel › Ausgewählte Pixel löschen}, {Bild › Ausgewählte Pixel › Ausgewählte Pixel füllen} :: Eliminare o riempire di colore.
+- {Bild › Ausgewählte Pixel › Als neues Bild kopieren}, {Bild › Ausgewählte Pixel › Als neues Bild ausschneiden}, {Bild › Ausgewählte Pixel › Bild auf Auswahl zuschneiden} :: Staccare un pezzo o tagliare via tutto il resto.
+- {Bild › Ausgewählte Pixel › Auswahl in Pfad umwandeln} :: Fa della selezione una forma vettoriale.
+
+## retusche | Ritocco
+- {Bild › Retusche › Reparatur-Pinsel mit Quelle} :: Alt + clic su un punto pulito, poi dipingi sul difetto. Colore e luce si adattano.
+- {Bild › Retusche › Staub und Kratzer entfernen …} :: Pulisce in una volta un’immagine scansionata.
+- {Stempel}, {Rote Augen entfernen}, {Farbe ersetzen}, {Wischfinger} :: Copiare, occhi rossi, ricolorare e sfumare.
+- {Weichzeichner}, {Scharfzeichner}, {Abwedler}, {Nachbelichter}, {Schwamm} :: Rendere alcuni punti più morbidi, nitidi, chiari, scuri o colorati.
+- {Filter › Foto bearbeiten (rechnet in den Pixeln) › Haut glätten …} :: Leviga la pelle, occhi e capelli restano nitidi.
+
+## verformen | Ritagliare e deformare
+- {Bild › Zuschneiden und Verformen › Zuschneiden und geraderichten} :: Traccia il riquadro, ruota dall’esterno, conferma con Invio.
+- {Bild › Zuschneiden und Verformen › Perspektivisch zuschneiden} :: Fai clic sui quattro angoli di un libro o di un cartello e viene raddrizzato.
+- {Bild › Zuschneiden und Verformen › Formgitter} :: Metti gli spilli e piega un braccio o una coda.
+- {Bild › Zuschneiden und Verformen › Gitter verkrümmen} :: Tira i punti di una griglia.
+- {Bild › Zuschneiden und Verformen › Fluchtpunkt} :: Clonare e inserire immagini nella prospettiva di una parete.
+- {Bild › Zuschneiden und Verformen › Objektivkorrektur …} :: Corregge linee curve e angoli scuri.
+- {Filter › Foto bearbeiten (rechnet in den Pixeln) › Verflüssigen (Pinsel)} :: Spingere, girare a vortice, gonfiare e tornare indietro.
+- {Bild › Foto vergrößern …} :: Ingrandisce sul tuo dispositivo o con l’IA.
+
+## mehrere | Unire più foto
+Seleziona le foto insieme.
+- {Bild › Mehrere Fotos verbinden › Panorama aus mehreren Fotos …} :: Cuce insieme scatti che si sovrappongono.
+- {Bild › Mehrere Fotos verbinden › Belichtungen zusammenfügen (HDR) …} :: Da scatti chiari e scuri nasce una foto equilibrata.
+- {Bild › Mehrere Fotos verbinden › Schärfe stapeln …} :: Prende da ogni scatto la parte nitida.
+- {Bild › Mehrere Fotos verbinden › Ebenen automatisch ausrichten …} :: Fa combaciare scatti dello stesso soggetto.
+
+## tiefe | Foto con profondità
+!bild tiefe | Dare una nuova luce a una foto
+YugoArt stima che cosa nella foto sta davanti e che cosa dietro. La prima volta vengono caricati 42 MB per il riconoscimento preciso, la foto resta sul tuo dispositivo.
+- {Bild › Foto mit Tiefe › Foto neu beleuchten …} :: Mettere lampade proprie nell’immagine e spostarle con il mouse.
+- {Bild › Foto mit Tiefe › Kamerafahrt durch das Foto …} :: Un breve filmato in cui primo piano e sfondo si muovono in modo diverso.
+- {Bild › Foto mit Tiefe › Räumliches Foto …}, {Bild › Foto mit Tiefe › Räumliches Foto fürs Web speichern …} :: Una foto che si muove con il mouse.
+- {Bild › Foto mit Tiefe › Tiefenkarte als Bild} :: L’immagine grigia delle distanze, da riutilizzare.
+!bsp foto-mit-tiefe
+
+## raw | RAW, grande profondità di colore e bicromia
+- {Bild › RAW und hohe Farbtiefe › RAW-Foto entwickeln …} :: Apre i file direttamente dalla fotocamera e regola bilanciamento del bianco, luce e nitidezza.
+- {Bild › RAW und hohe Farbtiefe › Hohe Farbtiefe entwickeln (16 und 32 Bit) …}, {Bild › RAW und hohe Farbtiefe › In 16 oder 32 Bit speichern …} :: Per TIFF, PNG, HDR ed EXR con gradazioni più fini. Pennelli e filtri lavorano a 8 bit.
+- {Bild › Duplex und Lab › Duplex …} :: Un’immagine grigia in due, tre o quattro inchiostri.
+- {Bild › Duplex und Lab › Lab-Farben …}, {Bild › Duplex und Lab › In Lab-Kanäle teilen}, {Bild › Duplex und Lab › Lab-Kanäle verbinden} :: Lavorare separatamente su luminosità e colore.
+- {Fenster › Palette „Kanäle“} :: Vedere e dipingere rosso, verde e blu uno per uno.
+
+# masken | Correzioni, maschere e oggetti avanzati
+
+## korrekturen | Correggere luce e colore
+!bild korrektur | Curve con anteprima
+Le correzioni non cambiano l’immagine, stanno sopra e restano regolabili. Dalla sezione {Korrekturen für die Auswahl} agiscono su un oggetto, come {Einstellungsebene: wirkt auf alles darunter} su tutto il disegno sotto di esse. Sono tutte nella palette {Korrekturen}.
+- {Filter › Korrekturen für die Auswahl › Tonwertkorrektur …}, {Filter › Korrekturen für die Auswahl › Gradationskurven …} :: Regolare con precisione i toni scuri, medi e chiari.
+- {Filter › Korrekturen für die Auswahl › Helligkeit und Kontrast …}, {Filter › Korrekturen für die Auswahl › Belichtung …}, {Filter › Korrekturen für die Auswahl › Tiefen und Lichter …} :: Semplicemente più chiaro, più scuro o più equilibrato.
+- {Filter › Korrekturen für die Auswahl › Farbton und Sättigung …}, {Filter › Korrekturen für die Auswahl › Dynamik …}, {Filter › Korrekturen für die Auswahl › Farbbalance …}, {Filter › Korrekturen für die Auswahl › Selektive Farbkorrektur …} :: Spostare, rinforzare o cambiare i colori uno per uno. La vividezza rispetta i toni della pelle.
+- {Filter › Korrekturen für die Auswahl › Schwarzweiß …}, {Filter › Korrekturen für die Auswahl › Fotofilter …}, {Filter › Korrekturen für die Auswahl › Farblook (Color Lookup) …}, {Filter › Korrekturen für die Auswahl › Verlaufsumsetzung …} :: Bianco e nero con un cursore per ogni colore, atmosfera calda o fredda, 16 look pronti.
+- {Filter › Korrekturen für die Auswahl › Kanalmixer …}, {Filter › Korrekturen für die Auswahl › Tontrennung …}, {Filter › Korrekturen für die Auswahl › Schwellenwert …}, {Filter › Korrekturen für die Auswahl › Umkehren (Negativ) …} :: Mescolare i canali, pochi livelli di colore, bianco e nero puro o negativo.
+
+## fotofilter | Filtri per le foto
+I filtri di {Foto bearbeiten (rechnet in den Pixeln)} e di {Verzerren (rechnet in den Pixeln)} cambiano l’immagine stessa. Con Ctrl + Z torni indietro. Gli altri restano modificabili.
+- {Filter › Foto bearbeiten (rechnet in den Pixeln) › Rauschen reduzieren …}, {Filter › Foto bearbeiten (rechnet in den Pixeln) › Klarheit und Dunst …} :: Migliorare foto sgranate o spente.
+- {Filter › Foto bearbeiten (rechnet in den Pixeln) › Tiefenschärfe …}, {Filter › Foto bearbeiten (rechnet in den Pixeln) › Feld- und Pfad-Weichzeichnung} :: Sfocare lo sfondo o suggerire il movimento.
+- {Filter › Foto bearbeiten (rechnet in den Pixeln) › Himmel austauschen …} :: Trova da solo il cielo e ne mette un altro.
+- {Filter › Foto bearbeiten (rechnet in den Pixeln) › Gleiche Farbe …}, {Filter › Foto bearbeiten (rechnet in den Pixeln) › Farbtabelle (.cube) anwenden …} :: Prendere l’atmosfera di colore di un’altra foto o di una tabella di colori.
+- {Filter › Foto bearbeiten (rechnet in den Pixeln) › Beleuchtung …}, {Filter › Foto bearbeiten (rechnet in den Pixeln) › Eigener Filter …} :: Mettere riflettori o far calcolare numeri propri.
+- {Filter › Verzerren (rechnet in den Pixeln) › Strudel …}, {Filter › Verzerren (rechnet in den Pixeln) › Wellen …}, {Filter › Verzerren (rechnet in den Pixeln) › Kräuseln …}, {Filter › Verzerren (rechnet in den Pixeln) › Wasserringe …}, {Filter › Verzerren (rechnet in den Pixeln) › Wölben und Einziehen …}, {Filter › Verzerren (rechnet in den Pixeln) › Polarkoordinaten …}, {Filter › Verzerren (rechnet in den Pixeln) › Versetzen …} :: Deforma tutta l’immagine o la selezione di pixel.
+- {Filter › Weich- und Scharfzeichnen › Hochpass …}, {Filter › Licht und Farbe › Weiches Licht …}, {Filter › Licht und Farbe › Vignette …}, {Filter › Licht und Farbe › Farbränder verschieben …} :: Nitidezza, bagliore delicato, angoli scuri e frange di colore.
+- {Filter › Stilisieren › Relieffilter …}, {Filter › Stilisieren › Konturen finden …} :: Come in rilievo o disegnato.
+
+## maske | Maschere
+Una maschera copre parti di un oggetto senza cancellare nulla. Il bianco mostra, il nero nasconde.
+- {Maske › Maske anlegen › Maske malen} :: Coprire e far tornare con il pennello. Alt o X cambia modo.
+- {Maske › Maske anlegen › Verlaufsmaske ziehen} :: Far svanire gradualmente.
+- {Maske › Maske anlegen › Aus der Pixelauswahl}, {Maske › Maske anlegen › Aus dem obersten Objekt …} :: La selezione o la forma diventa una maschera.
+- {Maske › Maske anlegen › Leere Maske, alles sichtbar}, {Maske › Maske anlegen › Leere Maske, alles verdeckt}, {Maske › Maske anlegen › Scharf in Form einfügen} :: Iniziare da vuota o ritagliare di netto in una forma.
+- {Maske › Maske ändern › Kanten-Pinsel für Haare}, {Maske › Maske ändern › Randfarben säubern} :: Migliorare capelli e frange di colore dopo lo scontorno.
+- {Maske › Maske ändern › Umkehren}, {Maske › Maske ändern › Ein- oder ausschalten}, {Maske › Maske ändern › Verdeckte Stellen rot zeigen} :: Controllare e confrontare.
+- {Maske › Maske ändern › Maske kopieren}, {Maske › Maske ändern › Maske einfügen}, {Maske › Maske ändern › Fest einrechnen}, {Maske › Maske ändern › Maske löschen} :: Trasferire, applicare per sempre o rimuovere.
+
+## smart | Oggetti avanzati
+Un oggetto avanzato protegge il suo originale. Puoi rimpicciolirlo e ingrandirlo quanto vuoi senza che peggiori.
+- {Smart › In Smart-Objekt umwandeln}, {Smart › Datei als Smart-Objekt einsetzen …} :: Dalla selezione o da un file.
+- {Smart › Inhalt öffnen und bearbeiten} :: Apre il contenuto in una scheda propria. {Übernehmen} aggiorna tutte le copie.
+- {Smart › Inhalt durch eine Datei ersetzen …}, {Smart › Inhalt durch die übrige Auswahl ersetzen} :: Posizione, dimensione, maschera e filtri restano. Utile per i modelli.
+- {Smart › Eigenständige Kopie}, {Smart › Originalgröße wiederherstellen}, {Smart › Inhalt als Datei sichern …}, {Smart › In normale Objekte zurückwandeln} :: Separare, ripristinare, estrarre o sciogliere.
+
+# malen | Dipingere come su carta
+
+## malmittel | Colori, matite e pennelli vivi
+!bild pinsel | Dall’alto: piume, pelo ed erba, orbita, corrente, scintille, polvere di stelle e nebbia
+Nel gruppo {Malen} ci sono olio, acquerello, gesso, matite e pennelli vivi, ognuno con altri dietro il triangolo. Si dipinge in un’immagine. Se non c’è, ne nasce una nuova.
+1. Apri {Malen › Palette „Malen“ mit Papier und Farbmischer} e scegli una carta.
+2. Prendi per esempio {Ölfarbe} o {Nasses Aquarell} e dipingi.
+3. Mescola due colori nel miscelatore e prendi il tono con Alt + clic.
+- {Malen › Farben mischen wie echte Farbe} :: Blu e giallo danno il verde, come con i colori in tubetto. {Malen › Zwei Farben mischen …} mostra tutti i passaggi intermedi.
+- {Malen › Ruhige Hand: aus}, {Malen › Ruhige Hand: leicht}, {Malen › Ruhige Hand: mittel}, {Malen › Ruhige Hand: stark} :: Compensa il tremolio.
+- {Malen › Ohne Spiegeln malen}, {Malen › Spiegeln: links und rechts}, {Malen › Spiegeln: oben und unten}, {Malen › Spiegeln: vierfach} :: Ogni tratto appare specchiato.
+- {Malen › Kaleidoskop, 6 Teile}, {Malen › Kaleidoskop, 8 Teile}, {Malen › Kaleidoskop, 12 Teile} :: Stelle e mandala con un solo tratto.
+!bsp pinsel
+
+## fotomalen | Dipingere con una foto
+- {Malen › Foto automatisch malen …} :: Fa di una foto un dipinto.
+- {Malen › Foto als Gemälde klonen …} :: Dipingi tu, i colori vengono dalla foto. {Malen › Farben vom Foto nehmen} e {Malen › Foto als Pauspapier zeigen} attivano e disattivano gli aiuti.
+- {Malen › Pinsel aus Foto …}, {Malen › Fotopinsel} :: Dipinge con ruggine, roccia o stoffa presi da una foto, o timbra un motivo.
+- {Malen › Papierstruktur auf das Bild legen …} :: Dà una superficie all’immagine finita.
+
+# mockup | Stampare un motivo su una foto
+
+## tshirt | Prova tu: un logo sulla maglietta
+!bild mockup | Il motivo prende le pieghe e la luce
+1. Disegna un motivo o scrivi una parola e lasciala selezionata.
+2. Scegli {Mockup › Übungsfotos zum Ausprobieren › T-Shirt}. Il tuo motivo è già sulla stoffa.
+3. Trascina gli angoli nella posizione giusta. {Mockup › Motiv auf ein Foto drucken › Verformen} fa riapparire le maniglie.
+Con una foto tua funziona allo stesso modo: seleziona insieme foto e motivo e scegli {Mockup › Motiv auf ein Foto drucken › Motiv auf Foto legen}.
+- {Mockup › Motiv auf ein Foto drucken › An Wölbungen anschmiegen} :: Più maniglie per pieghe e superfici rotonde. Per tazze e bottiglie aiuta il cursore {Rundung}.
+- {Mockup › Motiv auf ein Foto drucken › Motiv bearbeiten}, {Mockup › Motiv auf ein Foto drucken › Motiv ersetzen …}, {Mockup › Motiv auf ein Foto drucken › Weiteres Motiv …} :: Cambiare solo il motivo, tutto il resto rimane.
+- {Mockup › Motiv auf ein Foto drucken › Vom Foto lösen} :: Separa di nuovo motivo e foto.
+- {Mockup › Übungsfotos zum Ausprobieren › Stoff mit Falten}, {Mockup › Übungsfotos zum Ausprobieren › Tasse}, {Mockup › Übungsfotos zum Ausprobieren › Karte auf dem Tisch} :: Altre foto per esercitarsi.
+
+# 3d | Solidi 3D
+
+## koerper | Inserire e combinare solidi
+Nel menu {3D}, in {Einsetzen}, scegli uno dei 21 solidi, per esempio {3D › Einsetzen › Würfel}, {3D › Einsetzen › Kugel}, {3D › Einsetzen › Zahnrad} o {3D › Einsetzen › 3D-Text}. Sulla pagina lo ruoti con {3D › 3D-Körper drehen}.
+1. Inserisci un cubo e una sfera e mettili uno sopra l’altro.
+2. Seleziona entrambi.
+3. Scegli {3D › Körper rechnen › Stanzen (obere schneiden unteren)}. La sfera scava una conca nel cubo.
+- {3D › Körper rechnen › Vereinigen}, {3D › Körper rechnen › Teilen}, {3D › Körper rechnen › Schnittmenge} :: Come per i vettori, ma nello spazio.
+- {3D › Körper rechnen › Halbieren, vierteln, in Scheiben …} :: Taglia un solido in parti uguali.
+- {3D › Körper rechnen › Auflösen}, {3D › Körper rechnen › Zu einer Szene zusammenlegen} :: Ritrovare i solidi di partenza o metterne diversi insieme in uno spazio.
+- {3D › Aus Vektorform oder Text › In die Tiefe ziehen}, {3D › Aus Vektorform oder Text › Um die linke Kante drehen} :: Una forma piatta diventa un blocco o un vaso.
+- {3D › Aus Vektorform oder Text › Entlang einer Linie ziehen (Rohr, Kabel, Rahmen)} :: La linea diventa un tubo. Aggiungi una piccola forma chiusa e diventa la sezione.
+!bsp koerper-3d
+
+## raum | Lo spazio 3D
+!bild raum | Lo spazio 3D con misure, materiale e luce
+Un doppio clic su un solido o {3D › 3D-Raum öffnen …} porta nello spazio. Trascinare accanto ai solidi gira la scena, un clic su X, Y o Z mostra proprio quel lato. A destra ci sono misure, materiale, luce, deformazione, duplicazione e {Foto auflegen}.
+- Punti, spigoli, facce :: In alto a sinistra o con P, K e L. Fai clic e trascina la maniglia colorata. Con {Herausziehen} (D), {Nach innen} (I) e {Abschrägen} (A) la forma continua a crescere.
+- {3D › Kneten (mit dem Pinsel formen) …} :: Modella la superficie come la creta. Maiusc leviga, Ctrl inverte.
+- {3D › Linie im 3D-Raum zeichnen …} :: Un tubo libero nello spazio, punto per punto.
+- {Links und rechts} :: Ogni modifica avviene su entrambi i lati, ottimo per volti e animali.
+
+## modelle | Cercare, aprire e salvare modelli
+- {3D › Fertiges Modell suchen …} :: Circa 14 000 modelli gratuiti, senza account. Chi devi citare come autore è scritto in {3D › Quellen der Modelle …}.
+- {3D › Modell in Teile zerlegen …} :: Divide per esempio un cane in testa, tronco, zampe e coda.
+- {3D › 3D-Datei öffnen …} :: STL, 3MF, OBJ, GLB, glTF e FBX, anche dentro un file ZIP.
+- {3D › Als 3D-Datei speichern …} :: STL e 3MF per la stampante 3D, OBJ e GLB per altri programmi.
+- {3D › Drehanimation als GIF …} :: Il solido fa un giro completo.
+!tipp Sulla pagina e nel PDF un solido è un’immagine, non un vettore. Lo spazio 3D ha bisogno di WebGL, che quasi tutti i browser hanno.
+
+# animation | Animazione
+
+## zeitleiste | Prova tu: il primo movimento
+!bild zeitleiste | La timeline con i fotogrammi chiave
+1. Apri la timeline con {Animation › Zeitleiste} (F9).
+2. Disegna un cerchio sul bordo sinistro, lascialo selezionato e scegli {Animation › Schlüsselbild setzen}.
+3. Fai clic su 2 secondi nella timeline e trascina il cerchio a destra. Il secondo fotogramma chiave nasce da solo.
+4. Premi Invio. {Animation › Abspielen / Anhalten} fa lo stesso.
+Non cambia dolcemente solo la posizione, ma anche dimensione, colore, forma, sfumatura ed effetti. {Animation › Bewegung entfernen} toglie tutto.
+!bsp kueste
+
+## fertige | Movimenti pronti e lettere
+- {Animation › Effekt wählen …} :: Entrare in volo, saltellare, pulsare e altro, con anteprima.
+- {Animation › An einer Linie entlang …} :: Un oggetto segue una linea disegnata.
+- {Animation › Buchstaben, Teile, Objekte einzeln …} :: Lettere, parti di un gruppo o più oggetti appaiono uno dopo l’altro.
+- {Animation › Kamera} :: Si sposta sulla pagina e ingrandisce. Anche lei ha fotogrammi chiave.
+- {Animation › Farben, Rauch und Wasser › Farben fließen lassen …}, {Animation › Farben, Rauch und Wasser › Rauch, Nebel, Wolken, Regen …}, {Animation › Farben, Rauch und Wasser › Fließendes Wasser …} :: Vedi [[fliessen]].
+!bsp kamera-und-ton
+
+## tempo | Curva di velocità
+!bild tempokurve | Ripido è veloce, piatto è lento
+Fai clic su un fotogramma chiave e poi su {Animation › Tempokurve …}. Trascina le maniglie rotonde, aggiungi punti con un doppio clic o prendi una curva pronta. {Übergang abspielen} ripete solo questo tratto mentre continui a trascinare.
+!bsp tempokurve
+
+## knochen | Personaggi con ossa e articolazioni
+!bild knochen | Un personaggio con il suo scheletro
+1. Seleziona un personaggio disegnato o una foto scontornata.
+2. Scegli {Animation › Fertiges Gerüst einsetzen …} o metti tu le articolazioni con {Animation › Knochen und Gelenke}.
+3. Trascina le articolazioni nei punti giusti.
+4. Apri la timeline e tira una mano o un piede. Il resto segue, e a ogni momento nasce un fotogramma chiave.
+Maiusc + clic tiene ferma un’articolazione, per esempio un piede a terra.
+!bsp knochen
+
+## bildfuerbild | Fotogramma per fotogramma e video
+- {Animation › Nachbarbilder › Nachbarbilder zeigen}, {Animation › Nachbarbilder › Nachbarbilder einstellen …} :: Il fotogramma precedente e quello successivo traspaiono.
+- {Animation › Nachbarbilder › Bild für Bild zeichnen} :: Cartoni animati come su carta, ogni fotogramma disegnato da capo.
+- {Animation › Video › Video einfügen …}, {Animation › Video › Video einstellen …} :: Un video come livello, fino a 100 MB. Sopra puoi disegnare e scrivere.
+- {Animation › Video › Standbild aus dem Video}, {Animation › Video › Einzelbilder aus dem Video …} :: Estrarre immagini.
+
+## film | Salvare il filmato
+!bild film | I formati per il filmato finito
+{Animation › Film speichern (MP4, GIF, SVG …) …} scrive MP4, WebM, GIF, SVG o singole immagini PNG. Usa MP4 per telefono e social, GIF per brevi cicli, SVG per siti web. Solo MP4 e WebM hanno l’audio.
+- {Animation › Für andere Programme speichern › Lottie speichern (.json) …} :: Per app e siti web.
+- {Animation › Für andere Programme speichern › Für After Effects speichern (.jsx) …} :: Uno script ricostruisce l’animazione in After Effects da CS4 in poi.
+- {Animation › Für andere Programme speichern › 3D-Körper mit Bewegung speichern (.glb)} :: Per giochi e programmi 3D.
+- {Animation › Nur Bewegungen › Nur Bewegungen speichern (.json)}, {Animation › Nur Bewegungen › Bewegungen laden (.json) …} :: Trasferire lo stesso movimento su un altro disegno.
+
+# ton | Audio e musica
+
+## tonstudio | Lo studio audio
+!bild tonstudio | Costruire un brano: strumenti, battute e note
+{Animation › Ton › Tonstudio …} ha quattro sezioni.
+- {Bearbeiten} :: Tagliare, più forte e più piano, togliere il rumore, riverbero, tempo e altezza. Seleziona un punto, altrimenti tutto agisce sull’intero suono.
+- {Eigenes Geräusch} :: Fino a sei strati di suono. Altezza e volume li disegni con il mouse, oppure imiti il rumore con la bocca.
+- {Fertige Geräusche} :: 40 rumori come salto, moneta, pioggia e vento, tutti regolabili.
+- {Musik bauen} :: Scegliere stile e strumenti, mettere note o far inventare un brano.
+Con {In den Film} il suono va nella timeline, con {Ins Spiel} tra i suoni del gioco. Come file ci sono WAV, FLAC e M4A, come .json tutto resta modificabile.
+!bsp tonstudio
+
+## tonfilm | L’audio nell’animazione
+- {Animation › Ton › Ton hinzufügen …}, {Animation › Ton › Ton aufnehmen (Mikrofon) …} :: Un file o la tua voce.
+- {Animation › Ton › Eigenes Geräusch bauen …}, {Animation › Ton › Fertige Geräusche …}, {Animation › Ton › Musik bauen …} :: Porta direttamente nella sezione giusta dello studio audio.
+- {Animation › Ton › Ton bearbeiten …}, {Animation › Ton › Ton ab dem Zeiger ausblenden}, {Animation › Ton › Ton am Zeiger teilen} :: Tagliare e fare transizioni.
+- {Animation › Ton › Takt erkennen}, {Animation › Ton › Zum nächsten Taktschlag} :: Mette segni sui battiti, così i movimenti vanno a tempo.
+- {Animation › Ton › Bewegung nach dem Ton …} :: Gli oggetti crescono, saltano o brillano con il volume.
+- {Animation › Ton › Übrige Töne leiser …} :: Abbassa la musica mentre qualcuno parla.
+
+# spiele | Creare giochi
+
+## verhalten | Prova tu: un gioco senza programmare
+!bild spiel | La finestra per script e giochi
+1. Disegna un personaggio, un pavimento e qualche moneta. Dai un nome a ogni oggetto nella palette {Ebenen}.
+2. Apri {Animation › Spiele › Skript und Spiel …}. Lo stesso comando è nel menu {Datei}.
+3. In {Verhalten} fai clic sul personaggio e scegli {Mit Tasten laufen} e {Springen}.
+4. Dai alle monete {Eingesammelt werden} e al pavimento {Fest wie eine Wand}.
+5. Premi {Spiel testen}.
+6. {Als Spiel speichern} scrive un unico file HTML. Funziona senza Internet su computer, telefono e tablet.
+Gli oggetti con lo stesso nome contano come gruppo, un comportamento vale allora per tutti. Ogni pagina del disegno è una scena, per esempio schermata iniziale, gioco e fine.
+!bsp fuchs-und-igel
+
+## skript | Con JavaScript
+Chi vuole di più scrive da sé. Mentre digiti, YugoArt propone comandi e i nomi del tuo disegno e mostra gli errori con il numero di riga. Questo script fa correre e saltare un personaggio:
+!code spiel
+I movimenti come «correre» si disegnano nella timeline. Tutti i comandi sono in [[ref-spiel]]. Gli script girano isolati e non partono mai da soli, nemmeno dai disegni di altri.
+!bsp fuchs-faengt-muenzen
+
+## spielbeispiele | Guardare giochi finiti
+Puoi giocare a questi giochi, aprirli e trasformarli. Se nel giardino delle bacche sposti una siepe, cambia il labirinto. {Beispiele › Spiele › Alle Spiele im Browser spielen …} li mostra tutti e sei.
+!bsp igels-beerengarten
+!bsp wal-bruno
+!bsp obstkran
+
+## bogen | Sprite sheet per altri programmi
+{Animation › Spiele › Bilderbogen für Spiele …} disegna i tuoi personaggi fotogramma per fotogramma e li mette su un foglio, insieme a un file con le posizioni. Funziona con Phaser, PixiJS, Godot, Unity, GameMaker e siti web.
+!bild bogen | Personaggi e i loro movimenti su un foglio
+
+# web | Siti web e pulsanti
+
+## schalter | Prova tu: una pagina cliccabile
+!bild web | Un piccolo sito web con pulsanti
+1. Crea due pagine e dai loro un nome nella palette {Seiten}, per esempio Inizio e Contatto.
+2. Scegli {Kreativ › Web und Schaltflächen › Schaltfläche einsetzen …} e scrivi i due nomi separati da una virgola. Ogni pulsante porta allora alla pagina con lo stesso nome.
+3. Scegli {Kreativ › Web und Schaltflächen › Entwurf ausprobieren …} e prova a fare clic ovunque.
+4. {Kreativ › Web und Schaltflächen › Als Webseite speichern …} ne fa un file HTML finito.
+- {Kreativ › Web und Schaltflächen › In Schaltfläche umwandeln} :: Ogni disegno può diventare un pulsante. In {Objekt} crei {Normal}, {Maus darüber} e {Gedrückt}.
+- {Kreativ › Web und Schaltflächen › Link …}, {Kreativ › Web und Schaltflächen › Klickbereich auf die Auswahl legen …} :: Rendere cliccabili oggetti o parti di un’immagine.
+- {Kreativ › Web und Schaltflächen › Slice auf die Auswahl legen}, {Kreativ › Web und Schaltflächen › Slices aus den Hilfslinien}, {Kreativ › Web und Schaltflächen › Slices speichern …} :: Dividere il progetto in singole immagini.
+- {Ändern › Mitwachsender Rahmen …} :: Dispone i contenuti affiancati o uno sotto l’altro e si adatta quando il testo si allunga.
+!bsp webseite
+
+# laser | Laser, plotter e misure
+
+## schachtel | Prova tu: una scatola di legno
+!bild laser | Inserisci le misure, l’anteprima mostra i pezzi
+1. Misura con precisione lo spessore del tuo materiale.
+2. Inserisci {Xtras › Laser und Plotter › Probestück für den Schnittspalt} e taglialo. Così vedi quanto toglie il raggio.
+3. Apri {Xtras › Laser und Plotter › Schachtel mit Zinken …} e inserisci misure, spessore e larghezza del taglio.
+4. Controlla tutto con {Xtras › Laser und Plotter › Laser-Check …}. Rosso è doppio, arancione una fessura, viola aperto. Un pulsante lo corregge.
+5. Salva con {Datei › Für andere Programme speichern › Als DXF speichern …} o come SVG.
+- {Xtras › Laser und Plotter › Teile verschachteln …} :: Dispone i pezzi sulla lastra risparmiando spazio.
+- {Xtras › Laser und Plotter › Schnittspalt ausgleichen …} :: Ingrandisce i pezzi della larghezza del raggio, così combaciano.
+- {Xtras › Fläche und Umfang messen …} :: Superficie, perimetro e lunghezza della selezione.
+!bsp laser
+!tipp Taglia sempre prima un pezzo di prova. Queste funzioni non sono ancora state provate su un vero laser.
+
+# serien | Serie, grafici e codici
+
+## serie | Prova tu: targhette con il nome da una tabella
+!bild serie | Modello, tabella e anteprima
+1. Disegna una targhetta nella dimensione che vuoi.
+2. Apri {Datei › Spiele und Serien › Serienbilder aus Tabelle …} e carica un file Excel, ODS o CSV, oppure digita i nomi.
+3. Fai clic sul nome di una colonna, il segnaposto va sulla targhetta.
+4. Scegli la carta o etichette pronte e crea le schede.
+YugoArt trova le foto dal nome del file nella tabella. Ci sono anche numeri progressivi, codici QR e segni di taglio. Tabella e foto restano sul tuo dispositivo.
+!bsp serie-schild
+!bsp serie-ticket
+!bsp serie-adresse
+
+## diagramm | Grafici e codici
+- {Xtras › Diagramm …} :: Colonne, barre, linee, torte e altro da una piccola tabella. I numeri restano modificabili.
+- {Xtras › QR-Code oder Strichcode …} :: Per indirizzi web, testi o numeri di articolo, come vettori nitidi.
+!bild diagramm | Un grafico da una piccola tabella
+
+# ki | Immagini, audio e 3D con l’IA
+
+## kidienste | Che cosa si può fare con l’IA
+!bild ki | La finestra per l’IA
+L’IA calcola presso servizi esterni su Internet. Quindi non inviare immagini riservate. Niente parte da solo, e ciò che costa mostra prima il prezzo sul pulsante. YugoArt stesso non costa mai nulla.
+- {KI › Bild erzeugen › Bild aus Text …} :: Funziona senza account, con un tempo di attesa e un piccolo logo del servizio.
+- {KI › Bild ändern › Im Bild ändern oder entfernen …}, {KI › Bild ändern › Gegenstand entfernen …}, {KI › Bild ändern › Hintergrund entfernen oder ersetzen …} :: Dipingi su un punto e descrivi che cosa deve esserci.
+- {KI › Bild ändern › Bild über den Rand erweitern …}, {KI › Bild ändern › Foto vergrößern …}, {KI › Bild ändern › Altes Foto einfärben …} :: Completare, rendere nitide e colorare le foto.
+- {KI › Bild ändern › Motiv an die Umgebung anpassen …}, {KI › Bild ändern › Zeichnung aus anderem Winkel …} :: Adattare la luce o mostrare un personaggio di lato.
+- {KI › Vektorzeichnung › Vektorzeichnung aus Bild …}, {KI › Vektorzeichnung › Vektorzeichnung aus Text …} :: Dà tracciati modificabili.
+- {KI › 3D › 3D-Körper aus Bild …}, {KI › 3D › 3D-Körper aus Text …}, {KI › 3D › 3D-Objekt mit KI bemalen …}, {KI › 3D › Fertiges 3D-Modell suchen …} :: Solidi per lo spazio 3D. La ricerca non ha bisogno di IA.
+- {KI › Ton › Text vorlesen lassen …}, {KI › Ton › Geräusch erzeugen …}, {KI › Ton › Musik erzeugen …}, {KI › Video erzeugen …} :: Con il tuo account di Pollinations.
+- {KI › Bild erzeugen › Bild mit Recraft (kostet) …}, {KI › Bild erzeugen › Eigenen Stil anlegen (Recraft) …}, {KI › Vektorzeichnung › Vektorzeichnung mit Recraft (kostet) …} :: Risultati particolarmente puliti, a pagamento presso Recraft.
+
+## konto | Configurare un account
+1. Apri {KI › Konto und Zugangsschlüssel …}.
+2. Segui il link al servizio, crea lì un account gratuito e una chiave.
+3. Incolla la chiave e salva.
+La chiave è come una password, non darla a nessuno. Resta nel tuo browser e non si trova mai in un disegno. Quando una quantità gratuita è finita, si passa al prossimo servizio gratuito inserito, oppure si continua il giorno dopo.
+!tipp I risultati dell’IA sono ogni volta diversi. Riprova con una descrizione più precisa.
+
+# dateien | Aprire, esportare e stampare
+
+## oeffnen | File da altri programmi
+| Programma | Che cosa funziona | Buono a sapersi
+| FreeHand da 3 a MX | aprire | I font mancanti vengono sostituiti.
+| Illustrator (.ai) | aprire e salvare | Livelli, tracciati, testo, sfumature e immagini.
+| Photoshop (.psd, .psb) | aprire e salvare come .psd | Con livelli, maschere, testo ed effetti. Dopo l’apertura leggi che cosa è stato semplificato.
+| CorelDRAW (.cdr) | aprire | Per CorelDRAW viene salvato un file .ai, che può aprire.
+| DXF, PDF, SVG | aprire e salvare | DXF conosce solo linee e superfici.
+| PNG, JPEG, GIF, WebP, TIFF, RAW | aprire | Le immagini vengono ridotte a un massimo di 5000 pixel.
+| STL, 3MF, OBJ, GLB, FBX | aprire e salvare | FBX solo in apertura. Vedi [[modelle]].
+| Excel, ODS, CSV | aprire | Porta alle immagini in serie.
+Se manca un font, caricalo con {Text › Schriften › Eigene Schrift laden (TTF, OTF, WOFF) …} e appare l’originale.
+
+## export | Esportare
+!bild export | Tutti i formati in una finestra
+{Datei › Exportieren …} (Ctrl + E) mostra tutti i formati con anteprima e dimensione del file. Scegli pagina, selezione o {Ausgabebereich}, e inoltre risoluzione e sfondo trasparente.
+- {Datei › Schnell exportieren › Als PNG exportieren …}, {Datei › Schnell exportieren › Als JPEG exportieren …} :: PNG per disegni e trasparenze, JPEG per foto.
+- {Datei › Schnell exportieren › Als SVG exportieren …}, {Datei › Schnell exportieren › Als PDF exportieren …}, {Datei › Für andere Programme speichern › Als EPS exportieren …} :: Vettori che restano sempre nitidi. Il PDF può avere anche una password.
+- {Datei › Schnell exportieren › Als GIF exportieren …} :: Piccole immagini con pochi colori.
+- {Datei › Schnell exportieren › Für Bildschirme exportieren …} :: Molti oggetti e dimensioni in una volta.
+- {Datei › Schnell exportieren › CSS der Auswahl …} :: Colori, angoli e ombre come codice per siti web.
+- {Datei › Für andere Programme speichern › Für Illustrator speichern (.ai) …}, {Datei › Für andere Programme speichern › Für Photoshop speichern (.psd) …}, {Datei › Für andere Programme speichern › Für CorelDRAW speichern …} :: Per continuare in altri programmi, in RGB o CMYK.
+
+## verknuepft | Immagini collegate
+{Datei › Verknüpfte Bilder und Verpacken › Bild verknüpft platzieren …} ricorda il file. Se lo cambi in un altro programma, {Datei › Verknüpfte Bilder und Verpacken › Verknüpfte Bilder …} prende la nuova versione. {Datei › Verknüpfte Bilder und Verpacken › Verpacken …} mette disegno, immagini e font in un file ZIP.
+
+## druck | Stampa e tipografia
+!bild druck | Anteprima di stampa con controllo e singoli inchiostri
+1. Imposta l’abbondanza in {Seiten}, di solito 3 mm.
+2. Apri {Datei › Druckerei › Druckvorschau und Prüfung …}. Lì leggi che cosa può dare problemi, per esempio immagini troppo grossolane.
+3. Scegli {Datei › Druckerei › Druck-PDF für die Druckerei …}. L’impostazione predefinita è PDF/X-4 con ISO Coated v2 300 %. Chiedi alla tipografia se va bene.
+- {Datei › Drucken …} :: Stampa direttamente sulla tua stampante.
+- {Datei › Druckerei › Farbauszüge …} :: Una pagina per ogni inchiostro.
+- Tinte piatte e sovrastampa :: Le tinte piatte si creano nei campioni, {Überdrucken} è disponibile per ogni riempimento e contorno.
+
+# arbeiten | Lavorare più in fretta e ampliare
+
+## aktionen | Azioni, cronologia e scorciatoie da tastiera
+- {Xtras › Aktionen › Aktion aufnehmen …}, {Xtras › Aktionen › Aktionen (Palette)} :: Registra i passi e li ripete premendo un pulsante.
+- {Xtras › Aktionen › Stapelverarbeitung …} :: Applica un’azione a molti file, per esempio per rimpicciolire cento foto.
+- {Xtras › Protokoll (Palette)} :: Mostra tutti i passi. Un clic torna indietro, e lo strumento {Protokollpinsel} riporta uno stato precedente solo dove dipingi.
+- {Xtras › Tastenkürzel …} :: Tasti propri per strumenti e comandi.
+- {Xtras › Hilfe und Tastenkürzel} :: La guida breve nel programma.
+
+## plugins | Plugin
+!bild plugins | Gestire i plugin
+I plugin portano nuovi pennelli, effetti e filtri. {Plugins › Plugin-Datei laden …} mostra prima del caricamento che cosa può fare il plugin. {Plugins › Plugins verwalten …} li disattiva o li rimuove. Girano isolati e vedono solo ciò a cui li applichi. {Plugins › Selbst ein Plugin bauen …} spiega come scriverne di tuoi.
+!bsp plugin-pinsel
+!bsp plugin-effekte
+!bsp plugin-filter
+
+# hilfe | Domande e problemi
+
+## fragen | Domande frequenti
+- Il mio disegno è sparito :: YugoArt salva nel browser. Apri lo stesso indirizzo nello stesso browser. In una finestra privata e dopo aver cancellato i dati del browser la copia non c’è più, allora aiuta solo il file salvato.
+- Funziona senza Internet? :: Sì. Scarica YugoArt.html e aprilo con un doppio clic. Solo IA, ricerca di modelli, esempi e riconoscimento preciso della profondità hanno bisogno di Internet.
+- Posso lavorare sul telefono? :: Guardare e fare piccole modifiche sì, per disegnare è più comodo un computer o un tablet. I giochi finiti funzionano sul telefono.
+- Uno strumento non fa niente :: Leggi il suggerimento nella barra in alto. Spesso bisogna prima selezionare qualcosa. Gli strumenti per immagini hanno bisogno di un’immagine, usa {Bild › In Bild umwandeln …}.
+- Non riesco a fare clic su un oggetto :: È bloccato o si trova su un livello bloccato. {Ändern › Alles entsperren} aiuta.
+- Tutto è lento :: Immagini molto grandi, molti effetti e i brillantini richiedono tempo. Nascondi dei livelli o lavora in {Ansicht › Vorschau / Umriss}.
+- I colori stampati sono diversi :: Uno schermo mostra più colori di quanti ne possa dare l’inchiostro. Controlla con {Datei › Druckerei › Druckvorschau und Prüfung …}.
+- Il filmato non ha audio :: Solo MP4 e WebM hanno l’audio, GIF no.
+- Posso vendere le mie opere? :: Ciò che disegni è tuo. Per modelli, font e servizi di IA di altri valgono le loro condizioni.
+
+## kontakt | Privacy e contatto
+I tuoi disegni non lasciano il dispositivo, a meno che tu non invii qualcosa a un servizio di IA. I dettagli sono in {Xtras › Datenschutz}, licenze e contatto in {Xtras › Über und Lizenzen}.
+
+# ref | Consultazione
+
+## ref-werkzeuge | Tutti gli strumenti
+!auto werkzeuge
+
+## ref-befehle | Tutti i comandi dei menu
+Un clic su un comando porta al punto che lo spiega.
+!auto befehle
+
+## ref-tasten | Tutte le scorciatoie da tastiera
+Su Mac vale Cmd al posto di Ctrl.
+!auto tasten
+
+## ref-spiel | Comandi per i giochi
+Tutti i comandi funzionano in tedesco e in inglese.
+!auto spiel

@@ -6803,5 +6803,14 @@
 "Das Beispiel ließ sich nicht laden. Die Beispiele liegen auf der Webseite von YugoArt, dafür braucht es Internet.",
 "Beispiel geöffnet. Deine anderen Zeichnungen bleiben in ihren Reitern.",
 "Öffnest du in der Datei zum Herunterladen ein Beispiel, kommt es von dieser Webseite. Dabei fallen dieselben Daten an.",
-"Fluss"
+"Fluss",
+"Anleitung mit Beispielen …",
+"Anleitung mit Beispielen und Bildern öffnen",
+"Igels Beerengarten",
+"Wal Bruno und die Blasen",
+"Obstkran",
+"Fuchs und Igel",
+"Fuchs fängt Münzen",
+"Fuchs im weiten Wald",
+"Als Spiel speichern"
 ];

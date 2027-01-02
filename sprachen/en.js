@@ -6803,5 +6803,14 @@
 "The example could not be loaded. The examples are on the YugoArt website, so you need an internet connection.",
 "Example opened. Your other drawings stay in their tabs.",
 "If you open an example in the downloaded file, it comes from this website. The same data is processed then.",
-"River"
+"River",
+"Manual with examples …",
+"Open the manual with examples and pictures",
+"Hedgehog’s berry garden",
+"Bruno the whale and the bubbles",
+"Fruit crane",
+"Fox and hedgehog",
+"Fox catches coins",
+"Fox in the wide forest",
+"Save as game"
 ];

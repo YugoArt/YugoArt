@@ -1,0 +1,659 @@
+= Anleitung
+== Alles, was YugoArt kann, Schritt für Schritt erklärt und mit Beispielen zum Ausprobieren.
+
+# start | Erste Schritte
+YugoArt ist ein kostenloses Zeichenprogramm für Vektoren, Bilder, 3D, Animation und Spiele. Es läuft im Browser, ohne Anmeldung und ohne Installation. Deine Zeichnungen bleiben auf deinem Gerät.
+
+## oberflaeche | Die Oberfläche
+!bild start | 1 Menüs, 2 Einstellungen des Werkzeugs, 3 Werkzeuge, 4 Reiter der offenen Zeichnungen, 5 Zeichenfläche, 6 Palette für das ausgewählte Objekt, 7 Palette für Ebenen, Seiten und mehr, 8 Seite, Zoom und Vorschau
+- Werkzeuge mit kleinem Dreieck :: Dahinter stecken weitere. Klicke auf das Dreieck oder halte die Maustaste gedrückt.
+- Hinweis zum Werkzeug :: Steht oben in der Leiste, zusammen mit den Einstellungen. Alle Werkzeuge findest du unter [[ref-werkzeuge]].
+- Paletten :: Am linken Rand ziehst du sie breiter oder schmaler, am Balken dazwischen höher oder niedriger. Ein Doppelklick stellt die Größe zurück.
+- Fenster verschieben :: Verdeckt ein Fenster die Zeichnung, zieh es an seiner Titelleiste zur Seite.
+- Sprache :: Oben rechts in der Kopfzeile oder mit {Xtras › Sprache …}. Deine Zeichnungen ändern sich dabei nicht.
+- Mehr Platz :: {Ansicht › Vollbild} (F11) füllt den Bildschirm, {Ansicht › Nur Zeichenfläche} (Taste W) blendet Menüs und Paletten aus. Noch einmal W holt sie zurück.
+
+## erste | Mitmachen: die erste Zeichnung
+In fünf Minuten entsteht ein kleines Schild mit Schrift und Schatten.
+1. Wähle {Datei › Neu …} und bestätige die Größe.
+2. Drücke R für das Rechteck und zieh es auf der Seite auf.
+3. Klicke rechts in der Palette {Objekt} auf {Füllung} und wähle bei {Farbe} eine Farbe.
+4. Drücke T, klicke auf das Rechteck und schreibe ein Wort. Schrift und Größe änderst du rechts.
+5. Drücke V für den Zeiger, zieh einen Rahmen um beides und richte es unter {Ausrichten} mittig aus.
+6. Wähle nur das Rechteck aus und nimm {Effekt › Stilisierungsfilter › Schlagschatten …}.
+7. Speichere mit {Datei › Speichern (.json, zum Weiterarbeiten)}, und mit {Exportieren} machst du daraus ein Bild oder ein PDF.
+!tipp Etwas ging schief? Strg + Z macht jeden Schritt rückgängig, Strg + Umschalt + Z wiederholt ihn.
+
+## sichern | Speichern und mehrere Zeichnungen
+Alle offenen Zeichnungen werden im Browser automatisch gesichert und sind beim nächsten Start wieder da. Verlass dich nicht nur darauf: Löschst du die Browserdaten, sind auch sie weg. Speichere Wichtiges als Datei, sie endet auf .yugoart.json und enthält alles, auch Bilder.
+- {Datei › Öffnen …} :: Öffnet jede Datei in einem eigenen Reiter.
+- {Datei › Importieren …} :: Setzt eine Datei in die offene Zeichnung. Dasselbe passiert, wenn du sie auf die Zeichenfläche ziehst.
+- {Datei › Schließen} :: Schließt den Reiter. Ein Stern im Reiter heißt: noch nicht als Datei gespeichert.
+- {Datei › Dokument einrichten …} :: Name, Maßeinheit und Rasterweite.
+- {Fenster › Nächstes Dokument} und {Fenster › Voriges Dokument} :: Wechseln zwischen den Reitern. Kopieren und Einfügen geht auch von einer Zeichnung in die andere.
+
+## beispiele | Fertige Beispiele öffnen
+Das Menü {Beispiele} enthält Zeichnungen, Filme, Spiele, Töne und Plugins zum Ausprobieren. {Beispiele › Alle Beispiele mit Bildern …} zeigt alle auf einen Blick. In dieser Anleitung öffnet der Knopf unter einem Beispiel dieselbe Zeichnung in YugoArt. Du kannst alles verändern, das Original bleibt erhalten.
+!bild beispiele | Die Übersicht der Beispiele
+!bsp kueste
+Beim ersten Start ist dasselbe Motiv ohne Bewegung schon offen. Es eignet sich gut, um Werkzeuge daran auszuprobieren.
+
+# zeichnen | Formen und Pfade zeichnen
+Alles, was du zeichnest, ist ein Vektor: Er bleibt in jeder Größe scharf, und du kannst ihn jederzeit ändern.
+
+## grundformen | Grundformen
+{Rechteck} (R), {Ellipse} (E), {Linie} (N), {Bogen} und {Polygon und Stern} (G) ziehst du mit der Maus auf. Umschalt hält die Proportionen, Alt zeichnet aus der Mitte. Im Menü {Formen} und in der Gruppe {Pfeil} der Werkzeugleiste findest du weitere Formen mit gelben Anfassern. Zieh daran, um Ecken, Zacken oder Löcher zu verändern.
+- {Formen › Abgeflachtes Rechteck}, {Formen › Abgerundetes Rechteck}, {Formen › Schräges Rechteck} :: Rechtecke mit besonderen Ecken. Ein Klick auf einen Anfasser wechselt die Eckenart.
+- {Formen › Donut}, {Formen › Torte}, {Formen › Intelligentes Polygon} :: Ringe, Tortenstücke und Vielecke. Alt und Ziehen am Rand teilt sie in Stücke.
+- {Formen › Stern}, {Formen › Spirale}, {Formen › L-Form} :: Zacken, Windungen und Stärke änderst du an den Anfassern.
+- {Formen › Pfeil}, {Formen › Pfeil mit Knick}, {Formen › Pfeillinie} :: Pfeile, deren Spitze und Schaft änderbar bleiben.
+- {Formen › Messwerkzeug (Bemaßung)} :: Zeichnet eine Maßlinie. Die Zahl rechnet sich beim Skalieren neu aus.
+- {Formen › Verbindungslinie} :: Verbindet zwei Objekte und bleibt daran hängen, wenn du sie bewegst.
+- {Formen › Rechteckiges Raster …}, {Formen › Polares Raster …}, {Formen › Blendenfleck …} :: Fertige Raster mit Maßen und ein Lichtreflex wie bei einer Kamera.
+
+## stifte | Frei zeichnen
+- {Zeichenstift} (P) :: Klicken setzt Ecken, Ziehen setzt Kurven. Ein Klick auf den ersten Punkt schließt die Form.
+- {Bézigon} (B) :: Punkt für Punkt klicken, die Kurven glätten sich von selbst.
+- {Freihandstift} (Y) :: Zeichnet wie ein Bleistift.
+- {Pinsel (Brush)}, {Kalligrafie (Calligraphic Pen)}, {Tropfenpinsel (Blob Brush)} :: Malen mit gewähltem Pinsel, schreiben wie mit der Breitfeder oder Flächen statt Linien malen. Die Pinsel stehen in der Palette {Pinsel}.
+- {Sprühdose} :: Verteilt Symbole aus der Palette {Symbole}.
+- {Ruhige Hand} :: Steht oben in der Leiste, sobald ein Stift gewählt ist. Je höher der Wert, desto weicher folgt der Strich, und Zittern verschwindet.
+
+## punkte | Punkte bearbeiten
+Mit der {Punktauswahl} (A) klickst du eine Form an und ziehst an Punkten und Griffen. Alt auf einem Punkt holt neue Griffe heraus, Alt auf einer Linie biegt sie. Das {Breitenwerkzeug (Width)} macht eine Kontur stellenweise dicker.
+- {Pfad › Verbinden / schließen}, {Pfad › Trennen}, {Pfad › Pfad öffnen} :: Zwei Enden zu einer Linie verbinden, an einem Punkt auftrennen oder eine geschlossene Form öffnen.
+- {Pfad › Punkte › Punkte hinzufügen}, {Pfad › Punkte › Punkte: Ecke}, {Pfad › Punkte › Punkte: Kurve} :: Mehr Punkte setzen oder ihre Art wechseln.
+- {Pfad › Vereinfachen …} :: Weniger Punkte bei fast gleicher Form.
+- {Pfad › Richtung umkehren} :: Tauscht Anfang und Ende, wichtig für Pfeilspitzen und Text an einem Pfad.
+- {Pfad › Ecken bearbeiten …} :: Ecken abrunden oder abschrägen.
+- {Pfad › Pfad versetzen …}, {Pfad › Interaktive Kontur …} :: Eine zweite Linie mit Abstand. Die interaktive Kontur bleibt danach einstellbar.
+- {Pfad › In Pfade umwandeln}, {Pfad › Kontur in Fläche umwandeln} :: Macht aus Text, Formen oder Strichen gewöhnliche Pfade.
+- {Pfad › Umriss um die Auswahl}, {Pfad › Überlappung entfernen} :: Ein gemeinsamer Umriss, zum Beispiel für Aufkleber, und saubere Pfade ohne Überschneidung.
+- {Pfad › Überblenden}, {Pfad › Überblendung an Pfad binden} :: Lässt eine Form in Stufen in eine andere übergehen, auf Wunsch entlang einer Linie.
+
+## verrechnen | Mitmachen: ein Mond aus zwei Kreisen
+!bild pfad | Vereinigen, Stanzen, Schnittmenge und Schnittmenge ausschließen
+1. Zieh mit der {Ellipse} und gedrückter Umschalttaste einen gelben Kreis auf.
+2. Leg einen zweiten Kreis versetzt darüber.
+3. Wähle beide aus und nimm {Pfad › Formen verrechnen › Stanzen (oben schneidet unten)}. Übrig bleibt die Mondsichel.
+- {Pfad › Formen verrechnen › Vereinigen} :: Aus mehreren Formen wird eine.
+- {Pfad › Formen verrechnen › Schnittmenge} :: Nur der gemeinsame Teil bleibt.
+- {Pfad › Formen verrechnen › Schnittmenge ausschließen} :: Der gemeinsame Teil verschwindet.
+- {Pfad › Formen verrechnen › Zuschneiden}, {Pfad › Formen verrechnen › Teilen} :: Auf die oberste Form zuschneiden oder in alle Einzelteile zerlegen.
+Schneller geht es mit {Formerstellung (Shape Builder)}: Überlappende Formen auswählen und über die Teile ziehen, die zusammengehören. Mit Alt verschwinden sie. Das {Messer} (K) zerschneidet, der {Radiergummi} radiert Flächen wirklich weg.
+
+## nachzeichnen | Aus einem Bild Vektoren machen
+Mit {Nachzeichnen (Trace)} ziehst du einen Rahmen um einen Bereich oder klickst ein Bild an. {Xtras › Nachzeichnen mit Optionen …} zeigt fertige Vorgaben für Fotos, Logos und Strichzeichnungen und eine Vorschau. Das Bild bleibt erhalten, du kannst die Werte später ändern.
+
+# anordnen | Auswählen und anordnen
+
+## auswahl | Auswählen
+Mit dem {Zeiger} (V) klickst du ein Objekt an. Umschalt nimmt weitere dazu, ein Rahmen wählt alles darin. Ein Doppelklick öffnet eine Gruppe, damit du einzelne Teile ändern kannst. Das {Lasso} (L) umfährt Objekte oder Punkte frei.
+- {Bearbeiten › Alles auswählen}, {Bearbeiten › Nichts auswählen}, {Bearbeiten › Auswahl umkehren} :: Alles, nichts oder genau das andere.
+- {Bearbeiten › Gleiche Attribute auswählen} :: Findet alle Objekte mit gleicher Füllung und Kontur.
+- {Bearbeiten › Ähnliche Objekte gemeinsam bearbeiten} :: Änderst du eines, ändern sich die gleichen mit.
+- {Bearbeiten › Auswahl speichern …} :: Merkt sich die Auswahl unter einem Namen.
+- {Bearbeiten › Suchen und Ersetzen …} :: Tauscht einen Text oder eine Farbe in der ganzen Zeichnung.
+
+## kopieren | Kopieren und einfügen
+{Bearbeiten › Ausschneiden}, {Bearbeiten › Kopieren}, {Bearbeiten › Einfügen} und {Bearbeiten › Löschen} arbeiten wie gewohnt. {Bearbeiten › Duplizieren} (Strg + D) legt eine versetzte Kopie an, {Bearbeiten › Klonen (an gleicher Stelle)} (Strg + K) eine genau darüber. Alt und Ziehen mit dem Zeiger kopiert ebenfalls.
+- {Bearbeiten › In Form einfügen} :: Setzt das Kopierte in die ausgewählte Form, außen wird es abgeschnitten. {Bearbeiten › Inhalt herausnehmen} macht es rückgängig.
+
+## bewegen | Verschieben, drehen, verformen
+Die Pfeiltasten schieben um 1 Punkt, mit Umschalt um 10. {Skalieren} (S), {Drehen} (Q), {Spiegeln} (M) und {Neigen} arbeiten um den Punkt, den du zuerst anklickst. {Ändern › Transformieren …} nimmt genaue Zahlen. Freier geht es mit {Freiform} (F), {Perspektive}, {Fischauge}, {3D-Drehung}, {Biegen} und {Aufrauen}.
+- {Ändern › Spiegeln und Drehen › Waagerecht spiegeln}, {Ändern › Spiegeln und Drehen › Senkrecht spiegeln}, {Ändern › Spiegeln und Drehen › 90° drehen} :: Mit einem Klick.
+- {Ändern › Konturen mitskalieren} :: Ist es eingeschaltet, werden Linien beim Vergrößern dicker.
+- {Ändern › Hülle und Verflechten › Hülle aus oberster Form}, {Ändern › Hülle und Verflechten › Hülle aus Gitter …} :: Presst Text oder Zeichnung in eine Form oder verbiegt sie an einem Gitter. Der Inhalt bleibt bearbeitbar.
+- {Ändern › Hülle und Verflechten › Verflechten} :: Lässt Objekte wie Kettenglieder über und unter einander laufen.
+
+## ordnen | Gruppen, Reihenfolge, Ausrichten
+{Ändern › Gruppieren} (Strg + G) hält Objekte zusammen, {Ändern › Gruppierung auflösen} (Strg + U) trennt sie. Unter {Ausrichten} in der rechten Palette richtest du Objekte aneinander oder an der Seite aus und verteilst sie gleichmäßig.
+- {Ändern › Reihenfolge › Ganz nach vorn}, {Ändern › Reihenfolge › Eins nach vorn}, {Ändern › Reihenfolge › Eins nach hinten}, {Ändern › Reihenfolge › Ganz nach hinten} :: Bestimmt, was vorne liegt.
+- {Ändern › Sperren}, {Ändern › Alles entsperren} :: Gesperrtes lässt sich nicht mehr versehentlich verschieben.
+- {Ändern › Ausblenden}, {Ändern › Alles einblenden} :: Versteckt Objekte, ohne sie zu löschen.
+
+## wiederholen | Wiederholen
+{Ändern › Wiederholen und Verteilen › Wiederholen: im Kreis}, {Ändern › Wiederholen und Verteilen › Wiederholen: als Raster} und {Ändern › Wiederholen und Verteilen › Wiederholen: gespiegelt} vervielfachen ein Objekt. Änderst du das Original, ändern sich alle Kopien. {Ändern › Wiederholen und Verteilen › Objekte entlang eines Pfads} reiht Objekte auf einer Linie auf.
+
+## ebenen | Ebenen, Seiten und Symbole
+Die Palette {Ebenen} zeigt alle Objekte. Ein Klick wählt aus, ein Doppelklick benennt um, Ziehen ändert die Reihenfolge. Jede Ebene lässt sich sperren, ausblenden oder vom Druck ausnehmen. {Ändern › Auf Ebenen verteilen} gibt jedem Objekt eine eigene Ebene.
+- {Fenster › Palette „Seiten“} :: Mehrere Seiten in einer Zeichnung, jede mit eigener Größe und eigenem Beschnitt. Das Werkzeug {Seiten} (D) verschiebt sie, Alt kopiert sie.
+- {Fenster › Palette „Symbole“} :: {Ändern › In Symbol umwandeln} (F8) macht aus einem Objekt eine Vorlage. Änderst du sie, ändern sich alle Kopien.
+- {Fenster › Palette „Stile“} :: Merkt sich Füllung, Kontur und Effekte und überträgt sie mit einem Klick.
+- {Fenster › Palette „Kompositionen“} :: Hält mehrere Entwürfe in einer Datei fest: was sichtbar ist, wo es steht und wie es aussieht.
+
+## ansicht | Ansicht und Hilfslinien
+Das Mausrad verschiebt, Strg + Mausrad zoomt, mit gedrückter Leertaste schiebst du die Seite. {Hand} (H) und {Lupe} (Z) tun dasselbe. Hilfslinien ziehst du aus den Linealen und zum Löschen dorthin zurück.
+- {Ansicht › Seite einpassen}, {Ansicht › Alles einpassen}, {Ansicht › Auswahl einpassen}, {Ansicht › 100 %} :: Passende Größe mit einem Klick.
+- {Ansicht › Vorschau / Umriss} (Strg + Y) :: Zeigt nur die Linien. So findest du versteckte Objekte.
+- {Ansicht › Pixelvorschau} :: Zeigt, wie die Zeichnung als Bild mit einzelnen Pixeln aussieht.
+- {Ansicht › Lineale}, {Ansicht › Raster zeigen}, {Ansicht › Hilfslinien löschen} :: Hilfen zum genauen Zeichnen.
+- {Ansicht › Fangen › Am Raster fangen}, {Ansicht › Fangen › An Hilfslinien fangen}, {Ansicht › Fangen › An Objekten fangen}, {Ansicht › Fangen › An Punkten fangen} :: Woran sich Objekte beim Ziehen festhalten.
+- {Ansicht › Ansicht drehen › Ansicht nach links drehen}, {Ansicht › Ansicht drehen › Ansicht nach rechts drehen}, {Ansicht › Ansicht drehen › Ansicht spiegeln}, {Ansicht › Ansicht drehen › Ansicht gerade stellen} :: Dreht das Blatt zum bequemen Zeichnen, nicht die Zeichnung.
+- {Ansicht › Zählungen und Notizen zeigen} :: Mit {Zählen} nummerierst du Dinge in einem Bild, mit {Notiz} heftest du Bemerkungen an. Beides wird nicht gedruckt.
+
+## perspektive | Zeichnen in Perspektive
+{Ansicht › Perspektivraster} zeigt Linien zu den Fluchtpunkten, {Ansicht › Perspektivraster einrichten …} stellt sie ein. Zeichne ein Schild oder Fenster flach und lege es mit {Ändern › Auf Perspektive legen › Auf linke Wand legen}, {Ändern › Auf Perspektive legen › Auf rechte Wand legen} oder {Ändern › Auf Perspektive legen › Auf Boden legen} in den Raum.
+
+# farben | Farben, Füllungen und Konturen
+
+## fuellung | Füllung und Kontur
+Jedes Objekt kann mehrere Füllungen und Konturen haben. Sie stehen rechts unter {Objekt}. Mit {+ Füllung} und {+ Kontur} kommen weitere dazu, der Pfeil ändert die Reihenfolge, der Punkt blendet aus. Bei einer Kontur stellst du Dicke, Ecken, Strichelung, Pfeilspitzen und die Lage innen, mittig oder außen ein.
+!bild fuellung | Ein Verlauf von Gelb nach Violett, rechts seine Einstellungen
+- {Einfarbig} :: Eine Farbe mit Deckkraft.
+- {Verlauf} :: Zwölf Arten, von gerade und rund bis Wellen und Satin. Mit dem Werkzeug {Verlauf} (J) ziehst du die Richtung direkt im Objekt.
+- {Muster} :: Bildmuster, ein eigenes Bild oder ein Muster aus dem Mustergenerator.
+- {Web-Rastern} :: Zwei Farben im Schachbrett, wie früher in Fireworks.
+- {Kante} und {Textur} :: Harte, glatte oder weiche Ränder und 35 Oberflächen wie Papier oder Holz. Mit {Eigene Textur …} nimmst du ein eigenes Bild.
+
+## farbwahl | Farben wählen
+In der Werkzeugleiste wählst du unter {Farben}, ob du Kontur oder Füllung änderst. Ein Klick auf das Farbfeld öffnet die Farbtafel. Im Reiter {Farbe} rechts mischst du in RGB, HSB, CMYK oder Lab.
+- {Pipette} (I) :: Nimmt eine Farbe aus der Zeichnung. Umschalt übernimmt Füllung und Kontur zusammen.
+- {Fenster › Palette „Farbfelder“} :: Deine Farben für diese Zeichnung, auch Schmuckfarben für die Druckerei. {Xtras › Farben ändern › Alle Farben in die Farbfelder} sammelt alle benutzten.
+- {Xtras › Farben ändern › Farbbibliothek …} :: Fertige Farbsammlungen.
+- {Xtras › Farben ändern › Farben umfärben …} :: Tauscht alle Farben einer Zeichnung auf einmal, auch nach Farbharmonien. Gut für mehrere Fassungen eines Entwurfs.
+- {Xtras › Farben ändern › Farben anpassen …}, {Xtras › Farben ändern › In Graustufen}, {Xtras › Farben ändern › Farben umkehren}, {Xtras › Farben ändern › Zufallsfarben} :: Schnelle Änderungen für die ganze Auswahl.
+!bild umfaerben | Eine Zeichnung neu einfärben
+
+## flaechen | Flächen ausmalen
+- {Farbeimer} (U) :: In eine umschlossene Fläche klicken, sie wird gefüllt. Läuft die Farbe durch eine Lücke, hilft ein höherer Wert bei {Lücken schließen}.
+- {Ändern › Flächen ausmalen › Interaktiv malen} :: Malt die Flächen zwischen Linien aus. Die Farbe bleibt, wenn du die Linien später verschiebst. Mit {Ändern › Flächen ausmalen › Auswahl zu den Malflächen hinzufügen} kommen neue Linien dazu.
+- {Xtras › Verlaufsgitter anlegen …} :: Setzt Farbpunkte in eine Form, die weich ineinander übergehen. Gut für Früchte, Gesichter und Stoff. Weitere Punkte setzt das Werkzeug {Verlaufsgitter (Mesh)}.
+
+# text | Text
+
+## textsetzen | Text setzen
+Mit {Text} (T) klickst du für eine Zeile oder ziehst einen Rahmen für längeren Text auf. Ein Doppelklick öffnet vorhandenen Text. Markierst du einen Teil, gelten Schrift, Größe und Farbe nur dort. Schrift, Abstände, Spalten und Einzüge stehen rechts unter {Objekt}.
+- {Text › Fett}, {Text › Kursiv}, {Text › Unterstrichen}, {Text › Durchgestrichen} :: Für den ganzen Text oder das Markierte.
+- {Text › Zeichen › Hochgestellt}, {Text › Zeichen › Tiefgestellt}, {Text › Zeichen › GROSSBUCHSTABEN}, {Text › Zeichen › kleinbuchstaben}, {Text › Zeichen › Wortanfänge Groß} :: Schreibweise ändern, ohne neu zu tippen.
+- {Text › Zeichen › Glyphen …} :: Alle Zeichen einer Schrift, auch Zierbuchstaben und Sonderzeichen.
+- {Text › Zeichen › Einzelne Buchstaben bewegen} :: Buchstaben verschieben, drehen und vergrößern. Der Text bleibt bearbeitbar.
+- {Text › Absatz › Aufzählung}, {Text › Absatz › Nummerierung}, {Text › Absatz › Tabulatoren …} :: Listen und Spalten mit festen Stellen.
+- {Text › Absatz › Senkrechter Text}, {Text › Absatz › Von rechts nach links schreiben} :: Für ostasiatische Schriften und für Arabisch oder Hebräisch.
+
+## textpfad | Mitmachen: Schrift im Bogen
+!bild textpfad | Text an einer Linie, Text in einer Form
+1. Zieh mit dem {Zeichenstift} eine geschwungene Linie.
+2. Schreibe einen Text und wähle beides aus.
+3. Nimm {Text › An Pfad binden}. Die Schrift folgt der Linie, auch wenn du sie später änderst.
+{Text › In Form fließen lassen} füllt eine Form mit Text, {Text › Von Pfad oder Form lösen} macht beides rückgängig.
+
+## textrahmen | Lange Texte und Formate
+Neben der rechten unteren Ecke eines Textrahmens sitzt ein Kästchen. Zieh von dort auf eine leere Stelle oder einen anderen Rahmen, und der Text läuft dort weiter. Ist das Kästchen rot, passt nicht alles hinein.
+- {Text › Textrahmen › Rahmen verketten}, {Text › Textrahmen › Verkettung lösen}, {Text › Textrahmen › Rahmen an Text anpassen} :: Dasselbe über das Menü, und die passende Höhe.
+- {Text › Textrahmen › Objekt umfließen …} :: Der Text läuft um ein Bild oder eine Form herum.
+- {Text › Formate › Absatz- und Zeichenformate}, {Text › Formate › Neues Absatzformat …}, {Text › Formate › Neues Zeichenformat …} :: Aussehen unter einem Namen merken. Änderst du das Format, ändern sich alle Texte damit.
+- {Text › Silbentrennung und Rechtschreibung › Silbentrennung …}, {Text › Silbentrennung und Rechtschreibung › Bedingter Trennstrich}, {Text › Silbentrennung und Rechtschreibung › Rechtschreibung beim Tippen prüfen} :: Trennen und Prüfen. Die Rechtschreibung prüft dein Browser.
+
+## schriften | Schriften
+YugoArt bringt eigene Schriften mit. {Text › Schriften › Eigene Schrift laden (TTF, OTF, WOFF) …} lädt deine, {Text › Schriften › Installierte Schriften …} holt die vom Computer, wenn der Browser es erlaubt (Chrome und Edge). {Text › Schriften › Schrift erkennen und bearbeitbar machen …} sucht zu einer Schrift in einem Bild die passende Schriftart und setzt wieder echten Text. Was dort steht, tippst du selbst ein. {Text › In Pfade umwandeln} macht Text zu Formen, danach lässt er sich nicht mehr als Text ändern.
+
+# effekte | Effekte, Gold, Muster und fließende Farben
+
+## live | Effekte, die änderbar bleiben
+Effekte liegen über dem Objekt, die Form darunter bleibt erhalten. In der Palette {Objekt} kannst du jeden Effekt später ändern, ausblenden oder entfernen. {Effekt › Letzten Effekt anwenden} wiederholt den letzten, {Effekt › Effekte in Pfade umwandeln} macht gewöhnliche Pfade daraus.
+- {Effekt › 3D › Extrudieren …}, {Effekt › 3D › Kreiseln …}, {Effekt › 3D › Drehen …} :: Räumliche Tiefe für flache Formen. Echte Körper gibt es unter [[3d]].
+- {Effekt › In Form umwandeln › Rechteck …}, {Effekt › In Form umwandeln › Abgerundetes Rechteck …}, {Effekt › In Form umwandeln › Ellipse …} :: Eine Form, die sich an den Inhalt anpasst, zum Beispiel ein Knopf hinter einem Text.
+- {Effekt › Pfad und Pathfinder › Pfad verschieben …}, {Effekt › Pfad und Pathfinder › Pathfinder …}, {Effekt › Pfad und Pathfinder › Schnittmarken …} :: Versetzen, Verrechnen und Marken zum Schneiden, alles änderbar.
+- {Effekt › Verkrümmungsfilter › Verkrümmen (15 Stile) …}, {Effekt › Verkrümmungsfilter › Hülle …} :: Bogen, Flagge, Welle, Fisch und mehr. Gut für Schriftzüge.
+- {Effekt › Verzerrungs- und Transformationsfilter › Aufrauen …}, {Effekt › Verzerrungs- und Transformationsfilter › Zickzack …}, {Effekt › Verzerrungs- und Transformationsfilter › Wirbel …}, {Effekt › Verzerrungs- und Transformationsfilter › Zusammenziehen und aufblasen …}, {Effekt › Verzerrungs- und Transformationsfilter › Tweak …} :: Verändert die Kontur, von leicht zittrig bis zur Blüte.
+- {Effekt › Verzerrungs- und Transformationsfilter › Frei verzerren …}, {Effekt › Verzerrungs- und Transformationsfilter › Transformieren …}, {Effekt › Verzerrungs- und Transformationsfilter › Duett (Drehkopien) …} :: An vier Ecken ziehen, versetzte Kopien und gedrehte Kopien.
+- {Effekt › Stilisierungsfilter › Schlagschatten …}, {Effekt › Stilisierungsfilter › Schatten innen …}, {Effekt › Stilisierungsfilter › Schein nach außen …}, {Effekt › Stilisierungsfilter › Schein nach innen …}, {Effekt › Stilisierungsfilter › Relief …} :: Licht und Schatten.
+- {Effekt › Stilisierungsfilter › Ecken abrunden …}, {Effekt › Stilisierungsfilter › Weiche Kante …}, {Effekt › Stilisierungsfilter › Verlaufstransparenz …} :: Weiche Ecken, weiche Ränder und langsames Ausblenden.
+- {Effekt › Stilisierungsfilter › Scribble …}, {Effekt › Stilisierungsfilter › Skizze …} :: Sieht aus wie von Hand gekritzelt.
+- {Effekt › Weich- und Scharfzeichnen › Gaußscher Weichzeichner …}, {Effekt › Weich- und Scharfzeichnen › Bewegungsunschärfe …}, {Effekt › Weich- und Scharfzeichnen › Radialer Weichzeichner …}, {Effekt › Weich- und Scharfzeichnen › Unscharf maskieren …} :: Unschärfe und Schärfe für Formen, Text und Bilder.
+- {Effekt › Vergröberung und Struktur › Mosaikeffekt …}, {Effekt › Vergröberung und Struktur › Punktraster …}, {Effekt › Vergröberung und Struktur › Körnung …}, {Effekt › Vergröberung und Struktur › Mit Struktur versehen …}, {Effekt › Vergröberung und Struktur › Glas (Kanten verlaufen) …} :: Raster, Korn und Oberflächen.
+- {Effekt › Vergröberung und Struktur › Tontrennung …}, {Effekt › Vergröberung und Struktur › Leuchtende Konturen …}, {Effekt › Vergröberung und Struktur › Breiter oder schmaler (Pixel) …} :: Weniger Farben, leuchtende Linien und dickere oder dünnere Formen.
+
+## gold | Mitmachen: goldene Schrift
+!bild material | Ein Wort in Gold, daneben die übrigen Materialien
+1. Schreibe ein kurzes Wort in einer kräftigen Schrift.
+2. Wähle {Kreativ › Material und Look › Alle Materialien ansehen …} und klicke auf {Gold}.
+3. Stell Licht und Tiefe ein und bestätige.
+Der Text bleibt Text. Unter {Objekt} kommst du mit {Ändern …} zurück zu den Reglern. Es gibt 26 Materialien, die beliebtesten stehen direkt im Menü: {Kreativ › Material und Look › Gold …}, {Kreativ › Material und Look › Goldfolie …}, {Kreativ › Material und Look › Chrom …}, {Kreativ › Material und Look › Folienballon …}, {Kreativ › Material und Look › Holografisch …}, {Kreativ › Material und Look › Glitzer …}, {Kreativ › Material und Look › Eis …}, {Kreativ › Material und Look › Feuer …}, {Kreativ › Material und Look › Glitch (Bildstörung) …}.
+!bsp looks
+
+## kreativ | Neon, Rahmen und schnelle Ideen
+- {Kreativ › Neon …} :: Leuchtröhren aus Text, Formen oder Bildern, auf Wunsch vor einer Backsteinwand.
+- {Kreativ › Automatische Vektormaske …} :: Blendet ein Objekt weich aus, mit fertigen Formen.
+- {Kreativ › Bilderrahmen hinzufügen …} :: Ein Rahmen um die Auswahl, zum Beispiel aus Holz.
+- {Kreativ › Drehen und Ausblenden …} :: Kopien, die sich drehen und verblassen.
+- {Kreativ › Pfeilspitzen hinzufügen …}, {Kreativ › Schatten hinzufügen …} :: Pfeile an Linien und Schatten mit fertigen Vorgaben.
+- {Kreativ › In Graustufen umwandeln}, {Kreativ › In Sepia umwandeln} :: Grau oder Braun wie auf alten Fotos.
+- {Xtras › Fraktalisieren …} :: Zerlegt Kanten immer weiter, gut für Schneeflocken und Küstenlinien.
+
+## muster | Mustergenerator
+!bild muster | Der Mustergenerator mit Waben
+1. Wähle eine Form oder einen Text aus und öffne {Kreativ › Muster › Mustergenerator …}.
+2. Klicke auf ein Muster, von Streifen über Pflaster bis zu Ornamenten.
+3. Ändere Größe, Winkel und Farben. {Farben würfeln} macht Vorschläge.
+{Kreativ › Muster › Muster in Pfade umwandeln} macht einzelne Formen daraus, auch als reine Linien für den Laser. {Kreativ › Muster › Kachel speichern …} speichert ein Stück, das sich nahtlos wiederholt, zum Beispiel für Stoffdruck.
+!bsp muster
+
+## fliessen | Fließende Farben, Rauch und Wasser
+!bild fliessen | Farben mit der Maus verrühren
+Wähle eine Form, einen Text oder nichts aus. Ohne Auswahl füllt sich die Seite.
+- {Kreativ › Fließende Farben › Farben rühren und füllen …} :: Mit gedrückter Maus durch die Farben fahren, anhalten und übernehmen.
+- {Kreativ › Fließende Farben › Rauch, Nebel, Wolken, Regen …} :: Dazu Schnee, Dampf und Feuer, mit Richtung, Tempo und Menge.
+- {Kreativ › Fließende Farben › Fließendes Wasser …} :: Gießt, spritzt und füllt Formen wie ein Glas. Es prallt an der Zeichnung ab.
+Mit {In der Animation weiterfließen} bewegt sich alles im Film weiter. Dieselben Fenster findest du im Menü {Animation} und unter {Effekt}.
+!bsp fliessende-farben
+!bsp wasser
+
+## linienkunst | Foto als Linienkunst
+!bild linienkunst | Ein Foto als Fadenbild, in einem Strich, als Spirale und mehr
+{Kreativ › Linienkunst › Foto als Linienkunst …} macht aus einem Foto ein Fadenbild mit Nägeln, einen einzigen Strich, eine Spirale, Wellen, Punkte oder Schraffur. Alles sind Vektorlinien, geeignet für Plotter und Laser. {Kreativ › Linienkunst › Fadenanleitung speichern …} schreibt auf, in welcher Reihenfolge du den Faden um die Nägel legst, wenn du das Bild wirklich bauen willst.
+!bsp linienkunst
+
+# fotos | Fotos bearbeiten
+Zieh ein Foto auf die Zeichenfläche oder nimm {Datei › Importieren …}. Die Werkzeuge stehen in der Gruppe {Bild}. Zeichnungen machst du mit {Bild › In Bild umwandeln …} zu einem Bild.
+
+## freistellen | Mitmachen: Motiv freistellen
+!bild freistellen | Links das Original, rechts das freigestellte Motiv
+1. Wähle das Foto aus und nimm {Bild › Freistellen › Motiv freistellen …}. YugoArt erkennt Menschen, Tiere und Gegenstände von selbst.
+2. Sind Haare oder Fell dabei, vergrößere den Kantenbereich.
+3. Bestätige. Eine Maske verdeckt den Hintergrund, das Foto selbst bleibt ganz.
+4. Male mit dem {Kanten-Pinsel} über Ränder, die noch unsauber sind.
+Alles wird auf deinem Gerät gerechnet. {Bild › Freistellen › Motivauswahl (Rahmen ziehen)} sucht nur in einem Rahmen, {Bild › Freistellen › Kante der Auswahl verfeinern …} verbessert jede Auswahl.
+
+## pixelauswahl | Teile eines Bildes auswählen
+Mit {Auswahlrechteck}, {Auswahlellipse}, {Bild-Lasso}, {Magnetisches Lasso}, {Schnellauswahl} und {Zauberstab} wählst du Pixel aus. Umschalt nimmt dazu, Alt nimmt weg. Danach wirken Pinsel und Filter nur dort.
+- {Bild › Auswahl › Alles im Bild auswählen}, {Bild › Auswahl › Pixelauswahl aufheben}, {Bild › Auswahl › Pixelauswahl umkehren} :: Alles, nichts oder das Gegenteil.
+- {Bild › Auswahl › Ähnliche Farben dazunehmen}, {Bild › Auswahl › Farbbereich …}, {Bild › Auswahl › Scharfe Bereiche …} :: Nach Farbe oder Schärfe auswählen.
+- {Bild › Auswahl › Auswahl malen (Maskierungsmodus)} :: Die Auswahl mit dem Pinsel malen.
+- {Bild › Auswahl › Weiche Kante …}, {Bild › Auswahl › Auswahl vergrößern …} :: Ränder weich machen oder verschieben.
+- {Bild › Auswahl › Pixelauswahl speichern …}, {Bild › Auswahl › Pixelauswahl laden …} :: Für später aufheben.
+- {Bild › Ausgewählte Pixel › Ausgewählte Pixel löschen}, {Bild › Ausgewählte Pixel › Ausgewählte Pixel füllen} :: Löschen oder mit Farbe füllen.
+- {Bild › Ausgewählte Pixel › Als neues Bild kopieren}, {Bild › Ausgewählte Pixel › Als neues Bild ausschneiden}, {Bild › Ausgewählte Pixel › Bild auf Auswahl zuschneiden} :: Ein Stück herauslösen oder alles andere abschneiden.
+- {Bild › Ausgewählte Pixel › Auswahl in Pfad umwandeln} :: Macht aus der Auswahl eine Vektorform.
+
+## retusche | Retusche
+- {Bild › Retusche › Reparatur-Pinsel mit Quelle} :: Alt + Klick auf eine saubere Stelle, dann über den Fehler malen. Farbe und Licht passen sich an.
+- {Bild › Retusche › Staub und Kratzer entfernen …} :: Säubert ein eingescanntes Bild auf einmal.
+- {Stempel}, {Rote Augen entfernen}, {Farbe ersetzen}, {Wischfinger} :: Kopieren, rote Augen, Umfärben und Verwischen.
+- {Weichzeichner}, {Scharfzeichner}, {Abwedler}, {Nachbelichter}, {Schwamm} :: Stellen weicher, schärfer, heller, dunkler oder farbiger machen.
+- {Filter › Foto bearbeiten (rechnet in den Pixeln) › Haut glätten …} :: Glättet Haut, Augen und Haare bleiben scharf.
+
+## verformen | Zuschneiden und verformen
+- {Bild › Zuschneiden und Verformen › Zuschneiden und geraderichten} :: Rahmen ziehen, außen drehen, mit Eingabe bestätigen.
+- {Bild › Zuschneiden und Verformen › Perspektivisch zuschneiden} :: Vier Ecken eines Buches oder Schildes anklicken, es wird gerade gezogen.
+- {Bild › Zuschneiden und Verformen › Formgitter} :: Nadeln setzen und einen Arm oder Schwanz verbiegen.
+- {Bild › Zuschneiden und Verformen › Gitter verkrümmen} :: An den Punkten eines Gitters ziehen.
+- {Bild › Zuschneiden und Verformen › Fluchtpunkt} :: Stempeln und Bilder einlegen in der Perspektive einer Wand.
+- {Bild › Zuschneiden und Verformen › Objektivkorrektur …} :: Gewölbte Linien und dunkle Ecken beheben.
+- {Filter › Foto bearbeiten (rechnet in den Pixeln) › Verflüssigen (Pinsel)} :: Schieben, strudeln, aufblasen und wieder zurückholen.
+- {Bild › Foto vergrößern …} :: Vergrößert auf deinem Gerät oder mit KI.
+
+## mehrere | Mehrere Fotos verbinden
+Wähle die Fotos zusammen aus.
+- {Bild › Mehrere Fotos verbinden › Panorama aus mehreren Fotos …} :: Näht überlappende Aufnahmen zusammen.
+- {Bild › Mehrere Fotos verbinden › Belichtungen zusammenfügen (HDR) …} :: Aus hellen und dunklen Aufnahmen wird eine ausgewogene.
+- {Bild › Mehrere Fotos verbinden › Schärfe stapeln …} :: Nimmt aus jeder Aufnahme das Scharfe.
+- {Bild › Mehrere Fotos verbinden › Ebenen automatisch ausrichten …} :: Bringt Aufnahmen vom selben Motiv zur Deckung.
+
+## tiefe | Foto mit Tiefe
+!bild tiefe | Ein Foto neu beleuchten
+YugoArt schätzt, was im Foto vorne und hinten ist. Beim ersten Mal werden für die genaue Erkennung 42 MB geladen, das Foto bleibt auf deinem Gerät.
+- {Bild › Foto mit Tiefe › Foto neu beleuchten …} :: Eigene Lampen ins Bild setzen und mit der Maus verschieben.
+- {Bild › Foto mit Tiefe › Kamerafahrt durch das Foto …} :: Ein kurzer Film, in dem sich Vorder- und Hintergrund verschieden bewegen.
+- {Bild › Foto mit Tiefe › Räumliches Foto …}, {Bild › Foto mit Tiefe › Räumliches Foto fürs Web speichern …} :: Ein Foto, das sich mit der Maus bewegt.
+- {Bild › Foto mit Tiefe › Tiefenkarte als Bild} :: Das Graubild der Entfernungen, zum Weiterverwenden.
+!bsp foto-mit-tiefe
+
+## raw | RAW, hohe Farbtiefe und Duplex
+- {Bild › RAW und hohe Farbtiefe › RAW-Foto entwickeln …} :: Öffnet Dateien direkt aus der Kamera und stellt Weißabgleich, Licht und Schärfe ein.
+- {Bild › RAW und hohe Farbtiefe › Hohe Farbtiefe entwickeln (16 und 32 Bit) …}, {Bild › RAW und hohe Farbtiefe › In 16 oder 32 Bit speichern …} :: Für TIFF, PNG, HDR und EXR mit feineren Abstufungen. Pinsel und Filter arbeiten mit 8 Bit.
+- {Bild › Duplex und Lab › Duplex …} :: Ein Graubild in zwei bis vier Druckfarben.
+- {Bild › Duplex und Lab › Lab-Farben …}, {Bild › Duplex und Lab › In Lab-Kanäle teilen}, {Bild › Duplex und Lab › Lab-Kanäle verbinden} :: Helligkeit und Farbe getrennt bearbeiten.
+- {Fenster › Palette „Kanäle“} :: Rot, Grün und Blau einzeln ansehen und bemalen.
+
+# masken | Korrekturen, Masken und Smart-Objekte
+
+## korrekturen | Licht und Farbe korrigieren
+!bild korrektur | Gradationskurven mit Vorschau
+Korrekturen verändern das Bild nicht, sie liegen darüber und bleiben einstellbar. Aus dem Abschnitt {Korrekturen für die Auswahl} wirken sie auf ein Objekt, als {Einstellungsebene: wirkt auf alles darunter} auf die ganze Zeichnung unter ihnen. Alle stehen in der Palette {Korrekturen}.
+- {Filter › Korrekturen für die Auswahl › Tonwertkorrektur …}, {Filter › Korrekturen für die Auswahl › Gradationskurven …} :: Dunkle, mittlere und helle Töne genau einstellen.
+- {Filter › Korrekturen für die Auswahl › Helligkeit und Kontrast …}, {Filter › Korrekturen für die Auswahl › Belichtung …}, {Filter › Korrekturen für die Auswahl › Tiefen und Lichter …} :: Einfach heller, dunkler oder ausgewogener.
+- {Filter › Korrekturen für die Auswahl › Farbton und Sättigung …}, {Filter › Korrekturen für die Auswahl › Dynamik …}, {Filter › Korrekturen für die Auswahl › Farbbalance …}, {Filter › Korrekturen für die Auswahl › Selektive Farbkorrektur …} :: Farben verschieben, kräftigen oder einzeln ändern. Dynamik schont Hauttöne.
+- {Filter › Korrekturen für die Auswahl › Schwarzweiß …}, {Filter › Korrekturen für die Auswahl › Fotofilter …}, {Filter › Korrekturen für die Auswahl › Farblook (Color Lookup) …}, {Filter › Korrekturen für die Auswahl › Verlaufsumsetzung …} :: Schwarzweiß mit Reglern je Farbe, warme oder kühle Stimmung, 16 fertige Looks.
+- {Filter › Korrekturen für die Auswahl › Kanalmixer …}, {Filter › Korrekturen für die Auswahl › Tontrennung …}, {Filter › Korrekturen für die Auswahl › Schwellenwert …}, {Filter › Korrekturen für die Auswahl › Umkehren (Negativ) …} :: Kanäle mischen, wenige Farbstufen, reines Schwarzweiß oder Negativ.
+
+## fotofilter | Filter für Fotos
+Filter aus {Foto bearbeiten (rechnet in den Pixeln)} und {Verzerren (rechnet in den Pixeln)} ändern das Bild selbst. Zurück geht es mit Strg + Z. Die übrigen bleiben änderbar.
+- {Filter › Foto bearbeiten (rechnet in den Pixeln) › Rauschen reduzieren …}, {Filter › Foto bearbeiten (rechnet in den Pixeln) › Klarheit und Dunst …} :: Körnige oder flaue Fotos verbessern.
+- {Filter › Foto bearbeiten (rechnet in den Pixeln) › Tiefenschärfe …}, {Filter › Foto bearbeiten (rechnet in den Pixeln) › Feld- und Pfad-Weichzeichnung} :: Hintergrund unscharf machen oder Bewegung andeuten.
+- {Filter › Foto bearbeiten (rechnet in den Pixeln) › Himmel austauschen …} :: Findet den Himmel von selbst und setzt einen anderen ein.
+- {Filter › Foto bearbeiten (rechnet in den Pixeln) › Gleiche Farbe …}, {Filter › Foto bearbeiten (rechnet in den Pixeln) › Farbtabelle (.cube) anwenden …} :: Die Farbstimmung eines anderen Fotos oder einer Farbtabelle übernehmen.
+- {Filter › Foto bearbeiten (rechnet in den Pixeln) › Beleuchtung …}, {Filter › Foto bearbeiten (rechnet in den Pixeln) › Eigener Filter …} :: Scheinwerfer setzen oder eigene Zahlen rechnen lassen.
+- {Filter › Verzerren (rechnet in den Pixeln) › Strudel …}, {Filter › Verzerren (rechnet in den Pixeln) › Wellen …}, {Filter › Verzerren (rechnet in den Pixeln) › Kräuseln …}, {Filter › Verzerren (rechnet in den Pixeln) › Wasserringe …}, {Filter › Verzerren (rechnet in den Pixeln) › Wölben und Einziehen …}, {Filter › Verzerren (rechnet in den Pixeln) › Polarkoordinaten …}, {Filter › Verzerren (rechnet in den Pixeln) › Versetzen …} :: Verbiegt das ganze Bild oder die Pixelauswahl.
+- {Filter › Weich- und Scharfzeichnen › Hochpass …}, {Filter › Licht und Farbe › Weiches Licht …}, {Filter › Licht und Farbe › Vignette …}, {Filter › Licht und Farbe › Farbränder verschieben …} :: Schärfen, sanftes Leuchten, dunkle Ecken und Farbsäume.
+- {Filter › Stilisieren › Relieffilter …}, {Filter › Stilisieren › Konturen finden …} :: Wie geprägt oder gezeichnet.
+
+## maske | Masken
+Eine Maske verdeckt Teile eines Objekts, ohne etwas zu löschen. Weiß zeigt, Schwarz verdeckt.
+- {Maske › Maske anlegen › Maske malen} :: Mit dem Pinsel verdecken und zurückholen. Alt oder X wechselt.
+- {Maske › Maske anlegen › Verlaufsmaske ziehen} :: Langsam ausblenden.
+- {Maske › Maske anlegen › Aus der Pixelauswahl}, {Maske › Maske anlegen › Aus dem obersten Objekt …} :: Auswahl oder Form wird zur Maske.
+- {Maske › Maske anlegen › Leere Maske, alles sichtbar}, {Maske › Maske anlegen › Leere Maske, alles verdeckt}, {Maske › Maske anlegen › Scharf in Form einfügen} :: Leer beginnen oder hart in eine Form schneiden.
+- {Maske › Maske ändern › Kanten-Pinsel für Haare}, {Maske › Maske ändern › Randfarben säubern} :: Haare und farbige Säume nach dem Freistellen verbessern.
+- {Maske › Maske ändern › Umkehren}, {Maske › Maske ändern › Ein- oder ausschalten}, {Maske › Maske ändern › Verdeckte Stellen rot zeigen} :: Prüfen und vergleichen.
+- {Maske › Maske ändern › Maske kopieren}, {Maske › Maske ändern › Maske einfügen}, {Maske › Maske ändern › Fest einrechnen}, {Maske › Maske ändern › Maske löschen} :: Übertragen, endgültig anwenden oder entfernen.
+
+## smart | Smart-Objekte
+Ein Smart-Objekt schützt sein Original. Du kannst es beliebig verkleinern und wieder vergrößern, ohne dass es schlechter wird.
+- {Smart › In Smart-Objekt umwandeln}, {Smart › Datei als Smart-Objekt einsetzen …} :: Aus der Auswahl oder aus einer Datei.
+- {Smart › Inhalt öffnen und bearbeiten} :: Öffnet den Inhalt in einem eigenen Reiter. {Übernehmen} aktualisiert alle Kopien.
+- {Smart › Inhalt durch eine Datei ersetzen …}, {Smart › Inhalt durch die übrige Auswahl ersetzen} :: Lage, Größe, Maske und Filter bleiben. Gut für Vorlagen.
+- {Smart › Eigenständige Kopie}, {Smart › Originalgröße wiederherstellen}, {Smart › Inhalt als Datei sichern …}, {Smart › In normale Objekte zurückwandeln} :: Trennen, zurücksetzen, herausholen oder auflösen.
+
+# malen | Malen wie auf Papier
+
+## malmittel | Farben, Stifte und lebendige Pinsel
+!bild pinsel | Von oben: Federn, Fell und Gras, Umlaufbahn, Strömung, Funken, Sternenstaub und Nebel
+In der Gruppe {Malen} liegen Öl, Aquarell, Kreide, Stifte und lebendige Pinsel, jeweils mit weiteren hinter dem Dreieck. Gemalt wird in ein Bild. Ist keines da, entsteht ein neues.
+1. Öffne {Malen › Palette „Malen“ mit Papier und Farbmischer} und wähle ein Papier.
+2. Nimm zum Beispiel {Ölfarbe} oder {Nasses Aquarell} und male.
+3. Mische im Farbmischer zwei Farben, und nimm den Ton mit Alt + Klick auf.
+- {Malen › Farben mischen wie echte Farbe} :: Blau und Gelb ergeben Grün wie aus der Tube. {Malen › Zwei Farben mischen …} zeigt alle Stufen dazwischen.
+- {Malen › Ruhige Hand: aus}, {Malen › Ruhige Hand: leicht}, {Malen › Ruhige Hand: mittel}, {Malen › Ruhige Hand: stark} :: Gleicht Zittern aus.
+- {Malen › Ohne Spiegeln malen}, {Malen › Spiegeln: links und rechts}, {Malen › Spiegeln: oben und unten}, {Malen › Spiegeln: vierfach} :: Jeder Strich erscheint gespiegelt.
+- {Malen › Kaleidoskop, 6 Teile}, {Malen › Kaleidoskop, 8 Teile}, {Malen › Kaleidoskop, 12 Teile} :: Sterne und Mandalas mit einem Strich.
+!bsp pinsel
+
+## fotomalen | Mit einem Foto malen
+- {Malen › Foto automatisch malen …} :: Macht aus einem Foto ein Gemälde.
+- {Malen › Foto als Gemälde klonen …} :: Du malst selbst, die Farben kommen vom Foto. {Malen › Farben vom Foto nehmen} und {Malen › Foto als Pauspapier zeigen} schalten die Hilfen ein und aus.
+- {Malen › Pinsel aus Foto …}, {Malen › Fotopinsel} :: Malt mit Rost, Fels oder Stoff aus einem Foto oder stempelt ein Motiv.
+- {Malen › Papierstruktur auf das Bild legen …} :: Gibt dem fertigen Bild eine Oberfläche.
+
+# mockup | Motiv auf ein Foto drucken
+
+## tshirt | Mitmachen: Logo auf dem T-Shirt
+!bild mockup | Das Motiv übernimmt Falten und Licht
+1. Zeichne ein Motiv oder schreibe ein Wort und lass es ausgewählt.
+2. Wähle {Mockup › Übungsfotos zum Ausprobieren › T-Shirt}. Dein Motiv liegt schon auf dem Stoff.
+3. Zieh die Ecken in die richtige Lage. {Mockup › Motiv auf ein Foto drucken › Verformen} holt die Griffe zurück.
+Mit einem eigenen Foto geht es genauso: Foto und Motiv zusammen auswählen und {Mockup › Motiv auf ein Foto drucken › Motiv auf Foto legen} nehmen.
+- {Mockup › Motiv auf ein Foto drucken › An Wölbungen anschmiegen} :: Mehr Griffe für Falten und runde Flächen. Für Tassen und Flaschen hilft der Regler {Rundung}.
+- {Mockup › Motiv auf ein Foto drucken › Motiv bearbeiten}, {Mockup › Motiv auf ein Foto drucken › Motiv ersetzen …}, {Mockup › Motiv auf ein Foto drucken › Weiteres Motiv …} :: Nur das Motiv ändern, alles andere bleibt.
+- {Mockup › Motiv auf ein Foto drucken › Vom Foto lösen} :: Trennt Motiv und Foto wieder.
+- {Mockup › Übungsfotos zum Ausprobieren › Stoff mit Falten}, {Mockup › Übungsfotos zum Ausprobieren › Tasse}, {Mockup › Übungsfotos zum Ausprobieren › Karte auf dem Tisch} :: Weitere Fotos zum Üben.
+
+# 3d | 3D-Körper
+
+## koerper | Körper einsetzen und verrechnen
+Wähle im Menü {3D} unter {Einsetzen} einen von 21 Körpern, etwa {3D › Einsetzen › Würfel}, {3D › Einsetzen › Kugel}, {3D › Einsetzen › Zahnrad} oder {3D › Einsetzen › 3D-Text}. Auf der Seite drehst du ihn mit {3D › 3D-Körper drehen}.
+1. Setze einen Würfel und eine Kugel ein und leg sie übereinander.
+2. Wähle beide aus.
+3. Nimm {3D › Körper rechnen › Stanzen (obere schneiden unteren)}. Die Kugel schneidet eine Mulde in den Würfel.
+- {3D › Körper rechnen › Vereinigen}, {3D › Körper rechnen › Teilen}, {3D › Körper rechnen › Schnittmenge} :: Wie bei Vektoren, nur räumlich.
+- {3D › Körper rechnen › Halbieren, vierteln, in Scheiben …} :: Schneidet einen Körper in gleiche Teile.
+- {3D › Körper rechnen › Auflösen}, {3D › Körper rechnen › Zu einer Szene zusammenlegen} :: Die Ausgangskörper zurückholen oder mehrere zusammen in einen Raum stellen.
+- {3D › Aus Vektorform oder Text › In die Tiefe ziehen}, {3D › Aus Vektorform oder Text › Um die linke Kante drehen} :: Aus einer flachen Form wird ein Klotz oder eine Vase.
+- {3D › Aus Vektorform oder Text › Entlang einer Linie ziehen (Rohr, Kabel, Rahmen)} :: Die Linie wird zum Rohr. Eine kleine geschlossene Form dazu wird der Querschnitt.
+!bsp koerper-3d
+
+## raum | Der 3D-Raum
+!bild raum | Der 3D-Raum mit Maßen, Material und Licht
+Ein Doppelklick auf einen Körper oder {3D › 3D-Raum öffnen …} führt in den Raum. Neben den Körpern ziehen dreht die Bühne, ein Klick auf X, Y oder Z zeigt genau diese Seite. Rechts stehen Maße, Material, Licht, Verformen, Vervielfachen und {Foto auflegen}.
+- Punkte, Kanten, Flächen :: Oben links oder mit P, K und L. Anklicken, am farbigen Griff ziehen. Mit {Herausziehen} (D), {Nach innen} (I) und {Abschrägen} (A) wächst die Form weiter.
+- {3D › Kneten (mit dem Pinsel formen) …} :: Formt die Oberfläche wie Ton. Umschalt glättet, Strg kehrt um.
+- {3D › Linie im 3D-Raum zeichnen …} :: Ein Rohr frei im Raum, Punkt für Punkt.
+- {Links und rechts} :: Jede Änderung passiert auf beiden Seiten, gut für Gesichter und Tiere.
+
+## modelle | Modelle suchen, öffnen, speichern
+- {3D › Fertiges Modell suchen …} :: Rund 14 000 kostenlose Modelle, ohne Konto. Wen du als Urheber nennen musst, steht unter {3D › Quellen der Modelle …}.
+- {3D › Modell in Teile zerlegen …} :: Trennt zum Beispiel einen Hund in Kopf, Rumpf, Beine und Schwanz.
+- {3D › 3D-Datei öffnen …} :: STL, 3MF, OBJ, GLB, glTF und FBX, auch in einer ZIP-Datei.
+- {3D › Als 3D-Datei speichern …} :: STL und 3MF für den 3D-Drucker, OBJ und GLB für andere Programme.
+- {3D › Drehanimation als GIF …} :: Der Körper dreht sich einmal im Kreis.
+!tipp Auf der Seite und im PDF ist ein Körper ein Bild, kein Vektor. Der 3D-Raum braucht eine Grafikausgabe mit WebGL, die fast jeder Browser hat.
+
+# animation | Animation
+
+## zeitleiste | Mitmachen: die erste Bewegung
+!bild zeitleiste | Die Zeitleiste mit Schlüsselbildern
+1. Öffne die Zeitleiste mit {Animation › Zeitleiste} (F9).
+2. Zeichne einen Kreis am linken Rand, lass ihn ausgewählt und nimm {Animation › Schlüsselbild setzen}.
+3. Klicke in der Zeitleiste auf 2 Sekunden und zieh den Kreis nach rechts. Das zweite Schlüsselbild entsteht von selbst.
+4. Drücke die Eingabetaste. {Animation › Abspielen / Anhalten} tut dasselbe.
+Nicht nur der Ort ändert sich sanft, auch Größe, Farbe, Form, Verlauf und Effekte. {Animation › Bewegung entfernen} nimmt alles wieder weg.
+!bsp kueste
+
+## fertige | Fertige Bewegungen und Buchstaben
+- {Animation › Effekt wählen …} :: Hereinfliegen, hüpfen, pulsieren und mehr, mit Vorschau.
+- {Animation › An einer Linie entlang …} :: Ein Objekt folgt einer gezeichneten Linie.
+- {Animation › Buchstaben, Teile, Objekte einzeln …} :: Buchstaben, Teile einer Gruppe oder mehrere Objekte erscheinen nacheinander.
+- {Animation › Kamera} :: Fährt über die Seite und zoomt. Auch sie hat Schlüsselbilder.
+- {Animation › Farben, Rauch und Wasser › Farben fließen lassen …}, {Animation › Farben, Rauch und Wasser › Rauch, Nebel, Wolken, Regen …}, {Animation › Farben, Rauch und Wasser › Fließendes Wasser …} :: Siehe [[fliessen]].
+!bsp kamera-und-ton
+
+## tempo | Tempokurve
+!bild tempokurve | Steil ist schnell, flach ist langsam
+Klicke auf ein Schlüsselbild und dann auf {Animation › Tempokurve …}. Zieh an den runden Anfassern, setze mit einem Doppelklick weitere Punkte oder nimm eine fertige Kurve. {Übergang abspielen} wiederholt nur dieses Stück, während du weiter ziehst.
+!bsp tempokurve
+
+## knochen | Figuren mit Knochen und Gelenken
+!bild knochen | Eine Figur mit Gerüst
+1. Wähle eine gezeichnete Figur oder ein freigestelltes Foto aus.
+2. Nimm {Animation › Fertiges Gerüst einsetzen …} oder setze mit {Animation › Knochen und Gelenke} selbst Gelenke.
+3. Zieh die Gelenke an die richtigen Stellen.
+4. Öffne die Zeitleiste und zieh an Hand oder Fuß. Der Rest folgt, und zu jeder Zeit entsteht ein Schlüsselbild.
+Umschalt + Klick hält ein Gelenk fest, zum Beispiel einen Fuß am Boden.
+!bsp knochen
+
+## bildfuerbild | Bild für Bild und Video
+- {Animation › Nachbarbilder › Nachbarbilder zeigen}, {Animation › Nachbarbilder › Nachbarbilder einstellen …} :: Das vorige und das nächste Bild scheinen durch.
+- {Animation › Nachbarbilder › Bild für Bild zeichnen} :: Trickfilm wie auf Papier, jedes Bild neu gezeichnet.
+- {Animation › Video › Video einfügen …}, {Animation › Video › Video einstellen …} :: Ein Video als Ebene, bis 100 MB. Darüber kannst du zeichnen und schreiben.
+- {Animation › Video › Standbild aus dem Video}, {Animation › Video › Einzelbilder aus dem Video …} :: Bilder herausholen.
+
+## film | Film speichern
+!bild film | Formate für den fertigen Film
+{Animation › Film speichern (MP4, GIF, SVG …) …} schreibt MP4, WebM, GIF, SVG oder einzelne PNG-Bilder. Nimm MP4 für Handy und soziale Netze, GIF für kurze Schleifen, SVG für Webseiten. Ton haben nur MP4 und WebM.
+- {Animation › Für andere Programme speichern › Lottie speichern (.json) …} :: Für Apps und Webseiten.
+- {Animation › Für andere Programme speichern › Für After Effects speichern (.jsx) …} :: Ein Skript baut die Animation in After Effects ab CS4 auf.
+- {Animation › Für andere Programme speichern › 3D-Körper mit Bewegung speichern (.glb)} :: Für Spiele und 3D-Programme.
+- {Animation › Nur Bewegungen › Nur Bewegungen speichern (.json)}, {Animation › Nur Bewegungen › Bewegungen laden (.json) …} :: Dieselbe Bewegung auf eine andere Zeichnung übertragen.
+
+# ton | Ton und Musik
+
+## tonstudio | Das Tonstudio
+!bild tonstudio | Ein Stück bauen: Instrumente, Takte und Noten
+{Animation › Ton › Tonstudio …} hat vier Bereiche.
+- {Bearbeiten} :: Schneiden, lauter und leiser, Rauschen entfernen, Hall, Tempo und Tonhöhe. Markiere eine Stelle, sonst wirkt alles auf den ganzen Ton.
+- {Eigenes Geräusch} :: Bis zu sechs Klangschichten. Tonhöhe und Lautstärke malst du mit der Maus, oder du machst das Geräusch mit dem Mund vor.
+- {Fertige Geräusche} :: 40 Geräusche wie Sprung, Münze, Regen und Wind, alle einstellbar.
+- {Musik bauen} :: Stil und Instrumente wählen, Noten setzen oder ein Stück erfinden lassen.
+Mit {In den Film} kommt der Ton in die Zeitleiste, mit {Ins Spiel} zu den Tönen des Spiels. Als Datei gibt es WAV, FLAC und M4A, als .json bleibt alles bearbeitbar.
+!bsp tonstudio
+
+## tonfilm | Ton in der Animation
+- {Animation › Ton › Ton hinzufügen …}, {Animation › Ton › Ton aufnehmen (Mikrofon) …} :: Eine Datei oder deine Stimme.
+- {Animation › Ton › Eigenes Geräusch bauen …}, {Animation › Ton › Fertige Geräusche …}, {Animation › Ton › Musik bauen …} :: Führt direkt in den passenden Bereich des Tonstudios.
+- {Animation › Ton › Ton bearbeiten …}, {Animation › Ton › Ton ab dem Zeiger ausblenden}, {Animation › Ton › Ton am Zeiger teilen} :: Zuschneiden und Übergänge.
+- {Animation › Ton › Takt erkennen}, {Animation › Ton › Zum nächsten Taktschlag} :: Setzt Marken auf die Schläge, damit Bewegungen dazu passen.
+- {Animation › Ton › Bewegung nach dem Ton …} :: Objekte wachsen, hüpfen oder leuchten mit der Lautstärke.
+- {Animation › Ton › Übrige Töne leiser …} :: Senkt die Musik, solange jemand spricht.
+
+# spiele | Spiele bauen
+
+## verhalten | Mitmachen: ein Spiel ohne Programmieren
+!bild spiel | Das Fenster für Skript und Spiel
+1. Zeichne eine Figur, einen Boden und ein paar Münzen. Gib jedem Objekt in der Palette {Ebenen} einen Namen.
+2. Öffne {Animation › Spiele › Skript und Spiel …}. Im Menü {Datei} steht derselbe Befehl.
+3. Klicke unter {Verhalten} auf die Figur und wähle {Mit Tasten laufen} und {Springen}.
+4. Gib den Münzen {Eingesammelt werden} und dem Boden {Fest wie eine Wand}.
+5. Drücke {Spiel testen}.
+6. {Als Spiel speichern} schreibt eine einzige HTML-Datei. Sie läuft ohne Internet auf Computer, Handy und Tablet.
+Objekte mit gleichem Namen zählen als Gruppe, ein Verhalten gilt dann für alle. Jede Seite der Zeichnung ist eine Szene, zum Beispiel Startbild, Spiel und Ende.
+!bsp fuchs-und-igel
+
+## skript | Mit JavaScript
+Wer mehr will, schreibt selbst. Beim Tippen schlägt YugoArt Befehle und die Namen aus deiner Zeichnung vor und zeigt Fehler mit Zeilennummer. Dieses Skript lässt eine Figur laufen und springen:
+!code spiel
+Bewegungen wie „laufen“ zeichnest du in der Zeitleiste. Alle Befehle stehen unter [[ref-spiel]]. Skripte laufen abgeschottet und starten nie von selbst, auch nicht aus fremden Zeichnungen.
+!bsp fuchs-faengt-muenzen
+
+## spielbeispiele | Fertige Spiele ansehen
+Diese Spiele kannst du spielen, öffnen und umbauen. Verschiebst du im Beerengarten eine Hecke, ändert sich das Labyrinth. {Beispiele › Spiele › Alle Spiele im Browser spielen …} zeigt alle sechs.
+!bsp igels-beerengarten
+!bsp wal-bruno
+!bsp obstkran
+
+## bogen | Bilderbogen für andere Programme
+{Animation › Spiele › Bilderbogen für Spiele …} zeichnet deine Figuren Bild für Bild und packt sie auf einen Bogen, dazu eine Datei mit den Plätzen. Es geht mit Phaser, PixiJS, Godot, Unity, GameMaker und Webseiten.
+!bild bogen | Figuren und ihre Bewegungen auf einem Bogen
+
+# web | Webseiten und Schaltflächen
+
+## schalter | Mitmachen: eine klickbare Seite
+!bild web | Eine kleine Webseite mit Schaltflächen
+1. Lege zwei Seiten an und gib ihnen in der Palette {Seiten} Namen, etwa Start und Kontakt.
+2. Nimm {Kreativ › Web und Schaltflächen › Schaltfläche einsetzen …} und schreibe beide Namen mit Komma dazwischen. Jede Schaltfläche führt dann zur gleichnamigen Seite.
+3. Wähle {Kreativ › Web und Schaltflächen › Entwurf ausprobieren …} und klicke dich durch.
+4. {Kreativ › Web und Schaltflächen › Als Webseite speichern …} macht daraus eine fertige HTML-Datei.
+- {Kreativ › Web und Schaltflächen › In Schaltfläche umwandeln} :: Aus jeder Zeichnung wird eine Schaltfläche. Unter {Objekt} gestaltest du {Normal}, {Maus darüber} und {Gedrückt}.
+- {Kreativ › Web und Schaltflächen › Link …}, {Kreativ › Web und Schaltflächen › Klickbereich auf die Auswahl legen …} :: Objekte oder Teile eines Bildes anklickbar machen.
+- {Kreativ › Web und Schaltflächen › Slice auf die Auswahl legen}, {Kreativ › Web und Schaltflächen › Slices aus den Hilfslinien}, {Kreativ › Web und Schaltflächen › Slices speichern …} :: Den Entwurf in einzelne Bilder zerlegen.
+- {Ändern › Mitwachsender Rahmen …} :: Ordnet Inhalte neben- oder untereinander und passt sich an, wenn Text länger wird.
+!bsp webseite
+
+# laser | Laser, Plotter und Messen
+
+## schachtel | Mitmachen: eine Schachtel aus Holz
+!bild laser | Maße eingeben, die Vorschau zeigt die Teile
+1. Miss die Dicke deines Materials genau nach.
+2. Setze {Xtras › Laser und Plotter › Probestück für den Schnittspalt} ein und schneide es. So siehst du, wie viel der Strahl wegbrennt.
+3. Öffne {Xtras › Laser und Plotter › Schachtel mit Zinken …} und trage Maße, Dicke und Schnittspalt ein.
+4. Prüfe alles mit {Xtras › Laser und Plotter › Laser-Check …}. Rot ist doppelt, Orange eine Lücke, Violett offen. Ein Knopf behebt es.
+5. Speichere mit {Datei › Für andere Programme speichern › Als DXF speichern …} oder als SVG.
+- {Xtras › Laser und Plotter › Teile verschachteln …} :: Legt Teile platzsparend auf die Platte.
+- {Xtras › Laser und Plotter › Schnittspalt ausgleichen …} :: Macht Teile um die Breite des Strahls größer, damit sie passen.
+- {Xtras › Fläche und Umfang messen …} :: Fläche, Umfang und Länge der Auswahl.
+!bsp laser
+!tipp Schneide zuerst immer ein Probestück. Auf einem echten Laser wurden diese Funktionen noch nicht geprüft.
+
+# serien | Serien, Diagramme und Codes
+
+## serie | Mitmachen: Namensschilder aus einer Tabelle
+!bild serie | Vorlage, Tabelle und Vorschau
+1. Zeichne ein Schild in der gewünschten Größe.
+2. Öffne {Datei › Spiele und Serien › Serienbilder aus Tabelle …} und lade eine Excel-, ODS- oder CSV-Datei, oder tippe die Namen ein.
+3. Klicke auf einen Spaltennamen, der Platzhalter kommt auf das Schild.
+4. Wähle das Papier oder fertige Etiketten und lege die Karten an.
+Fotos findet YugoArt über den Dateinamen in der Tabelle. Dazu gibt es laufende Nummern, QR-Codes und Schnittmarken. Tabelle und Fotos bleiben auf deinem Gerät.
+!bsp serie-schild
+!bsp serie-ticket
+!bsp serie-adresse
+
+## diagramm | Diagramme und Codes
+- {Xtras › Diagramm …} :: Säulen, Balken, Linien, Kreise und mehr aus einer kleinen Tabelle. Die Zahlen bleiben änderbar.
+- {Xtras › QR-Code oder Strichcode …} :: Für Webadressen, Texte oder Artikelnummern, als scharfe Vektoren.
+!bild diagramm | Ein Diagramm aus einer kleinen Tabelle
+
+# ki | Bilder, Ton und 3D mit KI
+
+## kidienste | Was mit KI geht
+!bild ki | Das Fenster für KI
+Die KI rechnet bei fremden Diensten im Internet. Schicke darum keine vertraulichen Bilder. Nichts startet von selbst, und was Geld kostet, zeigt den Preis vorher auf dem Knopf. YugoArt selbst kostet nie etwas.
+- {KI › Bild erzeugen › Bild aus Text …} :: Geht ohne Konto, mit Wartezeit und kleinem Schriftzug des Dienstes.
+- {KI › Bild ändern › Im Bild ändern oder entfernen …}, {KI › Bild ändern › Gegenstand entfernen …}, {KI › Bild ändern › Hintergrund entfernen oder ersetzen …} :: Stelle übermalen und beschreiben, was dort sein soll.
+- {KI › Bild ändern › Bild über den Rand erweitern …}, {KI › Bild ändern › Foto vergrößern …}, {KI › Bild ändern › Altes Foto einfärben …} :: Fotos ergänzen, schärfen und färben.
+- {KI › Bild ändern › Motiv an die Umgebung anpassen …}, {KI › Bild ändern › Zeichnung aus anderem Winkel …} :: Licht angleichen oder eine Figur von der Seite zeigen.
+- {KI › Vektorzeichnung › Vektorzeichnung aus Bild …}, {KI › Vektorzeichnung › Vektorzeichnung aus Text …} :: Ergibt bearbeitbare Pfade.
+- {KI › 3D › 3D-Körper aus Bild …}, {KI › 3D › 3D-Körper aus Text …}, {KI › 3D › 3D-Objekt mit KI bemalen …}, {KI › 3D › Fertiges 3D-Modell suchen …} :: Körper für den 3D-Raum. Die Suche kommt ohne KI aus.
+- {KI › Ton › Text vorlesen lassen …}, {KI › Ton › Geräusch erzeugen …}, {KI › Ton › Musik erzeugen …}, {KI › Video erzeugen …} :: Mit eigenem Konto bei Pollinations.
+- {KI › Bild erzeugen › Bild mit Recraft (kostet) …}, {KI › Bild erzeugen › Eigenen Stil anlegen (Recraft) …}, {KI › Vektorzeichnung › Vektorzeichnung mit Recraft (kostet) …} :: Besonders saubere Ergebnisse, kostet Geld bei Recraft.
+
+## konto | Ein Konto einrichten
+1. Öffne {KI › Konto und Zugangsschlüssel …}.
+2. Folge dem Link zum Dienst, lege dort ein kostenloses Konto an und erstelle einen Schlüssel.
+3. Füge den Schlüssel ein und speichere.
+Der Schlüssel ist wie ein Passwort, gib ihn nicht weiter. Er bleibt in deinem Browser und steht nie in einer Zeichnung. Ist eine Gratis-Menge aufgebraucht, geht es mit dem nächsten eingetragenen Gratis-Dienst weiter oder am nächsten Tag.
+!tipp Ergebnisse der KI sind jedes Mal anders. Probiere es mit einer genaueren Beschreibung noch einmal.
+
+# dateien | Öffnen, exportieren und drucken
+
+## oeffnen | Dateien aus anderen Programmen
+| Programm | Was geht | Gut zu wissen
+| FreeHand 3 bis MX | öffnen | Fehlende Schriften werden ersetzt.
+| Illustrator (.ai) | öffnen und speichern | Ebenen, Pfade, Text, Verläufe und Bilder.
+| Photoshop (.psd, .psb) | öffnen und .psd speichern | Mit Ebenen, Masken, Text und Effekten. Nach dem Öffnen steht dort, was vereinfacht wurde.
+| CorelDRAW (.cdr) | öffnen | Für CorelDRAW gespeichert wird eine .ai-Datei, die es öffnen kann.
+| DXF, PDF, SVG | öffnen und speichern | DXF kennt nur Linien und Flächen.
+| PNG, JPEG, GIF, WebP, TIFF, RAW | öffnen | Bilder werden auf höchstens 5000 Pixel verkleinert.
+| STL, 3MF, OBJ, GLB, FBX | öffnen und speichern | FBX nur öffnen. Siehe [[modelle]].
+| Excel, ODS, CSV | öffnen | Führt zu den Serienbildern.
+Fehlt eine Schrift, lade sie mit {Text › Schriften › Eigene Schrift laden (TTF, OTF, WOFF) …}, dann erscheint das Original.
+
+## export | Exportieren
+!bild export | Alle Formate in einem Fenster
+{Datei › Exportieren …} (Strg + E) zeigt alle Formate mit Vorschau und Dateigröße. Du wählst Seite, Auswahl oder {Ausgabebereich}, dazu Auflösung und durchsichtigen Hintergrund.
+- {Datei › Schnell exportieren › Als PNG exportieren …}, {Datei › Schnell exportieren › Als JPEG exportieren …} :: PNG für Zeichnungen und Durchsichtiges, JPEG für Fotos.
+- {Datei › Schnell exportieren › Als SVG exportieren …}, {Datei › Schnell exportieren › Als PDF exportieren …}, {Datei › Für andere Programme speichern › Als EPS exportieren …} :: Vektoren, die immer scharf bleiben. PDF geht auch mit Passwort.
+- {Datei › Schnell exportieren › Als GIF exportieren …} :: Kleine Bilder mit wenigen Farben.
+- {Datei › Schnell exportieren › Für Bildschirme exportieren …} :: Viele Objekte und Größen auf einmal.
+- {Datei › Schnell exportieren › CSS der Auswahl …} :: Farben, Ecken und Schatten als Code für Webseiten.
+- {Datei › Für andere Programme speichern › Für Illustrator speichern (.ai) …}, {Datei › Für andere Programme speichern › Für Photoshop speichern (.psd) …}, {Datei › Für andere Programme speichern › Für CorelDRAW speichern …} :: Zum Weiterarbeiten in anderen Programmen, in RGB oder CMYK.
+
+## verknuepft | Verknüpfte Bilder
+{Datei › Verknüpfte Bilder und Verpacken › Bild verknüpft platzieren …} merkt sich die Datei. Änderst du sie in einem anderen Programm, holt {Datei › Verknüpfte Bilder und Verpacken › Verknüpfte Bilder …} die neue Fassung. {Datei › Verknüpfte Bilder und Verpacken › Verpacken …} legt Zeichnung, Bilder und Schriften in eine ZIP-Datei.
+
+## druck | Drucken und Druckerei
+!bild druck | Druckvorschau mit Prüfung und einzelnen Druckfarben
+1. Stell unter {Seiten} den Beschnitt ein, meist 3 mm.
+2. Öffne {Datei › Druckerei › Druckvorschau und Prüfung …}. Dort steht, was Ärger machen kann, zum Beispiel zu grobe Bilder.
+3. Nimm {Datei › Druckerei › Druck-PDF für die Druckerei …}. Voreingestellt ist PDF/X-4 mit ISO Coated v2 300 %. Frag die Druckerei, ob das passt.
+- {Datei › Drucken …} :: Druckt direkt auf deinem Drucker.
+- {Datei › Druckerei › Farbauszüge …} :: Eine Seite je Druckfarbe.
+- Schmuckfarben und Überdrucken :: Schmuckfarben legst du in den Farbfeldern an, {Überdrucken} steht bei jeder Füllung und Kontur.
+
+# arbeiten | Schneller arbeiten und erweitern
+
+## aktionen | Aktionen, Protokoll und Tastenkürzel
+- {Xtras › Aktionen › Aktion aufnehmen …}, {Xtras › Aktionen › Aktionen (Palette)} :: Nimmt Schritte auf und spielt sie auf Knopfdruck ab.
+- {Xtras › Aktionen › Stapelverarbeitung …} :: Wendet eine Aktion auf viele Dateien an, etwa um hundert Fotos zu verkleinern.
+- {Xtras › Protokoll (Palette)} :: Zeigt alle Schritte. Ein Klick springt zurück, der {Protokollpinsel} malt einen früheren Stand nur stellenweise zurück.
+- {Xtras › Tastenkürzel …} :: Eigene Tasten für Werkzeuge und Befehle.
+- {Xtras › Hilfe und Tastenkürzel} :: Die kurze Hilfe im Programm.
+
+## plugins | Plugins
+!bild plugins | Plugins verwalten
+Plugins bringen neue Pinsel, Effekte und Filter. {Plugins › Plugin-Datei laden …} zeigt vor dem Laden, was das Plugin darf. {Plugins › Plugins verwalten …} schaltet sie aus oder entfernt sie. Sie laufen abgeschottet und sehen nur, worauf du sie anwendest. {Plugins › Selbst ein Plugin bauen …} erklärt, wie du eigene schreibst.
+!bsp plugin-pinsel
+!bsp plugin-effekte
+!bsp plugin-filter
+
+# hilfe | Fragen und Probleme
+
+## fragen | Häufige Fragen
+- Meine Zeichnung ist weg :: YugoArt sichert im Browser. Öffne dieselbe Adresse im selben Browser. Im privaten Fenster und nach dem Löschen der Browserdaten ist die Sicherung fort, dann hilft nur die gespeicherte Datei.
+- Geht es ohne Internet? :: Ja. Lade YugoArt.html herunter und öffne sie mit einem Doppelklick. Nur KI, Modellsuche, die Beispiele und die genaue Tiefenerkennung brauchen Internet.
+- Kann ich am Handy arbeiten? :: Ansehen und kleine Änderungen gehen, zum Zeichnen ist ein Computer oder Tablet bequemer. Fertige Spiele laufen auf dem Handy.
+- Ein Werkzeug tut nichts :: Lies den Hinweis oben in der Leiste. Oft muss zuerst etwas ausgewählt sein. Bildwerkzeuge brauchen ein Bild, nimm {Bild › In Bild umwandeln …}.
+- Ich kann ein Objekt nicht anklicken :: Es ist gesperrt oder liegt auf einer gesperrten Ebene. {Ändern › Alles entsperren} hilft.
+- Alles ist langsam :: Sehr große Bilder, viele Effekte und Glitzer kosten Zeit. Blende Ebenen aus oder arbeite in {Ansicht › Vorschau / Umriss}.
+- Die Farben sehen gedruckt anders aus :: Ein Bildschirm zeigt mehr Farben, als Druckfarbe kann. Prüfe mit {Datei › Druckerei › Druckvorschau und Prüfung …}.
+- Der Film hat keinen Ton :: Ton gibt es nur in MP4 und WebM, nicht in GIF.
+- Darf ich meine Werke verkaufen? :: Was du zeichnest, gehört dir. Bei fremden Modellen, Schriften und KI-Diensten gelten deren Bedingungen.
+
+## kontakt | Datenschutz und Kontakt
+Deine Zeichnungen verlassen das Gerät nicht, außer du schickst etwas an einen KI-Dienst. Genaueres steht unter {Xtras › Datenschutz}, Lizenzen und Kontakt unter {Xtras › Über und Lizenzen}.
+
+# ref | Nachschlagen
+
+## ref-werkzeuge | Alle Werkzeuge
+!auto werkzeuge
+
+## ref-befehle | Alle Menübefehle
+Ein Klick auf einen Befehl führt zu der Stelle, die ihn erklärt.
+!auto befehle
+
+## ref-tasten | Alle Tastenkürzel
+Auf dem Mac gilt Cmd statt Strg.
+!auto tasten
+
+## ref-spiel | Befehle für Spiele
+Alle Befehle gelten auf Deutsch und auf Englisch.
+!auto spiel
