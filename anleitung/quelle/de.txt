@@ -245,6 +245,15 @@ Mit {In der Animation weiterfließen} bewegt sich alles im Film weiter. Dieselbe
 {Kreativ › Linienkunst › Foto als Linienkunst …} macht aus einem Foto ein Fadenbild mit Nägeln, einen einzigen Strich, eine Spirale, Wellen, Punkte oder Schraffur. Alles sind Vektorlinien, geeignet für Plotter und Laser. {Kreativ › Linienkunst › Fadenanleitung speichern …} schreibt auf, in welcher Reihenfolge du den Faden um die Nägel legst, wenn du das Bild wirklich bauen willst.
 !bsp linienkunst
 
+## malzahlen | Malen nach Zahlen
+!bild malzahlen | Aus einem Foto werden Felder mit Nummern und eine Farbliste
+{Kreativ › Malen nach Zahlen …} macht aus einem Foto ein Ausmalbild mit Nummern und einer Farbliste. Die zweite Seite zeigt die Lösung.
+1. Wähle ein Foto mit klaren Formen und eine Schwierigkeit.
+2. Stell Farben und Details ein. Mit den Buntstift-Farben passt die Liste zu einem einfachen Kasten Stifte.
+3. Bestätige. Es entsteht eine neue Zeichnung, die du mit {Datei › Exportieren …} als PDF speicherst.
+Jedes Feld ist eine eigene Form, du kannst also auch direkt am Bildschirm ausmalen.
+!bsp malen-nach-zahlen
+
 # fotos | Fotos bearbeiten
 Zieh ein Foto auf die Zeichenfläche oder nimm {Datei › Importieren …}. Die Werkzeuge stehen in der Gruppe {Bild}. Zeichnungen machst du mit {Bild › In Bild umwandeln …} zu einem Bild.
 
@@ -442,6 +451,16 @@ Klicke auf ein Schlüsselbild und dann auf {Animation › Tempokurve …}. Zieh 
 Umschalt + Klick hält ein Gelenk fest, zum Beispiel einen Fuß am Boden.
 !bsp knochen
 
+## kindertanz | Mitmachen: eine Kinderzeichnung tanzt
+!bild kindertanz | Die Gelenke sitzen von selbst an der gemalten Figur
+1. Fotografiere eine gemalte Figur von oben, auf hellem Papier. Am besten berühren Arme und Beine den Körper nicht.
+2. Nimm {Animation › Kinderzeichnung tanzt …} und wähle das Foto. YugoArt schneidet die Figur aus und setzt die Gelenke.
+3. Zieh Punkte, die nicht stimmen, an die richtige Stelle. Fehlt ein Stück der Figur, malst du es dazu.
+4. Geh weiter und such Tanz, Musik und Hintergrund aus. Du kannst auch ein eigenes Lied nehmen, die Figur tanzt dann im Takt.
+5. Bestätige. Mit {Animation › Film speichern (MP4, GIF, SVG …) …} wird daraus ein Video zum Verschicken.
+Alles wird auf deinem Gerät gerechnet, das Foto wird nirgendwohin geschickt.
+!bsp kinderzeichnung
+
 ## bildfuerbild | Bild für Bild und Video
 - {Animation › Nachbarbilder › Nachbarbilder zeigen}, {Animation › Nachbarbilder › Nachbarbilder einstellen …} :: Das vorige und das nächste Bild scheinen durch.
 - {Animation › Nachbarbilder › Bild für Bild zeichnen} :: Trickfilm wie auf Papier, jedes Bild neu gezeichnet.
@@ -455,6 +474,14 @@ Umschalt + Klick hält ein Gelenk fest, zum Beispiel einen Fuß am Boden.
 - {Animation › Für andere Programme speichern › Für After Effects speichern (.jsx) …} :: Ein Skript baut die Animation in After Effects ab CS4 auf.
 - {Animation › Für andere Programme speichern › 3D-Körper mit Bewegung speichern (.glb)} :: Für Spiele und 3D-Programme.
 - {Animation › Nur Bewegungen › Nur Bewegungen speichern (.json)}, {Animation › Nur Bewegungen › Bewegungen laden (.json) …} :: Dieselbe Bewegung auf eine andere Zeichnung übertragen.
+
+## daumenkino | Daumenkino zum Basteln
+!bild daumenkino | Die Vorschau blättert wie das fertige Heft
+{Animation › Daumenkino zum Ausdrucken …} verteilt jede Animation auf Karten mit Nummern und einem Streifen zum Heften.
+1. Wähle Anzahl und Größe der Bilder. 30 bis 60 Bilder blättern sich gut.
+2. Speichere das PDF und drucke es in tatsächlicher Größe, am besten auf dickes Papier.
+3. Schneide die Karten aus, leg sie nach den Nummern aufeinander und hefte sie am Streifen zusammen.
+Bei vielen Karten hilft die Reihenfolge zum gemeinsamen Schneiden: Du schneidest alle Blätter als Stapel und legst die Stapel nur noch aufeinander.
 
 # ton | Ton und Musik
 

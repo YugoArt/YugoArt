@@ -245,6 +245,15 @@ Sa {In der Animation weiterfließen} se sve dalje kreće u filmu. Iste prozore n
 {Kreativ › Linienkunst › Foto als Linienkunst …} od fotografije pravi sliku od konca s ekserima, jedan jedini potez, spiralu, talase, tačke ili šrafuru. Sve su to vektorske linije, pogodne za ploter i laser. {Kreativ › Linienkunst › Fadenanleitung speichern …} zapisuje kojim redom motaš konac oko eksera ako sliku želiš stvarno napraviti.
 !bsp linienkunst
 
+## malzahlen | Slikanje po brojevima
+!bild malzahlen | Od fotografije nastaju polja s brojevima i spisak boja
+{Kreativ › Malen nach Zahlen …} od fotografije pravi bojanku s brojevima i spiskom boja. Druga stranica pokazuje rješenje.
+1. Izaberi fotografiju s jasnim oblicima i težinu.
+2. Podesi boje i detalje. Uz boje drvenih bojica spisak odgovara običnoj kutiji bojica.
+3. Potvrdi. Nastaje novi crtež koji sa {Datei › Exportieren …} sačuvaš kao PDF.
+Svako polje je zaseban oblik, pa možeš bojiti i direktno na ekranu.
+!bsp malen-nach-zahlen
+
 # fotos | Obrada fotografija
 Prevuci fotografiju na površinu za crtanje ili uzmi {Datei › Importieren …}. Alati su u grupi {Bild}. Od crteža praviš sliku sa {Bild › In Bild umwandeln …}.
 
@@ -442,6 +451,16 @@ Klikni na ključnu sliku, pa na {Animation › Tempokurve …}. Povuci okrugle r
 Shift + klik drži zglob na mjestu, na primjer stopalo na podu.
 !bsp knochen
 
+## kindertanz | Uradi i ti: dječiji crtež pleše
+!bild kindertanz | Zglobovi sami nađu mjesto na nacrtanoj figuri
+1. Slikaj odozgo nacrtanu figuru na svijetlom papiru. Najbolje je da ruke i noge ne dodiruju tijelo.
+2. Uzmi {Animation › Kinderzeichnung tanzt …} i izaberi fotografiju. YugoArt izreže figuru i postavi zglobove.
+3. Tačke koje nisu dobre povuci na pravo mjesto. Ako nedostaje dio figure, docrtaj ga.
+4. Nastavi i izaberi ples, muziku i pozadinu. Možeš uzeti i svoju pjesmu, figura tada pleše u ritmu.
+5. Potvrdi. Sa {Animation › Film speichern (MP4, GIF, SVG …) …} od toga praviš video za slanje.
+Sve se računa na tvom uređaju, fotografija se nigdje ne šalje.
+!bsp kinderzeichnung
+
 ## bildfuerbild | Slika po slika i video
 - {Animation › Nachbarbilder › Nachbarbilder zeigen}, {Animation › Nachbarbilder › Nachbarbilder einstellen …} :: Prethodna i sljedeća slika se providno vide.
 - {Animation › Nachbarbilder › Bild für Bild zeichnen} :: Crtani film kao na papiru, svaka slika se crta iznova.
@@ -455,6 +474,14 @@ Shift + klik drži zglob na mjestu, na primjer stopalo na podu.
 - {Animation › Für andere Programme speichern › Für After Effects speichern (.jsx) …} :: Skripta gradi animaciju u programu After Effects od verzije CS4.
 - {Animation › Für andere Programme speichern › 3D-Körper mit Bewegung speichern (.glb)} :: Za igre i 3D programe.
 - {Animation › Nur Bewegungen › Nur Bewegungen speichern (.json)}, {Animation › Nur Bewegungen › Bewegungen laden (.json) …} :: Prenosi isto kretanje na drugi crtež.
+
+## daumenkino | Knjižica za listanje
+!bild daumenkino | Pregled se lista kao gotova knjižica
+{Animation › Daumenkino zum Ausdrucken …} raspoređuje animaciju na kartice s brojevima i trakom za spajanje.
+1. Izaberi broj i veličinu slika. Od 30 do 60 slika lijepo se lista.
+2. Sačuvaj PDF i odštampaj ga u stvarnoj veličini, najbolje na debljem papiru.
+3. Isijeci kartice, složi ih po brojevima i spoj ih duž trake.
+Kod mnogo kartica pomaže redoslijed za zajedničko sječenje: sve listove siječeš odjednom i onda samo složiš gomilice jednu na drugu.
 
 # ton | Zvuk i muzika
 

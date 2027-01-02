@@ -245,6 +245,15 @@ With {In der Animation weiterfließen} everything keeps moving in the movie. You
 {Kreativ › Linienkunst › Foto als Linienkunst …} turns a photo into string art with nails, a single stroke, a spiral, waves, dots or hatching. All of them are vector lines, suitable for plotters and lasers. {Kreativ › Linienkunst › Fadenanleitung speichern …} writes down the order in which to wind the thread around the nails if you want to build the picture for real.
 !bsp linienkunst
 
+## malzahlen | Paint by numbers
+!bild malzahlen | A photo becomes numbered areas and a colour list
+{Kreativ › Malen nach Zahlen …} turns a photo into a colouring page with numbers and a colour list. The second page shows the solution.
+1. Choose a photo with clear shapes and a difficulty.
+2. Set colours and detail. With the coloured pencil palette, the list matches a simple box of pencils.
+3. Confirm. You get a new drawing that you save as a PDF with {Datei › Exportieren …}.
+Every area is a shape of its own, so you can also colour it right on the screen.
+!bsp malen-nach-zahlen
+
 # fotos | Editing photos
 Drag a photo onto the canvas or choose {Datei › Importieren …}. The tools are in the {Bild} group. {Bild › In Bild umwandeln …} turns drawings into an image.
 
@@ -442,6 +451,16 @@ Click a keyframe and then {Animation › Tempokurve …}. Drag the round handles
 Shift + click pins a joint, for example a foot on the ground.
 !bsp knochen
 
+## kindertanz | Try it: a child’s drawing dances
+!bild kindertanz | The joints find their place on the drawn figure by themselves
+1. Photograph a drawn figure from above, on light paper. Ideally the arms and legs do not touch the body.
+2. Choose {Animation › Kinderzeichnung tanzt …} and pick the photo. YugoArt cuts out the figure and places the joints.
+3. Drag any dots that are off to the right spot. If part of the figure is missing, paint it in.
+4. Go on and choose dance, music and background. You can also use your own song, and the figure dances to its beat.
+5. Confirm. {Animation › Film speichern (MP4, GIF, SVG …) …} turns it into a video you can send.
+Everything is computed on your device, the photo is not sent anywhere.
+!bsp kinderzeichnung
+
 ## bildfuerbild | Frame by frame and video
 - {Animation › Nachbarbilder › Nachbarbilder zeigen}, {Animation › Nachbarbilder › Nachbarbilder einstellen …} :: The previous and the next frame show through.
 - {Animation › Nachbarbilder › Bild für Bild zeichnen} :: Cartoons as on paper, every frame drawn anew.
@@ -455,6 +474,14 @@ Shift + click pins a joint, for example a foot on the ground.
 - {Animation › Für andere Programme speichern › Für After Effects speichern (.jsx) …} :: A script rebuilds the animation in After Effects, from CS4 on.
 - {Animation › Für andere Programme speichern › 3D-Körper mit Bewegung speichern (.glb)} :: For games and 3D programs.
 - {Animation › Nur Bewegungen › Nur Bewegungen speichern (.json)}, {Animation › Nur Bewegungen › Bewegungen laden (.json) …} :: Transfer the same movement to another drawing.
+
+## daumenkino | A flip book to make
+!bild daumenkino | The preview flips like the finished book
+{Animation › Daumenkino zum Ausdrucken …} spreads any animation over numbered cards with a strip for binding.
+1. Choose the number and size of the pictures. 30 to 60 pictures flip nicely.
+2. Save the PDF and print it at actual size, ideally on thick paper.
+3. Cut out the cards, stack them by number and staple them along the strip.
+With many cards, use the order for cutting together: you cut all sheets as one stack and then just put the piles on top of each other.
 
 # ton | Sound and music
 

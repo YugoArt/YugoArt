@@ -2,7 +2,8 @@
 /* Knochen und Gelenke: eine Zeichnung oder ein Foto wird beweglich. Objekt vom Typ „live“, kind 'figur':
      items  die Teile in Ruhelage. Je Teil: ka = Knochen, die von selbst dazu gehören, kb = von Hand zugeordnet (Kennungen)
      kn     Knochen in Seitenmaßen, Eltern stehen immer vor ihren Kindern: { id, p Eltern oder '', x, y Gelenk, X, Y Ende (Ruhelage),
-            kw Drehung um das Gelenk in Grad gegenüber der Ruhelage, dx, dy Verschiebung (nur ohne Eltern), fix 1 = Ende bleibt bei tx, ty, lo, hi Grenzen der Drehung }
+            kw Drehung um das Gelenk in Grad gegenüber der Ruhelage, dx, dy Verschiebung (nur ohne Eltern), fix 1 = Ende bleibt bei tx, ty, lo, hi Grenzen der Drehung,
+            rb Dicke (Anteil der Länge): so weit um den Knochen herum gehört alles fest zu ihm, etwa beim Bauch }
      we     wie weich die Gelenke biegen (1 bis 10)
    In den Schlüsselbildern der Animation stehen nur die Winkel anders, dazwischen wird jeder Winkel für sich gerechnet. So beschreibt eine Hand einen Bogen und der Arm behält seine Länge */
 Object.assign(ui.opt, { gkM: 'zieh', gkE: false, gkW: 4, gkZ: true }); for (const k of ['kw', 'tx', 'ty', 'lo', 'hi']) ANPOS.add(k);
@@ -66,8 +67,8 @@ function gkWelle(K, w, h, a, b) {
 }
 /* Abbildung für ein Teil, das an mehreren Knochen hängt: jedes Gelenk dreht nur anteilig, je nach Abstand. Anders als beim Mischen von Matrizen schrumpft der Ellbogen dabei nicht */
 function gkMap(kn, ids, we, u) {
-  const B = ids.map(id => gkOf(kn, id)).filter(Boolean), anc = B.map(b => { const s = new Set([b.id]); for (let q = b; q.p && (q = gkOf(kn, q.p)); ) s.add(q.id); return s; }), J = kn.filter(b => anc.some(s => s.has(b.id))).reverse(), ex = lerp(6, 1.2, clamp(((we ?? 4) - 1) / 9, 0, 1)), W = new Float64Array(B.length), F = gkWeite(u, B), R = J.map(b => ({ b, k: anc.map((s, i) => s.has(b.id) ? i : -1).filter(i => i >= 0), w: (b.kw || 0) * D2R, dx: b.p ? 0 : b.dx || 0, dy: b.p ? 0 : b.dy || 0 })).filter(r => r.w || r.dx || r.dy), ep = B.map(b => (.06 * Math.hypot(b.X - b.x, b.Y - b.y)) ** 2 + 1e-6);
-  return (x, y) => { let s = 0; F(x, y, W); for (let i = 0; i < B.length; i++) s += W[i] = (1 / (W[i] * W[i] + ep[i])) ** ex; for (const r of R) { let c = 0; for (const i of r.k) c += W[i]; c /= s; if (c < 1e-5) continue; if (r.w) { const a = r.w * c, C = Math.cos(a), N = Math.sin(a), u = x - r.b.x, v = y - r.b.y; x = r.b.x + u * C - v * N; y = r.b.y + u * N + v * C; } x += r.dx * c; y += r.dy * c; } return { x, y }; };
+  const B = ids.map(id => gkOf(kn, id)).filter(Boolean), anc = B.map(b => { const s = new Set([b.id]); for (let q = b; q.p && (q = gkOf(kn, q.p)); ) s.add(q.id); return s; }), J = kn.filter(b => anc.some(s => s.has(b.id))).reverse(), ex = lerp(6, 1.2, clamp(((we ?? 4) - 1) / 9, 0, 1)), W = new Float64Array(B.length), F = gkWeite(u, B), R = J.map(b => ({ b, k: anc.map((s, i) => s.has(b.id) ? i : -1).filter(i => i >= 0), w: (b.kw || 0) * D2R, dx: b.p ? 0 : b.dx || 0, dy: b.p ? 0 : b.dy || 0 })).filter(r => r.w || r.dx || r.dy), lb = B.map(b => Math.hypot(b.X - b.x, b.Y - b.y)), ep = lb.map(l => (.06 * l) ** 2 + 1e-6), dick = B.map((b, i) => (b.rb || 0) * lb[i]);
+  return (x, y) => { let s = 0; F(x, y, W); for (let i = 0; i < B.length; i++) if (dick[i]) W[i] = Math.max(0, W[i] - dick[i]); for (let i = 0; i < B.length; i++) s += W[i] = (1 / (W[i] * W[i] + ep[i])) ** ex; for (const r of R) { let c = 0; for (const i of r.k) c += W[i]; c /= s; if (c < 1e-5) continue; if (r.w) { const a = r.w * c, C = Math.cos(a), N = Math.sin(a), u = x - r.b.x, v = y - r.b.y; x = r.b.x + u * C - v * N; y = r.b.y + u * N + v * C; } x += r.dx * c; y += r.dy * c; } return { x, y }; };
 }
 /* Beim Ziehen und Abspielen werden Fotos gröber gerechnet */
 const gkGrob = () => ANM.play || D?.k === 'kn' || anDrag?.k === 'seek' || TIE.zieh ? 1 : 0, gkKey = js => (/"kind":"(figur|tief)"/.test(js) ? 'q' + gkGrob() : '') + (KLB.leer && js.includes('"kind":"knopf"') ? 'k' : '');

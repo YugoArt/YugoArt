@@ -15,7 +15,9 @@ const BSPG = [
     ['pinsel', 'Lebendige Pinsel und Farbmischung', 'Alle sieben Pinsel, dazu freie Flächen zum Malen.'],
     ['foto-mit-tiefe', 'Foto mit Tiefe', 'Kamerafahrt durch ein Foto und drei neue Beleuchtungen.', 'film'],
     ['laser', 'Laser-Paket', 'Zwei Schachteln, Teile zum Verschachteln und ein Probestück.'],
-    ['webseite', 'Interaktive Webseite', 'Ein kleines Café mit Schaltflächen und drei Seiten.']] },
+    ['webseite', 'Interaktive Webseite', 'Ein kleines Café mit Schaltflächen und drei Seiten.'],
+    ['kinderzeichnung', 'Kinderzeichnung tanzt', 'Gemalte Kinder tanzen zu Musik. Auf Seite 2 liegt ein Bild zum Ausprobieren.', 'film'],
+    ['malen-nach-zahlen', 'Malen nach Zahlen', 'Eine Katze als Ausmalbild mit Farbliste, auf Seite 2 die Lösung.']] },
   { k: 'film', n: 'Animation', w: 'Der Film läuft gleich los, mit der Eingabetaste hältst du ihn an. Bei Farben, Rauch und Wasser rechnet der Computer zuerst die Bilder.', nach: 'film', L: [
     ['kueste', 'Küste', 'Boote, Vögel, Sonne und Schrift bewegen sich. Gut für den Anfang.'],
     ['kamera-und-ton', 'Kamera und Ton', 'Die Kamera fährt mit, Buchstaben erscheinen einzeln, dazu läuft Musik.'],

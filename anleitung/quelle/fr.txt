@@ -245,6 +245,15 @@ Avec {In der Animation weiterfließen}, tout continue de bouger dans le film. Tu
 {Kreativ › Linienkunst › Foto als Linienkunst …} fait d’une photo un tableau de fils avec des clous, un seul trait, une spirale, des vagues, des points ou des hachures. Ce sont tous des traits vectoriels, adaptés au traceur et au laser. {Kreativ › Linienkunst › Fadenanleitung speichern …} écrit dans quel ordre passer le fil autour des clous si tu veux vraiment fabriquer le tableau.
 !bsp linienkunst
 
+## malzahlen | Peinture par numéros
+!bild malzahlen | Une photo devient des zones numérotées et une liste de couleurs
+{Kreativ › Malen nach Zahlen …} transforme une photo en coloriage avec des numéros et une liste de couleurs. La deuxième page montre la solution.
+1. Choisis une photo aux formes nettes et une difficulté.
+2. Règle les couleurs et les détails. Avec la palette des crayons, la liste correspond à une boîte de crayons simple.
+3. Confirme. Tu obtiens un nouveau dessin, à enregistrer en PDF avec {Datei › Exportieren …}.
+Chaque zone est une forme à part, tu peux donc aussi colorier directement à l’écran.
+!bsp malen-nach-zahlen
+
 # fotos | Retoucher des photos
 Fais glisser une photo sur la zone de dessin ou choisis {Datei › Importieren …}. Les outils se trouvent dans le groupe {Bild}. {Bild › In Bild umwandeln …} transforme des dessins en image.
 
@@ -442,6 +451,16 @@ Clique sur une image clé, puis sur {Animation › Tempokurve …}. Tire sur les
 Maj + clic fixe une articulation, par exemple un pied au sol.
 !bsp knochen
 
+## kindertanz | À toi : un dessin d’enfant qui danse
+!bild kindertanz | Les articulations se placent toutes seules sur le personnage
+1. Photographie d’en haut un personnage dessiné sur du papier clair. L’idéal est que les bras et les jambes ne touchent pas le corps.
+2. Prends {Animation › Kinderzeichnung tanzt …} et choisis la photo. YugoArt découpe le personnage et place les articulations.
+3. Fais glisser au bon endroit les points mal placés. S’il manque un morceau du personnage, ajoute-le au pinceau.
+4. Continue et choisis la danse, la musique et l’arrière-plan. Tu peux aussi prendre ta propre chanson, le personnage danse alors en rythme.
+5. Confirme. Avec {Animation › Film speichern (MP4, GIF, SVG …) …}, tu en fais une vidéo à envoyer.
+Tout est calculé sur ton appareil, la photo n’est envoyée nulle part.
+!bsp kinderzeichnung
+
 ## bildfuerbild | Image par image et vidéo
 - {Animation › Nachbarbilder › Nachbarbilder zeigen}, {Animation › Nachbarbilder › Nachbarbilder einstellen …} :: L’image précédente et la suivante apparaissent en transparence.
 - {Animation › Nachbarbilder › Bild für Bild zeichnen} :: Du dessin animé comme sur papier, chaque image est redessinée.
@@ -455,6 +474,14 @@ Maj + clic fixe une articulation, par exemple un pied au sol.
 - {Animation › Für andere Programme speichern › Für After Effects speichern (.jsx) …} :: Un script reconstruit l’animation dans After Effects à partir de CS4.
 - {Animation › Für andere Programme speichern › 3D-Körper mit Bewegung speichern (.glb)} :: Pour les jeux et les programmes 3D.
 - {Animation › Nur Bewegungen › Nur Bewegungen speichern (.json)}, {Animation › Nur Bewegungen › Bewegungen laden (.json) …} :: Appliquer le même mouvement à un autre dessin.
+
+## daumenkino | Un folioscope à fabriquer
+!bild daumenkino | L’aperçu se feuillette comme le carnet terminé
+{Animation › Daumenkino zum Ausdrucken …} répartit une animation sur des cartes numérotées avec une bande à agrafer.
+1. Choisis le nombre et la taille des images. 30 à 60 images se feuillettent bien.
+2. Enregistre le PDF et imprime-le en taille réelle, de préférence sur du papier épais.
+3. Découpe les cartes, empile-les selon les numéros et agrafe-les sur la bande.
+Pour beaucoup de cartes, choisis l’ordre qui permet de couper ensemble : tu coupes toutes les feuilles en une pile, puis tu superposes simplement les paquets.
 
 # ton | Son et musique
 
