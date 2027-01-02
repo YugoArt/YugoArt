@@ -20,6 +20,9 @@ YugoArt ist ein kostenloses Zeichenprogramm für Vektoren, Bilder und 3D. Es lä
 - Textfunktionen: OpenType, variable Schriften, Glyphen, Listen, einzelne Buchstaben bewegen, senkrechter Text, Arabisch und Hebräisch
 - Fotos: schnell auswählen, perspektivisch zuschneiden, verformen, Panorama und Bildstapel, Licht und Farbe, Unschärfe, Himmel austauschen, Haut glätten, vergrößern
 - Fotos mit KI: alte Fotos einfärben, über den Rand erweitern, ein Motiv an die Umgebung anpassen, eine Zeichnung aus einem anderen Winkel zeigen (fremde Dienste, Konto nötig, die Ergebnisse können schwanken)
+- Tiefe im Foto: aus einem Foto eine Kamerafahrt, ein räumliches Foto oder ein bewegliches Bild für Webseiten machen und es mit eigenen Lampen neu beleuchten. Das Foto bleibt auf dem Gerät, für die genaue Erkennung werden einmal 42 MB geladen
+- Foto als Linienkunst: Fadenbild mit Nägeln, ein einziger Strich, Spirale, Wellen, Punkte und Schraffur, alles als Vektorlinien
+- Lebendige Pinsel (Federn, Fell, Funken, Nebel, Sternenstaub und weitere) und Farben, die sich wie Farbe aus der Tube mischen
 - Bilder, Vektorzeichnungen, Vorlesen, Geräusche, Musik und Videos mit KI: Dienst und Modell wählst du selbst, der Preis steht vor dem Auftrag auf dem Knopf (fremde Dienste mit eigenem Konto, viele davon kosten Geld)
 - Kamera-RAW entwickeln, Bilder mit 16 und 32 Bit öffnen und entwickeln
 - Videos als Ebene einsetzen und mit der Animation speichern
@@ -28,12 +31,15 @@ YugoArt ist ein kostenloses Zeichenprogramm für Vektoren, Bilder und 3D. Es lä
 - Fülloptionen wie in Fireworks: Web-Rastern, zwölf Verlaufsarten, 29 Bildmuster, 35 Texturen, harte oder weiche Kante, dazu eigene Bilder als Muster oder Textur
 - Pipette, Farbfelder und Ansicht direkt in der Werkzeugleiste: die Farbe der Nachbarn mit einem Klick übernehmen
 - Mustergenerator (Menü „Kreativ“): 26 einstellbare, nahtlose Muster und eigene Motive als Vektoren, auch als reine Linien für Laser und Plotter
+- Laser und Plotter (Menü „Xtras“): Schachteln mit Zinken, Deckel und Fächern, Teile platzsparend verschachteln, Schnittspalt ausgleichen, Probestück zum Messen
+- Web und Schaltflächen (Menü „Kreativ“): Schaltflächen mit Zuständen, Klickbereiche, Slices, mitwachsende Rahmen, Pixelvorschau; Entwürfe ausprobieren und als Webseite speichern
 - Serienbilder aus Tabelle (Menü „Datei“): Karten, Namensschilder, Etiketten und Eintrittskarten aus einer Vorlage und einer Tabelle (Excel, ODS, CSV), mit Fotos, laufender Nummer, QR- und Strichcodes, auf Druckbögen mit Schnittmarken
 - Fließende Farben: mit der Maus Farben rühren und damit Formen, Text oder die Seite füllen, auf Wunsch fließen sie in der Animation weiter
 - Rauch, Wasserdampf, Dunst, Nebel, Wolken, Regen, Schnee und Feuer im selben Fenster, mit Richtung, Tempo, Menge und eigenen Quellen
 - Fließendes Wasser: gießt, spritzt und sammelt sich, füllt Formen wie ein Glas und prallt an der Zeichnung ab, dazu ein Fluss von oben
 - Animieren (Menü „Animation“ oder F9): Zeitleiste mit Schlüsselbildern, sanfte Übergänge für Form, Farbe, Verläufe und Effekte, Kamerafahrten, viele fertige Bewegungen für Buchstaben und alle anderen Objekte
 - Freie Tempokurve: den Übergang zwischen zwei Schlüsselbildern mit der Maus formen, mit weiteren Punkten, 15 fertigen und eigenen gemerkten Kurven
+- Knochen und Gelenke: Figuren an Hand oder Fuß ziehen, der Rest folgt, auch in der Animation; Nachbarbilder (Zwiebelhaut) und Bild für Bild zeichnen
 - Ton zur Animation: zuschneiden, ein- und ausblenden, Lautstärkekurve, Klangeffekte
 - Tonstudio: Ton schneiden und bearbeiten, mit dem Mikrofon aufnehmen, 40 fertige Geräusche, Musik mit Notenblatt bauen oder erfinden lassen, als WAV, FLAC oder M4A speichern; die Bilder können sich nach dem Ton bewegen
 - Eigene Geräusche bauen: bis zu sechs Klangschichten, Tonhöhe, Lautstärke und Helligkeit mit der Maus zeichnen, würfeln oder mit dem Mund vormachen; alles bleibt bis zum Schließen des Programms in einer Liste zum Vergleichen und lässt sich als .json speichern und später weiter bearbeiten
